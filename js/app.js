@@ -573,7 +573,7 @@ function applyI18n() {
 function rebuildDynamic() {
   buildBandFilter();
   renderSDR();
-  buildFMFacets();
+  buildFMFacets().catch(function(){});
   renderChips();
   renderFM();
   renderFav();
@@ -678,20 +678,25 @@ function splitList(v) {
   return String(v || '').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
 }
 
-function buildFMFacets() {
+async function buildFMFacets() {
   var countries={},langs={},categories={};
   var languageKeys=Object.create(null), tagKeys=Object.create(null);
-  state.fm.forEach(function(s){
-    if(s.cc)countries[s.cc]=(countries[s.cc]||0)+1;
-    splitList(s.language).forEach(function(lang){
-      if (!(lang in languageKeys)) languageKeys[lang]=canonicalLanguage(lang);
-      var key=languageKeys[lang];
-      if (key) langs[key]=(langs[key]||0)+1;
-    });
-    var tags=s.tags||'';
-    if (!(tags in tagKeys)) tagKeys[tags]=splitList(normalizeCategories(tags));
-    tagKeys[tags].forEach(function(tag){categories[tag]=(categories[tag]||0)+1;});
-  });
+  /* تقسيم الحلقة على مهام صغيرة: 61 ألف صف في مهمة واحدة = مهمة طويلة تحرق TBT */
+  for (var fi=0; fi<state.fm.length; fi+=4096) {
+    if (fi) await new Promise(function(r){setTimeout(r,0);});
+    for (var fj=fi; fj<state.fm.length && fj<fi+4096; fj++) {
+      var s=state.fm[fj];
+      if(s.cc)countries[s.cc]=(countries[s.cc]||0)+1;
+      splitList(s.language).forEach(function(lang){
+        if (!(lang in languageKeys)) languageKeys[lang]=canonicalLanguage(lang);
+        var key=languageKeys[lang];
+        if (key) langs[key]=(langs[key]||0)+1;
+      });
+      var tags=s.tags||'';
+      if (!(tags in tagKeys)) tagKeys[tags]=splitList(normalizeCategories(tags));
+      tagKeys[tags].forEach(function(tag){categories[tag]=(categories[tag]||0)+1;});
+    }
+  }
   var countryItems=Object.keys(countries).map(function(k){
     var name=regionName(k,k);return {value:k,name:name,label:flagOf(k)+' '+name+' ('+countries[k]+')'};
   }).sort(function(a,b){return a.name.localeCompare(b.name,state.lang);});
@@ -1061,12 +1066,22 @@ function renderSkeleton() {
   for (var i = 0; i < 6; i++) html += '<article class="station-card skeleton-card"><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>';
   grid.innerHTML = html;
   grid.setAttribute('aria-busy', 'true');
+  seedSkeletonRow('featured-wrap', 'featured-row');
+  seedSkeletonRow('trending-wrap', 'trending-row');
+}
+function seedSkeletonRow(wrapId, rowId) {
+  var wrap = $(wrapId), row = $(rowId);
+  if (!wrap || !row || !wrap.hidden) return;
+  var html = '';
+  for (var i = 0; i < 2; i++) html += '<article class="station-card skeleton-card"><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>';
+  row.innerHTML = html;
+  wrap.hidden = false;
 }
 
 function renderCatalog(rows) {
   state.fm = rows;
   state.featuredCache = null;
-  buildFMFacets();
+  buildFMFacets().catch(function(){});
   renderFM();
   renderFav();
   renderEG();

@@ -65,7 +65,7 @@ test('canonicalLanguage folds accent and native spellings into one key', () => {
   assert.equal(sandbox.canonicalLanguage('rare conlang'), 'rare conlang');
 });
 
-test('language filter merges duplicates and ranks by station count', () => {
+test('language filter merges duplicates and ranks by station count', async () => {
   const elements = {};
   sandbox.document.getElementById = id => elements[id] || (elements[id] = {});
   sandbox.state.fm = [
@@ -76,7 +76,7 @@ test('language filter merges duplicates and ranks by station count', () => {
     { name: 'E', url: 'https://e.test/5', cc: 'ES', language: 'Espanol', tags: '' },
     { name: 'F', url: 'https://f.test/6', cc: 'GB', language: 'english', tags: '' }
   ];
-  sandbox.buildFMFacets();
+  await sandbox.buildFMFacets();
   const langs = sandbox.FACET_OPTIONS.language;
   assert.deepEqual(Array.from(langs, o => o.value), ['french', 'spanish', 'english']);
   assert.equal(langs[0].count, 3);
