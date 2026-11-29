@@ -760,3 +760,22 @@ test('player resume and direct play share the same safe source builder', () => {
   assert.match(player, /state\.playbackIndex < state\.playbackSources\.length/);
   assert.match(player, /generation !== state\.playbackGeneration/);
 });
+
+test('catalog parts plan builds sequential URLs from the manifest', () => {
+  assert.deepEqual(
+    sandbox.catalogPartsPlan({ parts: { total: 3 } }),
+    ['data/stations_parts/1.json', 'data/stations_parts/2.json', 'data/stations_parts/3.json']
+  );
+  assert.equal(sandbox.catalogPartsPlan(null), null);
+  assert.equal(sandbox.catalogPartsPlan({}), null);
+  assert.equal(sandbox.catalogPartsPlan({ parts: { total: 0 } }), null);
+  assert.equal(sandbox.catalogPartsPlan({ parts: { total: 99999 } }), null);
+});
+
+test('catalog part validation accepts only matching stamps with station arrays', () => {
+  assert.equal(sandbox.validCatalogPart({ updated: 'u1', stations: [{}] }, { updated: 'u1' }), true);
+  assert.equal(sandbox.validCatalogPart({ updated: 'u2', stations: [{}] }, { updated: 'u1' }), false);
+  assert.equal(sandbox.validCatalogPart({ updated: 'u1' }, { updated: 'u1' }), false);
+  assert.equal(sandbox.validCatalogPart({ updated: 'u1', stations: 'x' }, { updated: 'u1' }), false);
+  assert.equal(sandbox.validCatalogPart(null, { updated: 'u1' }), false);
+});

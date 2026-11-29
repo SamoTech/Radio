@@ -1102,22 +1102,53 @@ function legacyLoadStations() {
     }
   }).catch(function (e) {
     console.warn('stations head:', e);
-  }).then(function () {
-    return Promise.all([fetchJSON('data/stations.json'), fetchJSON('data/stations.manifest.json').catch(function () {})]);
-  }).catch(function (e) { console.warn('stations snapshot:', e); }).then(function (pair) {
-    var data = pair && pair[0], manifest = pair && pair[1];
+  }).then(function () { return loadFullCatalog(); });
+}
+/* تعبئة الكتالوج الكامل على أول زيارة: ملفات أجزاء صغيرة متتالية (يكسر مهام parse طويلة) مع رجوع للملف الكامل عند أي فشل. */
+function catalogPartsPlan(manifest) {
+  var p = manifest && manifest.parts;
+  var n = p ? p.total >> 0 : 0;
+  if (!(n > 0) || n > 500) return null;
+  var out = [];
+  for (var i = 1; i <= n; i++) out.push('data/stations_parts/' + i + '.json');
+  return out;
+}
+function validCatalogPart(part, manifest) {
+  return !!(part && manifest && Array.isArray(part.stations) && part.updated && part.updated === manifest.updated);
+}
+async function loadFullCatalog() {
+  var manifest = null;
+  try { manifest = await fetchJSON('data/stations.manifest.json'); } catch (e) {}
+  var urls = catalogPartsPlan(manifest);
+  if (urls) {
+    var rows = [], ok = true;
+    for (var i = 0; i < urls.length; i++) {
+      var part = null;
+      try { part = await fetchJSON(urls[i]); } catch (e) {}
+      if (!validCatalogPart(part, manifest)) { ok = false; break; }
+      rows = rows.concat(part.stations);
+    }
+    if (ok && rows.length === manifest.count) {
+      if (manifest.version) catalogIdbWrite(rows, manifest.version).catch(function () {});
+      await finishStations(rows);
+      return;
+    }
+  }
+  try {
+    var data = await fetchJSON('data/stations.json');
     if (data && Array.isArray(data.stations)) {
       if (manifest && data.updated && data.updated === manifest.updated && data.count === manifest.count) {
         catalogIdbWrite(data.stations, manifest.version).catch(function () {});
       }
-      return finishStations(data.stations);
+      await finishStations(data.stations);
+      return;
     }
-    renderFM();
-    initTrending();
-    initResume();
-    loadStreamChecks();
-    handleShareHash();
-  });
+  } catch (e) { console.warn('stations snapshot:', e); }
+  renderFM();
+  initTrending();
+  initResume();
+  loadStreamChecks();
+  handleShareHash();
 }
 
 function loadStreamChecks() {

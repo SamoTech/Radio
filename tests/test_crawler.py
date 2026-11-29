@@ -862,10 +862,38 @@ class CuratedCatalogTests(unittest.TestCase):
             self.assertIn(url, urls)
 
 
+
+class StationPartsTests(unittest.TestCase):
+    def _rows(self, n):
+        return [{"url": f"https://s{i}.test/live", "name": f"S{i}"} for i in range(n)]
+
+    def test_parts_split_continuity_and_counts(self):
+        rows = self._rows(10)
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            total = module.write_station_parts(rows, "2026-11-29T00:00:00+00:00", data_dir=data_dir, rows_per_part=3)
+            self.assertEqual(total, 4)
+            seen = []
+            for i in range(1, total + 1):
+                part = json.loads((data_dir / "stations_parts" / f"{i}.json").read_text(encoding="utf-8"))
+                self.assertEqual(part["part"], i)
+                self.assertEqual(part["updated"], "2026-11-29T00:00:00+00:00")
+                seen.extend(part["stations"])
+            self.assertEqual(seen, rows)
+
+    def test_parts_prune_stale_files_from_previous_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            stale = data_dir / "stations_parts"
+            stale.mkdir(parents=True)
+            (stale / "9.json").write_text("{}", encoding="utf-8")
+            (stale / "0.json").write_text("{}", encoding="utf-8")
+            total = module.write_station_parts(self._rows(4), "u", data_dir=data_dir, rows_per_part=3)
+            self.assertEqual(total, 2)
+            self.assertFalse((stale / "9.json").exists())
+            self.assertFalse((stale / "0.json").exists())
+            self.assertTrue((stale / "2.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
-
-
-
-
-

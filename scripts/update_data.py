@@ -164,6 +164,7 @@ CHECK_FALLBACK_MAX = 300
 # زائر رجع خلال هذا العدد من النسخ بينزام كيلوبايتات، وأكتر من كده
 # بيرجع للمسار الكامل (طلب واحد — زي زمان بالظبط).
 DELTA_KEEP = 3
+STATION_PART_ROWS = 4000  # rows per data/stations_parts/N.json part file
 UA = "RadioAtlas/1.0 (https://github.com/SamoTech/Radio)"
 
 # ---- Fetch strategy tiers ("direct-first" engine philosophy, ported from
@@ -2555,7 +2556,7 @@ def compute_catalog_delta(old_rows, new_rows):
     return {"added": added, "updated": updated, "removed": removed}
 
 
-def write_station_deltas(stations, previous_rows, now_iso, data_dir=None):
+def write_station_deltas(stations, previous_rows, now_iso, data_dir=None, parts_total=None):
     """Write the next delta file + manifest for the differential catalog.
 
     Called only on a successful data run (keeps the chain consistent).
@@ -2587,13 +2588,48 @@ def write_station_deltas(stations, previous_rows, now_iso, data_dir=None):
                 entry.unlink()
             except OSError:
                 pass
-    write_json(manifest_path, {
+    manifest_payload = {
         "updated": now_iso,
         "version": version,
         "count": len(stations),
         "keep": DELTA_KEEP,
         "full": "data/stations.json",
-    })
+    }
+    if parts_total is not None:
+        manifest_payload["parts"] = {"total": parts_total, "rows_per_part": STATION_PART_ROWS}
+    write_json(manifest_path, manifest_payload)
+
+
+def write_station_parts(stations, updated, data_dir=None, rows_per_part=None):
+    """Split the full catalog into small part files for cheaper first-visit loading.
+
+    Each part is self-contained: {updated, part, count, stations}. Parts are
+    numbered 1..total and pruned when the total shrinks, so the client can
+    fetch them sequentially (parse stays off the long-task radar) and fall
+    back to the monolithic stations.json when any part is missing.
+    """
+    target_dir = Path(data_dir) if data_dir else DATA_DIR
+    parts_dir = target_dir / "stations_parts"
+    parts_dir.mkdir(parents=True, exist_ok=True)
+    step = int(rows_per_part or STATION_PART_ROWS)
+    if step <= 0:
+        raise ValueError("rows_per_part must be positive")
+    total = 0
+    for total, start in enumerate(range(0, len(stations), step), start=1):
+        chunk = stations[start:start + step]
+        write_json(parts_dir / f"{total}.json", {
+            "updated": updated,
+            "part": total,
+            "count": len(chunk),
+            "stations": chunk,
+        })
+    for entry in parts_dir.glob("*.json"):
+        try:
+            if int(entry.stem) > total or int(entry.stem) <= 0:
+                entry.unlink()
+        except (OSError, ValueError):
+            pass
+    return total
 
 
 def guard_catalog_snapshot(stations, previous_rows):
@@ -2631,7 +2667,8 @@ def publish_station_catalog(payload, previous_rows, now_iso):
     head = stations[:2500]
     # Files are committed/deployed together by the serialized Actions job;
     # a failed job never publishes the incomplete staging directory.
-    write_station_deltas(stations, previous_rows, now_iso)
+    parts_total = write_station_parts(stations, now_iso)
+    write_station_deltas(stations, previous_rows, now_iso, parts_total=parts_total)
     write_json(DATA_DIR / "stations_head.json", {
         "updated": updated, "source": source,
         "count": len(head), "stations": head,
