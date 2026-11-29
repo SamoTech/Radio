@@ -72,6 +72,6 @@ jobs:
         run: |
           git config user.name "Vibe Perf Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A install-status.txt lighthouse-version.txt serve-check.txt parts-gen.log "$OUT_DIR" || true
+          for p in install-status.txt lighthouse-version.txt serve-check.txt parts-gen.log "$OUT_DIR"; do git add -A "$p" || true; done
           git commit -m "chore(perf): lighthouse evidence drop v3" || echo nothing-to-commit
           git push || echo push-failed
