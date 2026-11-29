@@ -1,0 +1,37 @@
+name: test-debug
+on:
+  push:
+    branches: [feat/perf-web-vitals]
+permissions:
+  contents: write
+jobs:
+  dbg:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: JS tests
+        if: always()
+        run: |
+          mkdir -p test-out
+          node --test tests/*.test.cjs > test-out/js.log 2>&1 || echo JS_FAILED >> test-out/status.txt
+          tail -n 80 test-out/js.log
+      - name: Python tests
+        if: always()
+        run: |
+          python -m py_compile scripts/update_data.py > test-out/py-compile.log 2>&1 || echo COMPILE_FAILED >> test-out/status.txt
+          python -m unittest discover -s tests -p "test_*.py" > test-out/py.log 2>&1 || echo PY_FAILED >> test-out/status.txt
+          tail -n 60 test-out/py.log
+      - name: Commit evidence
+        if: always()
+        run: |
+          git config user.name "Vibe Perf Bot"
+          git config user.email "actions@users.noreply.github.com"
+          for p in test-out; do git add -A "$p" || true; done
+          git commit -m "chore(debug): test evidence" || echo nothing-to-commit
+          git push || echo push-failed
