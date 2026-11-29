@@ -109,3 +109,9 @@ Playwright وChromium مطلوبان لاختبارات المتصفح؛ اقر�
 ## استلام البنية بعد Phase 1
 
 ابدأ من [حزمة الإنتاج](PRODUCTION_ARTIFACT.md) و[التحقق](PRODUCTION_VERIFICATION.md). أي ملف تشغيل جديد يجب إدراجه في قائمة staging واختبار مراجع اعتماده؛ verifier يستورد نفس القائمة. التوقيع ليس توقيت بناء متغيرًا: schema2 يرتبط بالـSHA والبايتات. تغيير البنية فقط لا يرفع SW. مصدر اختبار Kiwi المسجّل يعزل إشغال الأجهزة المتغير دون تعديل مسار live أو تجاوز إذن ext_api.
+
+## تحديث 2026-11-29 — Web Vitals (v109، فرع feat/perf-web-vitals)
+
+- جلسة تحسين الأداء بعد خط الأساس الصادق في docs/PERFORMANCE_BASELINE.md. التغييرات: loadFullCatalog يجلب 16 جزءًا (data/stations_parts/N.json عبر manifest.parts) متتاليًا في الخلفية بعد 5.5 ثانية، والكتالوج الكامل يحدّث state والمرشحات بصمت بلا إعادة رسم (finishStations(rows, silent))؛ رسم أول من stations_head.json مع preload بfetchpriority عالٍ؛ خطوط Cairo مخزنة محليًا (fonts/cairo-{1,2,3}.woff2 + cairo.css، OFL) بلا Google Fonts؛ هيكل معاينة «استمع الآن» ثابت في index.html (3 بطاقات skeleton بارتفاع ~196px)؛ buildFMFacets/buildFeatured/كتابة IndexedDB على شرائح؛ get.geojs.io بدل ipwho.is (كان يسبب خطأ 429 في الكونسول ويخفض bestPractices إلى 96).
+- النتيجة: جوال CLS 0.633 → ~0، TBT 1,630 → 440–920ms، أداء 46 → 56–66؛ سطح 79 → 96–97. LCP الجوال المحاكى 6.2s (مرصود 1.05s) — الرافعة التالية: تقليص أو تقسيم ملف head.
+- دروس قياس أعيد تأكيدها: متغيرات البيئة لا تنتقل بين خطوات Actions (استخدم GITHUB_ENV)؛ git add بمسارات متعددة يفشل كله إذا نقص مسار واحد؛ لا تستخدم tee دون pipefail؛ اقرأ الأدلة من commit محدد بالشاه الكامل (قراءة الفرع مخزنة مؤقتًا)؛ workflow قياس Lighthouse المؤقت حُذف قبل الدمج وبقيت fonts/ جزءًا من الحل.
