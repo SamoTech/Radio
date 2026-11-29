@@ -1086,7 +1086,6 @@ function renderSkeleton() {
   grid.setAttribute('aria-busy', 'true');
   seedSkeletonRow('featured-wrap', 'featured-row');
   seedSkeletonRow('trending-wrap', 'trending-row');
-  seedSkeletonRow('mobile-home-preview', 'mobile-home-preview-row', 3);
 }
 function seedSkeletonRow(wrapId, rowId, n) {
   var wrap = $(wrapId), row = $(rowId);
@@ -1111,11 +1110,21 @@ function renderCatalog(rows) {
   if (!state.playerPreloaded) { state.playerPreloaded = true; preloadPlayer(); }
 }
 
-async function finishStations(rows) {
+async function finishStations(rows, silent) {
   var stations = [];
   for (var i = 0; i < rows.length; i += 768) {
     if (i) await new Promise(function (resume) { setTimeout(resume, 0); });
     stations.push(...catalogStations(rows.slice(i, i + 768)));
+  }
+  if (silent && state.fm.length) {
+    /* وصل الكتالوج الكامل بعد رسم الرئيسية من head: تحديث صامت بلا إعادة رسم (يمنع CLS وLCP متأخر). */
+    state.fm = stations;
+    buildFMFacets().catch(function(){});
+    initTrending();
+    initResume();
+    loadStreamChecks();
+    handleShareHash();
+    return;
   }
   renderCatalog(stations);
   initTrending();
@@ -1166,7 +1175,7 @@ async function loadFullCatalog() {
     }
     if (ok && rows.length === manifest.count) {
       if (manifest.version) catalogIdbWrite(rows, manifest.version).catch(function () {});
-      await finishStations(rows);
+      await finishStations(rows, 1);
       return;
     }
   }
@@ -1176,7 +1185,7 @@ async function loadFullCatalog() {
       if (manifest && data.updated && data.updated === manifest.updated && data.count === manifest.count) {
         catalogIdbWrite(data.stations, manifest.version).catch(function () {});
       }
-      await finishStations(data.stations);
+      await finishStations(data.stations, 1);
       return;
     }
   } catch (e) { console.warn('stations snapshot:', e); }

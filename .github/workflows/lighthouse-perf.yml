@@ -66,9 +66,9 @@ jobs:
           spec = importlib.util.spec_from_file_location("m", "scripts/update_data.py")
           m = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(m)
-          rows = json.load(open("data/stations.json", encoding="utf-8"))["stations"]
-          total = m.write_station_parts(rows, "2026-11-29T00:00:00+00:00", data_dir=Path("data"))
           manifest = json.load(open("data/stations.manifest.json", encoding="utf-8"))
+          rows = json.load(open("data/stations.json", encoding="utf-8"))["stations"]
+          total = m.write_station_parts(rows, manifest["updated"], data_dir=Path("data"))
           manifest["parts"] = {"total": total, "rows_per_part": m.STATION_PART_ROWS}
           json.dump(manifest, open("data/stations.manifest.json", "w", encoding="utf-8"))
           print("parts total:", total)
