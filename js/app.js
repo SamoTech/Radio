@@ -1099,7 +1099,9 @@ function seedSkeletonRow(wrapId, rowId) {
 function renderCatalog(rows) {
   state.fm = rows;
   state.featuredCache = null;
+  state.featuredReady = false;
   buildFMFacets().catch(function(){});
+  buildFeatured().then(function () { renderFM(); }).catch(function () {});
   renderFM();
   renderFav();
   renderEG();
@@ -1416,35 +1418,43 @@ var FEATURED = [
   { m: ['vatican', 'الفاتيكان'] }
 ];
 
-function featuredList() {
-  if (state.featuredCache) return state.featuredCache;
-  var out = [];
-  var seen = {};
-  var st = state.fm || [];
-  for (var i = 0; i < FEATURED.length; i++) {
-    var pats = FEATURED[i].m;
-    for (var j = 0; j < st.length; j++) {
-      var s = st[j];
-      if (seen[s.url]) continue;
-      if (!safeHttpUrl(s.url) || !/^https:/i.test(s.url)) continue;
-      var nm = String(s.name || '').toLowerCase();
-      var hit = false;
-      for (var k = 0; k < pats.length; k++) { if (nm.indexOf(pats[k].toLowerCase()) >= 0) { hit = true; break; } }
-      if (!hit) continue;
-      seen[s.url] = 1;
-      out.push(s);
-      break;
+var featuredBuilding = false;
+function featuredList() { return state.featuredCache || []; }
+async function buildFeatured() {
+  /* البحث على أنماط FEATURED عبر 61 ألف صف في مهمة واحدة = أطول مهمة في الإقلاع */
+  if (state.featuredCache || featuredBuilding || !state.fm.length) return;
+  featuredBuilding = true;
+  try {
+    var out = [], seen = {};
+    var st = state.fm;
+    for (var i = 0; i < FEATURED.length; i++) {
+      var pats = FEATURED[i].m, pl = [], k;
+      for (k = 0; k < pats.length; k++) pl.push(pats[k].toLowerCase());
+      var done = false;
+      for (var j = 0; j < st.length && !done; j += 8000) {
+        if (j) await new Promise(function (r) { setTimeout(r, 0); });
+        for (var j2 = j; j2 < st.length && j2 < j + 8000 && !done; j2++) {
+          var s = st[j2];
+          if (seen[s.url]) continue;
+          if (!safeHttpUrl(s.url) || !/^https:/i.test(s.url)) continue;
+          var nm = String(s.name || '').toLowerCase(), hit = false;
+          for (k = 0; k < pl.length; k++) { if (nm.indexOf(pl[k]) >= 0) { hit = true; break; } }
+          if (!hit) continue;
+          seen[s.url] = 1;
+          out.push(s);
+          done = true;
+        }
+      }
     }
-  }
-  state.featuredCache = out;
-  return out;
+    state.featuredCache = out;
+  } finally { featuredBuilding = false; state.featuredReady = true; }
 }
 
 function renderFeatured() {
   var wrap = $('featured-wrap');
   if (!wrap) return;
   var list = featuredList();
-  if (!list.length) { if (!state.fm.length) return; wrap.hidden = true; return; }
+  if (!list.length) { if (!state.featuredReady) return; wrap.hidden = true; return; }
   var html = '';
   for (var i = 0; i < list.length; i++) html += cardFm(list[i]);
   $('featured-row').innerHTML = html;
@@ -1792,7 +1802,7 @@ function renderTrending() {
   if (!wrap) return;
   var counts = state.playHeat || playHeatCached() || {};
   var rows = trendingList(featuredList(), counts, 10);
-  if (!rows.length) { if (!state.fm.length) return; wrap.hidden = true; return; }
+  if (!rows.length) { if (!state.featuredReady) return; wrap.hidden = true; return; }
   var html = '';
   for (var i = 0; i < rows.length; i++) html += cardFm(rows[i].station);
   $('trending-row').innerHTML = html;
