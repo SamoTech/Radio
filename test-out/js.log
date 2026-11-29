@@ -2,895 +2,879 @@ TAP version 13
 # Subtest: analytics sends no commands or requests before consent or on initial rejection
 ok 1 - analytics sends no commands or requests before consent or on initial rejection
   ---
-  duration_ms: 1.497064
+  duration_ms: 1.678688
   type: 'test'
   ...
 # Subtest: analytics loads once, keeps ads denied, and stops custom events after withdrawal
 ok 2 - analytics loads once, keeps ads denied, and stops custom events after withdrawal
   ---
-  duration_ms: 1.063513
+  duration_ms: 1.203763
   type: 'test'
   ...
 # Subtest: analytics restores a saved opt-in on the next page
 ok 3 - analytics restores a saved opt-in on the next page
   ---
-  duration_ms: 0.550821
+  duration_ms: 0.627926
   type: 'test'
   ...
 # Subtest: i18n: previously missing playback keys resolve to real localized text, ar + en
 ok 4 - i18n: previously missing playback keys resolve to real localized text, ar + en
   ---
-  duration_ms: 0.718087
+  duration_ms: 0.556909
   type: 'test'
   ...
 # Subtest: i18n: station-count label keeps its {n} placeholder in both languages
 ok 5 - i18n: station-count label keeps its {n} placeholder in both languages
   ---
-  duration_ms: 165.188072
+  duration_ms: 24.712094
   type: 'test'
   ...
 # Subtest: i18n: dead-station toast and empty-grid messages render real text, ar + en
 ok 6 - i18n: dead-station toast and empty-grid messages render real text, ar + en
   ---
-  duration_ms: 0.249461
+  duration_ms: 0.363567
   type: 'test'
   ...
 # Subtest: i18n: every t() key and data-i18n key in the repo resolves (ar or en pack)
 ok 7 - i18n: every t() key and data-i18n key in the repo resolves (ar or en pack)
   ---
-  duration_ms: 7.702337
+  duration_ms: 10.0002
   type: 'test'
   ...
 # Subtest: Cloudflare AI receives the exact one-file Worker from repository sources
 ok 8 - Cloudflare AI receives the exact one-file Worker from repository sources
   ---
-  duration_ms: 24.705654
+  duration_ms: 27.515025
   type: 'test'
   ...
 # Subtest: Cloudflare AI config targets the original Worker with SQLite quota binding
 ok 9 - Cloudflare AI config targets the original Worker with SQLite quota binding
   ---
-  duration_ms: 0.440455
+  duration_ms: 0.359872
   type: 'test'
   ...
 # Subtest: Cloudflare prompt includes no-force deploy safeguard and rollback
 ok 10 - Cloudflare prompt includes no-force deploy safeguard and rollback
   ---
-  duration_ms: 0.195171
+  duration_ms: 0.097367
   type: 'test'
   ...
 # Subtest: a final failure schedules exactly one auto fallback hop to the covering receiver
 ok 11 - a final failure schedules exactly one auto fallback hop to the covering receiver
   ---
-  duration_ms: 8.185457
+  duration_ms: 8.86468
   type: 'test'
   ...
 # Subtest: disabling the option leaves only the manual fallback suggestion
 ok 12 - disabling the option leaves only the manual fallback suggestion
   ---
-  duration_ms: 1.642565
+  duration_ms: 1.838588
   type: 'test'
   ...
 # Subtest: a manual receiver choice during the grace window cancels the pending hop
 ok 13 - a manual receiver choice during the grace window cancels the pending hop
   ---
-  duration_ms: 1.592592
+  duration_ms: 1.864538
   type: 'test'
   ...
 # Subtest: the hop opens a new episode, and the chain stops when no healthy receiver remains
 ok 14 - the hop opens a new episode, and the chain stops when no healthy receiver remains
   ---
-  duration_ms: 2.458579
+  duration_ms: 3.17421
   type: 'test'
   ...
 # Subtest: recent chips store confirmed dials only, deduplicate and cap at six
 ok 15 - recent chips store confirmed dials only, deduplicate and cap at six
   ---
-  duration_ms: 1.98912
+  duration_ms: 2.509339
   type: 'test'
   ...
 # Subtest: shipping wiring: checkbox, strip, i18n packs, sw version and diagnostics latency
-not ok 16 - shipping wiring: checkbox, strip, i18n packs, sw version and diagnostics latency
+ok 16 - shipping wiring: checkbox, strip, i18n packs, sw version and diagnostics latency
   ---
-  duration_ms: 1.99906
+  duration_ms: 0.95632
   type: 'test'
-  location: '/home/runner/work/Radio/Radio/tests/kiwi-auto.test.cjs:176:1'
-  failureType: 'testCodeFailure'
-  error: 'the service worker cache version is bumped'
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/Radio/Radio/tests/kiwi-auto.test.cjs:186:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: live Kiwi bridge healthz returns exactly ok
 ok 17 - live Kiwi bridge healthz returns exactly ok
   ---
-  duration_ms: 74.792777
+  duration_ms: 148.36213
   type: 'test'
   ...
 # Subtest: live Kiwi bridge rejects foreign Origin before reading receiver
 ok 18 - live Kiwi bridge rejects foreign Origin before reading receiver
   ---
-  duration_ms: 22.013252
+  duration_ms: 38.390773
   type: 'test'
   ...
 # Subtest: live Kiwi bridge rejects unlisted receiver with valid site Origin
 ok 19 - live Kiwi bridge rejects unlisted receiver with valid site Origin
   ---
-  duration_ms: 285.527216
+  duration_ms: 391.755088
   type: 'test'
   ...
 # Subtest: live Kiwi bridge requires WebSocket upgrade
 ok 20 - live Kiwi bridge requires WebSocket upgrade
   ---
-  duration_ms: 23.011373
+  duration_ms: 36.257421
   type: 'test'
   ...
 # Subtest: dial hints match the schedule within +/-5 kHz and cap at six rows
 ok 21 - dial hints match the schedule within +/-5 kHz and cap at six rows
   ---
-  duration_ms: 2.676273
+  duration_ms: 2.861149
   type: 'test'
   ...
 # Subtest: an empty or missing schedule never renders hints
 ok 22 - an empty or missing schedule never renders hints
   ---
-  duration_ms: 0.786871
+  duration_ms: 0.926125
   type: 'test'
   ...
 # Subtest: the hint box renders MHz, UTC window and station names, and follows the dial
 ok 23 - the hint box renders MHz, UTC window and station names, and follows the dial
   ---
-  duration_ms: 1.78339
+  duration_ms: 2.359633
   type: 'test'
   ...
 # Subtest: hint strings, DOM and CSS wiring exist for the station hints
 ok 24 - hint strings, DOM and CSS wiring exist for the station hints
   ---
-  duration_ms: 0.552156
+  duration_ms: 0.501155
   type: 'test'
   ...
 # Subtest: kiwiBandRange parses receiver band labels into kHz ranges and rejects junk
 ok 25 - kiwiBandRange parses receiver band labels into kHz ranges and rejects junk
   ---
-  duration_ms: 1.235621
+  duration_ms: 1.06909
   type: 'test'
   ...
 # Subtest: retry delays are jittered inside a bounded band to prevent reconnect storms
 ok 26 - retry delays are jittered inside a bounded band to prevent reconnect storms
   ---
-  duration_ms: 3.195188
+  duration_ms: 2.770782
   type: 'test'
   ...
 # Subtest: health memory records failures with escalating cooldowns and clears on success
 ok 27 - health memory records failures with escalating cooldowns and clears on success
   ---
-  duration_ms: 1.294615
+  duration_ms: 1.10879
   type: 'test'
   ...
 # Subtest: automatic navigation skips cooldown-active receivers but keeps the current one
 ok 28 - automatic navigation skips cooldown-active receivers but keeps the current one
   ---
-  duration_ms: 3.656556
+  duration_ms: 3.225317
   type: 'test'
   ...
 # Subtest: fallback prefers frequency coverage, then headroom, and never a failed receiver
 ok 29 - fallback prefers frequency coverage, then headroom, and never a failed receiver
   ---
-  duration_ms: 2.419883
+  duration_ms: 1.986071
   type: 'test'
   ...
 # Subtest: a non-retryable failure records health, shows the fallback button and preserves tuning
 ok 30 - a non-retryable failure records health, shows the fallback button and preserves tuning
   ---
-  duration_ms: 1.705045
+  duration_ms: 1.618006
   type: 'test'
   ...
 # Subtest: the adaptive prebuffer deepens on underrun and tracks SND arrival gaps within 60-200 ms
 ok 31 - the adaptive prebuffer deepens on underrun and tracks SND arrival gaps within 60-200 ms
   ---
-  duration_ms: 1.312682
+  duration_ms: 1.121719
   type: 'test'
   ...
 # Subtest: a second open never leaves two live sockets and cleanup hides the fallback
 ok 32 - a second open never leaves two live sockets and cleanup hides the fallback
   ---
-  duration_ms: 1.447208
+  duration_ms: 1.190673
   type: 'test'
   ...
 # Subtest: connection states, fallback and diagnostics strings exist in BOTH language packs
 ok 33 - connection states, fallback and diagnostics strings exist in BOTH language packs
   ---
-  duration_ms: 0.61265
+  duration_ms: 0.525572
   type: 'test'
   ...
 # Subtest: KiwiSDR connects to timestamped SND endpoint, not obsolete /0
 ok 34 - KiwiSDR connects to timestamped SND endpoint, not obsolete /0
   ---
-  duration_ms: 1.005986
+  duration_ms: 0.837401
   type: 'test'
   ...
 # Subtest: KiwiSDR audio decodes big-endian uncompressed SND frame
 ok 35 - KiwiSDR audio decodes big-endian uncompressed SND frame
   ---
-  duration_ms: 0.541099
+  duration_ms: 0.441856
   type: 'test'
   ...
 # Subtest: KiwiSDR tuning uses validated frequency and passband limits
 ok 36 - KiwiSDR tuning uses validated frequency and passband limits
   ---
-  duration_ms: 0.181148
+  duration_ms: 0.147522
   type: 'test'
   ...
 # Subtest: KiwiSDR browser UI and mobile navigation retain essential controls
 ok 37 - KiwiSDR browser UI and mobile navigation retain essential controls
   ---
-  duration_ms: 0.702691
+  duration_ms: 0.694986
   type: 'test'
   ...
 # Subtest: KiwiSDR binary MSG controls are read separately from SND audio
 ok 38 - KiwiSDR binary MSG controls are read separately from SND audio
   ---
-  duration_ms: 0.225877
+  duration_ms: 0.194794
   type: 'test'
   ...
 # Subtest: KiwiSDR PCM honors little-endian flag and rejects ADPCM/IQ
 ok 39 - KiwiSDR PCM honors little-endian flag and rejects ADPCM/IQ
   ---
-  duration_ms: 0.110809
+  duration_ms: 0.093661
   type: 'test'
   ...
 # Subtest: recorded live KiwiSDR frames decode into nonzero PCM samples
 ok 40 - recorded live KiwiSDR frames decode into nonzero PCM samples
   ---
-  duration_ms: 1.703251
+  duration_ms: 1.969535
   type: 'test'
   ...
 # Subtest: native session authenticates binary controls before tuning and uses real output rate
 ok 41 - native session authenticates binary controls before tuning and uses real output rate
   ---
-  duration_ms: 117.712683
+  duration_ms: 15.149354
   type: 'test'
   ...
 # Subtest: KiwiSDR signal meter decodes network S-meter values without parsing PCM
 ok 42 - KiwiSDR signal meter decodes network S-meter values without parsing PCM
   ---
-  duration_ms: 1.002225
+  duration_ms: 0.998994
   type: 'test'
   ...
 # Subtest: KiwiSDR steps preserve decimals and clamp to the supported frequency range
 ok 43 - KiwiSDR steps preserve decimals and clamp to the supported frequency range
   ---
-  duration_ms: 1.046875
+  duration_ms: 0.928829
   type: 'test'
   ...
 # Subtest: KiwiSDR applies current controls after authentication, before any audio tuning
 ok 44 - KiwiSDR applies current controls after authentication, before any audio tuning
   ---
-  duration_ms: 1.283714
+  duration_ms: 1.079015
   type: 'test'
   ...
 # Subtest: KiwiSDR reconnect replaces transport and audio context while retaining controls and volume
 ok 45 - KiwiSDR reconnect replaces transport and audio context while retaining controls and volume
   ---
-  duration_ms: 1.512421
+  duration_ms: 1.417334
   type: 'test'
   ...
 # Subtest: KiwiSDR mode, passband, AGC and squelch commands validate receiver controls
 ok 46 - KiwiSDR mode, passband, AGC and squelch commands validate receiver controls
   ---
-  duration_ms: 0.840127
+  duration_ms: 0.749469
   type: 'test'
   ...
 # Subtest: KiwiSDR receiver navigation prioritizes eligible Cyprus receivers and replaces the connection
 ok 47 - KiwiSDR receiver navigation prioritizes eligible Cyprus receivers and replaces the connection
   ---
-  duration_ms: 1.552235
+  duration_ms: 1.319387
   type: 'test'
   ...
 # Subtest: KiwiSDR full receiver link carries validated tuning without stale URL parameters
 ok 48 - KiwiSDR full receiver link carries validated tuning without stale URL parameters
   ---
-  duration_ms: 0.781549
+  duration_ms: 0.710199
   type: 'test'
   ...
 # Subtest: Cyprus mediumwave presets tune verified reference frequencies without opening extra sockets
 ok 49 - Cyprus mediumwave presets tune verified reference frequencies without opening extra sockets
   ---
-  duration_ms: 1.935132
+  duration_ms: 1.649934
   type: 'test'
   ...
 # Subtest: Cyprus selection during a failed handshake updates settings but never claims a connection
 ok 50 - Cyprus selection during a failed handshake updates settings but never claims a connection
   ---
-  duration_ms: 1.387865
+  duration_ms: 1.088178
   type: 'test'
   ...
 # Subtest: Kiwi frequency memories save validated presets and recall without auto-connecting
 ok 51 - Kiwi frequency memories save validated presets and recall without auto-connecting
   ---
-  duration_ms: 1.695415
+  duration_ms: 1.419988
   type: 'test'
   ...
 # Subtest: Kiwi frequency memories deduplicate the same tuning and cap storage at 40
 ok 52 - Kiwi frequency memories deduplicate the same tuning and cap storage at 40
   ---
-  duration_ms: 5.609886
+  duration_ms: 4.693969
   type: 'test'
   ...
 # Subtest: KiwiSDR retries unexpected loss with jittered 8s/65s backoff, only after PCM
 ok 53 - KiwiSDR retries unexpected loss with jittered 8s/65s backoff, only after PCM
   ---
-  duration_ms: 2.441995
+  duration_ms: 2.226393
   type: 'test'
   ...
 # Subtest: KiwiSDR authentication refusal and deliberate session close never auto-retry
 ok 54 - KiwiSDR authentication refusal and deliberate session close never auto-retry
   ---
-  duration_ms: 3.483179
+  duration_ms: 3.81158
   type: 'test'
   ...
 # Subtest: KiwiSDR never retries failed pre-audio handshake and preserves diagnostic reason
 ok 55 - KiwiSDR never retries failed pre-audio handshake and preserves diagnostic reason
   ---
-  duration_ms: 1.060526
+  duration_ms: 1.224354
   type: 'test'
   ...
 # Subtest: KiwiSDR closing while a retry is pending cancels timers and stale callbacks
 ok 56 - KiwiSDR closing while a retry is pending cancels timers and stale callbacks
   ---
-  duration_ms: 1.189767
+  duration_ms: 1.527901
   type: 'test'
   ...
 # Subtest: KiwiSDR restores successful controls and refuses receivers no longer eligible
 ok 57 - KiwiSDR restores successful controls and refuses receivers no longer eligible
   ---
-  duration_ms: 1.705312
+  duration_ms: 1.473229
   type: 'test'
   ...
 # Subtest: Kiwi retune without fresh nonzero PCM retains last confirmed station settings
 ok 58 - Kiwi retune without fresh nonzero PCM retains last confirmed station settings
   ---
-  duration_ms: 1.980093
+  duration_ms: 1.545247
   type: 'test'
   ...
 # Subtest: KiwiSDR a handshake without decoded audio cannot overwrite the last successful receiver
 ok 59 - KiwiSDR a handshake without decoded audio cannot overwrite the last successful receiver
   ---
-  duration_ms: 1.570817
+  duration_ms: 1.496023
   type: 'test'
   ...
 # Subtest: native Kiwi catalog binding rejects unlisted or modified URLs without disrupting an active session
 ok 60 - native Kiwi catalog binding rejects unlisted or modified URLs without disrupting an active session
   ---
-  duration_ms: 1.162944
+  duration_ms: 0.991113
   type: 'test'
   ...
 # Subtest: HHMM schedule parsing handles 2400 and rejects broken values
 ok 61 - HHMM schedule parsing handles 2400 and rejects broken values
   ---
-  duration_ms: 2.583143
+  duration_ms: 2.278902
   type: 'test'
   ...
 # Subtest: on-air-now windows: normal, wrapping midnight, zero-length and full-day
 ok 62 - on-air-now windows: normal, wrapping midnight, zero-length and full-day
   ---
-  duration_ms: 0.807625
+  duration_ms: 0.672874
   type: 'test'
   ...
 # Subtest: solar estimate: seasonal declination and day/night at reference longitudes
 ok 63 - solar estimate: seasonal declination and day/night at reference longitudes
   ---
-  duration_ms: 1.010321
+  duration_ms: 0.852083
   type: 'test'
   ...
 # Subtest: propagation class bands: low favors night, high favors day, edges are inclusive
 ok 64 - propagation class bands: low favors night, high favors day, edges are inclusive
   ---
-  duration_ms: 0.677173
+  duration_ms: 0.621926
   type: 'test'
   ...
 # Subtest: the propagation box renders the day/night mode, the dial and honest limits
 ok 65 - the propagation box renders the day/night mode, the dial and honest limits
   ---
-  duration_ms: 1.088364
+  duration_ms: 0.958363
   type: 'test'
   ...
 # Subtest: EIBI rows scheduled on air now are marked, and DOM/CSS/i18n wiring exists
 ok 66 - EIBI rows scheduled on air now are marked, and DOM/CSS/i18n wiring exists
   ---
-  duration_ms: 1.832807
+  duration_ms: 1.610816
   type: 'test'
   ...
-# (node:2254) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:2255) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: fleet-wide per-IP window allows 24 attempts, then denies until expiry
 ok 67 - fleet-wide per-IP window allows 24 attempts, then denies until expiry
   ---
-  duration_ms: 102.882851
+  duration_ms: 8.593501
   type: 'test'
   ...
 # Subtest: global receiver attempt budget is 12 per minute across multiple clients
 ok 68 - global receiver attempt budget is 12 per minute across multiple clients
   ---
-  duration_ms: 2.124657
+  duration_ms: 1.686139
   type: 'test'
   ...
 # Subtest: global active limits hold for IP, receiver, fleet, and idempotent release
 ok 69 - global active limits hold for IP, receiver, fleet, and idempotent release
   ---
-  duration_ms: 1.251511
+  duration_ms: 1.116902
   type: 'test'
   ...
 # Subtest: fleet-wide 32-session cap remains even with distinct IPs and receivers
 ok 70 - fleet-wide 32-session cap remains even with distinct IPs and receivers
   ---
-  duration_ms: 3.587754
+  duration_ms: 2.825095
   type: 'test'
   ...
 # Subtest: dead-isolate leases expire without requiring a release callback
 ok 71 - dead-isolate leases expire without requiring a release callback
   ---
-  duration_ms: 1.057318
+  duration_ms: 0.873835
   type: 'test'
   ...
 # Subtest: malformed IP/receiver/token rejected before insertion
 ok 72 - malformed IP/receiver/token rejected before insertion
   ---
-  duration_ms: 0.845253
+  duration_ms: 0.781076
   type: 'test'
   ...
 # Subtest: waterfall claim is single-use, bound to IP/receiver/lease, and returns the SND session id
 ok 73 - waterfall claim is single-use, bound to IP/receiver/lease, and returns the SND session id
   ---
-  duration_ms: 1.238987
+  duration_ms: 1.041979
   type: 'test'
   ...
 # Subtest: waterfall claim never double-counts: no new attempt window and no second lease
 ok 74 - waterfall claim never double-counts: no new attempt window and no second lease
   ---
-  duration_ms: 0.957639
+  duration_ms: 0.727786
   type: 'test'
   ...
 # Subtest: waterfall liveness follows the SND lease: alive until release or expiry
 ok 75 - waterfall liveness follows the SND lease: alive until release or expiry
   ---
-  duration_ms: 1.404713
+  duration_ms: 1.099917
   type: 'test'
   ...
 # Subtest: reserve without an SND session id stores null and the waterfall route fails closed
 ok 76 - reserve without an SND session id stores null and the waterfall route fails closed
   ---
-  duration_ms: 1.048362
+  duration_ms: 0.902549
   type: 'test'
   ...
 # Subtest: recorded navigation has two available receivers despite full or offline source snapshots
 ok 77 - recorded navigation has two available receivers despite full or offline source snapshots
   ---
-  duration_ms: 1.399706
+  duration_ms: 1.174068
   type: 'test'
   ...
 # Subtest: recorded fixture refuses missing identities instead of inventing a catalog receiver
 ok 78 - recorded fixture refuses missing identities instead of inventing a catalog receiver
   ---
-  duration_ms: 0.878534
+  duration_ms: 1.28873
   type: 'test'
   ...
 # Subtest: recorded fixture never overrides absent, zero or invalid ext_api permission
 ok 79 - recorded fixture never overrides absent, zero or invalid ext_api permission
   ---
-  duration_ms: 1.484388
+  duration_ms: 1.241039
   type: 'test'
   ...
 # Subtest: scan plan validates bounds, step and the maximum number of steps
 ok 80 - scan plan validates bounds, step and the maximum number of steps
   ---
-  duration_ms: 1.087751
+  duration_ms: 0.911393
   type: 'test'
   ...
 # Subtest: every preset band produces a valid capped plan inside the Kiwi tuning range
 ok 81 - every preset band produces a valid capped plan inside the Kiwi tuning range
   ---
-  duration_ms: 0.958471
+  duration_ms: 0.861788
   type: 'test'
   ...
 # Subtest: scanner UI exists in the Kiwi modal with styles and both languages
 ok 82 - scanner UI exists in the Kiwi modal with styles and both languages
   ---
-  duration_ms: 2.364556
+  duration_ms: 2.119532
   type: 'test'
   ...
 # Subtest: scan runs the full lifecycle: detection above threshold, skip below it, restore frequency
 ok 83 - scan runs the full lifecycle: detection above threshold, skip below it, restore frequency
   ---
-  duration_ms: 5.033946
+  duration_ms: 4.237972
   type: 'test'
   ...
 # Subtest: scan is refused without a live session and never starts twice
 ok 84 - scan is refused without a live session and never starts twice
   ---
-  duration_ms: 1.457503
+  duration_ms: 1.226467
   type: 'test'
   ...
 # Subtest: invalid scan input is refused before any retune
 ok 85 - invalid scan input is refused before any retune
   ---
-  duration_ms: 1.083354
+  duration_ms: 0.847076
   type: 'test'
   ...
 # Subtest: pause stops stepping, resume continues, cancel restores the previous frequency
 ok 86 - pause stops stepping, resume continues, cancel restores the previous frequency
   ---
-  duration_ms: 1.425289
+  duration_ms: 1.176973
   type: 'test'
   ...
 # Subtest: click-to-listen tunes the session to the detected frequency
 ok 87 - click-to-listen tunes the session to the detected frequency
   ---
-  duration_ms: 1.202247
+  duration_ms: 1.112195
   type: 'test'
   ...
 # Subtest: closing the session drops the scan and its timer
 ok 88 - closing the session drops the scan and its timer
   ---
-  duration_ms: 1.392021
+  duration_ms: 1.105625
   type: 'test'
   ...
 # Subtest: i18n: every Kiwi waterfall key resolves to real localized text, ar + en
 ok 89 - i18n: every Kiwi waterfall key resolves to real localized text, ar + en
   ---
-  duration_ms: 3.076214
+  duration_ms: 2.60968
   type: 'test'
   ...
 # Subtest: kiwiWfIsRelayed: only relay-mediated SND URLs count as relayed
 ok 90 - kiwiWfIsRelayed: only relay-mediated SND URLs count as relayed
   ---
-  duration_ms: 2.215335
+  duration_ms: 1.893431
   type: 'test'
   ...
 # Subtest: SET wf_lease is requested exactly once when a relayed SND session becomes ready
 ok 91 - SET wf_lease is requested exactly once when a relayed SND session becomes ready
   ---
-  duration_ms: 4.098254
+  duration_ms: 2.799946
   type: 'test'
   ...
 # Subtest: SET wf_lease is never sent for a direct (https) receiver
 ok 92 - SET wf_lease is never sent for a direct (https) receiver
   ---
-  duration_ms: 1.079645
+  duration_ms: 0.807085
   type: 'test'
   ...
 # Subtest: MSG wf_lease=<uuid> starts one waterfall session on the relay bridge
 ok 93 - MSG wf_lease=<uuid> starts one waterfall session on the relay bridge
   ---
-  duration_ms: 1.234441
+  duration_ms: 0.937833
   type: 'test'
   ...
 # Subtest: malformed lease tokens are ignored, no session starts
 ok 94 - malformed lease tokens are ignored, no session starts
   ---
-  duration_ms: 0.990235
+  duration_ms: 0.932635
   type: 'test'
   ...
 # Subtest: first WF row paints, unhides the canvas and reports live; rows inside 95 ms are skipped
 ok 95 - first WF row paints, unhides the canvas and reports live; rows inside 95 ms are skipped
   ---
-  duration_ms: 121.045707
+  duration_ms: 121.908433
   type: 'test'
   ...
 # Subtest: WF failure shows the unavailable note and leaves audio running
 ok 96 - WF failure shows the unavailable note and leaves audio running
   ---
-  duration_ms: 1.785733
+  duration_ms: 1.063281
   type: 'test'
   ...
 # Subtest: direct receiver: lease token shows the direct note, no session starts
 ok 97 - direct receiver: lease token shows the direct note, no session starts
   ---
-  duration_ms: 1.554857
+  duration_ms: 0.932815
   type: 'test'
   ...
 # Subtest: closing Kiwi audio closes the waterfall, clears the canvas and hides it
 ok 98 - closing Kiwi audio closes the waterfall, clears the canvas and hides it
   ---
-  duration_ms: 1.738533
+  duration_ms: 1.105665
   type: 'test'
   ...
 # Subtest: recorded EA8BFK fixture decodes: 147 direct rows, seq 0..146, dBm in range
 ok 99 - recorded EA8BFK fixture decodes: 147 direct rows, seq 0..146, dBm in range
   ---
-  duration_ms: 9.338666
+  duration_ms: 8.337926
   type: 'test'
   ...
 # Subtest: decoder rejects malformed rows, wrong tags, non-zero reserved bytes, and non-zoom-0 setups
 ok 100 - decoder rejects malformed rows, wrong tags, non-zero reserved bytes, and non-zoom-0 setups
   ---
-  duration_ms: 0.614829
+  duration_ms: 0.476368
   type: 'test'
   ...
 # Subtest: fixture settles send_dB as optional and wf_speed=1 at ~10 rows/s, not ~1 fps
 ok 101 - fixture settles send_dB as optional and wf_speed=1 at ~10 rows/s, not ~1 fps
   ---
-  duration_ms: 0.233908
+  duration_ms: 0.187432
   type: 'test'
   ...
 # Subtest: setup burst is complete, in order, and omits send_dB by default
 ok 102 - setup burst is complete, in order, and omits send_dB by default
   ---
-  duration_ms: 1.008105
+  duration_ms: 0.902409
   type: 'test'
   ...
 # Subtest: session delivers decoded rows only after wf_cal, and drops other lengths silently
 ok 103 - session delivers decoded rows only after wf_cal, and drops other lengths silently
   ---
-  duration_ms: 0.686221
+  duration_ms: 0.536748
   type: 'test'
   ...
 # Subtest: session counts sequence gaps without dropping rows, and fails on denial or setup mismatch
 ok 104 - session counts sequence gaps without dropping rows, and fails on denial or setup mismatch
   ---
-  duration_ms: 1.101753
+  duration_ms: 0.88315
   type: 'test'
   ...
 # Subtest: session refuses invalid lease tokens, receivers, speeds, and dB ranges before connecting
 ok 105 - session refuses invalid lease tokens, receivers, speeds, and dB ranges before connecting
   ---
-  duration_ms: 0.403511
+  duration_ms: 0.385831
   type: 'test'
   ...
 # Subtest: session sends keepalive on schedule and fails when the first row never arrives
 ok 106 - session sends keepalive on schedule and fails when the first row never arrives
   ---
-  duration_ms: 55.164004
+  duration_ms: 55.398085
   type: 'test'
   ...
 # Subtest: session fails on a 20 s row gap without retrying
 ok 107 - session fails on a 20 s row gap without retrying
   ---
-  duration_ms: 80.779336
+  duration_ms: 81.416211
   type: 'test'
   ...
 # Subtest: MSG parsing covers wf_cal, zoom/start echo, dB limits, setup, and denial
 ok 108 - MSG parsing covers wf_cal, zoom/start echo, dB limits, setup, and denial
   ---
-  duration_ms: 0.746127
+  duration_ms: 0.754836
   type: 'test'
   ...
 # Subtest: normalizeReceiver blocks SSRF host vectors
 ok 109 - normalizeReceiver blocks SSRF host vectors
   ---
-  duration_ms: 2.155504
+  duration_ms: 1.883776
   type: 'test'
   ...
 # Subtest: publicAddress blocks non-global and transition IPv6, allows global unicast
 ok 110 - publicAddress blocks non-global and transition IPv6, allows global unicast
   ---
-  duration_ms: 0.744529
+  duration_ms: 0.652202
   type: 'test'
   ...
 # Subtest: waterfall message allowlist keeps strict bounds
 ok 111 - waterfall message allowlist keeps strict bounds
   ---
-  duration_ms: 1.582492
+  duration_ms: 1.34842
   type: 'test'
   ...
 # Subtest: SND command allowlist accepts exactly the client command vocabulary
 ok 112 - SND command allowlist accepts exactly the client command vocabulary
   ---
-  duration_ms: 1.149155
+  duration_ms: 1.038674
   type: 'test'
   ...
 # Subtest: the SND route actually gates relaying behind the allowlist
 ok 113 - the SND route actually gates relaying behind the allowlist
   ---
-  duration_ms: 0.142578
+  duration_ms: 0.0931
   type: 'test'
   ...
 # Subtest: rejects private, local, metadata and malformed hostnames
 ok 114 - rejects private, local, metadata and malformed hostnames
   ---
-  duration_ms: 20.712713
+  duration_ms: 17.158235
   type: 'test'
   ...
 # Subtest: normalizes only valid receiver origins and blocks alternate IP spellings
 ok 115 - normalizes only valid receiver origins and blocks alternate IP spellings
   ---
-  duration_ms: 0.723459
+  duration_ms: 0.665542
   type: 'test'
   ...
 # Subtest: directory only permits online, non-full operators with explicit external API opt-in
 ok 116 - directory only permits online, non-full operators with explicit external API opt-in
   ---
-  duration_ms: 1.410927
+  duration_ms: 1.243663
   type: 'test'
   ...
 # Subtest: directory redirects and malformed schema fail closed
 ok 117 - directory redirects and malformed schema fail closed
   ---
-  duration_ms: 2.407655
+  duration_ms: 1.967833
   type: 'test'
   ...
 # Subtest: requires Radio Atlas Origin and rejects foreign origins before network calls
 ok 118 - requires Radio Atlas Origin and rejects foreign origins before network calls
   ---
-  duration_ms: 0.679923
+  duration_ms: 0.604791
   type: 'test'
   ...
 # Subtest: rate limit distinguishes valid requests from throttled traffic
 ok 119 - rate limit distinguishes valid requests from throttled traffic
   ---
-  duration_ms: 1.062557
+  duration_ms: 0.885474
   type: 'test'
   ...
 # Subtest: rate counter map stays bounded under unique IP churn
 ok 120 - rate counter map stays bounded under unique IP churn
   ---
-  duration_ms: 25.751383
+  duration_ms: 20.756558
   type: 'test'
   ...
 # Subtest: requires GET and WebSocket upgrade
 ok 121 - requires GET and WebSocket upgrade
   ---
-  duration_ms: 0.814145
+  duration_ms: 1.110272
   type: 'test'
   ...
 # Subtest: exact allowlist prevents port and host substitutions before DNS
 ok 122 - exact allowlist prevents port and host substitutions before DNS
   ---
-  duration_ms: 0.995144
+  duration_ms: 1.262652
   type: 'test'
   ...
 # Subtest: DNS rejects private, mixed public/private, link-local and mapped IPv6 answers
 ok 123 - DNS rejects private, mixed public/private, link-local and mapped IPv6 answers
   ---
-  duration_ms: 8.51789
+  duration_ms: 7.23145
   type: 'test'
   ...
 # Subtest: DNS lookup errors, empty responses, malformed JSON and redirects fail closed
 ok 124 - DNS lookup errors, empty responses, malformed JSON and redirects fail closed
   ---
-  duration_ms: 4.733633
+  duration_ms: 3.895411
   type: 'test'
   ...
 # Subtest: fresh A and AAAA validation allows global addresses and bypasses DNS for literal public IP
 ok 125 - fresh A and AAAA validation allows global addresses and bypasses DNS for literal public IP
   ---
-  duration_ms: 1.036813
+  duration_ms: 0.709138
   type: 'test'
   ...
 # Subtest: upstream redirects, non-upgrades and connection errors release reservations
 ok 126 - upstream redirects, non-upgrades and connection errors release reservations
   ---
-  duration_ms: 3.720131
+  duration_ms: 2.892155
   type: 'test'
   ...
 # Subtest: IP, receiver and isolate concurrent reservations are bounded and released idempotently
 ok 127 - IP, receiver and isolate concurrent reservations are bounded and released idempotently
   ---
-  duration_ms: 0.80786
+  duration_ms: 0.746995
   type: 'test'
   ...
 # Subtest: in-flight DNS attempts reserve slots before completion
 ok 128 - in-flight DNS attempts reserve slots before completion
   ---
-  duration_ms: 23.10754
+  duration_ms: 12.099687
   type: 'test'
   ...
 # Subtest: successful bridge forwards text commands and binary frames and cleans up either peer
 ok 129 - successful bridge forwards text commands and binary frames and cleans up either peer
   ---
-  duration_ms: 3.351274
+  duration_ms: 5.022523
   type: 'test'
   ...
 # Subtest: invalid/oversized commands, receiver frames and command floods close both peers
 ok 130 - invalid/oversized commands, receiver frames and command floods close both peers
   ---
-  duration_ms: 7.725944
+  duration_ms: 4.752177
   type: 'test'
   ...
 # Subtest: socket errors and maximum session duration release allocations
 ok 131 - socket errors and maximum session duration release allocations
   ---
-  duration_ms: 5.455169
+  duration_ms: 4.465324
   type: 'test'
   ...
 # Subtest: receiver attempt rate is independent of client IP and returns Retry-After
 ok 132 - receiver attempt rate is independent of client IP and returns Retry-After
   ---
-  duration_ms: 7.654415
+  duration_ms: 4.253075
   type: 'test'
   ...
 # Subtest: concurrent catalog reads share one network request and failures may retry
 ok 133 - concurrent catalog reads share one network request and failures may retry
   ---
-  duration_ms: 2.656608
+  duration_ms: 1.85223
   type: 'test'
   ...
 # Subtest: global limiter absence or failure prevents all SDR network work
 ok 134 - global limiter absence or failure prevents all SDR network work
   ---
-  duration_ms: 2.090534
+  duration_ms: 1.252957
   type: 'test'
   ...
 # Subtest: fleet-wide receiver quota refusal releases isolate-local reservations
 ok 135 - fleet-wide receiver quota refusal releases isolate-local reservations
   ---
-  duration_ms: 1.363086
+  duration_ms: 0.899304
   type: 'test'
   ...
 # Subtest: quota lease released for both peer close and failed upstream; waitUntil invoked
 ok 136 - quota lease released for both peer close and failed upstream; waitUntil invoked
   ---
-  duration_ms: 2.969548
+  duration_ms: 2.055435
   type: 'test'
   ...
 # Subtest: global quota RPC disables Cloudflare automatic retries for non-idempotent counters
 ok 137 - global quota RPC disables Cloudflare automatic retries for non-idempotent counters
   ---
-  duration_ms: 1.118582
+  duration_ms: 0.812875
   type: 'test'
   ...
 # Subtest: waterfall lease token is issued on request over SND and never forwarded upstream
 ok 138 - waterfall lease token is issued on request over SND and never forwarded upstream
   ---
-  duration_ms: 1.627774
+  duration_ms: 1.106667
   type: 'test'
   ...
 # Subtest: waterfall route requires GET, upgrade and Radio Atlas Origin before any network work
 ok 139 - waterfall route requires GET, upgrade and Radio Atlas Origin before any network work
   ---
-  duration_ms: 1.1275
+  duration_ms: 0.807566
   type: 'test'
   ...
 # Subtest: waterfall route rejects missing, malformed and already-used lease tokens without upstream contact
 ok 140 - waterfall route rejects missing, malformed and already-used lease tokens without upstream contact
   ---
-  duration_ms: 1.857115
+  duration_ms: 1.319247
   type: 'test'
   ...
 # Subtest: waterfall token is bound to the SND session IP
 ok 141 - waterfall token is bound to the SND session IP
   ---
-  duration_ms: 2.120043
+  duration_ms: 1.415742
   type: 'test'
   ...
 # Subtest: waterfall connects to the same SND session id path and forwards binary rows
 ok 142 - waterfall connects to the same SND session id path and forwards binary rows
   ---
-  duration_ms: 1.906628
+  duration_ms: 1.368221
   type: 'test'
   ...
 # Subtest: waterfall message allowlist forwards setup commands and closes on anything else
 ok 143 - waterfall message allowlist forwards setup commands and closes on anything else
   ---
-  duration_ms: 19.671637
+  duration_ms: 15.610288
   type: 'test'
   ...
 # Subtest: waterfall allowlist accepts only the designed setup commands
 ok 144 - waterfall allowlist accepts only the designed setup commands
   ---
-  duration_ms: 0.787691
+  duration_ms: 0.79685
   type: 'test'
   ...
 # Subtest: closing SND closes its waterfall socket; closing WF alone never releases the lease
 ok 145 - closing SND closes its waterfall socket; closing WF alone never releases the lease
   ---
-  duration_ms: 2.749702
+  duration_ms: 5.489537
   type: 'test'
   ...
 # Subtest: waterfall upstream refusal keeps the SND lease alive
 ok 146 - waterfall upstream refusal keeps the SND lease alive
   ---
-  duration_ms: 1.452258
+  duration_ms: 1.174719
   type: 'test'
   ...
 # (node:2304) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
@@ -898,935 +882,873 @@ ok 146 - waterfall upstream refusal keeps the SND lease alive
 # Subtest: OpenWebRX PCM decoder honors binary type and signed little-endian sample boundaries
 ok 147 - OpenWebRX PCM decoder honors binary type and signed little-endian sample boundaries
   ---
-  duration_ms: 1.891001
+  duration_ms: 2.281616
   type: 'test'
   ...
 # Subtest: OpenWebRX FFT decoder reads unaligned little-endian floats and rejects malformed bins
 ok 148 - OpenWebRX FFT decoder reads unaligned little-endian floats and rejects malformed bins
   ---
-  duration_ms: 0.253707
+  duration_ms: 0.277678
   type: 'test'
   ...
 # Subtest: OpenWebRX handshake negotiates rates and config before the latest tuning starts
 ok 149 - OpenWebRX handshake negotiates rates and config before the latest tuning starts
   ---
-  duration_ms: 1.370105
+  duration_ms: 1.758478
   type: 'test'
   ...
 # Subtest: OpenWebRX normal and HD PCM reach callbacks at their negotiated rates; secondary data is not audio
 ok 150 - OpenWebRX normal and HD PCM reach callbacks at their negotiated rates; secondary data is not audio
   ---
-  duration_ms: 0.623792
+  duration_ms: 0.753675
   type: 'test'
   ...
 # Subtest: OpenWebRX genuine recorded 20m PCM and FFT decode with nonzero samples
 ok 151 - OpenWebRX genuine recorded 20m PCM and FFT decode with nonzero samples
   ---
-  duration_ms: 4.660087
+  duration_ms: 7.548467
   type: 'test'
   ...
 # Subtest: OpenWebRX rejects unlisted, wrong-provider, credential and unsafe destinations before opening a socket
 ok 152 - OpenWebRX rejects unlisted, wrong-provider, credential and unsafe destinations before opening a socket
   ---
-  duration_ms: 0.378345
+  duration_ms: 0.466202
   type: 'test'
   ...
 # Subtest: OpenWebRX bounds tuning to its actual profile and advertised analog modes
 ok 153 - OpenWebRX bounds tuning to its actual profile and advertised analog modes
   ---
-  duration_ms: 0.499984
+  duration_ms: 0.593593
   type: 'test'
   ...
 # Subtest: OpenWebRX unsupported compression, malformed JSON, oversized and malformed frames fail closed
 ok 154 - OpenWebRX unsupported compression, malformed JSON, oversized and malformed frames fail closed
   ---
-  duration_ms: 1.112908
+  duration_ms: 1.365827
   type: 'test'
   ...
 # Subtest: OpenWebRX ADPCM audio decodes to PCM at negotiated rates
 ok 155 - OpenWebRX ADPCM audio decodes to PCM at negotiated rates
   ---
-  duration_ms: 0.774303
+  duration_ms: 0.58422
   type: 'test'
   ...
 # Subtest: OpenWebRX ADPCM FFT decodes to dB bins; unknown FFT compression stays silent
 ok 156 - OpenWebRX ADPCM FFT decodes to dB bins; unknown FFT compression stays silent
   ---
-  duration_ms: 0.577755
+  duration_ms: 0.511941
   type: 'test'
   ...
 # Subtest: OpenWebRX profile change resets the ADPCM audio stream
 ok 157 - OpenWebRX profile change resets the ADPCM audio stream
   ---
-  duration_ms: 0.343979
+  duration_ms: 0.315556
   type: 'test'
   ...
 # Subtest: OpenWebRX capacity and SDR errors are surfaced and release the connection
 ok 158 - OpenWebRX capacity and SDR errors are surfaced and release the connection
   ---
-  duration_ms: 0.205124
+  duration_ms: 0.247383
   type: 'test'
   ...
 # Subtest: OpenWebRX profile handoff ignores stale binary/config and applies the latest valid tuning
 ok 159 - OpenWebRX profile handoff ignores stale binary/config and applies the latest valid tuning
   ---
-  duration_ms: 0.365209
+  duration_ms: 0.508105
   type: 'test'
   ...
 # Subtest: OpenWebRX deadlines and explicit close clean up timers and ignore stale events
 ok 160 - OpenWebRX deadlines and explicit close clean up timers and ignore stale events
   ---
-  duration_ms: 0.617316
+  duration_ms: 0.63743
   type: 'test'
   ...
 # Subtest: IMA step table is exactly the csdr encoder table (89 entries)
 ok 161 - IMA step table is exactly the csdr encoder table (89 entries)
   ---
-  duration_ms: 2.819213
+  duration_ms: 2.221745
   type: 'test'
   ...
 # Subtest: decodeAdpcmCode matches the hand-traced vector exactly
 ok 162 - decodeAdpcmCode matches the hand-traced vector exactly
   ---
-  duration_ms: 0.343215
+  duration_ms: 0.273212
   type: 'test'
   ...
 # Subtest: streaming decoder reproduces the hand-traced vector and keeps state across chunks
 ok 163 - streaming decoder reproduces the hand-traced vector and keeps state across chunks
   ---
-  duration_ms: 0.385435
+  duration_ms: 0.30526
   type: 'test'
   ...
 # Subtest: SYNC marker resyncs index and predictor mid-stream
 ok 164 - SYNC marker resyncs index and predictor mid-stream
   ---
-  duration_ms: 0.356071
+  duration_ms: 0.204448
   type: 'test'
   ...
 # Subtest: SYNC marker split across two chunks still resyncs
 ok 165 - SYNC marker split across two chunks still resyncs
   ---
-  duration_ms: 0.269311
+  duration_ms: 0.17931
   type: 'test'
   ...
 # Subtest: trailing SYNC prefix is held, not decoded as nibbles
 ok 166 - trailing SYNC prefix is held, not decoded as nibbles
   ---
-  duration_ms: 0.296232
+  duration_ms: 0.133161
   type: 'test'
   ...
 # Subtest: SYNC index is clamped to the table range
 ok 167 - SYNC index is clamped to the table range
   ---
-  duration_ms: 0.168997
+  duration_ms: 0.07321
   type: 'test'
   ...
 # Subtest: decoder handles empty and non-buffer input without throwing
 ok 168 - decoder handles empty and non-buffer input without throwing
   ---
-  duration_ms: 0.309766
+  duration_ms: 0.168493
   type: 'test'
   ...
 # Subtest: encode/decode round-trip stays close on a smooth signal
 ok 169 - encode/decode round-trip stays close on a smooth signal
   ---
-  duration_ms: 1.125486
+  duration_ms: 0.661786
   type: 'test'
   ...
 # Subtest: FFT ADPCM decodes reset-per-frame, drops 10 pads, value/100 is dB
 ok 170 - FFT ADPCM decodes reset-per-frame, drops 10 pads, value/100 is dB
   ---
-  duration_ms: 0.475185
+  duration_ms: 0.272371
   type: 'test'
   ...
 # Subtest: FFT ADPCM rejects malformed frames
 ok 171 - FFT ADPCM rejects malformed frames
   ---
-  duration_ms: 0.162338
+  duration_ms: 0.096345
   type: 'test'
   ...
 # Subtest: Win \#2: module_load_failed resolves to real localized text, ar + en
 ok 172 - Win \#2: module_load_failed resolves to real localized text, ar + en
   ---
-  duration_ms: 4.249082
+  duration_ms: 4.68198
   type: 'test'
   ...
 # Subtest: Win \#2: tapping play with a failing player import toasts instead of doing nothing
 ok 173 - Win \#2: tapping play with a failing player import toasts instead of doing nothing
   ---
-  duration_ms: 11.770259
+  duration_ms: 11.555352
   type: 'test'
   ...
 # Subtest: Win \#2: a second tap after a failed import retries and toasts again
 ok 174 - Win \#2: a second tap after a failed import retries and toasts again
   ---
-  duration_ms: 22.669302
+  duration_ms: 22.619352
   type: 'test'
   ...
 # Subtest: Win \#2: openSDR / openKiwiAudio share the same failure toast
 ok 175 - Win \#2: openSDR / openKiwiAudio share the same failure toast
   ---
-  duration_ms: 23.05926
+  duration_ms: 21.693128
   type: 'test'
   ...
 # Subtest: Win \#2: a successful import clears loading state and calls the module
 ok 176 - Win \#2: a successful import clears loading state and calls the module
   ---
-  duration_ms: 12.637987
+  duration_ms: 12.277599
   type: 'test'
   ...
 # Subtest: Win \#2: stubs carry .catch and loadModule still resets its promise so the next tap retries
 ok 177 - Win \#2: stubs carry .catch and loadModule still resets its promise so the next tap retries
   ---
-  duration_ms: 0.713614
+  duration_ms: 0.492401
   type: 'test'
   ...
 # Subtest: Win \#3: after catalog render the player module is preloaded on idle, not on tap
 ok 178 - Win \#3: after catalog render the player module is preloaded on idle, not on tap
   ---
-  duration_ms: 12.251302
+  duration_ms: 11.911338
   type: 'test'
   ...
 # Subtest: Win \#3: a saved HLS last station warms hls.js during the idle preload
 ok 179 - Win \#3: a saved HLS last station warms hls.js during the idle preload
   ---
-  duration_ms: 12.23016
+  duration_ms: 11.576493
   type: 'test'
   ...
 # Subtest: Win \#3: a saved non-HLS last station does not warm hls.js
 ok 180 - Win \#3: a saved non-HLS last station does not warm hls.js
   ---
-  duration_ms: 11.731934
+  duration_ms: 12.352432
   type: 'test'
   ...
 # Subtest: Win \#3: without requestIdleCallback the preload falls back to a 1.5s timer
 ok 181 - Win \#3: without requestIdleCallback the preload falls back to a 1.5s timer
   ---
-  duration_ms: 2.313129
+  duration_ms: 1.825229
   type: 'test'
   ...
 # Radio playback failed: source timeout after 9s
 # Subtest: Win \#3: a failed preload is swallowed — it must never break the page
 ok 182 - Win \#3: a failed preload is swallowed — it must never break the page
   ---
-  duration_ms: 11.927793
+  duration_ms: 12.009004
   type: 'test'
   ...
 # Subtest: Win \#3: renderCatalog triggers the preload once, after the first catalog render
 ok 183 - Win \#3: renderCatalog triggers the preload once, after the first catalog render
   ---
-  duration_ms: 0.486384
+  duration_ms: 0.548245
   type: 'test'
   ...
 # Subtest: Win \#6: the per-source watchdog is 9 seconds
 ok 184 - Win \#6: the per-source watchdog is 9 seconds
   ---
-  duration_ms: 1.559951
+  duration_ms: 1.703065
   type: 'test'
   ...
 # Subtest: Win \#6: a dead current source is failed over by the watchdog instead of hanging
 ok 185 - Win \#6: a dead current source is failed over by the watchdog instead of hanging
   ---
-  duration_ms: 2.324623
+  duration_ms: 4.531995
   type: 'test'
   ...
 # Subtest: Win \#6: the watchdog ignores a stale generation and a playing source
 ok 186 - Win \#6: the watchdog ignores a stale generation and a playing source
   ---
-  duration_ms: 1.44546
+  duration_ms: 4.635521
   type: 'test'
   ...
 # Subtest: Win \#6: the trying status shows attempt progress like (2/4)
 ok 187 - Win \#6: the trying status shows attempt progress like (2/4)
   ---
-  duration_ms: 0.728145
+  duration_ms: 0.874877
   type: 'test'
   ...
 # Subtest: Win \#6: tap-to-dead time is bounded — at most 5 sources at 9s each
 ok 188 - Win \#6: tap-to-dead time is bounded — at most 5 sources at 9s each
   ---
-  duration_ms: 2.314769
+  duration_ms: 6.553388
   type: 'test'
   ...
 # Subtest: Win \#6: the watchdog is armed on every attempt and cleared on play, pause, close and dead
 ok 189 - Win \#6: the watchdog is armed on every attempt and cleared on play, pause, close and dead
   ---
-  duration_ms: 0.921422
+  duration_ms: 0.246401
   type: 'test'
   ...
 # Subtest: Win \#7: catalog_loading resolves to real localized text, ar + en
 ok 190 - Win \#7: catalog_loading resolves to real localized text, ar + en
   ---
-  duration_ms: 1.329585
+  duration_ms: 1.457505
   type: 'test'
   ...
 # Subtest: Win \#7: the skeleton renders six shimmer cards and a loading line on first paint
 ok 191 - Win \#7: the skeleton renders six shimmer cards and a loading line on first paint
   ---
-  duration_ms: 1.895194
+  duration_ms: 1.608934
   type: 'test'
   ...
 # Subtest: Win \#7: the skeleton uses the English loading line in en mode
 ok 192 - Win \#7: the skeleton uses the English loading line in en mode
   ---
-  duration_ms: 1.633772
+  duration_ms: 1.34094
   type: 'test'
   ...
 # Subtest: Win \#7: the skeleton never clobbers an already rendered catalog
 ok 193 - Win \#7: the skeleton never clobbers an already rendered catalog
   ---
-  duration_ms: 1.655616
+  duration_ms: 1.399077
   type: 'test'
   ...
 # Subtest: Win \#7: initUI shows the skeleton, renderFM clears busy, and a failed load cannot leave the skeleton stuck
-not ok 194 - Win \#7: initUI shows the skeleton, renderFM clears busy, and a failed load cannot leave the skeleton stuck
+ok 194 - Win \#7: initUI shows the skeleton, renderFM clears busy, and a failed load cannot leave the skeleton stuck
   ---
-  duration_ms: 1.013586
+  duration_ms: 0.515637
   type: 'test'
-  location: '/home/runner/work/Radio/Radio/tests/playback-wins.test.cjs:389:1'
-  failureType: 'testCodeFailure'
-  error: 'a failed catalog load must render (empty grid) instead of leaving the skeleton stuck'
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/Radio/Radio/tests/playback-wins.test.cjs:399:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: footer links visibly to the public source repository
 ok 195 - footer links visibly to the public source repository
   ---
-  duration_ms: 1.218527
+  duration_ms: 0.812163
   type: 'test'
   ...
 # Subtest: repo link follows the footer external-link convention
 ok 196 - repo link follows the footer external-link convention
   ---
-  duration_ms: 0.55914
+  duration_ms: 0.342996
   type: 'test'
   ...
 # Subtest: service worker version matches the documented current version
 ok 197 - service worker version matches the documented current version
   ---
-  duration_ms: 1.362834
+  duration_ms: 1.02947
   type: 'test'
   ...
 # Subtest: SDR URL validation preserves original paths, queries and fragments
 ok 198 - SDR URL validation preserves original paths, queries and fragments
   ---
-  duration_ms: 1.393314
+  duration_ms: 0.873425
   type: 'test'
   ...
 # Subtest: SDR URL validation rejects executable schemes, credentials and malformed input
 ok 199 - SDR URL validation rejects executable schemes, credentials and malformed input
   ---
-  duration_ms: 1.345744
+  duration_ms: 0.664371
   type: 'test'
   ...
 # Subtest: SDR protocol profiles distinguish receiver UI embedding from native audio and station pages
 ok 200 - SDR protocol profiles distinguish receiver UI embedding from native audio and station pages
   ---
-  duration_ms: 0.527737
+  duration_ms: 0.329175
   type: 'test'
   ...
 # Subtest: SDR catalog resolution binds both receiver type and complete canonical URL
 ok 201 - SDR catalog resolution binds both receiver type and complete canonical URL
   ---
-  duration_ms: 0.310999
+  duration_ms: 0.198118
   type: 'test'
   ...
 # Subtest: SDR catalog merges protocol groups without conflating paths or receiver types
 ok 202 - SDR catalog merges protocol groups without conflating paths or receiver types
   ---
-  duration_ms: 0.470191
+  duration_ms: 0.258249
   type: 'test'
   ...
 # Subtest: SDR native Kiwi permission requires valid catalog opt-in, online state and a free slot
 ok 203 - SDR native Kiwi permission requires valid catalog opt-in, online state and a free slot
   ---
-  duration_ms: 0.337102
+  duration_ms: 0.171187
   type: 'test'
   ...
 # Subtest: SDR legacy lookup rejects ambiguous provider bindings
 ok 204 - SDR legacy lookup rejects ambiguous provider bindings
   ---
-  duration_ms: 0.322206
+  duration_ms: 0.225159
   type: 'test'
   ...
 # Subtest: SDR URL validation rejects normalized loopback, private and link-local destinations
 ok 205 - SDR URL validation rejects normalized loopback, private and link-local destinations
   ---
-  duration_ms: 0.389205
+  duration_ms: 0.229746
   type: 'test'
   ...
 # Subtest: Direct OpenWebRX eligibility requires its own safe HTTPS provider URL
 ok 206 - Direct OpenWebRX eligibility requires its own safe HTTPS provider URL
   ---
-  duration_ms: 0.37164
+  duration_ms: 0.29894
   type: 'test'
   ...
 # Subtest: warming creates one context and resumes it synchronously in the gesture
 ok 207 - warming creates one context and resumes it synchronously in the gesture
   ---
-  duration_ms: 3.827665
+  duration_ms: 2.796591
   type: 'test'
   ...
 # Subtest: warming replaces a closed context and suspends a running one on close
 ok 208 - warming replaces a closed context and suspends a running one on close
   ---
-  duration_ms: 2.404698
+  duration_ms: 1.63383
   type: 'test'
   ...
 # Subtest: warming returns null without AudioContext support
 ok 209 - warming returns null without AudioContext support
   ---
-  duration_ms: 1.065943
+  duration_ms: 0.878553
   type: 'test'
   ...
 # Subtest: openKiwiAudio reuses the warmed context; close suspends it instead of closing
 ok 210 - openKiwiAudio reuses the warmed context; close suspends it instead of closing
   ---
-  duration_ms: 21.050839
+  duration_ms: 24.461106
   type: 'test'
   ...
 # Subtest: openOpenWebRx reuses the warmed context; close suspends it instead of closing
 ok 211 - openOpenWebRx reuses the warmed context; close suspends it instead of closing
   ---
-  duration_ms: 2.717601
+  duration_ms: 5.448756
   type: 'test'
   ...
 # Subtest: native open functions warm the shared context and never construct their own
 ok 212 - native open functions warm the shared context and never construct their own
   ---
-  duration_ms: 1.056228
+  duration_ms: 0.682287
   type: 'test'
   ...
 # Subtest: boot registers a capture-phase warm listener on native start buttons
 ok 213 - boot registers a capture-phase warm listener on native start buttons
   ---
-  duration_ms: 0.282553
+  duration_ms: 0.16621
   type: 'test'
   ...
 # Subtest: openKiwiAudio fails closed without a socket when no AudioContext exists
 ok 214 - openKiwiAudio fails closed without a socket when no AudioContext exists
   ---
-  duration_ms: 1.561907
+  duration_ms: 0.98255
   type: 'test'
   ...
 # Subtest: owrxErrorKey maps every failure code to a localized key, never the raw code
 ok 215 - owrxErrorKey maps every failure code to a localized key, never the raw code
   ---
-  duration_ms: 2.93429
+  duration_ms: 2.606766
   type: 'test'
   ...
 # Subtest: i18n: every OWRX error key resolves to real localized text, ar + en
 ok 216 - i18n: every OWRX error key resolves to real localized text, ar + en
   ---
-  duration_ms: 2.752227
+  duration_ms: 2.07856
   type: 'test'
   ...
 # Subtest: OWRX status lines show localized text with no raw code or raw English detail
 ok 217 - OWRX status lines show localized text with no raw code or raw English detail
   ---
-  duration_ms: 16.491269
+  duration_ms: 14.419255
   type: 'test'
   ...
 # Subtest: closing either native player stops the FM sleep timer silently
 ok 218 - closing either native player stops the FM sleep timer silently
   ---
-  duration_ms: 1.198975
+  duration_ms: 1.001007
   type: 'test'
   ...
 # Subtest: sleep-timer stop is a harmless no-op when the player module is absent
 ok 219 - sleep-timer stop is a harmless no-op when the player module is absent
   ---
-  duration_ms: 0.958653
+  duration_ms: 0.829489
   type: 'test'
   ...
 # Subtest: player module exports stopSleepTimer so the close handlers stop it for real
 ok 220 - player module exports stopSleepTimer so the close handlers stop it for real
   ---
-  duration_ms: 0.230179
+  duration_ms: 0.204377
   type: 'test'
   ...
 # Subtest: OWRX last working receiver persists profile, frequency and mode, and rejects bad records
 ok 221 - OWRX last working receiver persists profile, frequency and mode, and rejects bad records
   ---
-  duration_ms: 3.551983
+  duration_ms: 3.309945
   type: 'test'
   ...
 # Subtest: resume target picks the newest last-working receiver across Kiwi and OpenWebRX
 ok 222 - resume target picks the newest last-working receiver across Kiwi and OpenWebRX
   ---
-  duration_ms: 1.930339
+  duration_ms: 1.733711
   type: 'test'
   ...
 # Subtest: resume chip renders the last working receiver label and hides when nothing is saved
 ok 223 - resume chip renders the last working receiver label and hides when nothing is saved
   ---
-  duration_ms: 0.946561
+  duration_ms: 1.654782
   type: 'test'
   ...
 # Subtest: resume chip opens native audio directly with saved settings (2 taps incl. tab)
 ok 224 - resume chip opens native audio directly with saved settings (2 taps incl. tab)
   ---
-  duration_ms: 1.552001
+  duration_ms: 1.496944
   type: 'test'
   ...
 # Subtest: Kiwi save stamps savedAt and refreshes the resume chip
 ok 225 - Kiwi save stamps savedAt and refreshes the resume chip
   ---
-  duration_ms: 1.188925
+  duration_ms: 1.074899
   type: 'test'
   ...
 # Subtest: direct-receiver render refreshes the resume chip
 ok 226 - direct-receiver render refreshes the resume chip
   ---
-  duration_ms: 1.835592
+  duration_ms: 0.949209
   type: 'test'
   ...
 # Subtest: i18n: resume chip key resolves to real localized text, ar + en
 ok 227 - i18n: resume chip key resolves to real localized text, ar + en
   ---
-  duration_ms: 2.314875
+  duration_ms: 1.638117
   type: 'test'
   ...
 # Subtest: resume chip exists in the SDR tab markup, above the direct grid
 ok 228 - resume chip exists in the SDR tab markup, above the direct grid
   ---
-  duration_ms: 0.282507
+  duration_ms: 0.266111
   type: 'test'
   ...
 # Subtest: waterfall rows contain no colors without a decoded FFT frame
 ok 229 - waterfall rows contain no colors without a decoded FFT frame
   ---
-  duration_ms: 1.801432
+  duration_ms: 1.53415
   type: 'test'
   ...
 # Subtest: actual recorded S52MP OpenWebRX FFT paints a real, opaque bounded waterfall row
 ok 230 - actual recorded S52MP OpenWebRX FFT paints a real, opaque bounded waterfall row
   ---
-  duration_ms: 1.728225
+  duration_ms: 1.342642
   type: 'test'
   ...
 # Subtest: stronger recorded spectral bin yields a higher intensity without synthetic RF data
 ok 231 - stronger recorded spectral bin yields a higher intensity without synthetic RF data
   ---
-  duration_ms: 0.604704
+  duration_ms: 0.497899
   type: 'test'
   ...
 # Subtest: renderer scrolls one row per genuine FFT and cleans stale pixels on session close
 ok 232 - renderer scrolls one row per genuine FFT and cleans stale pixels on session close
   ---
-  duration_ms: 0.32786
+  duration_ms: 0.278149
   type: 'test'
   ...
 # Subtest: Arabic search normalization handles alef variants and diacritics
 ok 233 - Arabic search normalization handles alef variants and diacritics
   ---
-  duration_ms: 1.723562
+  duration_ms: 1.449083
   type: 'test'
   ...
 # Subtest: station search matches localized country names and country codes
 ok 234 - station search matches localized country names and country codes
   ---
-  duration_ms: 90.749227
+  duration_ms: 10.159309
   type: 'test'
   ...
 # Subtest: country, language and category filters combine correctly
 ok 235 - country, language and category filters combine correctly
   ---
-  duration_ms: 0.203599
+  duration_ms: 0.155394
   type: 'test'
   ...
 # Subtest: canonicalLanguage folds accent and native spellings into one key
 ok 236 - canonicalLanguage folds accent and native spellings into one key
   ---
-  duration_ms: 0.244052
+  duration_ms: 0.181804
   type: 'test'
   ...
 # Subtest: language filter merges duplicates and ranks by station count
 ok 237 - language filter merges duplicates and ranks by station count
   ---
-  duration_ms: 1.774005
+  duration_ms: 1.43421
   type: 'test'
   ...
 # Subtest: official stations are prioritized without discarding other results
 ok 238 - official stations are prioritized without discarding other results
   ---
-  duration_ms: 0.517027
+  duration_ms: 0.413002
   type: 'test'
   ...
 # Subtest: zero-result queries return an empty list without throwing
 ok 239 - zero-result queries return an empty list without throwing
   ---
-  duration_ms: 0.195972
+  duration_ms: 0.138889
   type: 'test'
   ...
 # Radio Atlas cache migration: TypeError: previous.keys is not a function
 #     at evalmachine.<anonymous>:17:44
-#     at async TestContext.<anonymous> (/home/runner/work/Radio/Radio/tests/search.test.cjs:510:3)
+#     at async TestContext.<anonymous> (/home/runner/work/Radio/Radio/tests/search.test.cjs:511:3)
 #     at async Test.run (node:internal/test_runner/test:1054:7)
 #     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
 # Subtest: Live Search cancels a pending local debounce render
 ok 240 - Live Search cancels a pending local debounce render
   ---
-  duration_ms: 190.32257
+  duration_ms: 190.731264
   type: 'test'
   ...
 # Subtest: official station cards expose the broadcaster website link
 ok 241 - official station cards expose the broadcaster website link
   ---
-  duration_ms: 0.93815
+  duration_ms: 0.911964
   type: 'test'
   ...
 # Subtest: EasyBroadcast token response signs the playlist and child path
 ok 242 - EasyBroadcast token response signs the playlist and child path
   ---
-  duration_ms: 0.502089
+  duration_ms: 0.639603
   type: 'test'
   ...
 # Subtest: EasyBroadcast token is reused for nested playlists until expiry
 ok 243 - EasyBroadcast token is reused for nested playlists until expiry
   ---
-  duration_ms: 0.66258
+  duration_ms: 0.816259
   type: 'test'
   ...
 # Subtest: URL validation rejects script and credential-bearing URLs
 ok 244 - URL validation rejects script and credential-bearing URLs
   ---
-  duration_ms: 0.113472
+  duration_ms: 0.158609
   type: 'test'
   ...
 # Subtest: HTTP streams are not offered to the in-page audio player
 ok 245 - HTTP streams are not offered to the in-page audio player
   ---
-  duration_ms: 0.257001
+  duration_ms: 0.3584
   type: 'test'
   ...
 # Subtest: Favorites and Arabic quick filters are present in the main UI
 ok 246 - Favorites and Arabic quick filters are present in the main UI
   ---
-  duration_ms: 0.312197
+  duration_ms: 0.291739
   type: 'test'
   ...
 # Subtest: live search results include matching curated catalog stations
 ok 247 - live search results include matching curated catalog stations
   ---
-  duration_ms: 0.286226
+  duration_ms: 0.352391
   type: 'test'
   ...
 # Subtest: alive-only filter keeps alive and maybe-alive stations, drops dead
 ok 248 - alive-only filter keeps alive and maybe-alive stations, drops dead
   ---
-  duration_ms: 0.160254
+  duration_ms: 0.234823
   type: 'test'
   ...
 # Subtest: alive-only filter is a no-op without the aliveOnly flag or stream checks
 ok 249 - alive-only filter is a no-op without the aliveOnly flag or stream checks
   ---
-  duration_ms: 0.058939
+  duration_ms: 0.110967
   type: 'test'
   ...
 # Subtest: alive sort ranks alive first, then maybe-alive, unknown, dead last
 ok 250 - alive sort ranks alive first, then maybe-alive, unknown, dead last
   ---
-  duration_ms: 0.118027
+  duration_ms: 0.196025
   type: 'test'
   ...
 # Subtest: alive sort is a no-op when no station in the list has a stream check
 ok 251 - alive sort is a no-op when no station in the list has a stream check
   ---
-  duration_ms: 0.057922
+  duration_ms: 0.137788
   type: 'test'
   ...
 # Subtest: maybe-alive stations get the amber try-it chip on their card
 ok 252 - maybe-alive stations get the amber try-it chip on their card
   ---
-  duration_ms: 0.254212
+  duration_ms: 0.349166
   type: 'test'
   ...
 # Subtest: proxyStreamUrl routes through the relay worker and stays empty while unset
 ok 253 - proxyStreamUrl routes through the relay worker and stays empty while unset
   ---
-  duration_ms: 0.112583
+  duration_ms: 0.169024
   type: 'test'
   ...
 # Subtest: visitor heat dot radius scales with the count and hides empty countries
 ok 254 - visitor heat dot radius scales with the count and hides empty countries
   ---
-  duration_ms: 0.084282
+  duration_ms: 0.162225
   type: 'test'
   ...
 # Subtest: visitor leaderboard rows sort by count, mask zeros and cap the list
 ok 255 - visitor leaderboard rows sort by count, mask zeros and cap the list
   ---
-  duration_ms: 0.183849
+  duration_ms: 0.269616
   type: 'test'
   ...
 # Subtest: play counter key normalizes the URL to host and path only
 ok 256 - play counter key normalizes the URL to host and path only
   ---
-  duration_ms: 0.137101
+  duration_ms: 0.214042
   type: 'test'
   ...
 # Subtest: trending list ranks candidates by play count and hides zero counts
 ok 257 - trending list ranks candidates by play count and hides zero counts
   ---
-  duration_ms: 0.184791
+  duration_ms: 0.271339
   type: 'test'
   ...
 # Subtest: coarse playback error classification covers the known failure reasons
 ok 258 - coarse playback error classification covers the known failure reasons
   ---
-  duration_ms: 0.091978
+  duration_ms: 0.127402
   type: 'test'
   ...
 # Subtest: stationKey mirrors the crawler URL canonicalization
 ok 259 - stationKey mirrors the crawler URL canonicalization
   ---
-  duration_ms: 0.20262
+  duration_ms: 0.190176
   type: 'test'
   ...
 # Subtest: applyCatalogDelta adds, updates and removes rows in place
 ok 260 - applyCatalogDelta adds, updates and removes rows in place
   ---
-  duration_ms: 0.254628
+  duration_ms: 0.370068
   type: 'test'
   ...
 # Subtest: P1-2: app.js core exposes the lazy module registry and thin stubs
 ok 261 - P1-2: app.js core exposes the lazy module registry and thin stubs
   ---
-  duration_ms: 0.419957
+  duration_ms: 0.456097
   type: 'test'
   ...
 # Subtest: P1-2: each lazy module exports one idempotent boot and merges its STR pack
 ok 262 - P1-2: each lazy module exports one idempotent boot and merges its STR pack
   ---
-  duration_ms: 1.023135
+  duration_ms: 1.195671
   type: 'test'
   ...
 # Subtest: P1-2: initial core payload stays under half of the pre-split monolith
-not ok 263 - P1-2: initial core payload stays under half of the pre-split monolith
+ok 263 - P1-2: initial core payload stays under half of the pre-split monolith
   ---
-  duration_ms: 0.761441
+  duration_ms: 0.501485
   type: 'test'
-  location: '/home/runner/work/Radio/Radio/tests/search.test.cjs:367:1'
-  failureType: 'testCodeFailure'
-  error: 'core js/app.js should stay under 84,500 bytes, got 88268'
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/Radio/Radio/tests/search.test.cjs:380:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: home grid shows Egypt only — no foreign officials, junk names filtered
 ok 264 - home grid shows Egypt only — no foreign officials, junk names filtered
   ---
-  duration_ms: 0.366005
+  duration_ms: 0.428586
   type: 'test'
   ...
 # Subtest: home grid collapses duplicate Egypt stations by normalized name
 ok 265 - home grid collapses duplicate Egypt stations by normalized name
   ---
-  duration_ms: 0.278043
+  duration_ms: 0.411209
   type: 'test'
   ...
 # Subtest: home grid ranks playable stations before Dailymotion video cards
 ok 266 - home grid ranks playable stations before Dailymotion video cards
   ---
-  duration_ms: 0.163813
+  duration_ms: 0.196305
   type: 'test'
   ...
 # Subtest: station cards expose accessible names for icon-only buttons (P1-3)
 ok 267 - station cards expose accessible names for icon-only buttons (P1-3)
   ---
-  duration_ms: 0.240918
+  duration_ms: 0.324078
   type: 'test'
   ...
 # Subtest: catalog falls back to the full snapshot when any delta is missing or mismatched
 ok 268 - catalog falls back to the full snapshot when any delta is missing or mismatched
   ---
-  duration_ms: 5.693054
+  duration_ms: 5.990481
   type: 'test'
   ...
 # Subtest: compact player and filters expose native controls with unique IDs
 ok 269 - compact player and filters expose native controls with unique IDs
   ---
-  duration_ms: 0.516064
+  duration_ms: 0.440032
   type: 'test'
   ...
 # Subtest: full refresh renders stations but caches only a matching manifest
 ok 270 - full refresh renders stations but caches only a matching manifest
   ---
-  duration_ms: 2.753427
+  duration_ms: 2.328947
   type: 'test'
   ...
 # Subtest: worker activation migrates offline data and leaves unrelated caches alone
 ok 271 - worker activation migrates offline data and leaves unrelated caches alone
   ---
-  duration_ms: 1.262334
+  duration_ms: 1.099806
   type: 'test'
   ...
 # Subtest: catalog batches preserve per-station languages, categories and ordering
 ok 272 - catalog batches preserve per-station languages, categories and ordering
   ---
-  duration_ms: 0.363363
+  duration_ms: 0.330437
   type: 'test'
   ...
 # Subtest: SDR keeps quick discovery outside the advanced disclosures
 ok 273 - SDR keeps quick discovery outside the advanced disclosures
   ---
-  duration_ms: 0.345115
+  duration_ms: 0.276827
   type: 'test'
   ...
 # Subtest: worker precaches offline modules without taking over existing tabs
 ok 274 - worker precaches offline modules without taking over existing tabs
   ---
-  duration_ms: 0.836235
+  duration_ms: 0.716539
   type: 'test'
   ...
 # Subtest: full catalog yields between batches and publishes one ordered snapshot
 ok 275 - full catalog yields between batches and publishes one ordered snapshot
   ---
-  duration_ms: 28.798297
+  duration_ms: 24.367304
   type: 'test'
   ...
 # Subtest: home discovery links point to the existing station directories
 ok 276 - home discovery links point to the existing station directories
   ---
-  duration_ms: 0.347241
+  duration_ms: 0.303107
   type: 'test'
   ...
 # Subtest: mobile Explore is distinct from Home without losing any catalog stations
 ok 277 - mobile Explore is distinct from Home without losing any catalog stations
   ---
-  duration_ms: 0.155942
+  duration_ms: 0.104657
   type: 'test'
   ...
 # Subtest: station cards use safe optional logos and a permanent fallback
 ok 278 - station cards use safe optional logos and a permanent fallback
   ---
-  duration_ms: 0.312049
+  duration_ms: 0.25871
   type: 'test'
   ...
 # Subtest: mobile navigation and expanded player targets remain present in HTML
 ok 279 - mobile navigation and expanded player targets remain present in HTML
   ---
-  duration_ms: 0.371442
+  duration_ms: 0.309556
   type: 'test'
   ...
 # Subtest: late full catalog initialization never resets a station already playing
 ok 280 - late full catalog initialization never resets a station already playing
   ---
-  duration_ms: 0.271274
+  duration_ms: 0.227943
   type: 'test'
   ...
 # Subtest: mobile Home quick listening shows only unique playable catalog/history entries
 ok 281 - mobile Home quick listening shows only unique playable catalog/history entries
   ---
-  duration_ms: 0.977493
+  duration_ms: 1.177102
   type: 'test'
   ...
 # Subtest: expanded player external stream button has Arabic and English labels
 ok 282 - expanded player external stream button has Arabic and English labels
   ---
-  duration_ms: 0.392551
+  duration_ms: 0.381995
   type: 'test'
   ...
 # Subtest: late shared-link handling never restarts a station selected during this session
 ok 283 - late shared-link handling never restarts a station selected during this session
   ---
-  duration_ms: 1.415262
+  duration_ms: 1.292486
   type: 'test'
   ...
 # Subtest: player fallback list is HTTPS-only, unique and preserves the selected station
 ok 284 - player fallback list is HTTPS-only, unique and preserves the selected station
   ---
-  duration_ms: 0.176158
+  duration_ms: 0.118889
   type: 'test'
   ...
 # Subtest: player fallback attempts are bounded to four direct sources and relay last
 ok 285 - player fallback attempts are bounded to four direct sources and relay last
   ---
-  duration_ms: 0.13664
+  duration_ms: 0.125699
   type: 'test'
   ...
 # Subtest: untrusted fallback strings do not turn into individual characters or URL attempts
 ok 286 - untrusted fallback strings do not turn into individual characters or URL attempts
   ---
-  duration_ms: 0.082359
+  duration_ms: 0.0665
   type: 'test'
   ...
 # Subtest: player resume and direct play share the same safe source builder
 ok 287 - player resume and direct play share the same safe source builder
   ---
-  duration_ms: 0.421887
+  duration_ms: 0.341294
   type: 'test'
   ...
 # Subtest: catalog parts plan builds sequential URLs from the manifest
-not ok 288 - catalog parts plan builds sequential URLs from the manifest
+ok 288 - catalog parts plan builds sequential URLs from the manifest
   ---
-  duration_ms: 0.499462
+  duration_ms: 0.110136
   type: 'test'
-  location: '/home/runner/work/Radio/Radio/tests/search.test.cjs:764:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Values have same structure but are not reference-equal:
-    
-    [
-      'data/stations_parts/1.json',
-      'data/stations_parts/2.json',
-      'data/stations_parts/3.json'
-    ]
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    0: 'data/stations_parts/1.json'
-    1: 'data/stations_parts/2.json'
-    2: 'data/stations_parts/3.json'
-  actual:
-    0: 'data/stations_parts/1.json'
-    1: 'data/stations_parts/2.json'
-    2: 'data/stations_parts/3.json'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/Radio/Radio/tests/search.test.cjs:765:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: catalog part validation accepts only matching stamps with station arrays
 ok 289 - catalog part validation accepts only matching stamps with station arrays
   ---
-  duration_ms: 0.113537
+  duration_ms: 0.107181
   type: 'test'
   ...
 1..289
 # tests 289
 # suites 0
-# pass 285
-# fail 4
+# pass 289
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3442.875784
+# duration_ms 3281.257726

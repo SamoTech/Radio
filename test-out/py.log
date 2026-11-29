@@ -59,41 +59,11 @@ Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 .Published release not yet verified (attempt 1/2): <urlopen error network>
-...E................................................E........................................
-======================================================================
-ERROR: test_real_repository_inventory_covers_omitted_runtime_assets (test_deployment_provenance.ProductionInventoryCoverageTests.test_real_repository_inventory_covers_omitted_runtime_assets)
+.............................................................................................
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_deployment_provenance.py", line 308, in test_real_repository_inventory_covers_omitted_runtime_assets
-    paths = set(MODULE.production_inventory(ROOT))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Radio/Radio/scripts/stage_production.py", line 196, in production_inventory
-    validate_references(root, names)
-  File "/home/runner/work/Radio/Radio/scripts/stage_production.py", line 110, in validate_references
-    require_reference('sw.js', reference, inventory)
-  File "/home/runner/work/Radio/Radio/scripts/stage_production.py", line 83, in require_reference
-    raise ValueError('Missing runtime reference: ' + name + ' -> ' + relative)
-ValueError: Missing runtime reference: sw.js -> fonts/cairo.css
+Ran 184 tests in 7.513s
 
-======================================================================
-ERROR: test_current_repository_inventory_resolves (test_stage_production.ProductionStagingTests.test_current_repository_inventory_resolves)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_stage_production.py", line 194, in test_current_repository_inventory_resolves
-    names = MODULE.production_inventory(ROOT)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Radio/Radio/scripts/stage_production.py", line 196, in production_inventory
-    validate_references(root, names)
-  File "/home/runner/work/Radio/Radio/scripts/stage_production.py", line 110, in validate_references
-    require_reference('sw.js', reference, inventory)
-  File "/home/runner/work/Radio/Radio/scripts/stage_production.py", line 83, in require_reference
-    raise ValueError('Missing runtime reference: ' + name + ' -> ' + relative)
-ValueError: Missing runtime reference: sw.js -> fonts/cairo.css
-
-----------------------------------------------------------------------
-Ran 184 tests in 7.144s
-
-FAILED (errors=2)
+OK
 country pages: 1 country pages + sitemap + robots
 genre/language pages: 2 genre pages + 2 language pages + sitemap updated
 dailymotion إذاعة الأغاني: live entry ready (x8n6dyz)
