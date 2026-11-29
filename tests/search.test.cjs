@@ -476,7 +476,7 @@ test('full refresh renders stations but caches only a matching manifest', async 
   const rows = [{ url: 'https://example.test/live' }];
   for (const matches of [true, false]) {
     const writes = [];
-    const scope = { ...sandbox, document: { addEventListener() {} } };
+    const scope = { ...sandbox, document: { addEventListener() {} }, setTimeout: fn => fn() };
     vm.runInNewContext(fs.readFileSync('js/app.js', 'utf8'), scope);
     scope.fetchJSON = async url => {
       if (url.endsWith('_head.json')) return null;

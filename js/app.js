@@ -1117,7 +1117,7 @@ async function finishStations(rows, silent) {
     stations.push(...catalogStations(rows.slice(i, i + 768)));
   }
   if (silent && state.fm.length) {
-    /* وصل الكتالوج الكامل بعد رسم الرئيسية من head: تحديث صامت بلا إعادة رسم (يمنع CLS وLCP متأخر). */
+    /* تحديث صامت للكتالوج الكامل بلا إعادة رسم */
     state.fm = stations;
     buildFMFacets().catch(function(){});
     initTrending();
@@ -1147,7 +1147,7 @@ function legacyLoadStations() {
     }
   }).catch(function (e) {
     console.warn('stations head:', e);
-  }).then(function () { return loadFullCatalog(); });
+  }).then(function () { return new Promise(function (res) { setTimeout(function () { loadFullCatalog().then(res); }, 5500); }); });
 }
 /* تعبئة الكتالوج الكامل على أول زيارة: ملفات أجزاء صغيرة متتالية (يكسر مهام parse طويلة) مع رجوع للملف الكامل عند أي فشل. */
 function catalogPartsPlan(manifest) {
@@ -1704,12 +1704,12 @@ function initVisitorGeo() {
     countVisitorCountry(cached.cc);
     return;
   }
-  fetchJSON('https://ipwho.is/')
+  fetchJSON('https://get.geojs.io/v1/ip/country.json')
     .then(function (j) {
-      if (!j || !j.success || !j.country_code) throw new Error('geo lookup failed');
-      var cc = String(j.country_code).toUpperCase().slice(0, 2);
-      var name = String(j.country || cc);
-      var flag = j.flag && j.flag.emoji ? String(j.flag.emoji) : flagOf(cc);
+      if (!j || !j.country) throw new Error('geo lookup failed');
+      var cc = String(j.country).toUpperCase().slice(0, 2);
+      var name = String(j.name || cc);
+      var flag = flagOf(cc);
       try { localStorage.setItem(VISITOR_GEO_CACHE_KEY, JSON.stringify({ cc: cc, name: name, flag: flag, ts: Date.now() })); } catch (e) {}
       renderVisitorYou(cc, name, flag);
       countVisitorCountry(cc);
