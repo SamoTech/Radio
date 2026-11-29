@@ -66,6 +66,7 @@ jobs:
           done
           jq -c ".audits[\"layout-shifts\"].details" "$OUT_DIR/mobile1.json" | head -c 24000 > "$OUT_DIR/cls-detail.json" || true
           jq -c "{tasks:[.audits[\"long-tasks\"].details.items[]? | {url,duration}][0:16]}" "$OUT_DIR/mobile1.json" | head -c 20000 > "$OUT_DIR/longtasks-mobile.json" || true
+          jq -c "{items:[.audits[\"mainthread-work-breakdown\"].details.items[]? | {group,duration}]}" "$OUT_DIR/mobile1.json" | head -c 6000 > "$OUT_DIR/mainthread-mobile.json" || true
           ls -la "$OUT_DIR" | tee "$OUT_DIR/listing.txt"
       - name: Commit evidence
         if: always()

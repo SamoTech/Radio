@@ -1013,15 +1013,33 @@ function catalogDbGet(store, key) {
   });
 }
 
-function catalogIdbWrite(rows, version) {
-  return catalogDbOpen().then(function (db) {
-    return new Promise(function (resolve, reject) {
-      var tx = db.transaction(CATALOG_DB_STORE, 'readwrite'), store = tx.objectStore(CATALOG_DB_STORE);
-      store.put(rows, 'rows');
-      store.put(version, 'version');
-      tx.oncomplete = resolve;
-      tx.onabort = function () { reject(tx.error); };
-    }).finally(function () { db.close(); });
+async function catalogIdbWrite(rows, version) {
+  /* الكتابة على أجزاء: استنساخ 61 ألف صف دفعة واحدة = مهمة رئيسية طويلة تحرق TBT */
+  for (var i = 0; i < rows.length; i += 1000) {
+    var start = i, first = !i;
+    await catalogDbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(CATALOG_DB_STORE, 'readwrite'), store = tx.objectStore(CATALOG_DB_STORE);
+        store.put(rows.slice(start, start + 1000), 'rows-' + (start / 1000));
+        if (first) { store.put(rows.length, 'rows-count'); store.put(version, 'version'); store.put(null, 'rows'); }
+        tx.oncomplete = resolve;
+        tx.onabort = function () { reject(tx.error); };
+      }).finally(function () { db.close(); });
+    });
+  }
+}
+
+function catalogIdbReadRows(store) {
+  return Promise.all([catalogDbGet(store, 'rows-count'), catalogDbGet(store, 'rows')]).then(function (saved) {
+    var count = Number(saved[0]) || 0, legacy = saved[1];
+    if (!count) return legacy && legacy.length ? legacy : null;
+    var reads = [];
+    for (var i = 0; i < count; i += 1000) reads.push(catalogDbGet(store, 'rows-' + (i / 1000)));
+    return Promise.all(reads).then(function (chunks) {
+      var rows = [];
+      for (var c = 0; c < chunks.length; c++) if (chunks[c]) rows = rows.concat(chunks[c]);
+      return rows.length === count ? rows : (legacy && legacy.length ? legacy : null);
+    });
   });
 }
 
@@ -1029,7 +1047,7 @@ function catalogIdbRows() {
   if (!window.indexedDB) return Promise.resolve(null);
   return catalogDbOpen().then(function (db) {
     var store = db.transaction(CATALOG_DB_STORE, 'readonly').objectStore(CATALOG_DB_STORE);
-    return Promise.all([catalogDbGet(store, 'rows'), catalogDbGet(store, 'version')]).then(function (saved) {
+    return Promise.all([catalogIdbReadRows(store), catalogDbGet(store, 'version')]).then(function (saved) {
       var rows = saved[0], from = Number(saved[1]) || 0;
       if (!rows || !rows.length) return null;
       return fetchJSON('data/stations.manifest.json').then(function (manifest) {
@@ -1426,7 +1444,7 @@ function renderFeatured() {
   var wrap = $('featured-wrap');
   if (!wrap) return;
   var list = featuredList();
-  if (!list.length) { wrap.hidden = true; return; }
+  if (!list.length) { if (!state.fm.length) return; wrap.hidden = true; return; }
   var html = '';
   for (var i = 0; i < list.length; i++) html += cardFm(list[i]);
   $('featured-row').innerHTML = html;
@@ -1774,7 +1792,7 @@ function renderTrending() {
   if (!wrap) return;
   var counts = state.playHeat || playHeatCached() || {};
   var rows = trendingList(featuredList(), counts, 10);
-  if (!rows.length) { wrap.hidden = true; return; }
+  if (!rows.length) { if (!state.fm.length) return; wrap.hidden = true; return; }
   var html = '';
   for (var i = 0; i < rows.length; i++) html += cardFm(rows[i].station);
   $('trending-row').innerHTML = html;
