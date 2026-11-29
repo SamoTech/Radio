@@ -1086,6 +1086,7 @@ function renderSkeleton() {
   grid.setAttribute('aria-busy', 'true');
   seedSkeletonRow('featured-wrap', 'featured-row');
   seedSkeletonRow('trending-wrap', 'trending-row');
+  seedSkeletonRow('mobile-home-preview', 'mobile-home-preview-row');
 }
 function seedSkeletonRow(wrapId, rowId) {
   var wrap = $(wrapId), row = $(rowId);
