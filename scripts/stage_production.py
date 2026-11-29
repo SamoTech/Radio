@@ -39,7 +39,10 @@ REQUIRED_FILES = (
     # is outside infrastructure remediation. No wildcard over data/ is allowed.
     'data/stream_quality.json', 'data/discovered_streams.json', 'data/error_report.json',
 )
-OPTIONAL_FILES = ('ads.txt', 'app-ads.txt', 'CNAME', '.nojekyll', '404.html')
+OPTIONAL_FILES = ('ads.txt', 'app-ads.txt', 'CNAME', '.nojekyll', '404.html',
+                  # Vendored Cairo fonts (SIL OFL 1.1) referenced by sw.js SHELL and index.html.
+                  'fonts/cairo.css', 'fonts/cairo-1.woff2', 'fonts/cairo-2.woff2',
+                  'fonts/cairo-3.woff2', 'fonts/OFL.txt')
 SEO_DIRECTORIES = ('countries', 'genres', 'languages')
 SECRET_RE = re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|'
                        rb'\bgh[pousr]_[A-Za-z0-9]{36,}\b|'

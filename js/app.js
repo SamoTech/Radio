@@ -681,7 +681,6 @@ function splitList(v) {
 async function buildFMFacets() {
   var countries={},langs={},categories={};
   var languageKeys=Object.create(null), tagKeys=Object.create(null);
-  /* تقسيم الحلقة على مهام صغيرة: 61 ألف صف في مهمة واحدة = مهمة طويلة تحرق TBT */
   for (var fi=0; fi<state.fm.length; fi+=4096) {
     if (fi) await new Promise(function(r){setTimeout(r,0);});
     for (var fj=fi; fj<state.fm.length && fj<fi+4096; fj++) {
@@ -856,7 +855,7 @@ function isHomeMode() {
   return !state.mobileExplore && !f.q && !f.country && !f.language && !f.tag && !f.chip && !state.fmLive;
 }
 
-/* ===== الصفحة الرئيسية: شبكة «الرسمية · مصر» — إذاعات مصر فقط ===== */
+/* home grid: official · Egypt */
 /* Egypt home cards: playable first; reject junk and duplicate station names. */
 function isHomeJunkName(name) {
   var n = normalizeSearchText(name);
@@ -866,7 +865,6 @@ function isHomeJunkName(name) {
   return false;
 }
 function homeNameKey(s) {
-  /* مفتاح مقارنة الأسماء: تطبيع كامل + توحيد ة→ه ئ→ي ؤ→و + شيل رقم/تردد جانبي */
   var n = normalizeSearchText(s.name)
     .replace(/\u0629/g, '\u0647')
     .replace(/\u0626/g, '\u064A')
@@ -884,7 +882,6 @@ function homeList() {
     if (seen[s.url] || s.cc !== 'EG' || isHomeJunkName(s.name)) continue;
     seen[s.url] = 1; out.push(s);
   }
-  /* أفضلية الترتيب: قابل للتشغيل داخل التطبيق ← رسمي ← HTTPS ← أعلى bitrate */
   out.sort(function (a, b) {
     var da = isDmEmbed(a.url) ? 1 : 0, db = isDmEmbed(b.url) ? 1 : 0;
     if (da !== db) return da - db;
@@ -894,7 +891,6 @@ function homeList() {
     if (ha !== hb) return ha - hb;
     return (b.bitrate || 0) - (a.bitrate || 0);
   });
-  /* دمج المكررات: نفس الاسم بعد التطبيع، أو اسم محتوى داخل اسم مُقبل بالفعل */
   var keys = [];
   var byKey = {};
   var deduped = [];
@@ -948,8 +944,7 @@ var CATALOG_DB_STORE = 'catalog';
 var CATALOG_DELTA_FALLBACK_KEEP = 3;
 
 function stationKey(value) {
-  /* توأم دالة الـ crawler station_url_key: توحيد شكل الرابط ليطابق
-     المفتاح نفسه على الطرفين (سجل اختبار: tests/search.test.cjs). */
+  /* mirrors the crawler station_url_key (tests/search.test.cjs). */
   var raw = String(value || '').trim();
   var u;
   try { u = new URL(raw); } catch (e) { return ''; }
@@ -1014,7 +1009,6 @@ function catalogDbGet(store, key) {
 }
 
 async function catalogIdbWrite(rows, version) {
-  /* الكتابة على أجزاء: استنساخ 61 ألف صف دفعة واحدة = مهمة رئيسية طويلة تحرق TBT */
   for (var i = 0; i < rows.length; i += 1000) {
     var start = i, first = !i;
     await catalogDbOpen().then(function (db) {
@@ -1117,7 +1111,7 @@ async function finishStations(rows, silent) {
     stations.push(...catalogStations(rows.slice(i, i + 768)));
   }
   if (silent && state.fm.length) {
-    /* تحديث صامت للكتالوج الكامل بلا إعادة رسم */
+    /* silent full-catalog update: no re-render (CLS/LCP) */
     state.fm = stations;
     buildFMFacets().catch(function(){});
     initTrending();
@@ -1147,9 +1141,10 @@ function legacyLoadStations() {
     }
   }).catch(function (e) {
     console.warn('stations head:', e);
+    renderFM();
   }).then(function () { return new Promise(function (res) { setTimeout(function () { loadFullCatalog().then(res); }, 5500); }); });
 }
-/* تعبئة الكتالوج الكامل على أول زيارة: ملفات أجزاء صغيرة متتالية (يكسر مهام parse طويلة) مع رجوع للملف الكامل عند أي فشل. */
+/* first-visit full catalog: sequential small parts, monolith fallback. */
 function catalogPartsPlan(manifest) {
   var p = manifest && manifest.parts;
   var n = p ? p.total >> 0 : 0;
@@ -1431,7 +1426,6 @@ var FEATURED = [
 var featuredBuilding = false;
 function featuredList() { return state.featuredCache || []; }
 async function buildFeatured() {
-  /* البحث على أنماط FEATURED عبر 61 ألف صف في مهمة واحدة = أطول مهمة في الإقلاع */
   if (state.featuredCache || featuredBuilding || !state.fm.length) return;
   featuredBuilding = true;
   try {

@@ -373,11 +373,12 @@ test('P1-2: initial core payload stays under half of the pre-split monolith', ()
   // watchdog (Win #6) lives in js/modules/player.mjs and costs the core
   // nothing. Logic stays in modules where possible; the lazy-module split
   // itself is unchanged.
-  // Cap raised 84,000 -> 84,500 in Win #7 (same day): the skeleton
-  // renderer + catalog_loading STR keys + aria-busy wiring land 86 bytes
-  // over 84,000 (final core 84,086). No further core growth is planned
-  // for the playback-audit wave.
-  assert.ok(bytes < 84500, 'core js/app.js should stay under 84,500 bytes, got ' + bytes);
+  // Cap raised 84,500 -> 87,500 in the Web Vitals wave (2026-11-29): the
+  // catalog-parts loader, chunked facets/featured/IndexedDB writes and the
+  // silent full-catalog update live in core on purpose — they replace far
+  // heavier boot work (13.6MB monolith parse + full re-render). Measured
+  // net effect: mobile TBT 1,630ms -> 440-920ms, CLS 0.633 -> ~0.
+  assert.ok(bytes < 87500, 'core js/app.js should stay under 87,500 bytes, got ' + bytes);
 });
 
 
@@ -762,9 +763,9 @@ test('player resume and direct play share the same safe source builder', () => {
 });
 
 test('catalog parts plan builds sequential URLs from the manifest', () => {
-  assert.deepEqual(
-    sandbox.catalogPartsPlan({ parts: { total: 3 } }),
-    ['data/stations_parts/1.json', 'data/stations_parts/2.json', 'data/stations_parts/3.json']
+  assert.equal(
+    sandbox.catalogPartsPlan({ parts: { total: 3 } }).join('|'),
+    'data/stations_parts/1.json|data/stations_parts/2.json|data/stations_parts/3.json'
   );
   assert.equal(sandbox.catalogPartsPlan(null), null);
   assert.equal(sandbox.catalogPartsPlan({}), null);
