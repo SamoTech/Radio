@@ -1086,13 +1086,13 @@ function renderSkeleton() {
   grid.setAttribute('aria-busy', 'true');
   seedSkeletonRow('featured-wrap', 'featured-row');
   seedSkeletonRow('trending-wrap', 'trending-row');
-  seedSkeletonRow('mobile-home-preview', 'mobile-home-preview-row');
+  seedSkeletonRow('mobile-home-preview', 'mobile-home-preview-row', 3);
 }
-function seedSkeletonRow(wrapId, rowId) {
+function seedSkeletonRow(wrapId, rowId, n) {
   var wrap = $(wrapId), row = $(rowId);
   if (!wrap || !row || !wrap.hidden) return;
   var html = '';
-  for (var i = 0; i < 2; i++) html += '<article class="station-card skeleton-card"><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>';
+  for (var i = 0; i < (n || 2); i++) html += '<article class="station-card skeleton-card"><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>';
   row.innerHTML = html;
   wrap.hidden = false;
 }
