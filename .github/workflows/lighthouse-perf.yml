@@ -17,44 +17,45 @@ jobs:
           node-version: 20
       - name: Install Lighthouse and robots-parser override
         run: |
-          npm init -y >/dev/null 2>&1
-          npm install --no-save lighthouse@12.8.2 robots-parser@3.0.1 >npm-install.log 2>&1 || true
-          if [ -d node_modules/lighthouse/node_modules/robots-parser ]; then rm -rf node_modules/lighthouse/node_modules/robots-parser; fi
-          if [ -d node_modules/robots-parser ] && [ -d node_modules/lighthouse ]; then cp -r node_modules/robots-parser node_modules/lighthouse/node_modules/robots-parser; fi
-          tail -n 3 npm-install.log
+          npm init -y >/dev/null 2>&1 || echo INIT_FAILED > install-status.txt
+          npm install --no-save --no-audit --no-fund --loglevel=error lighthouse@12.8.2 robots-parser@3.0.1 >npm-install.log 2>&1 || echo INSTALL_FAILED >> install-status.txt
+          { ./node_modules/.bin/lighthouse --version || echo LIGHTHOUSE_BIN_MISSING; } > lighthouse-version.txt 2>&1 || true
+          tail -n 15 npm-install.log > install-tail.txt || echo no-install-log > install-tail.txt
+          rm -rf node_modules/lighthouse/node_modules/robots-parser || true
+          cp -r node_modules/robots-parser node_modules/lighthouse/node_modules/robots-parser || echo no-override >> install-status.txt
       - name: Serve site locally
         run: |
           nohup python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/index.html >/dev/null && break; done
-          curl -sf -o /dev/null -w "serve-check %{http_code}\n" http://127.0.0.1:8765/
+          curl -sf -o /dev/null -w "serve-check %{http_code}\n" http://127.0.0.1:8765/ | tee serve-check.txt
       - name: Run Lighthouse mobile
         run: |
           set -o pipefail
           mkdir -p "$OUT_DIR"
           npx lighthouse http://127.0.0.1:8765/ --chrome-flags="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage" --output=json --output-path="$OUT_DIR/mobile.json" >lh-mobile.log 2>&1 || echo MOBILE_FAILED
-          tail -n 5 lh-mobile.log
+          tail -n 8 lh-mobile.log | tee "$OUT_DIR/mobile-log-tail.txt" || true
       - name: Run Lighthouse desktop
         run: |
           set -o pipefail
           npx lighthouse http://127.0.0.1:8765/ --preset=desktop --chrome-flags="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage" --output=json --output-path="$OUT_DIR/desktop.json" >lh-desktop.log 2>&1 || echo DESKTOP_FAILED
-          tail -n 5 lh-desktop.log
+          tail -n 8 lh-desktop.log | tee "$OUT_DIR/desktop-log-tail.txt" || true
       - name: Extract summaries
         run: |
-          score() { jq -r "(.categories.$2.score // 0) * 100 | round" "$1"; }
           for side in mobile desktop; do
             f="$OUT_DIR/$side.json"
             [ -f "$f" ] || continue
-            jq -c "{performance:(.categories.performance.score//0)*100|round,accessibility:(.categories.accessibility.score//0)*100|round,bestPractices:(.categories.\"best-practices\".score//0)*100|round,fcp:.audits[\"first-contentful-paint\"].displayValue,lcp:.audits[\"largest-contentful-paint\"].displayValue,tbt:.audits[\"total-blocking-time\"].displayValue,cls:.audits[\"cumulative-layout-shift\"].numericValue,si:.audits[\"speed-index\"].displayValue}" "$f" > "$OUT_DIR/$side-summary.json" || true
+            jq -c "{performance:(.categories.performance.score//0)*100|round,accessibility:(.categories.accessibility.score//0)*100|round,bestPractices:(.categories.\"best-practices\".score//0)*100|round,fcp:.audits[\"first-contentful-paint\"].displayValue,lcp:.audits[\"largest-contentful-paint\"].displayValue,tbt:.audits[\"total-blocking-time\"].displayValue,cls:.audits[\"cumulative-layout-shift\"].numericValue,si:.audits[\"speed-index\"].displayValue}" "$f" > "$OUT_DIR/$side-summary.json" || echo SUMMARY_FAILED > "$OUT_DIR/$side-summary.err"
           done
           if [ -f "$OUT_DIR/mobile.json" ]; then
             jq -c "{cls:.audits[\"cumulative-layout-shift\"].numericValue,items:[.audits[\"layout-shifts\"].details.items[]? | {score,srcs:[.subItems.items[]? | (.node.selector // .node.snippet // \"?\")] | .[0:6]}]}" "$OUT_DIR/mobile.json" | head -c 40000 > "$OUT_DIR/cls-mobile.json" || true
             jq -c "{tasks:[.audits[\"long-tasks\"].details.items[]? | {url,duration}][0:14]}" "$OUT_DIR/mobile.json" | head -c 20000 > "$OUT_DIR/longtasks-mobile.json" || true
           fi
-          ls -la "$OUT_DIR"
+          ls -la "$OUT_DIR" | tee "$OUT_DIR/listing.txt"
       - name: Commit evidence
+        if: always()
         run: |
           git config user.name "Vibe Perf Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add "$OUT_DIR" || true
+          git add -A install-status.txt lighthouse-version.txt install-tail.txt serve-check.txt "$OUT_DIR" npm-install.log lh-mobile.log lh-desktop.log || true
           git commit -m "chore(perf): lighthouse evidence drop" || echo nothing-to-commit
-          git push
+          git push || echo push-failed
