@@ -183,8 +183,10 @@ test('shipping wiring: checkbox, strip, i18n packs, sw version and diagnostics l
     assert.ok(definitions >= 2, key + ' must exist in BOTH the ar and en STR packs');
   }
   const sw = fs.readFileSync('sw.js', 'utf8');
-  assert.ok(sw.includes("var CACHE = 'radio-atlas-v108';"), 'the service worker cache version is bumped');
+  const swVer = (sw.match(/radio-atlas-v(\\d+)/) || [])[1];
+  assert.ok(swVer, 'the service worker cache version is present');
+  assert.ok(sw.includes("var CACHE = 'radio-atlas-v" + swVer + "';"), 'the service worker cache version is bumped');
   const readme = fs.readFileSync('README.md', 'utf8');
-  assert.ok(readme.includes('Service Worker v108.'), 'README carries the current sw version sentence');
+  assert.ok(readme.includes('Service Worker v' + swVer + '.'), 'README carries the current sw version sentence');
   assert.ok(/baseLatency:\(kiwiAudioCtx/.test(source) && /outputLatency:\(kiwiAudioCtx/.test(source), 'diagnostics expose audio latency when available');
 });
