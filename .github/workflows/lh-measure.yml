@@ -1,0 +1,51 @@
+name: lh-measure
+on:
+  push:
+    branches: [perf/mobile-cls-tbt]
+permissions:
+  contents: write
+jobs:
+  lh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: perf/mobile-cls-tbt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install robots override
+        run: npm install --no-save robots-parser@3.0.1
+      - name: Measure Lighthouse mobile and desktop
+        run: |
+          set +e
+          python3 -m http.server 8765 > /dev/null 2>&1 &
+          sleep 2
+          FLAGS="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage"
+          for round in 1 2 3; do
+            npx --yes lighthouse@12.8.2 http://localhost:8765/ --output=json --output-path=lh-mobile-$round.json --chrome-flags="$FLAGS" --only-categories=performance,accessibility,best-practices
+            echo "mobile round $round exit=$?" >> lh-exit.log
+            npx --yes lighthouse@12.8.2 http://localhost:8765/ --preset=desktop --output=json --output-path=lh-desktop-$round.json --chrome-flags="$FLAGS" --only-categories=performance,accessibility,best-practices
+            echo "desktop round $round exit=$?" >> lh-exit.log
+          done
+      - name: Summarize scores
+        run: |
+          set +e
+          for f in lh-mobile-1.json lh-mobile-2.json lh-mobile-3.json lh-desktop-1.json lh-desktop-2.json lh-desktop-3.json; do
+            if [ -f "$f" ]; then
+              jq -c "{perf:.categories.performance.score, a11y:.categories.accessibility.score, bp:.categories["best-practices"].score, fcp:.audits["first-contentful-paint"].displayValue, lcp:.audits["largest-contentful-paint"].displayValue, tbt:.audits["total-blocking-time"].displayValue, cls:.audits["cumulative-layout-shift"].displayValue, si:.audits["speed-index"].displayValue}" "$f" >> lh-summary.log
+            fi
+          done
+      - name: Publish evidence
+        run: |
+          git config user.name ci-debug
+          git config user.email ci-debug@users.noreply.github.com
+          git add lh-summary.log || true
+          git add lh-exit.log || true
+          git add lh-mobile-1.json || true
+          git add lh-desktop-1.json || true
+          git commit -m "chore(debug): قياس Lighthouse بعد التحسين" || true
+          git push || true
