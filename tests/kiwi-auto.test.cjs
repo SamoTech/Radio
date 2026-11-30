@@ -183,7 +183,7 @@ test('shipping wiring: checkbox, strip, i18n packs, sw version and diagnostics l
     assert.ok(definitions >= 2, key + ' must exist in BOTH the ar and en STR packs');
   }
   const sw = fs.readFileSync('sw.js', 'utf8');
-  const swVer = (sw.match(/radio-atlas-v(\\d+)/) || [])[1];
+  const swVer = (sw.match(/radio-atlas-v(\d+)/) || [])[1];
   assert.ok(swVer, 'the service worker cache version is present');
   assert.ok(sw.includes("var CACHE = 'radio-atlas-v" + swVer + "';"), 'the service worker cache version is bumped');
   const readme = fs.readFileSync('README.md', 'utf8');
