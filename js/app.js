@@ -1973,8 +1973,12 @@ function init() {
   } else {
     setTimeout(loadStations, 300);
   }
-  initVisitorBox();
-  initVisitorGeo();
+  // SDR-12 perf: صندوق الزائر والموقع غير حرجان للاقلاع — نفس نمط محمّل الكتالوج.
+  if (window.requestIdleCallback) {
+    window.requestIdleCallback(function () { initVisitorBox(); initVisitorGeo(); });
+  } else {
+    setTimeout(function () { initVisitorBox(); initVisitorGeo(); }, 300);
+  }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }

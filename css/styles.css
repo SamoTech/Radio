@@ -810,5 +810,5 @@ footer{border-top-color:rgba(217,164,65,.18)}
 .station-art{background:radial-gradient(circle at 35% 25%,rgba(217,164,65,.38),transparent 70%),var(--chipbg)}
 .vlead-fill{background:linear-gradient(90deg,#d9a441,#f0c268)}
 
-
-
+/* Radio Atlas SDR-12 perf: تخطي تنسيق ما دون الشاشة لتقليل كلفة الإقلاع (لا تغيير بصري). */
+.station-directory{content-visibility:auto;contain-intrinsic-size:auto 1400px}
