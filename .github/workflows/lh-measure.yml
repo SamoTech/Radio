@@ -36,7 +36,7 @@ jobs:
           set +e
           for f in lh-mobile-1.json lh-mobile-2.json lh-mobile-3.json lh-desktop-1.json lh-desktop-2.json lh-desktop-3.json; do
             if [ -f "$f" ]; then
-              jq -c "{perf:.categories.performance.score, a11y:.categories.accessibility.score, bp:.categories["best-practices"].score, fcp:.audits["first-contentful-paint"].displayValue, lcp:.audits["largest-contentful-paint"].displayValue, tbt:.audits["total-blocking-time"].displayValue, cls:.audits["cumulative-layout-shift"].displayValue, si:.audits["speed-index"].displayValue}" "$f" >> lh-summary.log
+              jq -c '{perf:.categories.performance.score, a11y:.categories.accessibility.score, bp:.categories."best-practices".score, fcp:.audits["first-contentful-paint"].displayValue, lcp:.audits["largest-contentful-paint"].displayValue, tbt:.audits["total-blocking-time"].displayValue, cls:.audits["cumulative-layout-shift"].displayValue, si:.audits["speed-index"].displayValue}' "$f" >> lh-summary.log
             fi
           done
       - name: Publish evidence
