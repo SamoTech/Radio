@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:59:33+00:00",
+ "updated": "2026-12-01T01:49:37+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -519,6 +519,14 @@
    "lon": -97.3712
   },
   {
+   "name": "WebSDR RX network by rw6mit, QTH R6MX | Rostov-on-Don",
+   "url": "http://87.117.25.250/",
+   "loc": "",
+   "https": false,
+   "lat": 47.3144,
+   "lon": 39.7122
+  },
+  {
    "name": "Alfredo Marcondes - SP - Brazil",
    "url": "http://alfredomarcondes.sdr.net.br:37001/",
    "loc": "",
@@ -911,14 +919,6 @@
    "https": false,
    "lat": 52.40779629238412,
    "lon": 13.40388133168175
-  },
-  {
-   "name": "OpenWebRX Saltonet on Salto do Lontra",
-   "url": "http://sdr.saltonet.inf.br:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -25.849266,
-   "lon": -53.331645
   },
   {
    "name": "DK0OD - WebSDR",
@@ -2121,6 +2121,14 @@
    "lon": -122.43365147910762
   },
   {
+   "name": "SDRplay (Antenna: Long Wire and 1:9 Balun)",
+   "url": "http://sdrtoyb.ddns.net:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 60.5680861,
+   "lon": 9.1027427
+  },
+  {
    "name": "ni5f-2",
    "url": "http://72.170.239.252:8082/",
    "loc": "",
@@ -2321,6 +2329,14 @@
    "lon": 8.97715299683594
   },
   {
+   "name": "SP7PBC",
+   "url": "https://sdr.sp7pbc.pl/",
+   "loc": "",
+   "https": true,
+   "lat": 51.9750731289491,
+   "lon": 20.1445026691129
+  },
+  {
    "name": "- Kissinger Hütte -",
    "url": "http://websdr.cbfunk-live.de/",
    "loc": "",
@@ -2513,6 +2529,14 @@
    "lon": 0.8307115249043973
   },
   {
+   "name": "Maritime Radio",
+   "url": "http://maritime.nkpa.co.uk:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.473694431844116,
+   "lon": 0.07288181746124334
+  },
+  {
    "name": "PI6EHV 2320 - 2321 MHz",
    "url": "http://websdr.pi6ehv.ampr.org:8073/",
    "loc": "",
@@ -2631,14 +2655,6 @@
    "https": false,
    "lat": -33.459316478086,
    "lon": -70.6524158781223
-  },
-  {
-   "name": "DN9SGE",
-   "url": "http://feargewinnt.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.049024158818995,
-   "lon": 8.357316579418113
   },
   {
    "name": "M0YRK 50-1090 MHz",
@@ -2825,14 +2841,6 @@
    "lon": 21.74211604483649
   },
   {
-   "name": "2E0DGP WEBSDR",
-   "url": "http://sdr.ladar.club:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.65548338507698,
-   "lon": -2.631403032915911
-  },
-  {
    "name": "M0LHI",
    "url": "https://radio.nkpa.co.uk/",
    "loc": "",
@@ -2993,6 +3001,14 @@
    "lon": 8.5316
   },
   {
+   "name": "DG2SAX",
+   "url": "http://dg2sax.ddns.net:8075/",
+   "loc": "",
+   "https": false,
+   "lat": 48.27418953728998,
+   "lon": 9.012116093047542
+  },
+  {
    "name": "VK4AID",
    "url": "https://sdr.dyne.family/",
    "loc": "",
@@ -3023,14 +3039,6 @@
    "https": true,
    "lat": 61.56400763062912,
    "lon": 31.482650551226776
-  },
-  {
-   "name": "Raspberry Pi 4 | 3.5mtr: <span style=\"color: #FFFF00;\">MOXON antenne (2 el) op 10 meter! (meestal richting oost)</span>",
-   "url": "http://websdrkatwijk.testerdetest.nl/",
-   "loc": "",
-   "https": false,
-   "lat": 51.66984765607451,
-   "lon": 4.354470279827867
   },
   {
    "name": "GOLEM WebSDR",
@@ -3305,6 +3313,14 @@
    "lon": 7.9519401465365585
   },
   {
+   "name": "Receiver",
+   "url": "https://sdr.surrealservers.net/",
+   "loc": "",
+   "https": true,
+   "lat": 37.39837482690734,
+   "lon": -79.18129126969339
+  },
+  {
    "name": "S59EKL",
    "url": "https://sdr.s59ekl.si/",
    "loc": "",
@@ -3343,6 +3359,14 @@
    "https": false,
    "lat": 42.4768714735401,
    "lon": 14.1814866065979
+  },
+  {
+   "name": "OK1KUR",
+   "url": "https://sdr.radioklub.fel.cvut.cz/",
+   "loc": "",
+   "https": true,
+   "lat": 50.10292,
+   "lon": 14.39332
   },
   {
    "name": "WebSDR Merkelbeek",
@@ -3721,14 +3745,6 @@
    "lon": 21.7415991658915
   },
   {
-   "name": "Thunder SDR3, Pi5, RTL-SDR V4L, Active loop K-180WLA, only for HF",
-   "url": "http://thunder76.keenetic.pro:8075/",
-   "loc": "",
-   "https": false,
-   "lat": 46.14733188744403,
-   "lon": 8.780547154258626
-  },
-  {
    "name": "Henrys SDR",
    "url": "https://sdr.henry.lan64.de/",
    "loc": "",
@@ -3983,14 +3999,6 @@
    "https": false,
    "lat": 48.8830498386239,
    "lon": 8.73786169677969
-  },
-  {
-   "name": "Nortex RX",
-   "url": "https://openweb.kwolf.us/",
-   "loc": "",
-   "https": true,
-   "lat": 33.651711406052094,
-   "lon": -97.37675717638865
   }
  ]
 }
