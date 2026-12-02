@@ -201,6 +201,25 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(len({x["url"] for x in selected}), 12)
         self.assertTrue(all(x["cc"] != "IL" for x in selected))
 
+    def test_world_sample_reaches_other_countries_and_curated_https_fallbacks(self):
+        rows = [{"url": f"https://eg.example.test/{i}", "cc": "EG"}
+                for i in range(140)]
+        rows += [
+            {"url": "https://fr.example.test/live", "cc": "FR",
+             "fallbacks": ["https://backup.example.test/fr",
+                           "http://backup.example.test/insecure"]},
+            {"url": "https://jp.example.test/live", "cc": "JP"},
+            {"url": "https://il.example.test/live", "cc": "IL",
+             "fallbacks": ["https://backup.example.test/excluded"]},
+        ]
+        selected = health.select_incremental(rows, {}, "2026-12-02T00:00:00+00:00", 8)
+        urls = {row["url"] for row in selected}
+        self.assertEqual(len(urls), 8)
+        self.assertEqual({row["cc"] for row in selected}, {"EG", "FR", "JP"})
+        self.assertIn("https://backup.example.test/fr", urls)
+        self.assertNotIn("http://backup.example.test/insecure", urls)
+        self.assertNotIn("https://backup.example.test/excluded", urls)
+
     def test_failed_probe_exponential_daily_backoff(self):
         date = "2026-11-19T00:00:00+00:00"
         for failures, last_checked, due in (

@@ -402,9 +402,9 @@ async function checkMobileLayout(page,language) {
           const ttf=await openSession(r);
           const samples=[];
           const sample=async()=>{
-            const m=await page.metrics();
+            const heapBytes=await page.evaluate(()=>performance.memory?.usedJSHeapSize??null);
             const d=await diagSample();
-            return {at:Date.now(),heapUsedMB:Number((m.JSHeapUsedSize/1048576).toFixed(2)),
+            return {at:Date.now(),heapUsedMB:heapBytes===null?null:Number((heapBytes/1048576).toFixed(2)),
               frames:d.frames,underruns:d.underruns,bufferTargetMs:d.bufferTargetMs,
               signalDbm:d.signalDbm,baseLatency:d.baseLatency,outputLatency:d.outputLatency,
               contextState:d.contextState};
@@ -466,33 +466,50 @@ async function checkMobileLayout(page,language) {
         await closeSession();
        }catch(scannerError){report.scanner={error:String(scannerError.message).slice(0,300)};console.log('SCANNER-FAIL '+String(scannerError.message).slice(0,200));}
       }
-      // 4) Offline recovery: real network interruption, recovery without refresh.
+      // Offline recovery needs evidence of a lost socket and fresh PCM afterwards.
       if(offlineOn){
-       try{
-        const r=pickCatalog(process.env.KIWI_QA_OFFLINE_RECEIVER||soakReceivers[0]||'http://ea8bfk.ddns.net:8073/');
-        await closeSession();
-        const sockets=[];const obs=s=>sockets.push(s.url());
-        page.on('websocket',obs);
-        const ttf=await openSession(r);
-        const freqBefore=await page.locator('#kiwi-freq').inputValue();
-        const before=await diagSample();
-        await context.setOffline(true);
-        await page.waitForTimeout(5000);
-        const interrupted=await diagSample();
-        await context.setOffline(false);
-        await waitForAudio(page);
-        const after=await diagSample();
-        const freqAfter=await page.locator('#kiwi-freq').inputValue();
-        page.off('websocket',obs);
-        report.offlineRecovery={receiver:r.url,ttfAudioMs:ttf,
-          freqBefore,freqAfter,freqPreserved:freqAfter===freqBefore,
-          interrupted:{contextState:interrupted.contextState,retries:interrupted.retries,failureCode:interrupted.failureCode},
-          recovered:{contextState:after.contextState,frames:after.frames,retries:after.retries},
-          socketsOpened:sockets.length};
-        assert.equal(freqAfter,freqBefore,'tuning is preserved across offline recovery');
-        assert.ok(after.frames>before.frames,'PCM resumes after the network returns, without a refresh');
-        await closeSession();
-       }catch(offlineError){report.offlineRecovery={error:String(offlineError.message).slice(0,300)};console.log('OFFLINE-FAIL '+String(offlineError.message).slice(0,200));}
+        const sockets=[];
+        const observe=socket=>sockets.push(socket);
+        page.on('websocket',observe);
+        try{
+          const r=pickCatalog(process.env.KIWI_QA_OFFLINE_RECEIVER||soakReceivers[0]||'http://ea8bfk.ddns.net:8073/');
+          await closeSession();
+          const ttf=await openSession(r);
+          const freqBefore=await page.locator('#kiwi-freq').inputValue();
+          const initialSocket=sockets.at(-1);
+          assert.ok(initialSocket,'the initial receiver WebSocket is observable');
+          const socketClosed=initialSocket.waitForEvent('close',{timeout:15000});
+          try {
+            await Promise.all([socketClosed,context.setOffline(true)]);
+          } finally {
+            await context.setOffline(false);
+          }
+          await page.waitForFunction(()=>RA_MODULES.sdr.kiwiDiagnostics().frames>=5,
+            null,{timeout:90000});
+          await waitForAudio(page);
+          const after=await diagSample();
+          const freqAfter=await page.locator('#kiwi-freq').inputValue();
+          assert.ok(sockets.length>1,'a fresh WebSocket opens after interruption');
+          assert.equal(freqAfter,freqBefore,'tuning is preserved across offline recovery');
+          report.offlineRecovery={receiver:r.url,ttfAudioMs:ttf,
+            freqBefore,freqAfter,freqPreserved:true,
+            recovered:{contextState:after.contextState,frames:after.frames,retries:after.retries},
+            socketsOpened:sockets.length};
+        }catch(error){
+          report.offlineRecovery={error:String(error.message).slice(0,300)};
+          console.log('OFFLINE-FAIL '+report.offlineRecovery.error);
+        }finally{
+          page.off('websocket',observe);
+          await closeSession();
+        }
+      }
+      if(soakMs>0&&soakReceivers.length){
+        assert.ok(soakReceivers.every(url=>report.soak?.[url]&&!report.soak[url].error),
+          'requested soak failed: '+JSON.stringify(report.soak));
+      }
+      if(offlineOn){
+        assert.ok(report.offlineRecovery?.freqPreserved,
+          'requested offline recovery failed: '+JSON.stringify(report.offlineRecovery));
       }
     }
     assert.equal(report.errors.length,0,JSON.stringify(report.errors));

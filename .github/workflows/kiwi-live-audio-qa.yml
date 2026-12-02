@@ -10,6 +10,11 @@ on:
         required: false
         default: ''
         type: string
+      deep_check:
+        description: 'Also test five minutes of audio and network recovery on the Cyprus receiver'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -42,6 +47,9 @@ jobs:
           RADIO_QA_BASE: http://127.0.0.1:8000/
           KIWI_QA_LIVE: '1'
           KIWI_QA_RECEIVERS: ${{ inputs.receivers || '["http://ea8bfk.ddns.net:8073/","http://websdr.heppen.be:8073/"]' }}
+          KIWI_QA_SOAK_MS: ${{ inputs.deep_check && '300000' || '0' }}
+          KIWI_QA_SOAK_RECEIVERS: ${{ inputs.deep_check && '["http://cyp.twrmon.net:8073/"]' || '[]' }}
+          KIWI_QA_OFFLINE: ${{ inputs.deep_check && '1' || '0' }}
         run: |
           python -m http.server 8000 --bind 127.0.0.1 > /tmp/radio-atlas-kiwi-server.log 2>&1 &
           SERVER_PID=$!
