@@ -427,6 +427,7 @@ async function checkMobileLayout(page,language) {
             heapUsedMB:last.heapUsedMB,contextState:last.contextState,sampleCount:samples.length};
           assert.ok(frames>=durationS*8,'sustained PCM must keep flowing through the soak: '+JSON.stringify(report.soak[url]));
           assert.equal(last.contextState,'running','audio context stays alive through the soak');
+          console.log('SOAK-PASS '+JSON.stringify(report.soak[url]));
           await closeSession();
           await page.waitForTimeout(1500);
          }catch(soakError){report.soak[url]={error:String(soakError.message).slice(0,300)};console.log('SOAK-FAIL '+url+' '+String(soakError.message).slice(0,200));}
@@ -469,18 +470,26 @@ async function checkMobileLayout(page,language) {
       // Offline recovery needs evidence of a lost socket and fresh PCM afterwards.
       if(offlineOn){
         const sockets=[];
-        const observe=socket=>sockets.push(socket);
-        page.on('websocket',observe);
         try{
           const r=pickCatalog(process.env.KIWI_QA_OFFLINE_RECEIVER||soakReceivers[0]||'http://ea8bfk.ddns.net:8073/');
           await closeSession();
+          await page.routeWebSocket(url=>url.protocol==='wss:'&&url.pathname==='/kiwi/ws', socket=>{
+            sockets.push({pageSocket:socket,serverSocket:socket.connectToServer()});
+          });
           const ttf=await openSession(r);
           const freqBefore=await page.locator('#kiwi-freq').inputValue();
           const initialSocket=sockets.at(-1);
           assert.ok(initialSocket,'the initial receiver WebSocket is observable');
-          const socketClosed=initialSocket.waitForEvent('close',{timeout:15000});
+          // Chromium keeps established WebSockets open when setOffline is toggled.
+          // Close both sides of the real routed stream to interrupt it deterministically.
+          await context.setOffline(true);
           try {
-            await Promise.all([socketClosed,context.setOffline(true)]);
+            await Promise.all([
+              initialSocket.pageSocket.close({code:1011,reason:'QA transport interruption'}),
+              initialSocket.serverSocket.close({code:1000}),
+            ]);
+            await page.waitForFunction(()=>RA_MODULES.sdr.kiwiDiagnostics().closeCode===1011,
+              null,{timeout:5000});
           } finally {
             await context.setOffline(false);
           }
@@ -495,11 +504,11 @@ async function checkMobileLayout(page,language) {
             freqBefore,freqAfter,freqPreserved:true,
             recovered:{contextState:after.contextState,frames:after.frames,retries:after.retries},
             socketsOpened:sockets.length};
+          console.log('OFFLINE-PASS '+JSON.stringify(report.offlineRecovery));
         }catch(error){
           report.offlineRecovery={error:String(error.message).slice(0,300)};
           console.log('OFFLINE-FAIL '+report.offlineRecovery.error);
         }finally{
-          page.off('websocket',observe);
           await closeSession();
         }
       }

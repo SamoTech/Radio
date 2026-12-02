@@ -7,6 +7,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const recording=require('../tests/fixtures/openwebrx-recording.json');
 const BASE=process.env.RADIO_QA_BASE||'http://127.0.0.1:8000/';
 const LIVE=process.env.OWRX_QA_LIVE==='1';
+const CHECK_RECOVERY=LIVE&&process.env.OWRX_QA_RECOVERY==='1';
 const OUTPUT=path.resolve('artifacts/openwebrx-audio-qa');fs.mkdirSync(OUTPUT,{recursive:true});
 const timers=new Set(),traces=[];
 const FM='https://qa.radio.invalid/owrx-fm.wav';
@@ -99,6 +100,13 @@ async function startFm(page){await page.evaluate(url=>{
     });ws.onClose(()=>{trace.closed=true;stop();});
    });
   }
+  const liveSockets=[];
+  if(CHECK_RECOVERY){
+   const receiverOrigin=new URL(receiver.url).host;
+   await page.routeWebSocket(url=>url.protocol==='wss:'&&url.host===receiverOrigin, socket=>{
+    liveSockets.push({pageSocket:socket,serverSocket:socket.connectToServer()});
+   });
+  }
   await page.goto(BASE,{waitUntil:'domcontentloaded'});await page.locator('#mobile-nav-sdr').click();
   await page.waitForFunction(()=>window.RA_MODULES&&RA_MODULES.sdr&&state.webSdrs);
   const direct=page.locator('#grid-direct button.owrx-native[data-url='+JSON.stringify(receiver.url)+']');
@@ -135,6 +143,29 @@ async function startFm(page){await page.evaluate(url=>{
    check('Live receiver supplies actual FFT and S-meter',report.live.fftFrames>0&&Number.isFinite(report.live.signalDbm));
    await page.waitForFunction(()=>RA_MODULES.sdr.owrxDiagnostics().waterfallFrames>0,null,{timeout:15000});
    check('Live waterfall contains decoded receiver FFT rows',await page.locator('#owrx-waterfall-wrap').isVisible());
+   if(CHECK_RECOVERY){
+    const frequency=await page.locator('#owrx-freq').inputValue();
+    const initial=liveSockets.at(-1);
+    check('Live receiver WebSocket is observable',!!initial);
+    await context.setOffline(true);
+    try{
+     await Promise.all([
+      initial.pageSocket.close({code:1011,reason:'QA transport interruption'}),
+      initial.serverSocket.close({code:1000})
+     ]);
+     await page.waitForFunction(()=>document.querySelector('#owrx-audio').paused,null,{timeout:5000});
+    }finally{
+     await context.setOffline(false);
+    }
+    await page.locator('#owrx-reconnect').click();
+    await audioReady(page);
+    const restored=await page.locator('#owrx-freq').inputValue();
+    report.recovery={frequency,restored,socketsOpened:liveSockets.length,
+     diagnostics:await page.evaluate(()=>RA_MODULES.sdr.owrxDiagnostics())};
+    check('Reconnect restores live PCM and preserves tuning after an interruption',
+     restored===frequency&&liveSockets.length>1,JSON.stringify(report.recovery));
+    console.log('OPENWEBRX-RECOVERY-PASS '+JSON.stringify(report.recovery));
+   }
   }
   check('Native playback opens no receiver iframe',await page.locator('#sdr-modal').isHidden()&&await page.locator('#sdr-frame').getAttribute('src')==='about:blank');
   if(!LIVE){
