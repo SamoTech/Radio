@@ -343,24 +343,24 @@ async function checkMobileLayout(page,language) {
         const r=catalog.find(x=>{try{return new URL(x.url).origin===new URL(url).origin&&Number(x.ext_api)>0;}catch(e){return false;}});
         assert.ok(r,'deep-QA receiver must be catalog-listed: '+url);return r;
       };
-      const openSession=async r=>{
-        await page.evaluate(r2=>{
+      const openSession=async (r,target=page)=>{
+        await target.evaluate(r2=>{
           const button=document.createElement('button');button.id='kiwi-qa-start';button.textContent='Start audio QA';
           button.style.cssText='position:fixed;top:100px;left:20px;z-index:2147483647';
           button.onclick=()=>{button.hidden=true;RA_MODULES.sdr.openKiwiAudio(r2.url,r2.name);};document.body.append(button);
         },r);
-        await page.locator('#kiwi-qa-start').click();
+        await target.locator('#kiwi-qa-start').click();
         const t0=Date.now();
-        await waitForAudio(page);
+        await waitForAudio(target);
         return Date.now()-t0;
       };
-      const closeSession=async()=>{
-        const close=page.locator('#kiwi-modal-close');
+      const closeSession=async(target=page)=>{
+        const close=target.locator('#kiwi-modal-close');
         if(await close.isVisible().catch(()=>false)) await close.click().catch(()=>{});
-        const stray=page.locator('#kiwi-qa-start');
+        const stray=target.locator('#kiwi-qa-start');
         if(await stray.count()) await stray.evaluate(b=>b.remove()).catch(()=>{});
       };
-      const diagSample=()=>page.evaluate(()=>RA_MODULES.sdr.kiwiDiagnostics());
+      const diagSample=(target=page)=>target.evaluate(()=>RA_MODULES.sdr.kiwiDiagnostics());
       // 1) Survey: short 3 s sessions across an index-spread receiver sample.
       if(surveyCount>0){
         const pool=catalog.filter(x=>Number(x.ext_api)>0&&x.online!==false&&Number(x.users)<Number(x.max_users)&&x.url.startsWith('http:'));
@@ -470,14 +470,23 @@ async function checkMobileLayout(page,language) {
       // Offline recovery needs evidence of a lost socket and fresh PCM afterwards.
       if(offlineOn){
         const sockets=[];
+        let recoveryPage;
         try{
           const r=pickCatalog(process.env.KIWI_QA_OFFLINE_RECEIVER||soakReceivers[0]||'http://ea8bfk.ddns.net:8073/');
           await closeSession();
-          await page.routeWebSocket(url=>url.protocol==='wss:'&&url.pathname==='/kiwi/ws', socket=>{
+          recoveryPage=await context.newPage();
+          recoveryPage.on('pageerror',e=>report.errors.push(e.message));
+          await recoveryPage.route('**/googletagmanager.com/**',route=>route.abort());
+          await recoveryPage.route('**/abacus.jasoncameron.dev/**',route=>route.abort());
+          // Install Playwright's WebSocket wrapper before the document creates its socket.
+          await recoveryPage.routeWebSocket(/\/kiwi\/ws\?/, socket=>{
             sockets.push({pageSocket:socket,serverSocket:socket.connectToServer()});
           });
-          const ttf=await openSession(r);
-          const freqBefore=await page.locator('#kiwi-freq').inputValue();
+          await recoveryPage.goto(BASE,{waitUntil:'domcontentloaded'});
+          await recoveryPage.locator('#mobile-nav-sdr').click();
+          await recoveryPage.waitForFunction(()=>window.RA_MODULES?.sdr&&state.receivers?.length>=2);
+          const ttf=await openSession(r,recoveryPage);
+          const freqBefore=await recoveryPage.locator('#kiwi-freq').inputValue();
           const initialSocket=sockets.at(-1);
           assert.ok(initialSocket,'the initial receiver WebSocket is observable');
           // Chromium keeps established WebSockets open when setOffline is toggled.
@@ -488,16 +497,16 @@ async function checkMobileLayout(page,language) {
               initialSocket.pageSocket.close({code:1011,reason:'QA transport interruption'}),
               initialSocket.serverSocket.close({code:1000}),
             ]);
-            await page.waitForFunction(()=>RA_MODULES.sdr.kiwiDiagnostics().closeCode===1011,
+            await recoveryPage.waitForFunction(()=>RA_MODULES.sdr.kiwiDiagnostics().closeCode===1011,
               null,{timeout:5000});
           } finally {
             await context.setOffline(false);
           }
-          await page.waitForFunction(()=>RA_MODULES.sdr.kiwiDiagnostics().frames>=5,
+          await recoveryPage.waitForFunction(()=>RA_MODULES.sdr.kiwiDiagnostics().frames>=5,
             null,{timeout:90000});
-          await waitForAudio(page);
-          const after=await diagSample();
-          const freqAfter=await page.locator('#kiwi-freq').inputValue();
+          await waitForAudio(recoveryPage);
+          const after=await diagSample(recoveryPage);
+          const freqAfter=await recoveryPage.locator('#kiwi-freq').inputValue();
           assert.ok(sockets.length>1,'a fresh WebSocket opens after interruption');
           assert.equal(freqAfter,freqBefore,'tuning is preserved across offline recovery');
           report.offlineRecovery={receiver:r.url,ttfAudioMs:ttf,
@@ -509,7 +518,10 @@ async function checkMobileLayout(page,language) {
           report.offlineRecovery={error:String(error.message).slice(0,300)};
           console.log('OFFLINE-FAIL '+report.offlineRecovery.error);
         }finally{
-          await closeSession();
+          if(recoveryPage){
+            await closeSession(recoveryPage);
+            await recoveryPage.close();
+          }
         }
       }
       if(soakMs>0&&soakReceivers.length){
