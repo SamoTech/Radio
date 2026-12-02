@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T12:30:03+00:00",
+ "updated": "2026-12-02T12:50:34+00:00",
  "source": "Radio-Browser + IPRD + verified-streams + Icecast YP + community playlists + own scraper + Dailymotion (multi-source)",
  "count": 2500,
  "stations": [
@@ -56,6 +56,10 @@
   {
    "name": "Deutschlandfunk",
    "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
+   "fallbacks": [
+    "https://st01.sslstream.dlf.de/dlf/01/mid/aac/stream.aac?aggregator=web",
+    "https://st01.sslstream.dlf.de/dlf/01/high/opus/stream.opus?aggregator=web"
+   ],
    "cc": "DE",
    "language": "german",
    "tags": "رسمي,news",
@@ -2319,15 +2323,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Total Remix",
-   "url": "https://sonicpanel.oficialserver.com:7013/",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio Dance Music Super Hits",
    "url": "https://s35.maxcast.com.br:8074/live",
    "cc": "",
@@ -2690,15 +2685,6 @@
   {
    "name": "AEROSTEREO",
    "url": "https://panel.aerostereo.com/listen/aerostereo/radio.mp3",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radio Sónica 103.3",
-   "url": "https://sonica-zikoxweb2.radioca.st/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -8414,15 +8400,6 @@
   {
    "name": "Nation NEW Radio",
    "url": "https://listen-nation.sharp-stream.com/nationparty.aac",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Retromusica Chile Radio",
-   "url": "https://sonicpanel.cc:8008/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -18537,15 +18514,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Stereo HYMM radio",
-   "url": "https://cloudstream2036.conectarhosting.com/8038/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Rádio Universal WEB radio",
    "url": "https://player.streaminghd.net.br/ssl.php?p=7118\\u0026s=stm2stream.nsv",
    "cc": "",
@@ -22562,6 +22530,42 @@
   {
    "name": "Eifelradio",
    "url": "https://eifelradio.stream.laut.fm/eifelradio?ref=radiode&t302=2026-06-12_21-18-55&uuid=985454f5-8df5-415a-ad9d-8855b2dfc80b",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "ELBE-Radio",
+   "url": "https://elbe-radio.stream.laut.fm/elbe-radio?ref=radiode&t302=2026-06-12_21-18-56&uuid=3d6ae56e-e86c-40a9-ac0f-f98ad3f86ece",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Flashback Gold",
+   "url": "https://flashbackgold.stream.laut.fm/flashbackgold?ref=radiode&t302=2026-06-12_21-18-56&uuid=cf044376-6049-4698-92c0-199f65daeb1c",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "fmk_radio - Flashback Charts",
+   "url": "https://fmkradio.stream.laut.fm/fmk_radio?ref=radiode&t302=2026-06-12_21-18-56&uuid=8264267d-7c96-455b-bd6f-c8c2a3a3d743",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "hitparadio",
+   "url": "https://hitparadio.stream.laut.fm/hitparadio?ref=radiode&t302=2026-06-12_21-18-57&uuid=0127060d-b0aa-4567-9e90-f6fa78678d01",
    "cc": "",
    "language": "",
    "tags": "community",
