@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-01T01:49:37+00:00",
+ "updated": "2026-12-02T02:05:38+00:00",
  "source": "SatNOGS network (https://network.satnogs.org/)",
- "count": 312,
+ "count": 304,
  "stations": [
   {
    "id": 3944,
@@ -274,16 +274,6 @@
    "https": false
   },
   {
-   "id": 3582,
-   "name": "CCU Ground Station",
-   "loc": "FM03lt · VHF / UHF",
-   "lat": 33.796348,
-   "lng": -79.011117,
-   "alt": 22,
-   "url": "https://network.satnogs.org/stations/3582/",
-   "https": false
-  },
-  {
    "id": 40,
    "name": "CGBSAT-UHF",
    "loc": "JO32eu · UHF",
@@ -504,26 +494,6 @@
    "https": false
   },
   {
-   "id": 5283,
-   "name": "dl0odx_highgain_omni_uhf",
-   "loc": "JN49mp · UHF",
-   "lat": 49.65,
-   "lng": 9.06,
-   "alt": 542,
-   "url": "https://network.satnogs.org/stations/5283/",
-   "https": false
-  },
-  {
-   "id": 5296,
-   "name": "dl0odx_omni_vhf",
-   "loc": "JN49mp · VHF",
-   "lat": 49.65,
-   "lng": 9.06,
-   "alt": 542,
-   "url": "https://network.satnogs.org/stations/5296/",
-   "https": false
-  },
-  {
    "id": 37,
    "name": "DL4PD",
    "loc": "JO30cs · UHF",
@@ -671,26 +641,6 @@
    "lng": -112.45,
    "alt": 1181,
    "url": "https://network.satnogs.org/stations/3744/",
-   "https": false
-  },
-  {
-   "id": 5361,
-   "name": "EC4K",
-   "loc": "IN80ck · UHF",
-   "lat": 40.44,
-   "lng": -3.8,
-   "alt": 700,
-   "url": "https://network.satnogs.org/stations/5361/",
-   "https": false
-  },
-  {
-   "id": 5363,
-   "name": "EC4K",
-   "loc": "IN80ck · UHF",
-   "lat": 40.44,
-   "lng": -3.8,
-   "alt": 700,
-   "url": "https://network.satnogs.org/stations/5363/",
    "https": false
   },
   {
@@ -904,6 +854,16 @@
    "https": false
   },
   {
+   "id": 1231,
+   "name": "Hanoi satellite station",
+   "loc": "OL21va · UHF",
+   "lat": 21.037588,
+   "lng": 105.813008,
+   "alt": 15,
+   "url": "https://network.satnogs.org/stations/1231/",
+   "https": false
+  },
+  {
    "id": 1378,
    "name": "Harvard-Smithsonian Center for Astrophysics",
    "loc": "FN42kj · UHF",
@@ -941,16 +901,6 @@
    "lng": 6.636,
    "alt": 625,
    "url": "https://network.satnogs.org/stations/1868/",
-   "https": false
-  },
-  {
-   "id": 3412,
-   "name": "HB9MFL-S-Band",
-   "loc": "JN37tf · S",
-   "lat": 47.212456,
-   "lng": 7.621808,
-   "alt": 5,
-   "url": "https://network.satnogs.org/stations/3412/",
    "https": false
   },
   {
@@ -994,16 +944,6 @@
    "https": false
   },
   {
-   "id": 5024,
-   "name": "INSTED-Ground Station(UHF)",
-   "loc": "OK03gt · UHF",
-   "lat": 13.823781779271652,
-   "lng": 100.51295302800892,
-   "alt": 60,
-   "url": "https://network.satnogs.org/stations/5024/",
-   "https": false
-  },
-  {
    "id": 4188,
    "name": "ISAE Supaero V/UHF",
    "loc": "JN03rn · UHF",
@@ -1021,16 +961,6 @@
    "lng": 105.310811,
    "alt": 120,
    "url": "https://network.satnogs.org/stations/4814/",
-   "https": false
-  },
-  {
-   "id": 939,
-   "name": "IU3IOK",
-   "loc": "JN65co · VHF",
-   "lat": 45.605,
-   "lng": 12.243,
-   "alt": 15,
-   "url": "https://network.satnogs.org/stations/939/",
    "https": false
   },
   {
@@ -1364,16 +1294,6 @@
    "https": false
   },
   {
-   "id": 430,
-   "name": "Leonidio",
-   "loc": "KM17kd · UHF",
-   "lat": 37.1580041,
-   "lng": 22.8930827,
-   "alt": 20,
-   "url": "https://network.satnogs.org/stations/430/",
-   "https": false
-  },
-  {
    "id": 5286,
    "name": "LSA",
    "loc": "KM17cu · UHF",
@@ -1574,16 +1494,6 @@
    "https": false
   },
   {
-   "id": 5299,
-   "name": "mpippins",
-   "loc": "DN06jg · VHF / UHF",
-   "lat": 46.2708,
-   "lng": -119.2083,
-   "alt": 120,
-   "url": "https://network.satnogs.org/stations/5299/",
-   "https": false
-  },
-  {
    "id": 4828,
    "name": "MuthSatNOGS1",
    "loc": "LL75qh · VHF",
@@ -1734,13 +1644,13 @@
    "https": false
   },
   {
-   "id": 4873,
-   "name": "NTUT Ground Station",
-   "loc": "PL05sb · UHF",
-   "lat": 25.042,
-   "lng": 121.538,
-   "alt": 45,
-   "url": "https://network.satnogs.org/stations/4873/",
+   "id": 1519,
+   "name": "Not Quite ESL",
+   "loc": "EM58an · UHF",
+   "lat": 38.58,
+   "lng": -90.0,
+   "alt": 175,
+   "url": "https://network.satnogs.org/stations/1519/",
    "https": false
   },
   {
@@ -1891,6 +1801,16 @@
    "lng": 11.9706,
    "alt": 110,
    "url": "https://network.satnogs.org/stations/3315/",
+   "https": false
+  },
+  {
+   "id": 3295,
+   "name": "PAULO PV8DX",
+   "loc": "FJ92pt · VHF",
+   "lat": 2.811185,
+   "lng": -60.680964,
+   "alt": 9,
+   "url": "https://network.satnogs.org/stations/3295/",
    "https": false
   },
   {
@@ -2064,16 +1984,6 @@
    "https": false
   },
   {
-   "id": 4111,
-   "name": "Plyachka",
-   "loc": "KN12rl · UHF",
-   "lat": 42.48304,
-   "lng": 23.445813,
-   "alt": 1100,
-   "url": "https://network.satnogs.org/stations/4111/",
-   "https": false
-  },
-  {
    "id": 1298,
    "name": "primoz",
    "loc": "JN76db · VHF / UHF",
@@ -2101,6 +2011,16 @@
    "lng": -44.619,
    "alt": 800,
    "url": "https://network.satnogs.org/stations/3538/",
+   "https": false
+  },
+  {
+   "id": 71,
+   "name": "PV8DX",
+   "loc": "FJ92pt · UHF",
+   "lat": 2.811185,
+   "lng": -60.680964,
+   "alt": 9,
+   "url": "https://network.satnogs.org/stations/71/",
    "https": false
   },
   {
@@ -2514,6 +2434,16 @@
    "https": false
   },
   {
+   "id": 5091,
+   "name": "SWL",
+   "loc": "PM95rn · VHF / UHF",
+   "lat": 35.57,
+   "lng": 139.433,
+   "alt": 100,
+   "url": "https://network.satnogs.org/stations/5091/",
+   "https": false
+  },
+  {
    "id": 4242,
    "name": "TA2NJH Ground Station",
    "loc": "KM69kw · UHF / L",
@@ -2611,16 +2541,6 @@
    "lng": -111.807,
    "alt": 1382,
    "url": "https://network.satnogs.org/stations/2550/",
-   "https": false
-  },
-  {
-   "id": 5092,
-   "name": "USU GAS Yagi Fixed SW",
-   "loc": "DN41cr · UHF",
-   "lat": 41.744,
-   "lng": -111.805,
-   "alt": 1382,
-   "url": "https://network.satnogs.org/stations/5092/",
    "https": false
   },
   {
