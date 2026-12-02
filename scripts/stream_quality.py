@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 
 SAMPLE_BYTES = 2048
@@ -213,53 +214,93 @@ def retry_due(previous, now_iso):
     return elapsed >= min(7, 2 ** min(3, failures - 1))
 
 
-def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN):
-    """Prioritize curated, previous failures, then rotate across whole world."""
-    urls, seen = [], set()
+def stream_inventory(stations):
+    """Return distinct primaries and explicitly listed HTTPS fallback mounts."""
+    primary, alternates = {}, {}
     for station in stations:
         if not isinstance(station, dict):
             continue
         url = station.get("url") or ""
-        if url in seen or not url.startswith(("https://", "http://")):
-            continue
         if station.get("cc", "").upper() == "IL":
             continue
-        if "dailymotion.com" in url or station.get("tokenType") == "easy_b":
+        if not url.startswith(("https://", "http://")) or (
+            "dailymotion.com" in url or station.get("tokenType") == "easy_b"
+        ):
             continue
-        seen.add(url)
-        urls.append(station)
+        primary.setdefault(url, station)
+        for alternate in station.get("fallbacks") or ():
+            if isinstance(alternate, str) and alternate.startswith("https://"):
+                alternates.setdefault(alternate, {**station, "url": alternate})
+    return primary, {url: row for url, row in alternates.items() if url not in primary}
+
+
+def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN):
+    """Reserve checks for curated streams, retries and distinct HTTPS mounts."""
+    primary, alternates = stream_inventory(stations)
+    urls = list(primary.values())
+    today = datetime.fromisoformat(now_iso[:10]).date()
     chosen, taken = [], set()
-    def add(station):
-        if len(chosen) < limit and station["url"] not in taken:
-            chosen.append(station)
-            taken.add(station["url"])
+    checked_countries, sampled_hosts = Counter(), Counter()
+
+    def country(row):
+        return row.get("cc") or ""
+
+    def host(row):
+        try:
+            return urllib.parse.urlsplit(row["url"]).hostname or ""
+        except ValueError:
+            return ""
+
+    def due(row):
+        info = previous.get(row["url"], {})
+        return info.get("last_checked", "")[:10] != now_iso[:10] and retry_due(info, now_iso)
+
+    def add(row):
+        if row["url"] not in taken and len(chosen) < limit:
+            chosen.append(row)
+            taken.add(row["url"])
+            sampled_hosts[host(row)] += 1
+
     for row in urls[:132]:
-        if len(chosen) >= min(16, limit // 3):
+        if len(chosen) >= limit // 3:
             break
         last = previous.get(row["url"], {}).get("last_checked", "")[:10]
-        if retry_due(previous.get(row["url"], {}), now_iso) and (
-            not last or (datetime.fromisoformat(now_iso[:10]).date()
-                         - datetime.fromisoformat(last).date()).days >= 3
-        ):
+        if due(row) and (not last or (today - datetime.fromisoformat(last).date()).days >= 3):
             add(row)
     for row in urls:
-        if len(chosen) >= min(24, limit // 2):
+        if len(chosen) >= limit // 2:
             break
-        info = previous.get(row["url"], {})
-        if info.get("status") in ("TEMPORARILY_UNAVAILABLE", "BROKEN") and (
-            retry_due(info, now_iso)
-        ):
+        if previous.get(row["url"], {}).get("status") in ("TEMPORARILY_UNAVAILABLE", "BROKEN") and due(row):
             add(row)
-    if urls:
-        day = datetime.fromisoformat(now_iso[:10]).date().toordinal()
-        start = (day * 97 * limit) % len(urls)
-        for i in range(len(urls)):
-            row = urls[(start + i) % len(urls)]
-            info = previous.get(row["url"], {})
-            if info.get("last_checked", "")[:10] != now_iso[:10] and retry_due(info, now_iso):
-                add(row)
-            if len(chosen) == limit:
+
+    for url, row in primary.items():
+        if url in previous:
+            checked_countries[country(row)] += 1
+
+    def fill(rows, target):
+        candidates = [row for row in rows if row["url"] not in taken and due(row)]
+        # Rotate ties and spread a batch across countries and streaming hosts.
+        start = today.toordinal() % max(1, len(candidates))
+        candidates = candidates[start:] + candidates[:start]
+        candidates.sort(key=lambda row: (
+            bool(previous.get(row["url"])), checked_countries[country(row)],
+            sampled_hosts[host(row)],
+        ))
+        sampled_countries = set()
+        for row in candidates:
+            if len(chosen) >= target:
                 break
+            cc = country(row)
+            if cc not in sampled_countries and not sampled_hosts[host(row)]:
+                sampled_countries.add(cc)
+                add(row)
+        for row in candidates:
+            if len(chosen) >= target:
+                break
+            add(row)
+
+    fill(list(alternates.values()), len(chosen) + limit // 4)
+    fill(urls, limit)
     return chosen
 
 
@@ -280,15 +321,25 @@ def update_quality_report(stations, path, now_iso, limit=CHECKS_PER_RUN,
                      or "رسمي" in str(row.get("tags", ""))),
             now_iso=now_iso,
         )
-    keys = {s.get("url") for s in stations if isinstance(s, dict)}
-    results = {key: value for key, value in results.items() if key in keys}
+    primary, alternates = stream_inventory(stations)
+    results = {url: value for url, value in results.items()
+               if url in primary or url in alternates}
+    primary_results = {url: value for url, value in results.items() if url in primary}
+    fallback_results = {url: value for url, value in results.items() if url in alternates}
+    catalog_by_country = Counter(row.get("cc") or "" for row in primary.values())
+    checked_by_country = Counter(primary[url].get("cc") or "" for url in primary_results)
     statuses = ("VERIFIED", "DEGRADED", "UNVERIFIED",
                 "TEMPORARILY_UNAVAILABLE", "BROKEN")
-    counts = {s: sum(1 for v in results.values() if v.get("status") == s)
+    counts = {s: sum(1 for v in primary_results.values() if v.get("status") == s)
               for s in statuses}
     report = {"updated": now_iso, "catalog_count": len(stations),
-              "checked_this_run": len(picked), "ever_checked": len(results),
-              "not_checked": max(0, len(stations) - len(results)),
+              "checked_this_run": len(picked), "ever_checked": len(primary_results),
+              "not_checked": max(0, len(stations) - len(primary_results)),
+              "eligible_primary_links": len(primary),
+              "primary_links_by_country": dict(sorted(catalog_by_country.items())),
+              "checked_primary_links_by_country": dict(sorted(checked_by_country.items())),
+              "fallback_links": len(alternates), "checked_fallback_links": len(fallback_results),
+              "fallback_status_counts": dict(Counter(v.get("status") for v in fallback_results.values())),
               "status_counts": counts, "results": results}
     temporary = path.with_name(path.name + ".tmp")
     try:
