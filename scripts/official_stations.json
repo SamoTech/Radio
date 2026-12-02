@@ -52,6 +52,10 @@
   {
     "name": "Deutschlandfunk",
     "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
+    "fallbacks": [
+      "https://st01.sslstream.dlf.de/dlf/01/mid/aac/stream.aac?aggregator=web",
+      "https://st01.sslstream.dlf.de/dlf/01/high/opus/stream.opus?aggregator=web"
+    ],
     "cc": "DE",
     "language": "german",
     "tags": "رسمي,news",
