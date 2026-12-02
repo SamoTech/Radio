@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T19:15:15+00:00",
+ "updated": "2026-12-02T12:30:03+00:00",
  "source": "Radio-Browser + IPRD + verified-streams + Icecast YP + community playlists + own scraper + Dailymotion (multi-source)",
  "count": 2500,
  "stations": [
@@ -1275,15 +1275,6 @@
    "bitrate": 0
   },
   {
-   "name": "RIM Radio",
-   "url": "https://streaming.rimradio.ma/live",
-   "cc": "MA",
-   "language": "arabic",
-   "tags": "عربي,arab",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "El-Bernameg Al-Aam 107.4",
    "url": "https://livestreaming5.onlinehorizons.net/hls-live/pernamegaam/_definst_/liveevent/livestream.m3u8",
    "cc": "EG",
@@ -1295,6 +1286,15 @@
   {
    "name": "El Radio 90.9",
    "url": "https://9090video.mobtada.com/hls/0/stream.m3u8",
+   "cc": "EG",
+   "language": "arabic",
+   "tags": "عربي,arab",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Nagham 105.3",
+   "url": "https://ahmsamir.radioca.st/stream",
    "cc": "EG",
    "language": "arabic",
    "tags": "عربي,arab",
@@ -1377,15 +1377,6 @@
    "name": "Elibana",
    "url": "https://radio.elibana.org/radio/8000/tasfia1",
    "cc": "DZ",
-   "language": "arabic",
-   "tags": "عربي,arab",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "MFM Tunisie",
-   "url": "https://mfmtunisie.toutech.net/mfmlive",
-   "cc": "TN",
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
@@ -1554,15 +1545,6 @@
    "bitrate": 0
   },
   {
-   "name": "Light 90.5 & 90.7",
-   "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LIGHTFMAAC_SC",
-   "cc": "LB",
-   "language": "arabic",
-   "tags": "عربي,arab",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio Albachaer",
    "url": "https://stream-169.zeno.fm/q3wqw4ahtuhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxM3dxdzRhaHR1aHZ2IiwiaG9zdCI6InN0cmVhbS0xNjkuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IjZxMXJEcFBkVG8yQTVjeXZfdzFSMVEiLCJpYXQiOjE3NDA2MDQxMjYsImV4cCI6MTc0MDYwNDE4Nn0.Ix9UYEjMMZvTpgStUkzyzuLq7q4ZZdgmpZywKdpY2Pc",
    "cc": "LB",
@@ -1608,15 +1590,6 @@
    "bitrate": 0
   },
   {
-   "name": "New Life Radio 97.1",
-   "url": "https://s2.radio.co/sd3c7f8539/listen",
-   "cc": "IQ",
-   "language": "arabic",
-   "tags": "عربي,arab",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio 8",
    "url": "https://a8.asurahosting.com:7850/radio.mp3",
    "cc": "IQ",
@@ -1647,15 +1620,6 @@
    "name": "Sam 99.1 FM",
    "url": "https://edge.mixlr.com/channel/kijwr",
    "cc": "YE",
-   "language": "arabic",
-   "tags": "عربي,arab",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radio Mauritanie",
-   "url": "https://ec6.yesstreaming.net:2760/stream",
-   "cc": "MR",
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
@@ -2427,15 +2391,6 @@
    "bitrate": 0
   },
   {
-   "name": "MasMusica FM",
-   "url": "https://server2.ejeserver.com:8720/live",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Generation Walkman",
    "url": "https://ecmanager2.pro-fhi.net:2615/stream",
    "cc": "",
@@ -2634,26 +2589,8 @@
    "bitrate": 0
   },
   {
-   "name": "Dinamo Online",
-   "url": "https://sonic.portalfoxmix.cl/9900/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Talca Fm Online",
    "url": "https://sonic.streamingchilenos.com:7047/stream.nsv",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radio Creativa",
-   "url": "https://audio0.tustreaming.cl/7280/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -2699,15 +2636,6 @@
   {
    "name": "OMG Radio",
    "url": "https://maggie.torontocast.com:8136/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "101.1 More FM",
-   "url": "https://ais-sa1.streamon.fm/7133_48k.aac",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -2843,6 +2771,15 @@
   {
    "name": "Infinity Panama",
    "url": "https://s2.mexside.net/8048/stream",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "AlBal Radio",
+   "url": "https://albal-lbnet2.radioca.st/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -3930,15 +3867,6 @@
    "bitrate": 0
   },
   {
-   "name": "The Kat - KGUM-FM radio",
-   "url": "https://ice2.securenetsystems.net/KGUMFM?ver=274640",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Nova Throwbacks radio",
    "url": "https://23153.live.streamtheworld.com/NOVA_THROWBACK_AAC.aac?dist=onlineradiobox",
    "cc": "",
@@ -4335,15 +4263,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio 1506 radio",
-   "url": "https://cast1.torontocast.com:3045/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "50/50 Mix radio",
    "url": "https://5050mix.stream.laut.fm/5050mix",
    "cc": "",
@@ -4569,15 +4488,6 @@
    "bitrate": 0
   },
   {
-   "name": "The Breeze 93.9 FM radio",
-   "url": "https://www.ophanim.net:8444/s/8370",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "RM Webradio radio",
    "url": "https://ecmanager.pro-fhi.net:1480/",
    "cc": "",
@@ -4733,15 +4643,6 @@
   {
    "name": "Hitradio Hannover radio",
    "url": "https://hitradio-hannover.stream.laut.fm/hitradio-hannover?t302=2026-06-10_07-58-39&uuid=6daf3b0f-4b5c-46f0-8a7b-4c74d3dddde6",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Planet Rewind Radio",
-   "url": "https://c30.radioboss.fm:18500/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -5111,15 +5012,6 @@
   {
    "name": "Radio Bit Italia radio",
    "url": "https://radiobititalia.stream.laut.fm/radiobititalia?t302=2026-06-10_07-58-55&uuid=c12ba380-2c91-4f3d-9559-f48ac6269a67",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Octava Digital Radio Online",
-   "url": "https://server01.heplayer.com/8020/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -6162,15 +6054,6 @@
    "bitrate": 0
   },
   {
-   "name": "Enigma Radio",
-   "url": "https://kazafm.radioca.st/",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio 21",
    "url": "https://radio21.streamabc.net/radio21-leer-mp3-192-7254806?sABC=62rn3895%230%23pp4112soqrr98nno47n8316q968qp8sq%23bayvarenqvbobk&aw_0_1st.playerid=onlineradiobox&amsparams=playerid:onlineradioboxskey:1659517077",
    "cc": "",
@@ -6504,6 +6387,15 @@
    "bitrate": 0
   },
   {
+   "name": "181.fm - The Vibe of Vegas",
+   "url": "https://listen.181fm.com/181-vibe_128k.mp3",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
    "name": "2000er Hits (by MineMusic)",
    "url": "https://minemusic-2000er.stream.laut.fm/minemusic-2000er?t302=2026-06-10_07-59-50&uuid=5f08f0b6-0930-4d22-aa08-f0554f7c9147",
    "cc": "",
@@ -6828,17 +6720,8 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Kilowatt",
-   "url": "https://mediastreamm.com/8036/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "MaxiMusica Radio Web",
-   "url": "https://s30.maxcast.com.br:8970/live",
+   "name": "Radio Vibe Ploc",
+   "url": "https://s43.maxcast.com.br:9082/live",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -6857,15 +6740,6 @@
   {
    "name": "Cool FM - Dance 2000's Radio",
    "url": "https://mediagw.e-tiger.net/stream/zc04",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radio Emilia",
-   "url": "https://daniel.radioca.st/",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -7494,15 +7368,6 @@
    "bitrate": 0
   },
   {
-   "name": "99.9 KERB Radio",
-   "url": "https://servidor21.brlogic.com:7224/live",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "City Radio Pattaya",
    "url": "https://media.onair.one:8200/stream",
    "cc": "",
@@ -8061,15 +7926,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Video Mix",
-   "url": "https://sonic01.zglobalhost.com/8034/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Deejay - Time Radio",
    "url": "https://streamcdng2-4c4b867c89244861ac216426883d1ad0.msvdn.net/webradio/deejaytime/playlist.m3u8",
    "cc": "",
@@ -8259,15 +8115,6 @@
    "bitrate": 0
   },
   {
-   "name": "AEROSTEREO Radio",
-   "url": "https://panel.aerostereo.com:8000/radio.mp3",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio RVA - Année 2000",
    "url": "https://rva-annees-2000.ice.infomaniak.ch/rva-annees-2000.aac",
    "cc": "",
@@ -8315,15 +8162,6 @@
   {
    "name": "No Limits Radio",
    "url": "https://az11.yesstreaming.net:8100/radio.mp3",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Dance Forever Radio",
-   "url": "https://hts01.brascast.com:8440/live",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -8601,15 +8439,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio FMKosmos",
-   "url": "https://sonic-us.arkeo.cl/8142/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Metropolys Party Radio",
    "url": "https://listen.radioking.com/radio/1203/stream/86",
    "cc": "",
@@ -8727,15 +8556,6 @@
    "bitrate": 0
   },
   {
-   "name": "Fm Fusion Radio",
-   "url": "https://sonic.portalfoxmix.club/8100/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Brocatv Radio",
    "url": "https://a1.asurahosting.com:8510/radio.mp3",
    "cc": "",
@@ -8763,15 +8583,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Agustina",
-   "url": "https://sonic-us.arkeo.cl/8020/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio Noise Summer Hits",
    "url": "https://summerhitslive.radionoise.ro:9050/",
    "cc": "",
@@ -8783,15 +8594,6 @@
   {
    "name": "Antenne MV Schlager-Laune Radio",
    "url": "https://regiocast.streamabc.net/regc-antennemvschlager9872688-mp3-192-7563524?sABC=6n2919no%230%23qs606978q0q2r8oqnpo1o66p9n1qn892%23&aw_0_1st.playerid=&amsparams=playerid:;skey:1781078443",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Prime Radio",
-   "url": "https://s2.radio.co/scbfaf00d4/listen",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -9170,15 +8972,6 @@
   {
    "name": "Radio Kunterbunt",
    "url": "https://radio-kunterbunt.stream.laut.fm/radio-kunterbunt?t302=2026-06-10_08-00-47&uuid=75375d34-3492-4934-9864-9053f75ed729",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Enigma Radio",
-   "url": "https://sonic-us.arkeo.cl/8044/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -9897,15 +9690,6 @@
    "bitrate": 0
   },
   {
-   "name": "El Escenario De Los Clásicos radio",
-   "url": "https://streaming.radiosenlinea.com.ar/8774/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "kbm 10s radio",
    "url": "https://s37.myradiostream.com:11662/stream.nsv",
    "cc": "",
@@ -10275,15 +10059,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Fm Dance",
-   "url": "https://sonic.streamingchilenos.com:8138/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "WKHR 91.5 FM",
    "url": "https://streamdb7web.securenetsystems.net/v5/WKHR?CFID=09bde595-4a7c-45cb-bca5-44dd91970680&CFTOKEN=0",
    "cc": "",
@@ -10545,15 +10320,6 @@
    "bitrate": 0
   },
   {
-   "name": "Swell FM",
-   "url": "https://ny.mysonicserver.com/8018/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Fun Tower Radio",
    "url": "https://mercury.reliastream.com/tunein/funtower.pls",
    "cc": "",
@@ -10725,15 +10491,6 @@
    "bitrate": 0
   },
   {
-   "name": "La Cima del Paraíso",
-   "url": "https://on.hazner.com/8054/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Retroactivo Radio",
    "url": "https://aguila1.netkairos.com/8050",
    "cc": "",
@@ -10871,15 +10628,6 @@
   {
    "name": "Radio Carpati",
    "url": "https://media.redcircle.com/2022/3/3/16/c5384a35-cd28-408d-9e25-3f87f3248265_folclor_romanesc-_editie__2019.mp3",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "DJ Frenzy Radio",
-   "url": "https://london-dedicated.myautodj.com:3199/proxy/djfrenzyradio/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -11553,24 +11301,6 @@
    "bitrate": 0
   },
   {
-   "name": "Tamil Panpalai ANZ",
-   "url": "https://tamilpanpalai.radioca.st/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Tamil Panpalai Africa",
-   "url": "https://tamilpanpalai.radioca.st/afr",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Rádio Cultura dos Palmares",
    "url": "https://03.painelstreaming.com.br:27080/",
    "cc": "",
@@ -11931,24 +11661,6 @@
    "bitrate": 0
   },
   {
-   "name": "011.FM - Golden Oldies",
-   "url": "https://listen.011fm.com/stream14",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Vox FM",
-   "url": "https://s10.myradiostream.com/:15272/",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "PureGold Spain",
    "url": "https://streaming.galaxywebsolutions.com:9000/stream",
    "cc": "",
@@ -12084,15 +11796,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio 567 - XRN Australia",
-   "url": "https://us01.xrn.com.au/listen/r567/R567Sd",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Boom Light",
    "url": "https://listen-boomradio.sharp-stream.com/65_boom_light_256_aac",
    "cc": "",
@@ -12149,15 +11852,6 @@
   {
    "name": "Timeless Hits Radio",
    "url": "https://streamer.radio.co/s44ebacc16/listen",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "The Retro Attic",
-   "url": "https://securestreams.autopo.st:1197/stream/1/",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -12228,15 +11922,6 @@
    "bitrate": 0
   },
   {
-   "name": "Paranoia Web",
-   "url": "https://s36.maxcast.com.br:8189/live",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio Oasis FM",
    "url": "https://live2.tensila.com/ch2-a-1.philbro/hls/master.m3u8",
    "cc": "",
@@ -12257,15 +11942,6 @@
   {
    "name": "Jukebox 92.7 WEPQ Internet Radio",
    "url": "https://das-edge62-live365-dal03.cdnstream.com/a37933",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Jukebox Music 4 Ever Radio",
-   "url": "https://radio.streemlion.com:2625/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -12345,26 +12021,8 @@
    "bitrate": 0
   },
   {
-   "name": "WBRS 107.9",
-   "url": "https://radio.torchwoodhosting.com/8008/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "KOOL FM 100.7",
    "url": "https://streamdb4web.securenetsystems.net/cirruscontent/KOOH",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "WANT FM",
-   "url": "https://want-fm.streamguys1.com/live-mp3",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -12786,15 +12444,6 @@
    "bitrate": 0
   },
   {
-   "name": "Click Your Radio Oldies",
-   "url": "https://kathy.torontocast.com:3825/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "RPR1. Oldies",
    "url": "https://audiotainment-sw.streamabc.net/atsw-oldies-mp3-128-3736515?sABC=6n27ssqn%230%235qs0pp92n0nns338n9q579220q3os53s%23gjy65&aw_0_1st.playerid=twl65&amsparams=playerid:twl65;skey:1781006298",
    "cc": "",
@@ -13112,15 +12761,6 @@
   {
    "name": "WMQL radio",
    "url": "https://stream1.rcast.net/67135",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radiobilly365.com radio",
-   "url": "https://studio28.radiolize.com/radio/8110/radio.mp3",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -13650,15 +13290,6 @@
    "bitrate": 0
   },
   {
-   "name": "Alans Golden Oldies",
-   "url": "https://wehc.streamguys1.com/live",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Golden Oldies",
    "url": "https://ice8.securenetsystems.net/WTZNAM?playSessionID=1BAFEFEA-B04C-237D-3A07195569755434",
    "cc": "",
@@ -14048,15 +13679,6 @@
   {
    "name": "The Elvis Radio Show UK",
    "url": "https://rsa.streamabc.net/regc-rsasachsenevent017364573-mp3-128-6343895?sABC=6n280036%230%235qs0pp92n0nns338n9q579220q3os53s%23&aw_0_1st.playerid=&amsparams=playerid:;skey:1781006390",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "89.3 The Raven Radio",
-   "url": "https://windspeaker-media.streamb.live/SB00292",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -15936,15 +15558,6 @@
    "bitrate": 0
   },
   {
-   "name": "The Triple A",
-   "url": "https://a6.siar.us/listen/thetriplea/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "The Shark",
    "url": "https://streamdb7web.securenetsystems.net/v5/WERX",
    "cc": "",
@@ -16100,15 +15713,6 @@
   {
    "name": "Radio Emotion Douce",
    "url": "https://stream.rcs.revma.com/96a3ac2byf9uv",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Gem 104",
-   "url": "https://geocom.leanstream.co/WGMFAM",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -16944,15 +16548,6 @@
    "bitrate": 0
   },
   {
-   "name": "Calle Vieja Radio",
-   "url": "https://s2.mexside.net/8116/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "113.fm Revolution!",
    "url": "https://113fm.cdnstream1.com/1723_128",
    "cc": "",
@@ -17018,6 +16613,15 @@
   {
    "name": "10 - 60's & 70's Hits",
    "url": "https://25353.live.streamtheworld.com/TLPSTR18.mp3",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Progreso SPS (Yoro)",
+   "url": "https://streamingcwsradio30.com:7045/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -17763,15 +17367,6 @@
    "bitrate": 0
   },
   {
-   "name": "Radio Ritmo 60 Stereoa",
-   "url": "https://ca-sp1.mainstream.net.co/8004/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "NWCZ Radio - The Deuce",
    "url": "https://radio.nwczradio.com/radio/8010/radio.mp3?1588785644",
    "cc": "",
@@ -17909,15 +17504,6 @@
   {
    "name": "Hits FM",
    "url": "https://das-edge17-live365-dal02.cdnstream.com/a53127?dist=theonestopradio",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "FRC Fofinho Rock Club Web Radio",
-   "url": "https://foreverinrock.radioca.st/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -18609,15 +18195,6 @@
    "bitrate": 0
   },
   {
-   "name": "Rádio Clássica Brasil radio",
-   "url": "https://streaming.livebroadcast.biz:8010/classica",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Magic 87.6 radio",
    "url": "https://az1.syd2.hostyourservices.au:8010/magic876",
    "cc": "",
@@ -18629,15 +18206,6 @@
   {
    "name": "WSPT radio",
    "url": "https://streamdb4web.securenetsystems.net/v5/CWTO",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "CESAR the Classic radio",
-   "url": "https://cesarradio.realserver.es/listen/the_classic_radio/radio.mp3",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -20058,15 +19626,6 @@
    "bitrate": 0
   },
   {
-   "name": "FM CLASSIC 91.3",
-   "url": "https://radiohd.net/7028/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Forever Classic 6iX",
    "url": "https://23193.live.streamtheworld.com/6IXAAC.aac",
    "cc": "",
@@ -20159,15 +19718,6 @@
   {
    "name": "KOOL 102.7 FM",
    "url": "https://ais-sa1.streamon.fm/7243_48k.aac",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "KZZJ AM 1450",
-   "url": "https://server.streamingrad.io/radio/8050/radio",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -20609,15 +20159,6 @@
   {
    "name": "Classic Long Island Radio",
    "url": "https://das-edge13-live365-dal02.cdnstream.com/a02256",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Hypa Vybz Radio",
-   "url": "https://listen.radioking.com/radio/167806/stream/209047",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -21588,15 +21129,6 @@
    "bitrate": 0
   },
   {
-   "name": "Internauta-La Radio del Futuro",
-   "url": "https://sonicpanel.zonaradio.net/8006/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Guarachita Internacional Radio",
    "url": "https://radiordomi.com/8548/stream",
    "cc": "",
@@ -21914,15 +21446,6 @@
   {
    "name": "Radio Delmarva Dot Net",
    "url": "https://a10.asurahosting.com:8440/radio.mp3",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "360 Radio Chile",
-   "url": "https://sonic-us.arkeo.cl/8036/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -22562,6 +22085,483 @@
   {
    "name": "harmony +70er",
    "url": "https://mp3.harmonyfm.de/hrmplus/hq70er.aac?context=fHA6LTE=\\u0026amsparams=playerid:harmonyPopupskey:1631618108\\u0026rtffh=ef12279c-76fc-410a-9bd8-4e7cafc7308f\\u0026listenerid=ef12279c-76fc-410a-9bd8-4e7cafc7308f",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Jackson Palace",
+   "url": "https://jacksonspalace.radioca.st/stream?type=http\\u0026nocache=220",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Joint Radio Blues",
+   "url": "https://jointil.com/broadcast/jointil_blues_quicktime_player.m3u",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Noticias Madre de Dios",
+   "url": "https://tupanel.info:9000/stream",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Punto Sentimientos",
+   "url": "https://streamserver3.radioproducciones.com/8106/stream",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio 5",
+   "url": "https://streamer.out.gr:7002/",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio California",
+   "url": "https://stream9.xdevel.com/audio0s976541-1299/stream/icecast.audio",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Capital TiVù",
+   "url": "https://streamcdnp7-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S35394734/Z6U2wGoDYANk/playlist.m3u8",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Mitology",
+   "url": "https://stream9.xdevel.com/audio2s977583-3054/stream/icecast.audio",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Selenne",
+   "url": "https://sonic.sistemahost.es/8016/stream",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "radio vintage",
+   "url": "https://statslive.infomaniak.ch/playlist/vintage/vintage.mp3/playlist.m3u",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radiostorm - At Work 104",
+   "url": "https://radiostorm.com/stream/atwork-mp3.pls",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "RPR1. 70er Rock",
+   "url": "https://audiotainment-sw.streamabc.net/atsw-70errock-mp3-128-5035476?sABC=6n2p77nr%230%23poop98orn58r85nq3ps9r97958898187%23gjy60&aw_0_1st.playerid=twl60&amsparams=playerid:twl60;skey:1781299118",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "RTBF Classic 21 - 70's",
+   "url": "https://redbeemedia.streamabc.net/redbm-c2170s-mp3-128-5029552?sABC=6n2p77nr%230%23poop98orn58r85nq3ps9r97958898187%23ei&aw_0_1st.playerid=rv&amsparams=playerid:rv;skey:1781299118",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Sunny 105 - Feel Good Christmas Variety",
+   "url": "https://www.internet-radio.com/",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "The Ridge",
+   "url": "https://das-edge62-live365-dal03.cdnstream.com/a91300",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Carrusel FM",
+   "url": "https://server10.emitironline.com:8921/",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "ANTENNE BAYERN - Oldies but Goldies",
+   "url": "https://s3-webradio.antenne.de/oldie-antenne/stream/mp3?aw_0_1st.playerid=radio.de",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "181.fm - Classic Hits",
+   "url": "https://listen.181fm.com/181-greatoldies_128k.mp3",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "BigR - 70s and 80s Pop Mix",
+   "url": "https://bigrradio.cdnstream1.com/5181_128",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Best Net Radio - 70s and 80s",
+   "url": "https://bigrradio.cdnstream1.com/5141_128",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "BigR - 70s FM",
+   "url": "https://bigrradio.cdnstream1.com/5182_128",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "harmony.fm",
+   "url": "https://mp3.harmonyfm.de/harmonyfm/hqlivestream.aac",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "AceRadio-The Super 70s Channel",
+   "url": "https://bigrradio.cdnstream1.com/5125_128",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "104.6 RTL Greatest Hits",
+   "url": "https://rtlberlin.streamabc.net/rtlb-rtlgreatest-mp3-128-9034983?sABC=6n2p77o6%230%23poop98orn58r85nq3ps9r97958898187%23enqvbQR&aw_0_1st.playerid=radioDE&amsparams=playerid:radioDE;skey:1781299126",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "rockabilly-radio",
+   "url": "https://rockabilly-radio.stream.laut.fm/rockabilly-radio?ref=radiode&t302=2026-06-12_21-18-46&uuid=c226597a-4ca4-4c3c-b696-3a94e1f52ceb",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Antenne MV Oldies & Evergreens",
+   "url": "https://regiocast.streamabc.net/regc-antennemvoldies9139409-mp3-128-1326698?sABC=6n2p77o6%230%23poop98orn58r85nq3ps9r97958898187%23enqvbqr&aw_0_1st.playerid=radiode&amsparams=playerid:radiode;skey:1781299126",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "radio SAW 70er",
+   "url": "https://vmg.streamabc.net/117-saw70er-aacplus-64-8548926?listenerid=583f8516604c335e4bab491927b560e5",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "CJOT Boom 99.7 FM",
+   "url": "https://live.leanstream.co/CJOTFM",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "schlagerrallyefm",
+   "url": "https://schlagerrallyefm.stream.laut.fm/schlagerrallyefm?ref=radiode&t302=2026-06-12_21-18-47&uuid=05c97ff2-00da-4779-baa3-2c6ea79cdca0",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Brocken",
+   "url": "https://fhhalle.streamabc.net/fhhal-rblive-mp3-128-7094006?sABC=6n2p77o7%230%23poop98orn58r85nq3ps9r97958898187%23enqvbqr&aw_0_1st.playerid=radiode&amsparams=playerid:radiode;skey:1781299127",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "1MORE Gold",
+   "url": "https://1more.fr/ecoute/1more-gold-128.m3u",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Album Radio Souvenirs",
+   "url": "https://albumradiosouvenirs.stream.laut.fm/albumradiosouvenirs?ref=radiode&t302=2026-06-12_21-18-48&uuid=9679fb98-7adb-4374-a5bb-8c9ffe5d10eb",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Bates FM - 70s",
+   "url": "https://bigrradio.cdnstream1.com/5130_128",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Berliner Rundfunk – 60er & 70er",
+   "url": "https://topradio.stream02.radiohost.de/brf-60er-70er_mp3-128?ref=radiode&agend=true&upd-meta&upd-scheme=https&_art=dD0xNzgxMjk5NDI5JmQ9NGJhMzJiZTY4MGU1YjAwOTZkMTY",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Berliner Rundfunk – 70er",
+   "url": "https://topradio.stream02.radiohost.de/brf-70er_mp3-128?agend=true&upd-meta&upd-scheme=https&ref=radiode&amsparams=radiode&_art=dD0xNzgxMjk5NDI5JmQ9NWExYzAxMmI1ZDNkOWRhZTU5OGU",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Berliner Rundfunk – Rik De Lisle Radio",
+   "url": "https://topradio.stream07.radiohost.de/brf-rik_mp3-128?ref=radiode&agend=true&upd-meta&upd-scheme=https&_art=dD0xNzgxMjk5NDI5JmQ9YzYxZDNlMDlhM2M2MjhhYjgxNDg",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "BFBS Rewind",
+   "url": "https://icy-e-03-boh.sharp-stream.com/ssvcbfbs21.mp3",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Best Net Radio - 70s POP",
+   "url": "https://bigrradio.cdnstream1.com/5142_128",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Boom 97.3 FM - CHBM FM",
+   "url": "https://newcap.leanstream.co/CHBMFM-2",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Charivari Würzburg",
+   "url": "https://0nlineradio.stream13.radiohost.de/0r-trending-charts?ref=tiny&path=addrad.io%2F445543p&upd-meta&upd-scheme=https&_art=dD0xNzgxMjk5NDMxJmQ9MzJiYjNkYjczZjE2NGRjYWFmYjQ",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "DMAX RADIO",
+   "url": "https://listen.radioking.com/radio/159736/stream/200629",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Energy FM Old School Classics",
+   "url": "https://radio.streemlion.com:1045/stream",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "FreeRadioFunk",
+   "url": "https://stream.streamaudio.de:8000/teststream4",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "radio Gong 96.3 - Kulthits",
+   "url": "https://radio-gong.stream36.radiohost.de/radio-gong-channel04_mp3-192?ar-distributor=f0a0&upd-meta&upd-scheme=https&ref=f0a0&amsparams=f0a0&_art=dD0xNzgxMjk5NDMzJmQ9MzY3OTAwMjBlMzNjNTczODUwMmU",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Hitradio Buxtehude Flashback",
+   "url": "https://hit-radio1.stream.laut.fm/hit-radio1?ref=radiode",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "100radiomusikkiste",
+   "url": "https://100radio-musikkiste.stream.laut.fm/100radio-musikkiste?ref=radiode&t302=2026-06-12_21-18-54&uuid=da74a949-2ff8-40ab-b7bf-a05b39811eba",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Antenne-Wetterau",
+   "url": "https://antenne-wetterau.stream.laut.fm/antenne-wetterau?ref=radiode&t302=2026-06-12_21-18-55&uuid=1ee854f7-2a19-4cb4-a2a7-953f6ba17d0f",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Back in Time",
+   "url": "https://backintime.stream.laut.fm/back_in_time?ref=radiode&t302=2026-06-12_21-18-55&uuid=bcd43d52-cf1a-44ea-988a-b499ed1c245d",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "bassforyou",
+   "url": "https://bassforyou.stream.laut.fm/bassforyou?ref=radiode&t302=2026-06-12_21-18-55&uuid=d8212b2a-de76-489f-880c-c0b18313c0a7",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "cainsdorfbestradio",
+   "url": "https://cainsdorfbestradio.stream.laut.fm/cainsdorfbestradio?ref=radiode&t302=2026-06-12_21-18-55&uuid=ad9f51f5-fef1-4417-a986-68960563e9fc",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Country Station",
+   "url": "https://country-station.stream.laut.fm/country-station?ref=radiode&t302=2026-06-12_21-18-55&uuid=6f1b164e-8948-45d8-a7ac-cb4545100f5d",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "donau-radio",
+   "url": "https://donau-radio.stream.laut.fm/donau-radio?ref=radiode&t302=2026-06-12_21-18-55&uuid=feb9e4e2-79bc-4812-bba5-4d9efabaf56c",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Eifelradio",
+   "url": "https://eifelradio.stream.laut.fm/eifelradio?ref=radiode&t302=2026-06-12_21-18-55&uuid=985454f5-8df5-415a-ad9d-8855b2dfc80b",
    "cc": "",
    "language": "",
    "tags": "community",
