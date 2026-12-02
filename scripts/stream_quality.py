@@ -231,7 +231,8 @@ def stream_inventory(stations):
         for alternate in station.get("fallbacks") or ():
             if isinstance(alternate, str) and alternate.startswith("https://"):
                 alternates.setdefault(alternate, {**station, "url": alternate})
-    return primary, {url: row for url, row in alternates.items() if url not in primary}
+    # Keep both roles when the same mount is also listed as a primary elsewhere.
+    return primary, alternates
 
 
 def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN):

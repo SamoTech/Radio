@@ -220,6 +220,28 @@ class IntegrityTests(unittest.TestCase):
         self.assertNotIn("http://backup.example.test/insecure", urls)
         self.assertNotIn("https://backup.example.test/excluded", urls)
 
+    def test_shared_primary_and_fallback_keeps_both_roles_with_one_probe(self):
+        alternate = "https://backup.example.test/live"
+        stations = [
+            {"url": "https://primary.example.test/live", "cc": "DE",
+             "fallbacks": [alternate]},
+            {"url": alternate, "cc": "DE"},
+        ]
+        probed = []
+
+        def fake_probe(url, previous, official, now_iso):
+            probed.append(url)
+            return {"status": "VERIFIED", "last_checked": now_iso}
+
+        with tempfile.TemporaryDirectory() as folder:
+            report = health.update_quality_report(
+                stations, Path(folder) / "quality.json",
+                "2026-12-02T00:00:00+00:00", limit=8, probe=fake_probe)
+        self.assertEqual(probed.count(alternate), 1)
+        self.assertEqual(report["ever_checked"], 2)
+        self.assertEqual(report["checked_fallback_links"], 1)
+        self.assertEqual(report["fallback_status_counts"], {"VERIFIED": 1})
+
     def test_failed_probe_exponential_daily_backoff(self):
         date = "2026-11-19T00:00:00+00:00"
         for failures, last_checked, due in (
