@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T07:30:57+00:00",
+ "updated": "2026-12-05T20:20:53+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -279,7 +279,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -399,7 +399,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -431,6 +431,14 @@
    "lon": -70.4545
   },
   {
+   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
+   "url": "http://websdr.ns0.it:8902/",
+   "loc": "",
+   "https": false,
+   "lat": 40.8561,
+   "lon": 14.4622
+  },
+  {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
    "url": "http://itajai.sdr.net.br:8083/",
    "loc": "",
@@ -445,14 +453,6 @@
    "https": false,
    "lat": 51.6477,
    "lon": -0.371181
-  },
-  {
-   "name": "WEB SDR station by SV8FXN in NAXOS island GREECE",
-   "url": "http://sv8fxn-naxos.ddns.net:8901/",
-   "loc": "",
-   "https": false,
-   "lat": 37.0639,
-   "lon": 25.4708
   },
   {
    "name": "WEBSDR @ N8MDP in Cleveland, Ohio USA",
@@ -503,7 +503,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -591,14 +591,6 @@
    "lon": -58.7045
   },
   {
-   "name": "Experimental WEB-SDR Server by SV2YJ in Alexandria GREECE. Pocket RxTx supported.",
-   "url": "http://hamradio.sv2yj.live:8901/",
-   "loc": "",
-   "https": false,
-   "lat": 40.6061,
-   "lon": 22.4622
-  },
-  {
    "name": "AMSAT-UK VHF Goonhilly WebSDR",
    "url": "http://vhf-goonhilly.batc.org.uk:8902/",
    "loc": "",
@@ -679,6 +671,14 @@
    "lon": 25.2955
   },
   {
+   "name": "QS1R SDR in RUSSIA, Irkutsk, Loc-OO22GE : Multiband",
+   "url": "http://websdr.ra0sms.com:8902/",
+   "loc": "",
+   "https": false,
+   "lat": 52.1894,
+   "lon": 104.545
+  },
+  {
    "name": "Description RN4WA WebSDR",
    "url": "http://websdr.rn4wa.ru/",
    "loc": "",
@@ -701,6 +701,14 @@
    "https": false,
    "lat": 50.7311,
    "lon": -2.62118
+  },
+  {
+   "name": "QS1R SDR in RUSSIA, Irkutsk, Loc-OO22GE : Multiband",
+   "url": "http://www.ra0sms-websdr.ru:8902/",
+   "loc": "",
+   "https": false,
+   "lat": 52.1894,
+   "lon": 104.545
   },
   {
    "name": "Fazenda Sao Francisco - Itapeva, SP - Brazil",
@@ -757,6 +765,14 @@
    "https": false,
    "lat": -23.1023,
    "lon": -48.3712
+  },
+  {
+   "name": "QS1R SDR in RUSSIA, Irkutsk, Loc-OO22GE : Multiband",
+   "url": "http://ra0sms-websdr.ru:8902/",
+   "loc": "",
+   "https": false,
+   "lat": 52.1894,
+   "lon": 104.545
   },
   {
    "name": "WebSDR Maasbree Netherlands (High): rural low noise level, 40m/30m/20m/17m/15m/12m/10m band, CW segments included",
@@ -1585,6 +1601,14 @@
    "lon": 12.7626626
   },
   {
+   "name": "HB9HRL",
+   "url": "https://sdrwifi.gaialabs.ch/",
+   "loc": "",
+   "https": true,
+   "lat": 47.0390700080659,
+   "lon": 6.97286126193236
+  },
+  {
    "name": "DO3DO",
    "url": "http://or6rdgnhaty0yo55.myfritz.net:88/",
    "loc": "",
@@ -1767,14 +1791,6 @@
    "https": false,
    "lat": 59.42,
    "lon": 24.647
-  },
-  {
-   "name": "M.N.M De Graaf BV. WebSDR",
-   "url": "http://owrxbreezand.duckdns.org/",
-   "loc": "",
-   "https": false,
-   "lat": 52.88704747759002,
-   "lon": 4.8548774754952895
   },
   {
    "name": "OpenWebRX+SDR * Bremen-Blumenthal * LF>MF>HF>VHF>UHF>etc. * 13RF1005  DB3GW",
@@ -2201,6 +2217,14 @@
    "lon": -90.53626338563126
   },
   {
+   "name": "SDROliva EA5JMY",
+   "url": "https://sdroliva.ddns.net/",
+   "loc": "",
+   "https": true,
+   "lat": 38.92050763694133,
+   "lon": -0.11535263061522194
+  },
+  {
    "name": "Ambientscape WebSDR ཟླ་བ་སྡོང་",
    "url": "https://ambientscapewebsdr.uk/",
    "loc": "",
@@ -2367,14 +2391,6 @@
    "https": false,
    "lat": 45.76417120711562,
    "lon": 21.258847505785486
-  },
-  {
-   "name": "Thunder SDR, Pi4, Diamond D-130J, SDRPlay RSP1A",
-   "url": "http://thunder76.keenetic.pro:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 46.15094200422456,
-   "lon": 8.774320538233441
   },
   {
    "name": "K7KIB SDR West Valley, OR",
@@ -2697,14 +2713,6 @@
    "lon": -87.167389
   },
   {
-   "name": "SQ6NCC",
-   "url": "http://openwebrx.sq6ncc.eu/",
-   "loc": "",
-   "https": false,
-   "lat": 51.1370897321692,
-   "lon": 16.7917336492992
-  },
-  {
    "name": "SR4DON OLSZTYN/POLAND 70cm/2m/4m/6m/8m/10-15m",
    "url": "https://1.websdr.jestok.com/",
    "loc": "",
@@ -2727,6 +2735,14 @@
    "https": false,
    "lat": 19.08069956130074,
    "lon": -98.26422124919387
+  },
+  {
+   "name": "16BDX043 (pascal)",
+   "url": "http://81.242.146.94:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.280753504071484,
+   "lon": 5.921694842140206
   },
   {
    "name": "EastMO R3DKT Receiver",
@@ -2929,6 +2945,14 @@
    "lon": -8.745791633826308
   },
   {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://sdrsevilla.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
+  },
+  {
    "name": "IK2GWH",
    "url": "http://rrc1258-2621952.freeddns.it:8073/",
    "loc": "",
@@ -2951,14 +2975,6 @@
    "https": true,
    "lat": 51.566371,
    "lon": 0.301702
-  },
-  {
-   "name": "YT1GS",
-   "url": "https://sdr.voxgalactica.com/",
-   "loc": "",
-   "https": true,
-   "lat": 43.3209,
-   "lon": 21.8954
   },
   {
    "name": "Waldbeere | HF/VHF/UHF WebSDR",
@@ -3073,6 +3089,14 @@
    "lon": -47.103712381925774
   },
   {
+   "name": "M0KVH",
+   "url": "http://m0kvh.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.92374,
+   "lon": -1.195084
+  },
+  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -3175,6 +3199,22 @@
    "https": true,
    "lat": 58.228333,
    "lon": 26.123333
+  },
+  {
+   "name": "[HB9ITR]",
+   "url": "http://185.230.119.204:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 46.9,
+   "lon": 7.24
+  },
+  {
+   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
+   "url": "http://ea1ios.serveftp.com/",
+   "loc": "",
+   "https": false,
+   "lat": 43.53716641562759,
+   "lon": -5.648042322826474
   },
   {
    "name": "RCC01 HF/VHF/UHF Danville, CA",
@@ -3305,6 +3345,14 @@
    "lon": 7.9519401465365585
   },
   {
+   "name": "Receiver",
+   "url": "https://sdr.surrealservers.net/",
+   "loc": "",
+   "https": true,
+   "lat": 37.39837482690734,
+   "lon": -79.18129126969339
+  },
+  {
    "name": "S59EKL",
    "url": "https://sdr.s59ekl.si/",
    "loc": "",
@@ -3375,14 +3423,6 @@
    "https": true,
    "lat": 46.2368,
    "lon": 13.2434
-  },
-  {
-   "name": "OpenWebRX+ | RTL-SDR V3 | Volokolamsk | https://t.me/sdrzao",
-   "url": "http://95.165.144.131:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 55.9384874338532,
-   "lon": 35.7746538788222
   },
   {
    "name": "ITParadies",
@@ -3601,14 +3641,6 @@
    "lon": -54.60381997070661
   },
   {
-   "name": "EA1UR",
-   "url": "http://ea1ur.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 43.221067407100875,
-   "lon": -8.405435558622296
-  },
-  {
    "name": "Waves from Hiroshima BC:0-30,HAM:50,BC:76-96MHz,AIR:118-138,HAM:144,HAM:430,HAM:1200,ADS-B:1090(MHz)",
    "url": "http://hirolin.duckdns.org:8074/",
    "loc": "",
@@ -3735,6 +3767,14 @@
    "https": true,
    "lat": 50.9450462296244,
    "lon": 13.6703080233291
+  },
+  {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://hispalis-sdr.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
   },
   {
    "name": "BHRAMI OpenWebRX NEO",
@@ -3881,6 +3921,14 @@
    "lon": 14.239575749210264
   },
   {
+   "name": "LU9ERV  San Nicolas Bs.As. Argentina",
+   "url": "http://200.3.222.105:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -33.33864750337512,
+   "lon": -60.199265956549475
+  },
+  {
    "name": "SV5DDT",
    "url": "http://sv5ddt.ddns.net:8073/",
    "loc": "",
@@ -3943,38 +3991,6 @@
    "https": true,
    "lat": 50.449047,
    "lon": 3.428421
-  },
-  {
-   "name": "WRHNET.CO.UK VHF/UHF SDR 1 | Multiple SDR's | Air | Kiwi | ham",
-   "url": "http://wrhnet.co.uk:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 53.78183395784393,
-   "lon": -1.6289518125000102
-  },
-  {
-   "name": "[EA7KKK/Utrera]",
-   "url": "https://sdr.utrera.ea7kkk.com.es:18073/",
-   "loc": "",
-   "https": true,
-   "lat": 37.18173150302818,
-   "lon": -5.788800912950329
-  },
-  {
-   "name": "CT1EIF",
-   "url": "http://ct1eif-sdr.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 38.1437235963955,
-   "lon": -7.45127503708746
-  },
-  {
-   "name": "Nortex RX",
-   "url": "https://openweb.kwolf.us/",
-   "loc": "",
-   "https": true,
-   "lat": 33.651711406052094,
-   "lon": -97.37675717638865
   }
  ]
 }
