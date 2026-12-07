@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:22:08+00:00",
+ "updated": "2026-12-07T07:53:03+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -279,7 +279,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -399,7 +399,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -429,14 +429,6 @@
    "https": false,
    "lat": 43.7727,
    "lon": -70.4545
-  },
-  {
-   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
-   "url": "http://websdr.ns0.it:8902/",
-   "loc": "",
-   "https": false,
-   "lat": 40.8561,
-   "lon": 14.4622
   },
   {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
@@ -511,7 +503,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -557,6 +549,14 @@
    "https": false,
    "lat": 47.6477,
    "lon": 9.46215
+  },
+  {
+   "name": "Central Germany (test site - not always available due to re-build)",
+   "url": "http://dl8aap.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.6061,
+   "lon": 10.4622
   },
   {
    "name": "LU8FCJ Raspberry PI SDR receiver - Villa Cañás zona rural",
@@ -693,6 +693,14 @@
    "https": false,
    "lat": 56.8561,
    "lon": 53.2955
+  },
+  {
+   "name": "Central Germany (test site - not always available due to re-build)",
+   "url": "http://websdr.viewdns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.6061,
+   "lon": 10.4622
   },
   {
    "name": "Wessex WebSDR - South West UK covering 8m, 6m, 4m, 2m, 70cm & 3cm",
@@ -1009,6 +1017,14 @@
    "lon": 112.7232983697795
   },
   {
+   "name": "EA4FVQ MultiBand SDR (sdr4fun.es & sdr4fun.com) as part of SDR4FUN network",
+   "url": "http://tecnorama.homeip.net:8095/",
+   "loc": "",
+   "https": false,
+   "lat": 40.6131984296148,
+   "lon": -3.71103033159163
+  },
+  {
    "name": "OH6KK",
    "url": "http://oh6kk.dy.fi:8073/",
    "loc": "",
@@ -1167,6 +1183,22 @@
    "https": false,
    "lat": 51.72879,
    "lon": 5.497447
+  },
+  {
+   "name": "sdr.oe3xsa.at",
+   "url": "http://sdr.packetradio.at:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 48.43387221650046,
+   "lon": 15.471611606348281
+  },
+  {
+   "name": "sdr.oe3xsa.at",
+   "url": "http://sdr.oe3xsa.at:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 48.43387221650046,
+   "lon": 15.471611606348281
   },
   {
    "name": "HB9FBS",
@@ -1503,6 +1535,14 @@
    "https": false,
    "lat": 49.016763,
    "lon": 10.748903
+  },
+  {
+   "name": "LW6DSM",
+   "url": "http://lw6dsm.sytes.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -34.5903385739189,
+   "lon": -58.393383528043934
   },
   {
    "name": "M8YRT OWRX No.1",
@@ -2345,6 +2385,14 @@
    "lon": 86.0721115393834
   },
   {
+   "name": "VU2TUM",
+   "url": "https://websdr.vu2tum.com/",
+   "loc": "",
+   "https": true,
+   "lat": 28.389687,
+   "lon": 76.952126
+  },
+  {
    "name": "<font color=white>WebSDR Ulft </font> FM 3 meter en FM 3.5 meter",
    "url": "https://ulft.vosrx.nl/",
    "loc": "",
@@ -3009,14 +3057,6 @@
    "lon": 8.5316
   },
   {
-   "name": "VK4AID",
-   "url": "https://sdr.dyne.family/",
-   "loc": "",
-   "https": true,
-   "lat": -27.539476991027083,
-   "lon": 152.96831696001794
-  },
-  {
    "name": "<font color=gold>R.D.</font>",
    "url": "https://sdr-frank.ipoac.nl/",
    "loc": "",
@@ -3079,14 +3119,6 @@
    "https": true,
    "lat": -22.90332931413584,
    "lon": -47.103712381925774
-  },
-  {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
   },
   {
    "name": "HB9AK Hoernli JN47LI",
@@ -3209,14 +3241,6 @@
    "lon": 7.24
   },
   {
-   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
-   "url": "http://ea1ios.serveftp.com/",
-   "loc": "",
-   "https": false,
-   "lat": 43.53716641562759,
-   "lon": -5.648042322826474
-  },
-  {
    "name": "RCC01 HF/VHF/UHF Danville, CA",
    "url": "https://sdr01.ionic1k.net/",
    "loc": "",
@@ -3295,14 +3319,6 @@
    "https": true,
    "lat": 53.82714,
    "lon": 9.94113
-  },
-  {
-   "name": "RX 0-30 MHZ - IZ6KCQ - ACTIVE LOOP ANTENNA - MULTI USER -",
-   "url": "http://iz6kcq.duckdns.org:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 42.44498623811424,
-   "lon": 14.169014854021711
   },
   {
    "name": "CB0ARO",
@@ -3393,6 +3409,14 @@
    "lon": 14.1814866065979
   },
   {
+   "name": "OK1KUR",
+   "url": "https://sdr.radioklub.fel.cvut.cz/",
+   "loc": "",
+   "https": true,
+   "lat": 50.10292,
+   "lon": 14.39332
+  },
+  {
    "name": "WebSDR Merkelbeek",
    "url": "https://hydra-cloud.synology.me:8073/",
    "loc": "",
@@ -3479,14 +3503,6 @@
    "https": false,
    "lat": 49.88584777900732,
    "lon": 8.074055116097462
-  },
-  {
-   "name": "OH1CIN - OpenWebRX+",
-   "url": "https://koti.oh1cin.fi/",
-   "loc": "",
-   "https": true,
-   "lat": 60.48610584774209,
-   "lon": 23.446519755167945
   },
   {
    "name": "OA4EJG",
@@ -3905,14 +3921,6 @@
    "lon": 7.081885499209634
   },
   {
-   "name": "SV1EFA",
-   "url": "https://sdr.sv1efa-radio.com/",
-   "loc": "",
-   "https": true,
-   "lat": 37.92913244322806,
-   "lon": 23.63744676277247
-  },
-  {
    "name": "VK5HW-OWx",
    "url": "http://vk5hw.duckdns.org:8073/",
    "loc": "",
@@ -3943,14 +3951,6 @@
    "https": false,
    "lat": 42.43388474134617,
    "lon": 14.239575749210264
-  },
-  {
-   "name": "LU9ERV  San Nicolas Bs.As. Argentina",
-   "url": "http://200.3.222.105:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -33.33864750337512,
-   "lon": -60.199265956549475
   },
   {
    "name": "SV5DDT",
@@ -3999,6 +3999,14 @@
    "https": true,
    "lat": 38.4375,
    "lon": 27.125
+  },
+  {
+   "name": "SLAVA UKRAINI !       русский военный корабль, иди на хуй",
+   "url": "https://sdr.kumpisradio.com/receiverbook/",
+   "loc": "",
+   "https": true,
+   "lat": 52.60158141313856,
+   "lon": 1.7281365394592287
   }
  ]
 }
