@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T07:53:03+00:00",
+ "updated": "2026-12-08T01:51:24+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -157,14 +157,6 @@
    "https": false,
    "lat": 52.1061,
    "lon": -0.454514
-  },
-  {
-   "name": "WebSDR Rio de Janeiro - Volta Redonda",
-   "url": "http://websdr.dynv6.net:8901/",
-   "loc": "",
-   "https": false,
-   "lat": -22.4773,
-   "lon": -44.0378
   },
   {
    "name": "Ecuador HC3 Loja Radio Club - WebSDR",
@@ -485,14 +477,6 @@
    "https": false,
    "lat": 51.0227,
    "lon": 13.0455
-  },
-  {
-   "name": "WEBSDR CB0MTL Germany Parthenstein JO61HF",
-   "url": "http://cb0mtl.selfhost.eu:8080/",
-   "loc": "",
-   "https": false,
-   "lat": 51.2311,
-   "lon": 12.6288
   },
   {
    "name": "WebSDR for QO-100, 160/80m, 60/40m, 20m, 6m and local VHF/UHF/SHF bands 2m/70cm/23cm by DK1ML Frankfurt/Main reworked Oc",
@@ -881,22 +865,6 @@
    "lon": 7.62
   },
   {
-   "name": "VK4DL/SDR1",
-   "url": "https://sdr.vk4dl.com/",
-   "loc": "VK4DL",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
-  },
-  {
-   "name": "VK4DL/SDR2",
-   "url": "https://sdr2.vk4dl.com/",
-   "loc": "VK4DL",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
-  },
-  {
    "name": "🟢Server:2 Germany NRW Essen Dortmund Münster🟢 ➡️CB-Funk⬅️",
    "url": "http://dnx833.ramoip.de:8011/",
    "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
@@ -1015,14 +983,6 @@
    "https": false,
    "lat": -7.292820627280391,
    "lon": 112.7232983697795
-  },
-  {
-   "name": "EA4FVQ MultiBand SDR (sdr4fun.es & sdr4fun.com) as part of SDR4FUN network",
-   "url": "http://tecnorama.homeip.net:8095/",
-   "loc": "",
-   "https": false,
-   "lat": 40.6131984296148,
-   "lon": -3.71103033159163
   },
   {
    "name": "OH6KK",
@@ -1207,14 +1167,6 @@
    "https": false,
    "lat": 46.0330112846861,
    "lon": 8.93442162507914
-  },
-  {
-   "name": "KN6EBE",
-   "url": "http://kn6ebe.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 33.775111738393164,
-   "lon": -117.87493025491415
   },
   {
    "name": "Funkclub Schlössli - HB9RE - DMR2282157",
@@ -1897,14 +1849,6 @@
    "lon": 13.5257533209869
   },
   {
-   "name": "SDR001-France-Dept31-CB-Ham-PMR&DMR",
-   "url": "http://sdr001.zapto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 43.1057703628723,
-   "lon": 0.719141014741638
-  },
-  {
    "name": "YU7OR   YT7ZT",
    "url": "http://webrx.ddns.net/",
    "loc": "",
@@ -1919,14 +1863,6 @@
    "https": false,
    "lat": 53.91409461189161,
    "lon": -114.28335024847395
-  },
-  {
-   "name": "<font color=gold>Vos RX   **Antenne richting:  220°, voor feedback of richting veranderen: Rxreport@live.nl** </font>",
-   "url": "https://vosrx.nl/",
-   "loc": "",
-   "https": true,
-   "lat": 53.3627691479221,
-   "lon": 6.1790743615517
   },
   {
    "name": "OH6AH - Club Station - Seinäjoki - Finland",
@@ -2105,6 +2041,14 @@
    "lon": 11.1822242663052
   },
   {
+   "name": "VK4DL/SDR2",
+   "url": "https://sdr2.vk4dl.com/",
+   "loc": "",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
+  },
+  {
    "name": "VE3GIF-7",
    "url": "http://99.237.71.151/",
    "loc": "",
@@ -2257,14 +2201,6 @@
    "lon": -90.53626338563126
   },
   {
-   "name": "SDROliva EA5JMY",
-   "url": "https://sdroliva.ddns.net/",
-   "loc": "",
-   "https": true,
-   "lat": 38.92050763694133,
-   "lon": -0.11535263061522194
-  },
-  {
    "name": "Ambientscape WebSDR ཟླ་བ་སྡོང་",
    "url": "https://ambientscapewebsdr.uk/",
    "loc": "",
@@ -2407,14 +2343,6 @@
    "https": false,
    "lat": 52.22609520584887,
    "lon": -0.9268577317469995
-  },
-  {
-   "name": "WM9H - AM/FM, Ham, GMRS, Air, WX",
-   "url": "http://wm9h.asuscomm.com/",
-   "loc": "",
-   "https": false,
-   "lat": 43.000504,
-   "lon": -88.02687
   },
   {
    "name": "Working on it.",
@@ -2681,14 +2609,6 @@
    "lon": 18.837746464376014
   },
   {
-   "name": "CE3WAQ desde Santiago de Chile",
-   "url": "http://44.31.61.216:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -33.459316478086,
-   "lon": -70.6524158781223
-  },
-  {
    "name": "DN9SGE",
    "url": "http://feargewinnt.ddns.net:8073/",
    "loc": "",
@@ -2745,6 +2665,14 @@
    "lon": 18.5466649707314
   },
   {
+   "name": "KG9PN",
+   "url": "http://kg9pn.3utilities.com:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 38.655085,
+   "lon": -87.167389
+  },
+  {
    "name": "SQ6NCC",
    "url": "http://openwebrx.sq6ncc.eu/",
    "loc": "",
@@ -2775,14 +2703,6 @@
    "https": false,
    "lat": 19.08069956130074,
    "lon": -98.26422124919387
-  },
-  {
-   "name": "16BDX043 (pascal)",
-   "url": "http://81.242.146.94:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.280753504071484,
-   "lon": 5.921694842140206
   },
   {
    "name": "EastMO R3DKT Receiver",
@@ -2817,28 +2737,12 @@
    "lon": 24.456667
   },
   {
-   "name": "[F1RIQ Tony - HF-VHF-UHF TOURS FRANCE]",
-   "url": "https://f1riq.freeboxos.fr/",
-   "loc": "",
-   "https": true,
-   "lat": 47.34852067723554,
-   "lon": 0.6718675060378443
-  },
-  {
    "name": "Westy RX",
    "url": "https://sdr.dwestgate.us/",
    "loc": "",
    "https": true,
    "lat": 45.483178856090866,
    "lon": -122.60469157415571
-  },
-  {
-   "name": "[KM7HJA] Treasure Valley SDR (VHF + HF)",
-   "url": "https://sdr.autumnishere.dev/",
-   "loc": "",
-   "https": true,
-   "lat": 43.598685,
-   "lon": -116.187425
   },
   {
    "name": "SV9TNF",
@@ -3057,6 +2961,22 @@
    "lon": 8.5316
   },
   {
+   "name": "DG2SAX",
+   "url": "http://dg2sax.ddns.net:8075/",
+   "loc": "",
+   "https": false,
+   "lat": 48.27418953728998,
+   "lon": 9.012116093047542
+  },
+  {
+   "name": "VK4AID",
+   "url": "https://sdr.dyne.family/",
+   "loc": "",
+   "https": true,
+   "lat": -27.539476991027083,
+   "lon": 152.96831696001794
+  },
+  {
    "name": "<font color=gold>R.D.</font>",
    "url": "https://sdr-frank.ipoac.nl/",
    "loc": "",
@@ -3159,14 +3079,6 @@
    "https": true,
    "lat": 46.4045683445357,
    "lon": 14.1352609151616
-  },
-  {
-   "name": "YO3ANG",
-   "url": "http://yo3angm.go.ro/",
-   "loc": "",
-   "https": false,
-   "lat": 44.32214795090413,
-   "lon": 26.187750794534754
   },
   {
    "name": "14ALT266",
@@ -3319,6 +3231,14 @@
    "https": true,
    "lat": 53.82714,
    "lon": 9.94113
+  },
+  {
+   "name": "RX 0-30 MHZ - IZ6KCQ - ACTIVE LOOP ANTENNA - MULTI USER -",
+   "url": "http://iz6kcq.duckdns.org:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 42.44498623811424,
+   "lon": 14.169014854021711
   },
   {
    "name": "CB0ARO",
@@ -3505,6 +3425,22 @@
    "lon": 8.074055116097462
   },
   {
+   "name": "OH1CIN - OpenWebRX+",
+   "url": "https://koti.oh1cin.fi/",
+   "loc": "",
+   "https": true,
+   "lat": 60.48610584774209,
+   "lon": 23.446519755167945
+  },
+  {
+   "name": "le Petit SDR du Cros (AIR-VHF-UHF-PMR) Webcam Live ((📷 Cliquez pour la webcam📷))",
+   "url": "http://109.9.48.121:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 43.65827919243559,
+   "lon": 7.159584455857848
+  },
+  {
    "name": "OA4EJG",
    "url": "http://sdr.oa4ejg.net/",
    "loc": "",
@@ -3601,6 +3537,14 @@
    "lon": 121.28
   },
   {
+   "name": "BOGOR.ID.1",
+   "url": "https://sdr.starncrescentmoon.com/",
+   "loc": "",
+   "https": true,
+   "lat": -6.598452716657602,
+   "lon": 106.7999462087614
+  },
+  {
    "name": "Los Gallinas",
    "url": "http://losgallinas.ddns.net:8073/",
    "loc": "",
@@ -3631,22 +3575,6 @@
    "https": false,
    "lat": 42.97318,
    "lon": -78.76595
-  },
-  {
-   "name": "MIDLAND9BMI  ** WELCOME TO SATCOM-SYSTEMS **",
-   "url": "http://satcom-systems.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.38335646603124,
-   "lon": -2.2679786869505647
-  },
-  {
-   "name": "ZT09 (40-20m)",
-   "url": "https://radio.considerablespec.com/",
-   "loc": "",
-   "https": true,
-   "lat": 32.67,
-   "lon": -96.95
   },
   {
    "name": "YD1GGQ/JZ10BCX/Mang Cendol (HF Antenna sedang disempurnakan/ VHF / UHF / Airband / FM Broadcast / Experimental",
@@ -3953,6 +3881,14 @@
    "lon": 14.239575749210264
   },
   {
+   "name": "LU9ERV  San Nicolas Bs.As. Argentina",
+   "url": "http://200.3.222.105:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -33.33864750337512,
+   "lon": -60.199265956549475
+  },
+  {
    "name": "SV5DDT",
    "url": "http://sv5ddt.ddns.net:8073/",
    "loc": "",
@@ -4007,6 +3943,54 @@
    "https": true,
    "lat": 52.60158141313856,
    "lon": 1.7281365394592287
+  },
+  {
+   "name": "F4MZI - VHF - UHF - Le SDR HF est disponible à cette adresse : https://sdr.f4mzi.fr",
+   "url": "https://vhf.f4mzi.fr/",
+   "loc": "",
+   "https": true,
+   "lat": 50.449047,
+   "lon": 3.428421
+  },
+  {
+   "name": "WRHNET.CO.UK VHF/UHF SDR 1 | Multiple SDR's | Air | Kiwi | ham",
+   "url": "http://wrhnet.co.uk:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 53.78183395784393,
+   "lon": -1.6289518125000102
+  },
+  {
+   "name": "[EA7KKK/Utrera]",
+   "url": "https://sdr.utrera.ea7kkk.com.es:18073/",
+   "loc": "",
+   "https": true,
+   "lat": 37.18173150302818,
+   "lon": -5.788800912950329
+  },
+  {
+   "name": "CT1EIF",
+   "url": "http://ct1eif-sdr.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 38.1437235963955,
+   "lon": -7.45127503708746
+  },
+  {
+   "name": "<p style=\"color: black;\">DF4IAJ - Pforzheim SDR",
+   "url": "http://lighttux.spdns.eu:6166/",
+   "loc": "",
+   "https": false,
+   "lat": 48.8830498386239,
+   "lon": 8.73786169677969
+  },
+  {
+   "name": "Nortex RX",
+   "url": "https://openweb.kwolf.us/",
+   "loc": "",
+   "https": true,
+   "lat": 33.651711406052094,
+   "lon": -97.37675717638865
   }
  ]
 }
