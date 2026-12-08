@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:32:10+00:00",
+ "updated": "2026-12-08T13:13:16+00:00",
  "checked": 1185,
  "alive": 1053,
  "results": {
@@ -185,8 +185,8 @@
    "strategy": "bot"
   },
   "https://9090streaming.mobtada.com/9090FMEGYPT": {
-   "alive": false,
-   "code": 404,
+   "alive": true,
+   "code": 200,
    "strategy": "bot"
   },
   "https://carina.streamerr.co:2020/stream/OnSportFM": {
@@ -438,7 +438,7 @@
   "https://onlyrai.ice.infomaniak.ch/onlyrai-high.mp3": {
    "alive": true,
    "code": 206,
-   "strategy": "bot"
+   "strategy": "mobile"
   },
   "https://stream.zeno.fm/une3a02mb": {
    "alive": true,
@@ -457,7 +457,7 @@
   },
   "https://radio.yabiladi.com:8102/;stream.mp3": {
    "alive": true,
-   "code": 200,
+   "code": 401,
    "strategy": "bot"
   },
   "https://streaming2.toutech.net:8000/jawharafm": {
@@ -523,9 +523,10 @@
    "strategy": "bot"
   },
   "https://dahab.ice.infomaniak.ch/dahab-192.mp3": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
+   "alive": false,
+   "code": 0,
+   "strategy": "googlebot",
+   "maybe_alive": true
   },
   "https://stream2.syria.fm/syriatv1live/syriatv_audio/icecast.audio": {
    "alive": false,
@@ -1038,7 +1039,7 @@
   },
   "https://dj91.hostingnuclear.com/8042/stream": {
    "alive": true,
-   "code": 200,
+   "code": 206,
    "strategy": "bot"
   },
   "https://audiotainment-sw.streamabc.net/atsw-2000erpop-mp3-128-5224126?sABC=6n291872%230%23qs606978q0q2r8oqnpo1o66p9n1qn892%23gjy65&aw_0_1st.playerid=twl65&amsparams=playerid:twl65;skey:1781078130": {
@@ -1681,7 +1682,7 @@
   "https://webradio0009.ice.infomaniak.ch/webradio0009-128.mp3?n=8ea17301fd5eec534e63": {
    "alive": true,
    "code": 200,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://listen.powerapp.com.tr/powerpop/128/chunks.m3u8?n=e4ebd89be1ce28b77b0e": {
    "alive": true,
@@ -1980,10 +1981,9 @@
    "strategy": "bot"
   },
   "https://27823.live.streamtheworld.com/SUPER2128AAC.aac?dist=onlineradiobox": {
-   "alive": false,
-   "code": 0,
-   "strategy": "googlebot",
-   "maybe_alive": true
+   "alive": true,
+   "code": 403,
+   "strategy": "bot"
   },
   "https://29308.live.streamtheworld.com/KKPKFM.mp3?dist=onlineradiobox": {
    "alive": true,
@@ -2193,7 +2193,7 @@
   },
   "https://stream.radio.co/s660bd6438/listen": {
    "alive": true,
-   "code": 403,
+   "code": 200,
    "strategy": "bot"
   },
   "https://das-edge11-live365-dal03.cdnstream.com/a28972": {
@@ -2228,7 +2228,7 @@
   },
   "https://c26.radioboss.fm/stream/584": {
    "alive": true,
-   "code": 403,
+   "code": 206,
    "strategy": "bot"
   },
   "https://925theranch.com/listen-live/popup/": {
@@ -2985,9 +2985,10 @@
    "maybe_alive": true
   },
   "https://free.rcast.net/243200": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
+   "alive": false,
+   "code": 500,
+   "strategy": "curl_cffi",
+   "maybe_alive": true
   },
   "https://free.rcast.net/212142": {
    "alive": true,
@@ -3111,10 +3112,9 @@
    "maybe_alive": true
   },
   "https://27823.live.streamtheworld.com/SUPER2128AAC.aac": {
-   "alive": false,
-   "code": 0,
-   "strategy": "googlebot",
-   "maybe_alive": true
+   "alive": true,
+   "code": 403,
+   "strategy": "bot"
   },
   "https://listen.radioking.com/radio/242515/stream/286594": {
    "alive": true,
@@ -3464,7 +3464,7 @@
   "https://100radio-80.ice.infomaniak.ch/100radio-80-128.mp3": {
    "alive": true,
    "code": 200,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://listen.181fm.com/181-vibe_128k.mp3": {
    "alive": true,
@@ -3478,7 +3478,7 @@
   },
   "https://www.969hitsfm.com/player/?playerID=1564": {
    "alive": true,
-   "code": 200,
+   "code": 206,
    "strategy": "bot"
   },
   "https://edge.iono.fm/xice/158_medium.aac": {
@@ -3494,12 +3494,12 @@
   "https://deltafmdunkerque.ice.infomaniak.ch:80/deltafmdunkerque-high.mp3": {
    "alive": true,
    "code": 206,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://forum2000.ice.infomaniak.ch/forum2000.mp3": {
    "alive": true,
    "code": 206,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://icecast.radiofrance.fr/fbpaysbasque-midfi.mp3": {
    "alive": true,
@@ -3509,7 +3509,7 @@
   "https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3": {
    "alive": true,
    "code": 200,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://strw3.openstream.co/837?aw_0_1st.collectionid%3D6837%26stationId%3D6837%26publisherId%3D861%26k%3D1781078395": {
    "alive": true,
@@ -3604,7 +3604,7 @@
   },
   "https://webprod.sipse.com.mx:8080/kiss95/": {
    "alive": true,
-   "code": 401,
+   "code": 200,
    "strategy": "bot"
   },
   "https://s1.cloudmu.id/listen/prambors_makassar/stream": {
@@ -3823,12 +3823,13 @@
   "https://stream.rcs.revma.com/cptzsdc9grruv": {
    "alive": true,
    "code": 200,
-   "strategy": "browser"
+   "strategy": "bot"
   },
   "https://contact2.ice.infomaniak.ch/contact2-192.mp3": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
+   "alive": false,
+   "code": 502,
+   "strategy": "curl_cffi",
+   "maybe_alive": true
   },
   "https://impactfm-annees2000.ice.infomaniak.ch/impactfm-annees2000-64.aac": {
    "alive": true,
@@ -3859,7 +3860,7 @@
   "https://webradio0002.ice.infomaniak.ch/webradio0009-128.mp3": {
    "alive": true,
    "code": 200,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://streaming6.locucionar.com:24412/stream": {
    "alive": true,
@@ -4199,14 +4200,13 @@
   },
   "https://strw3.openstream.co/349?aw_0_1st.collectionid%3D7416%26stationId%3D7416%26publisherId%3D169%26k%3D1781078424": {
    "alive": true,
-   "code": 200,
-   "strategy": "bot"
+   "code": 401,
+   "strategy": "googlebot"
   },
   "https://radiomastergold.ice.infomaniak.ch/gold.aac": {
    "alive": false,
-   "code": 0,
-   "strategy": "googlebot",
-   "maybe_alive": true
+   "code": 404,
+   "strategy": "mobile"
   },
   "https://breisgaulive.stream.laut.fm/breisgaulive?t302=2026-06-10_08-00-24&uuid=0b4c7ee7-66ce-482c-bbce-8c5b843708f6": {
    "alive": true,
@@ -4356,8 +4356,8 @@
   },
   "https://radiozender.mpbnetwerken.nl/radioulster.mp3": {
    "alive": false,
-   "code": 301,
-   "strategy": "bot",
+   "code": 521,
+   "strategy": "curl_cffi",
    "maybe_alive": true
   },
   "https://radio21.streamabc.net/radio21-helmstedt-mp3-192-8898776?sABC=6n29199r%230%23qs606978q0q2r8oqnpo1o66p9n1qn892%23&aw_0_1st.playerid=&amsparams=playerid:;skey:1781078430": {
@@ -5278,7 +5278,7 @@
   "https://dfm-dancegold10.hostingradio.ru/dancegold1096.aacp?n=775373fcc7ac809592ac": {
    "alive": true,
    "code": 200,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://vmg.streamabc.net/117-saw2010er-mp3-128-8017197?listenerid=16403158e82bf4827c1a5a8be33b8b97&n=c510a509665ab1d1cab4": {
    "alive": true,
