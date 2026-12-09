@@ -1,189 +1,189 @@
 {
- "updated": "2026-12-09T03:39:52+00:00",
+ "updated": "2026-12-09T20:40:22+00:00",
  "source": "wspr.live (db1.wspr.live ClickHouse)",
  "window_hours": 2,
  "bands": [
   {
-   "band": 7,
-   "c": 198591,
-   "avg_km": 2133,
-   "max_km": 19222
+   "band": 14,
+   "c": 184437,
+   "avg_km": 1819,
+   "max_km": 19309
   },
   {
-   "band": 3,
-   "c": 88151,
-   "avg_km": 1100,
-   "max_km": 17958
+   "band": 7,
+   "c": 102564,
+   "avg_km": 1390,
+   "max_km": 19487
   },
   {
    "band": 10,
-   "c": 42750,
-   "avg_km": 2463,
-   "max_km": 18502
-  },
-  {
-   "band": 14,
-   "c": 38212,
-   "avg_km": 2027,
-   "max_km": 19598
-  },
-  {
-   "band": 0,
-   "c": 22939,
-   "avg_km": 832,
-   "max_km": 16114
-  },
-  {
-   "band": 1,
-   "c": 19169,
-   "avg_km": 789,
-   "max_km": 17898
-  },
-  {
-   "band": 5,
-   "c": 10289,
-   "avg_km": 2555,
-   "max_km": 17500
-  },
-  {
-   "band": 21,
-   "c": 5343,
-   "avg_km": 1795,
-   "max_km": 18736
-  },
-  {
-   "band": 18,
-   "c": 3898,
-   "avg_km": 1663,
+   "c": 62219,
+   "avg_km": 1538,
    "max_km": 18713
   },
   {
+   "band": 21,
+   "c": 50411,
+   "avg_km": 2645,
+   "max_km": 18599
+  },
+  {
+   "band": 3,
+   "c": 49996,
+   "avg_km": 986,
+   "max_km": 19503
+  },
+  {
+   "band": 18,
+   "c": 44289,
+   "avg_km": 2599,
+   "max_km": 18638
+  },
+  {
    "band": 28,
-   "c": 3080,
-   "avg_km": 1126,
-   "max_km": 18783
+   "c": 27223,
+   "avg_km": 3533,
+   "max_km": 18451
   },
   {
    "band": 24,
-   "c": 1351,
-   "avg_km": 660,
-   "max_km": 15479
+   "c": 14098,
+   "avg_km": 2777,
+   "max_km": 15982
   },
   {
-   "band": -1,
-   "c": 1121,
-   "avg_km": 1310,
-   "max_km": 15376
+   "band": 1,
+   "c": 11768,
+   "avg_km": 727,
+   "max_km": 14282
+  },
+  {
+   "band": 0,
+   "c": 10817,
+   "avg_km": 666,
+   "max_km": 12949
+  },
+  {
+   "band": 5,
+   "c": 6678,
+   "avg_km": 2150,
+   "max_km": 17381
   },
   {
    "band": 144,
-   "c": 577,
-   "avg_km": 1233,
-   "max_km": 12510
+   "c": 1521,
+   "avg_km": 1441,
+   "max_km": 13268
+  },
+  {
+   "band": -1,
+   "c": 904,
+   "avg_km": 1364,
+   "max_km": 6940
   },
   {
    "band": 50,
-   "c": 521,
-   "avg_km": 134,
-   "max_km": 1962
-  },
-  {
-   "band": 40,
-   "c": 126,
-   "avg_km": 5,
-   "max_km": 72
+   "c": 536,
+   "avg_km": 96,
+   "max_km": 1219
   },
   {
    "band": 13,
-   "c": 112,
-   "avg_km": 1004,
-   "max_km": 2993
+   "c": 478,
+   "avg_km": 1283,
+   "max_km": 14665
+  },
+  {
+   "band": 40,
+   "c": 119,
+   "avg_km": 528,
+   "max_km": 15694
   },
   {
    "band": 1296,
-   "c": 13,
-   "avg_km": 33,
+   "c": 14,
+   "avg_km": 65,
    "max_km": 88
   },
   {
    "band": 2301,
-   "c": 2,
+   "c": 5,
    "avg_km": 9,
    "max_km": 9
   }
  ],
  "top": [
   {
-   "tx": "EB1A",
-   "tx_loc": "IN53tf",
-   "rx": "ZL2P",
-   "rx_loc": "RE79tb",
-   "km": 19598,
+   "tx": "T69Q",
+   "tx_loc": "HN00",
+   "rx": "VK7JJ",
+   "rx_loc": "QE38lr",
+   "km": 19503,
+   "band": 3,
+   "snr": -28
+  },
+  {
+   "tx": "341DVJ",
+   "tx_loc": "HM80",
+   "rx": "VK4EMM",
+   "rx_loc": "QG62lr",
+   "km": 19487,
+   "band": 7,
+   "snr": -33
+  },
+  {
+   "tx": "004SKH",
+   "tx_loc": "LE56",
+   "rx": "N7SET",
+   "rx_loc": "CN87us",
+   "km": 19309,
    "band": 14,
    "snr": -25
   },
   {
-   "tx": "1V8SCS",
-   "tx_loc": "GE99",
-   "rx": "7L4IOU2",
-   "rx_loc": "PM95wr",
-   "km": 19476,
-   "band": 14,
-   "snr": -26
-  },
-  {
-   "tx": "1J8QMF",
-   "tx_loc": "LD84",
-   "rx": "VE7LGN",
-   "rx_loc": "CO90ln",
-   "km": 19448,
-   "band": 14,
-   "snr": -24
-  },
-  {
-   "tx": "KH6LOL",
-   "tx_loc": "BL10",
-   "rx": "ZS6BQQ",
-   "rx_loc": "KG34xb",
-   "km": 19222,
+   "tx": "6K7WGC",
+   "tx_loc": "NF97",
+   "rx": "KB3EDF",
+   "rx_loc": "FM18rh",
+   "km": 19253,
    "band": 7,
-   "snr": -22
+   "snr": -23
   },
   {
-   "tx": "LU5DA",
-   "tx_loc": "GF05",
-   "rx": "JA5NVN",
-   "rx_loc": "PM74ec",
-   "km": 18783,
-   "band": 28,
+   "tx": "108KVT",
+   "tx_loc": "LC42",
+   "rx": "KL7L",
+   "rx_loc": "BP51ip",
+   "km": 18933,
+   "band": 14,
    "snr": -17
   },
   {
-   "tx": "VK4NE/P",
-   "tx_loc": "QG62nj",
-   "rx": "EA8/DF4UE",
-   "rx_loc": "IL38bp",
-   "km": 18736,
-   "band": 21,
-   "snr": -16
+   "tx": "K5VAB",
+   "tx_loc": "FM16",
+   "rx": "VK6QS",
+   "rx_loc": "OF75nq",
+   "km": 18887,
+   "band": 14,
+   "snr": -18
   },
   {
-   "tx": "VK4STC",
-   "tx_loc": "QG62ni",
-   "rx": "EA8/DF4UE",
-   "rx_loc": "IL38bp",
-   "km": 18736,
-   "band": 21,
-   "snr": -25
+   "tx": "IU1PPC",
+   "tx_loc": "JN44",
+   "rx": "ZL2J",
+   "rx_loc": "RE79sb",
+   "km": 18852,
+   "band": 14,
+   "snr": -27
   },
   {
-   "tx": "VK4NE/P",
-   "tx_loc": "QG62nj",
-   "rx": "EA8BFK",
-   "rx_loc": "IL38bo",
-   "km": 18736,
-   "band": 21,
-   "snr": -16
+   "tx": "K5VAB",
+   "tx_loc": "FM16",
+   "rx": "VK6KLI",
+   "rx_loc": "OF77xw",
+   "km": 18725,
+   "band": 14,
+   "snr": -20
   },
   {
    "tx": "EA8/LA3JJ",
@@ -192,7 +192,7 @@
    "rx_loc": "QG62lr",
    "km": 18721,
    "band": 14,
-   "snr": -23
+   "snr": -22
   },
   {
    "tx": "124UBH",
@@ -201,25 +201,25 @@
    "rx_loc": "QG62lr",
    "km": 18721,
    "band": 14,
-   "snr": -22
+   "snr": -21
   },
   {
    "tx": "VK4QW",
    "tx_loc": "QG62ls",
-   "rx": "EA8/DF4UE",
-   "rx_loc": "IL38bp",
-   "km": 18713,
-   "band": 18,
-   "snr": -19
+   "rx": "EA8/LA3JJ",
+   "rx_loc": "IL38ar",
+   "km": 18720,
+   "band": 14,
+   "snr": -24
   },
   {
-   "tx": "VK4QW",
-   "tx_loc": "QG62ls",
-   "rx": "EA8BFK",
-   "rx_loc": "IL38bo",
-   "km": 18713,
-   "band": 18,
-   "snr": -18
+   "tx": "VK4YOY",
+   "tx_loc": "QG62kq",
+   "rx": "EA8/LA3JJ",
+   "rx_loc": "IL38ar",
+   "km": 18714,
+   "band": 14,
+   "snr": -20
   }
  ]
 }
