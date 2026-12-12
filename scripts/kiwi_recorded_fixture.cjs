@@ -2,15 +2,19 @@
 
 // Recorded WebSockets never contact these receivers. Their identity and API
 // permission come from the catalog, but occupancy must be fixed fixture data.
-// The catalog refreshes from the live Kiwi directory every few hours, so the
-// originally recorded receiver can drop out of it through no fault of the QA
-// fixtures; in that case we fall back to any other ext_api-permitted catalog
-// receiver (the replayed frames are machine evidence of the audio graph, not
-// of that particular receiver), preferring it again once it returns.
+// The recorded sessions were relay-mediated: http receivers streamed through
+// the Kiwi audio bridge (832 of ~834 catalog rows are http), and the QA
+// asserts that topology for every session. The live Kiwi catalog refreshes
+// every few hours, so the originally recorded receiver can drop out of it
+// through no fault of the fixtures; in that case we fall back to any other
+// ext_api-permitted http receiver (the replayed frames are machine evidence
+// of the audio graph, not of that particular receiver), preferring it again
+// once it returns.
 function recordedReceiverChoices(catalog,recordingReceiver) {
   assert.ok(Array.isArray(catalog),'recorded receiver catalog must be an array');
-  const liveRows=catalog.filter(row=>row&&typeof row.url==='string'&&Number.isFinite(Number(row.ext_api))&&Number(row.ext_api)>0);
-  assert.ok(liveRows.length>=2,'recorded receiver catalog must keep two ext_api-permitted receivers');
+  const liveRows=catalog.filter(row=>row&&typeof row.url==='string'&&row.url.indexOf('http://')===0
+    &&Number.isFinite(Number(row.ext_api))&&Number(row.ext_api)>0);
+  assert.ok(liveRows.length>=2,'recorded receiver catalog must keep two ext_api-permitted http receivers');
   const originOf=u=>{try{return new URL(u).origin;}catch(_){return null;}};
   const recordedOrigin=originOf(recordingReceiver);
   const cypRow=liveRows.find(row=>{try{return new URL(row.url).hostname==='cyp.twrmon.net';}catch(_){return false;}});
