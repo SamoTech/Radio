@@ -1,6 +1,6 @@
-Fcountry pages: snapshot too small — skipping
-.Egenre/language pages: snapshot too small — skipping
-..F...............dailymotion إذاعة الأغاني: unverified (metadata unreachable) — entry kept
+.country pages: snapshot too small — skipping
+..genre/language pages: snapshot too small — skipping
+..................dailymotion إذاعة الأغاني: unverified (metadata unreachable) — entry kept
 dailymotion إذاعة القرآن الكريم: unverified (metadata unreachable) — entry kept
 dailymotion البرنامج العام: unverified (metadata unreachable) — entry kept
 dailymotion إذاعة البرنامج الثقافي: unverified (metadata unreachable) — entry kept
@@ -59,86 +59,11 @@ Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 .Published release not yet verified (attempt 1/2): <urlopen error network>
-.............................................E.....EEEEgenre/language pages: snapshot too small — skipping
-EEEEEEEEE..genre/language pages: snapshot too small — skipping
-Ecountry pages: snapshot too small — skipping
+......................................................Fgenre/language pages: snapshot too small — skipping
+E......FF...country pages: snapshot too small — skipping
 genre/language pages: snapshot too small — skipping
 english pilot: snapshot too small — skipping
 ..........................................................
-======================================================================
-ERROR: test_generate_pages_files_sitemap_and_il_exclusion (test_country_pages.SeoGenreLanguagePagesTests.test_generate_pages_files_sitemap_and_il_exclusion)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_country_pages.py", line 115, in test_generate_pages_files_sitemap_and_il_exclusion
-    MODULE.generate_genre_language_pages(self._write_snapshot(tmp, stations), out_root=tmp)
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_flag_generates_english_pages_with_reciprocal_hreflang (test_seo_pages.EnglishPilotTests.test_flag_generates_english_pages_with_reciprocal_hreflang)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 397, in test_flag_generates_english_pages_with_reciprocal_hreflang
-    MODULE.generate_genre_language_pages(snap, out_root=tmp)
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_alias_pages_consolidate_onto_one_canonical_page (test_seo_pages.SeoDirectoryGenerationTests.test_alias_pages_consolidate_onto_one_canonical_page)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 170, in test_alias_pages_consolidate_onto_one_canonical_page
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_availability_labels_and_legend_render (test_seo_pages.SeoDirectoryGenerationTests.test_availability_labels_and_legend_render)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 201, in test_availability_labels_and_legend_render
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_breadcrumbs_and_internal_links_present (test_seo_pages.SeoDirectoryGenerationTests.test_breadcrumbs_and_internal_links_present)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 306, in test_breadcrumbs_and_internal_links_present
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_duplicate_station_identity_appears_once (test_seo_pages.SeoDirectoryGenerationTests.test_duplicate_station_identity_appears_once)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 194, in test_duplicate_station_identity_appears_once
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
 ======================================================================
 ERROR: test_escaping_of_hostile_station_metadata (test_seo_pages.SeoDirectoryGenerationTests.test_escaping_of_hostile_station_metadata)
 ----------------------------------------------------------------------
@@ -152,151 +77,38 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
     return io.open(self, mode, buffering, encoding, errors, newline)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp1fi_61g2/genres/news.html'
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmps7qdk8za/genres/news.html'
 
 ======================================================================
-ERROR: test_generated_page_size_budget (test_seo_pages.SeoDirectoryGenerationTests.test_generated_page_size_budget)
+FAIL: test_duplicate_station_identity_appears_once (test_seo_pages.SeoDirectoryGenerationTests.test_duplicate_station_identity_appears_once)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 318, in test_generated_page_size_budget
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
+  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 196, in test_duplicate_station_identity_appears_once
+    self.assertEqual(news.count("Dup A"), 1)
+AssertionError: 0 != 1
 
 ======================================================================
-ERROR: test_generator_is_idempotent (test_seo_pages.SeoDirectoryGenerationTests.test_generator_is_idempotent)
+FAIL: test_stale_generated_pages_are_pruned_from_disk (test_seo_pages.SeoDirectoryGenerationTests.test_stale_generated_pages_are_pruned_from_disk)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 327, in test_generator_is_idempotent
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
+  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 303, in test_stale_generated_pages_are_pruned_from_disk
+    self.assertFalse((self.root / "languages" / "romana.html").exists())
+AssertionError: True is not false
 
 ======================================================================
-ERROR: test_genre_and_language_pages_exist_only_above_minimum (test_seo_pages.SeoDirectoryGenerationTests.test_genre_and_language_pages_exist_only_above_minimum)
+FAIL: test_unique_titles_descriptions_and_correct_canonicals (test_seo_pages.SeoDirectoryGenerationTests.test_unique_titles_descriptions_and_correct_canonicals)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 187, in test_genre_and_language_pages_exist_only_above_minimum
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_json_ld_matches_visible_content_and_is_safe (test_seo_pages.SeoDirectoryGenerationTests.test_json_ld_matches_visible_content_and_is_safe)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 209, in test_json_ld_matches_visible_content_and_is_safe
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_legacy_alias_slug_gets_noindex_redirect_stub (test_seo_pages.SeoDirectoryGenerationTests.test_legacy_alias_slug_gets_noindex_redirect_stub)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 174, in test_legacy_alias_slug_gets_noindex_redirect_stub
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_sitemap_rebuild_prunes_stale_and_keeps_unique (test_seo_pages.SeoDirectoryGenerationTests.test_sitemap_rebuild_prunes_stale_and_keeps_unique)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 281, in test_sitemap_rebuild_prunes_stale_and_keeps_unique
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_stale_generated_pages_are_pruned_from_disk (test_seo_pages.SeoDirectoryGenerationTests.test_stale_generated_pages_are_pruned_from_disk)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 301, in test_stale_generated_pages_are_pruned_from_disk
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_unique_titles_descriptions_and_correct_canonicals (test_seo_pages.SeoDirectoryGenerationTests.test_unique_titles_descriptions_and_correct_canonicals)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 249, in test_unique_titles_descriptions_and_correct_canonicals
-    self._run()
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 167, in _run
-    MODULE.generate_genre_language_pages(self.snap, out_root=str(self.root))
-  File "/home/runner/work/Radio/Radio/scripts/update_data.py", line 1060, in generate_genre_language_pages
-    shown = group[:per_page]
-            ~~~~~^^^^^^^^^^^
-KeyError: slice(None, 40, None)
-
-======================================================================
-ERROR: test_missing_or_corrupt_stream_checks_never_block_generation (test_seo_pages.SmallSnapshotProtectionTests.test_missing_or_corrupt_stream_checks_never_block_generation)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 491, in test_missing_or_corrupt_stream_checks_never_block_generation
-    news = (root / "genres" / "news.html").read_text(encoding="utf-8")
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp1cnollap/genres/news.html'
-
-======================================================================
-FAIL: test_generates_country_pages_sitemap_and_robots (test_country_pages.CountryPagesTests.test_generates_country_pages_sitemap_and_robots)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_country_pages.py", line 48, in test_generates_country_pages_sitemap_and_robots
-    self.assertIn('name="keywords"', page)
-AssertionError: 'name="keywords"' not found in '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="theme-color" content="#0b1220">\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n<script defer src="../js/analytics.js"></script>\n<title>راديو مصر مباشر — 120 محطة إذاعة | راديو أطلس</title>\n<meta name="description" content="استمع لمحطات الراديو من مصر: 120 محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي — تصفح أشهر إذاعات مصر على راديو أطلس.">\n<link rel="canonical" href="https://samotech.github.io/Radio/countries/eg.html">\n<meta property="og:title" content="راديو مصر مباشر — 120 محطة إذاعة | راديو أطلس">\n<meta property="og:description" content="استمع لمحطات الراديو من مصر: 120 محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي — تصفح أشهر إذاعات مصر على راديو أطلس.">\n<meta property="og:type" content="website">\n<meta property="og:url" content="https://samotech.github.io/Radio/countries/eg.html">\n<meta property="og:site_name" content="راديو أطلس — Radio Atlas">\n<meta property="og:locale" content="ar_AR">\n<meta property="og:image" content="https://samotech.github.io/Radio/icons/icon-512.png">\n<meta property="og:image:alt" content="شعار راديو أطلس">\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"راديو مصر مباشر — 120 محطة إذاعة | راديو أطلس","description":"استمع لمحطات الراديو من مصر: 120 محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي — تصفح أشهر إذاعات مصر على راديو أطلس.","url":"https://samotech.github.io/Radio/countries/eg.html","inLanguage":"ar"}</script>\n<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://samotech.github.io/Radio/"},{"@type":"ListItem","position":2,"name":"محطات الراديو حسب الدولة","item":"https://samotech.github.io/Radio/countries/"},{"@type":"ListItem","position":3,"name":"راديو مصر","item":"https://samotech.github.io/Radio/countries/eg.html"}]},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Radio 0","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream0"},{"@type":"ListItem","position":2,"name":"Radio 1","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream1"},{"@type":"ListItem","position":3,"name":"Radio 2","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream2"},{"@type":"ListItem","position":4,"name":"Radio 3","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream3"},{"@type":"ListItem","position":5,"name":"Radio 4","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream4"},{"@type":"ListItem","position":6,"name":"Radio 5","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream5"},{"@type":"ListItem","position":7,"name":"Radio 6","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream6"},{"@type":"ListItem","position":8,"name":"Radio 7","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream7"},{"@type":"ListItem","position":9,"name":"Radio 8","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream8"},{"@type":"ListItem","position":10,"name":"Radio 9","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream9"},{"@type":"ListItem","position":11,"name":"Radio 10","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream10"},{"@type":"ListItem","position":12,"name":"Radio 11","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream11"},{"@type":"ListItem","position":13,"name":"Radio 12","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream12"},{"@type":"ListItem","position":14,"name":"Radio 13","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream13"},{"@type":"ListItem","position":15,"name":"Radio 14","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream14"},{"@type":"ListItem","position":16,"name":"Radio 15","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream15"},{"@type":"ListItem","position":17,"name":"Radio 16","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream16"},{"@type":"ListItem","position":18,"name":"Radio 17","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream17"},{"@type":"ListItem","position":19,"name":"Radio 18","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream18"},{"@type":"ListItem","position":20,"name":"Radio 19","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream19"},{"@type":"ListItem","position":21,"name":"Radio 20","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream20"},{"@type":"ListItem","position":22,"name":"Radio 21","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream21"},{"@type":"ListItem","position":23,"name":"Radio 22","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream22"},{"@type":"ListItem","position":24,"name":"Radio 23","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream23"},{"@type":"ListItem","position":25,"name":"Radio 24","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream24"},{"@type":"ListItem","position":26,"name":"Radio 25","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream25"},{"@type":"ListItem","position":27,"name":"Radio 26","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream26"},{"@type":"ListItem","position":28,"name":"Radio 27","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream27"},{"@type":"ListItem","position":29,"name":"Radio 28","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream28"},{"@type":"ListItem","position":30,"name":"Radio 29","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream29"},{"@type":"ListItem","position":31,"name":"Radio 30","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream30"},{"@type":"ListItem","position":32,"name":"Radio 31","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream31"},{"@type":"ListItem","position":33,"name":"Radio 32","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream32"},{"@type":"ListItem","position":34,"name":"Radio 33","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream33"},{"@type":"ListItem","position":35,"name":"Radio 34","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream34"},{"@type":"ListItem","position":36,"name":"Radio 35","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream35"},{"@type":"ListItem","position":37,"name":"Radio 36","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream36"},{"@type":"ListItem","position":38,"name":"Radio 37","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream37"},{"@type":"ListItem","position":39,"name":"Radio 38","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream38"},{"@type":"ListItem","position":40,"name":"Radio 39","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream39"},{"@type":"ListItem","position":41,"name":"Radio 40","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream40"},{"@type":"ListItem","position":42,"name":"Radio 41","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream41"},{"@type":"ListItem","position":43,"name":"Radio 42","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream42"},{"@type":"ListItem","position":44,"name":"Radio 43","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream43"},{"@type":"ListItem","position":45,"name":"Radio 44","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream44"},{"@type":"ListItem","position":46,"name":"Radio 45","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream45"},{"@type":"ListItem","position":47,"name":"Radio 46","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream46"},{"@type":"ListItem","position":48,"name":"Radio 47","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream47"},{"@type":"ListItem","position":49,"name":"Radio 48","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream48"},{"@type":"ListItem","position":50,"name":"Radio 49","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream49"},{"@type":"ListItem","position":51,"name":"Radio 50","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream50"},{"@type":"ListItem","position":52,"name":"Radio 51","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream51"},{"@type":"ListItem","position":53,"name":"Radio 52","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream52"},{"@type":"ListItem","position":54,"name":"Radio 53","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream53"},{"@type":"ListItem","position":55,"name":"Radio 54","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream54"},{"@type":"ListItem","position":56,"name":"Radio 55","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream55"},{"@type":"ListItem","position":57,"name":"Radio 56","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream56"},{"@type":"ListItem","position":58,"name":"Radio 57","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream57"},{"@type":"ListItem","position":59,"name":"Radio 58","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream58"},{"@type":"ListItem","position":60,"name":"Radio 59","url":"https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream59"}]}]}</script>\n<link rel="icon" type="image/svg+xml" href="../icons/icon.svg">\n<style>:root{--bg:#0b1220;--panel:#111a2c;--line:#22304d;--text:#e6edf7;--muted:#8fa3c0;--accent:#22d3ee;--accent-text:#04222b}*{box-sizing:border-box}body{margin:0;font-family:\'Segoe UI\',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}a{color:var(--accent)}.hero{padding:26px 16px 10px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0 0 6px;font-size:1.5rem}h1 .n{color:var(--accent);font-size:1rem}.tag{color:var(--muted);margin:.2rem 0 1rem;font-size:.95rem}.cta{margin:0 0 10px}.btn{display:inline-block;background:var(--accent);color:var(--accent-text);border-radius:10px;padding:9px 18px;text-decoration:none;font-weight:700}.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}main{max-width:860px;margin:0 auto;padding:16px}ol.stations{margin:0;padding:0 20px}ol.stations li{padding:10px 4px;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.nm{flex:1;min-width:200px;font-weight:600}.mt{color:var(--muted);font-size:.82rem}.go{font-size:.85rem;font-weight:700;white-space:nowrap}.more,.upd{color:var(--muted);font-size:.85rem;margin:14px 0}.countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;padding:0;margin:0;list-style:none}.countries a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none}.countries .cnt{color:var(--muted);font-size:.8rem}footer{color:var(--muted);text-align:center;font-size:.8rem;padding:16px;border-top:1px solid var(--line)}</style>\n</head>\n<body>\n<nav class="crumbs" aria-label="breadcrumb"><a href="https://samotech.github.io/Radio/">الرئيسية</a> › <a href="https://samotech.github.io/Radio/countries/">محطات الراديو حسب الدولة</a> › <a href="https://samotech.github.io/Radio/countries/eg.html">راديو مصر</a></nav><header class="hero"><h1>🇪🇬 راديو مصر <span class="n">120 محطة في الكتالوج</span></h1><p class="tag">دليل محطات الإذاعة من مصر — روابط تشغيل داخل التطبيق، وحالة البث حسب آخر فحص آلي للكتالوج.</p><p class="cta"><a class="btn" href="https://samotech.github.io/Radio/">📻 افتح راديو أطلس</a> <a class="btn ghost" href="./">كل الدول</a></p></header><main><ol class="stations">\n<li><span class="nm">Radio 0</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream0">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 1</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream1">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 2</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream2">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 3</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream3">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 4</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream4">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 5</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream5">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 6</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream6">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 7</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream7">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 8</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream8">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 9</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream9">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 10</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream10">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 11</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream11">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 12</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream12">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 13</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream13">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 14</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream14">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 15</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream15">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 16</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream16">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 17</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream17">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 18</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream18">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 19</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream19">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 20</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream20">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 21</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream21">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 22</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream22">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 23</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream23">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 24</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream24">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 25</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream25">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 26</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream26">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 27</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream27">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 28</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream28">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 29</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream29">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 30</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream30">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 31</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream31">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 32</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream32">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 33</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream33">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 34</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream34">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 35</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream35">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 36</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream36">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 37</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream37">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 38</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream38">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 39</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream39">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 40</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream40">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 41</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream41">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 42</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream42">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 43</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream43">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 44</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream44">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 45</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream45">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 46</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream46">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 47</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream47">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 48</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream48">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 49</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream49">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 50</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream50">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 51</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream51">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 52</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream52">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 53</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream53">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 54</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream54">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 55</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream55">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 56</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream56">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 57</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream57">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 58</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream58">استمع داخل التطبيق ↗</a></li>\n<li><span class="nm">Radio 59</span><span class="mt">MP3</span> <span class="avail avail-unknown" title="غير مفحوصة">·</span> <a class="go" href="https://samotech.github.io/Radio/#play=https%3A%2F%2Fradio.example%2Fstream59">استمع داخل التطبيق ↗</a></li>\n</ol><p class="more">تُعرض أشهر 60 محطة من أصل 120 — كل المحطات متاحة في <a href="https://samotech.github.io/Radio/">التطبيق الرئيسي</a>.</p><p class="upd">آخر تحديث للكتالوج: 2026-10-31T00:00:00+00:00</p></main><footer>صفحة متولدة آليًا من كتالوج <a href="https://samotech.github.io/Radio/">راديو أطلس</a></footer></body>\n</html>\n'
-
-======================================================================
-FAIL: test_seo_fold_and_slug (test_country_pages.SeoGenreLanguagePagesTests.test_seo_fold_and_slug)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_country_pages.py", line 83, in test_seo_fold_and_slug
-    self.assertEqual(MODULE._language_slug("Français"), "francais")
-AssertionError: 'french' != 'francais'
-- french
-+ francais
-
+  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 268, in test_unique_titles_descriptions_and_correct_canonicals
+    self.assertIn(page.name, canonical)
+AssertionError: 'index.html' not found in 'https://samotech.github.io/Radio/genres/'
 
 ----------------------------------------------------------------------
-Ran 214 tests in 9.151s
+Ran 214 tests in 8.828s
 
-FAILED (failures=2, errors=16)
+FAILED (failures=3, errors=1)
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 2 language pages + sitemap rebuilt
 dailymotion إذاعة الأغاني: live entry ready (x8n6dyz)
 dailymotion إذاعة القرآن الكريم: live entry ready (x84wyku)
 dailymotion البرنامج العام: live entry ready (x8n6dt3)
@@ -321,17 +133,35 @@ verified streams: 1 stations
 }
 catalog stats: 4 stations (3 https-eligible, 2 countries)
 country pages: 3 country pages + sitemap + robots
+genre/language pages: 3 genre pages + 1 language pages + sitemap rebuilt
+english pilot: 3 pages + sitemap updated
 country pages: 3 country pages + sitemap + robots
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
+genres: pruned stale pages: jazz.html
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
+country pages: 1 country pages + sitemap + robots
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
+genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 GLOBAL RADIO BASELINE: {"total": 75548, "countries": 233, "languages": 635, "missing_country": 5894, "missing_language": 25456, "missing_logo_field": 75548, "missing_name": 2, "http_only": 18823, "invalid_url": 0, "duplicate_stream_urls": 0, "potential_same_country_name_groups_not_merged": 3525, "top_countries": {"US": 13244, "DE": 6961, "(missing)": 5894, "FR": 3107, "CN": 2881, "BR": 2520, "RU": 2439, "CO": 2269, "GR": 2073, "GB": 1965, "MX": 1921, "IT": 1782, "ES": 1760, "AU": 1711, "CA": 1683, "NL": 1325, "AR": 1243, "PL": 1012, "RO": 919, "TR": 778}, "top_languages": {"english": 17817, "spanish": 7343, "german": 5399, "french": 3305, "chinese": 2426, "portuguese": 1955, "italian": 1531, "russian": 1439, "greek": 1159, "dutch": 1052, "polish": 755, "arabic": 753, "american english": 430, "romanian": 413, "turkish": 383, "brazilian portuguese": 365, "serbian": 351, "hindi": 340, "indonesian": 327, "hungarian": 285}}
