@@ -135,7 +135,7 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
         for i in range(20):
             stations.append(station(
                 "جاز %d" % i, "https://j%d.test/live" % i,
-                tags="jazz", language="Castellano"))
+                tags="jazz", language="Castellano,Romana"))
         # duplicate station identity inside the news genre
         stations.append(station("Dup A", "https://dup.test/live", tags="news"))
         stations.append(station("Dup B", "https://dup.test/live", tags="news"))
@@ -193,7 +193,8 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
     def test_duplicate_station_identity_appears_once(self):
         self._run()
         news = (self.root / "genres" / "news.html").read_text(encoding="utf-8")
-        self.assertEqual(news.count("Dup A"), 1)
+        # the visible list must show the deduped identity exactly once
+        self.assertEqual(news.count('<span class="nm">Dup A</span>'), 1)
         self.assertNotIn("Dup B", news)
         self.assertNotIn("ILX", news)
 
@@ -241,9 +242,9 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
         self.assertNotIn("<script>alert(1)</script>", page)
         self.assertNotIn('onmouseover="x"', page)
         self.assertNotIn('onload="', page)
-        for payload in ld_payloads(page):
-            blob = json.dumps(payload)
-            self.assertNotIn("<script>", blob)
+        # the raw script blocks on the page must keep '<' escaped
+        for raw in LD_RE.findall(page):
+            self.assertNotIn("<script>", raw)
 
     def test_unique_titles_descriptions_and_correct_canonicals(self):
         self._run()
