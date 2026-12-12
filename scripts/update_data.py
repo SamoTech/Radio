@@ -74,6 +74,7 @@ import gzip
 import io
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -375,40 +376,153 @@ _CP_STYLE = (
 )
 
 
-def _cp_head(title, description, canonical, keywords=""):
-    collection = json.dumps({
+def _cp_jsonld(payload):
+    """Compact JSON-LD with '<' escaped so the payload can never break out
+    of (or corrupt) its <script type="application/ld+json"> element."""
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def _cp_breadcrumbs(trail):
+    """Schema.org BreadcrumbList from [(name, absolute_url), ...]."""
+    if not trail:
+        return None
+    elements = []
+    for position, (name, url) in enumerate(trail, 1):
+        elements.append({
+            "@type": "ListItem",
+            "position": position,
+            "name": name,
+            "item": url,
+        })
+    return {"@type": "BreadcrumbList", "itemListElement": elements}
+
+
+def _cp_item_list(stations, limit):
+    """Schema.org ItemList mirroring the VISIBLE station list (1-based
+    positions, station name + in-app deep link — nothing invented)."""
+    elements = []
+    for position, station in enumerate(stations[:limit], 1):
+        name = str(station.get("name") or "").strip()
+        url = str(station.get("url") or "").strip()
+        if not name:
+            continue
+        entry = {"@type": "ListItem", "position": position, "name": name}
+        if station_url_key(url).startswith("https://"):
+            entry["url"] = SITE_URL + "#play=" + urllib.parse.quote(url, safe="")
+        elements.append(entry)
+    return {"@type": "ItemList", "itemListElement": elements} if elements else None
+
+
+def _cp_crumbs_html(trail):
+    parts = []
+    for name, url in trail:
+        parts.append('<a href="' + _cp_escape(url) + '">' + _cp_escape(name) + "</a>")
+    return (
+        '<nav class="crumbs" aria-label="breadcrumb">'
+        + " › ".join(parts) + "</nav>"
+    )
+
+
+def _cp_head(title, description, canonical, lang="ar", alternates=None,
+             graph=None, asset_prefix="../"):
+    collection = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": title,
         "description": description,
         "url": canonical,
-        "inLanguage": "ar",
-    }, ensure_ascii=False).replace("<", "\\u003c")
+        "inLanguage": lang,
+    }
+    direction = "rtl" if lang == "ar" else "ltr"
+    og_locale = "ar_AR" if lang == "ar" else "en_US"
+    alternate_links = ""
+    for hreflang, href in (alternates or []):
+        alternate_links += (
+            '<link rel="alternate" hreflang="' + _cp_escape(hreflang)
+            + '" href="' + _cp_escape(href) + '">\n'
+        )
+    graph_script = ""
+    if graph:
+        nodes = [node for node in graph if node]
+        if nodes:
+            graph_script = (
+                '<script type="application/ld+json">'
+                + _cp_jsonld({"@context": "https://schema.org", "@graph": nodes})
+                + "</script>\n"
+            )
     return (
-        '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n'
+        '<!DOCTYPE html>\n<html lang="' + lang + '" dir="' + direction + '">\n<head>\n'
         '<meta charset="UTF-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="theme-color" content="#0b1220">\n'
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
-        '<script defer src="../js/analytics.js"></script>\n'
+        '<script defer src="' + asset_prefix + 'js/analytics.js"></script>\n'
         "<title>" + _cp_escape(title) + "</title>\n"
         '<meta name="description" content="' + _cp_escape(description) + '">\n'
-        '<meta name="keywords" content="' + _cp_escape(keywords) + '">\n'
         '<link rel="canonical" href="' + canonical + '">\n'
-        '<meta property="og:title" content="' + _cp_escape(title) + '">\n'
+        + alternate_links
+        + '<meta property="og:title" content="' + _cp_escape(title) + '">\n'
         '<meta property="og:description" content="' + _cp_escape(description) + '">\n'
         '<meta property="og:type" content="website">\n'
         '<meta property="og:url" content="' + canonical + '">\n'
+        '<meta property="og:site_name" content="راديو أطلس — Radio Atlas">\n'
+        '<meta property="og:locale" content="' + og_locale + '">\n'
         '<meta property="og:image" content="' + SITE_URL + 'icons/icon-512.png">\n'
         '<meta property="og:image:alt" content="شعار راديو أطلس">\n'
-        '<script type="application/ld+json">' + collection + '</script>\n'
-        '<link rel="icon" type="image/svg+xml" href="../icons/icon.svg">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<script type="application/ld+json">' + _cp_jsonld(collection) + '</script>\n'
+        + graph_script
+        + '<link rel="icon" type="image/svg+xml" href="' + asset_prefix + 'icons/icon.svg">\n'
         "<style>" + _CP_STYLE + "</style>\n"
         "</head>\n<body>\n"
     )
 
 
-def _cp_station_li(station):
+# Stream-availability labels (from data/stream_checks.json — the crawler's
+# own liveness probes). An HTTPS URL is NOT proof of playability, and a
+# probe answer is a snapshot, never a guarantee: every page states this.
+_CHECK_LABELS = {
+    "alive": ("✓", "شغالة في آخر فحص آلي"),
+    "maybe": ("؟", "قد تعمل — الفحص لم يؤكدها"),
+    "dead": ("✗", "فشلت في آخر فحص — قد تعود"),
+    "unknown": ("·", "غير مفحوصة"),
+}
+
+
+def _cp_avail_kind(check):
+    if not isinstance(check, dict):
+        return "unknown"
+    if check.get("alive") is True:
+        return "alive"
+    if check.get("maybe_alive"):
+        return "maybe"
+    if check.get("alive") is False:
+        return "dead"
+    return "unknown"
+
+
+def _load_stream_checks(snapshot_path):
+    """Best-effort {canonical_url_key: verdict} map from the liveness
+    snapshot that lives next to the stations snapshot. Missing or corrupt
+    checks never block page generation (every station shows as unknown)."""
+    try:
+        path = Path(snapshot_path).parent / "stream_checks.json"
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, ""
+    results = payload.get("results")
+    if not isinstance(results, dict):
+        return {}, ""
+    checks = {}
+    for url, verdict in results.items():
+        if isinstance(verdict, dict):
+            key = station_url_key(url)
+            if key:
+                checks[key] = verdict
+    return checks, str(payload.get("updated") or "")
+
+
+def _cp_station_li(station, check=None):
     name = station.get("name") or "—"
     url = str(station.get("url") or "")
     bits = []
@@ -423,16 +537,44 @@ def _cp_station_li(station):
         bits.append(language)
     meta = " · ".join(bits)
     play = ""
-    if url.lower().startswith("https://"):
+    if station_url_key(url).startswith("https://"):
         deep = urllib.parse.quote(url, safe="")
         play = (
             ' <a class="go" href="' + SITE_URL + '#play=' + deep
-            + '">استمع مباشر ↗</a>'
+            + '">استمع داخل التطبيق ↗</a>'
         )
+    kind = _cp_avail_kind(check)
+    mark, label = _CHECK_LABELS[kind]
+    avail = (
+        ' <span class="avail avail-' + kind + '" title="' + _cp_escape(label)
+        + '">' + mark + "</span>"
+    )
     line = '<li><span class="nm">' + _cp_escape(name) + "</span>"
     if meta:
         line += '<span class="mt">' + _cp_escape(meta) + "</span>"
-    return line + play + "</li>"
+    return line + avail + play + "</li>"
+
+
+_CP_LEGEND = (
+    '<p class="legend">حالة البث من آخر فحص آلي: '
+    '<span class="avail avail-alive">✓</span> شغالة · '
+    '<span class="avail avail-maybe">؟</span> قد تعمل · '
+    '<span class="avail avail-dead">✗</span> فشلت · '
+    '<span class="avail avail-unknown">·</span> غير مفحوصة — '
+    "الفحص الآلي لقطة زمنية ولا يضمن التشغيل دائمًا.</p>"
+)
+
+
+def _cp_top_keys(group, eligible, key_of, limit=4):
+    """Most common eligible page keys inside one country's station group."""
+    counts = {}
+    for station in group:
+        for raw in key_of(station):
+            key = raw
+            if key in eligible:
+                counts[key] = counts.get(key, 0) + 1
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return [key for key, _ in ranked[:limit]]
 
 
 def _cp_index_page(ranked):
@@ -448,13 +590,15 @@ def _cp_index_page(ranked):
         "تصفح محطات البث الإذاعي حسب الدولة: مصر، السعودية، المغرب، الجزائر،"
         " تونس ودول أخرى — مع تشغيل مباشر على راديو أطلس."
     )
-    keywords_index = (
-        "محطات راديو حسب الدولة, راديو كل الدول, دليل محطات الإذاعة,"
-        " بث مباشر, راديو اونلاين, محطات FM حول العالم, راديو عربي,"
-        " راديو عالمي, استماع مباشر, راديو مباشر"
-    )
+    trail = [
+        ("الرئيسية", SITE_URL),
+        ("محطات الراديو حسب الدولة", SITE_URL + "countries/"),
+    ]
+    breadcrumbs = _cp_breadcrumbs(trail)
     return (
-        _cp_head(title, description, SITE_URL + "countries/", keywords_index)
+        _cp_head(title, description, SITE_URL + "countries/",
+                 graph=[breadcrumbs])
+        + _cp_crumbs_html(trail)
         + '<header class="hero"><h1>🌍 محطات الراديو حسب الدولة</h1>'
         + '<p class="tag">صفحات لكل دولة مع أشهر المحطات وروابط تشغيل مباشر داخل التطبيق.</p>'
         + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 افتح راديو أطلس</a></p></header>'
@@ -462,6 +606,22 @@ def _cp_index_page(ranked):
         + '<footer>صفحات متولدة آليًا من كتالوج <a href="' + SITE_URL + '">راديو أطلس</a></footer>'
         + "</body>\n</html>\n"
     )
+
+
+def _prune_stale_pages(pages_dir, keep):
+    """Delete generated *.html files that are no longer part of the current
+    page set, so stale slugs can never linger as orphan duplicate content."""
+    if not pages_dir.is_dir():
+        return []
+    removed = []
+    for path in sorted(pages_dir.glob("*.html")):
+        if path.name not in keep:
+            try:
+                path.unlink()
+                removed.append(path.name)
+            except OSError:
+                pass
+    return removed
 
 
 def generate_country_pages(snapshot_path, out_root=None):
@@ -484,6 +644,10 @@ def generate_country_pages(snapshot_path, out_root=None):
         return
     updated = str(snapshot.get("updated") or "")
     ranked = sorted(by_cc.items(), key=lambda kv: len(kv[1]), reverse=True)
+    checks, checks_updated = _load_stream_checks(snapshot_path)
+    by_genre, by_lang = _genre_language_groups(stations)
+    genre_pages = _eligible_keys(by_genre, GENRE_PAGE_MIN, GENRE_PAGE_MAX)[1]
+    lang_pages = _eligible_keys(by_lang, LANGUAGE_PAGE_MIN, LANGUAGE_PAGE_MAX)[1]
 
     countries_dir.mkdir(parents=True, exist_ok=True)
     sitemap_urls = [
@@ -503,11 +667,12 @@ def generate_country_pages(snapshot_path, out_root=None):
             + " محطة إذاعة | راديو أطلس"
         )
         description = (
-            "استمع لأشهر محطات الراديو من " + name_ar + " مباشرة: " + str(count)
-            + " محطة إذاعية مع تشغيل فوري وبحث وتصنيف حسب اللغة والفئة على راديو أطلس."
+            "استمع لمحطات الراديو من " + name_ar + ": " + str(count)
+            + " محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي"
+            " — تصفح أشهر إذاعات " + name_ar + " على راديو أطلس."
         )
         shown = group[:COUNTRY_PAGE_STATIONS]
-        items = "\n".join(_cp_station_li(s) for s in shown)
+        items = "\n".join(_cp_station_li(s, checks.get(station_url_key(s.get("url")))) for s in shown)
         more = ""
         if count > len(shown):
             more = (
@@ -516,22 +681,56 @@ def generate_country_pages(snapshot_path, out_root=None):
                 + SITE_URL + '">التطبيق الرئيسي</a>.</p>'
             )
         canonical = SITE_URL + "countries/" + cc.lower() + ".html"
-        keywords = (
-            "راديو " + name_ar + " مباشر, إذاعة " + name_ar
-            + ", استماع راديو " + name_ar + " اونلاين, محطات راديو "
-            + name_ar + ", ترددات " + name_ar + ", بث مباشر"
-            + ", راديو اونلاين, راديو مباشر, استماع مباشر"
+        trail = [
+            ("الرئيسية", SITE_URL),
+            ("محطات الراديو حسب الدولة", SITE_URL + "countries/"),
+            ("راديو " + name_ar, canonical),
+        ]
+        rel_genres = _cp_top_keys(
+            group, genre_pages,
+            lambda s: [_genre_key_for_tag(t) for t in
+                       str(s.get("tags") or "").replace(";", ",").split(",")],
         )
+        rel_langs = _cp_top_keys(
+            group, lang_pages,
+            lambda s: [_language_slug(p) for p in
+                       str(s.get("language") or "").split(",")],
+        )
+        related = []
+        for key in rel_genres:
+            label = GENRE_TITLES_AR.get(key, key)
+            related.append('<a href="' + SITE_URL + 'genres/' + key
+                           + '.html">📻 ' + _cp_escape(label) + "</a>")
+        for key in rel_langs:
+            label = LANGUAGE_TITLES_AR.get(key, key)
+            related.append('<a href="' + SITE_URL + 'languages/' + key
+                           + '.html">🗣 ' + _cp_escape(label) + "</a>")
+        related_html = ""
+        if related:
+            related_html = (
+                '<p class="rel-title" style="margin:14px 0 0;color:var(--muted)'
+                ';font-size:.85rem">تصفح أيضًا:</p><ul class="rel">'
+                + "".join(related) + "</ul>"
+            )
+        legend = ""
+        if checks_updated:
+            legend = _CP_LEGEND
         page = (
-            _cp_head(title, description, canonical, keywords)
+            _cp_head(title, description, canonical,
+                     graph=[_cp_breadcrumbs(trail),
+                            _cp_item_list(shown, COUNTRY_PAGE_STATIONS)])
+            + _cp_crumbs_html(trail)
             + '<header class="hero"><h1>' + _cp_flag(cc) + " راديو "
             + _cp_escape(name_ar) + ' <span class="n">' + str(count)
-            + " محطة بث مباشر</span></h1>"
+            + " محطة في الكتالوج</span></h1>"
             + '<p class="tag">دليل محطات الإذاعة من ' + _cp_escape(name_ar)
-            + " — روابط تشغيل مباشر تعمل داخل التطبيق مع مؤشر حالة البث.</p>"
+            + " — روابط تشغيل داخل التطبيق، وحالة البث حسب آخر فحص آلي للكتالوج."
+            + (" فحص بتاريخ " + _cp_escape(checks_updated[:10]) + "." if checks_updated else "")
+            + "</p>"
             + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 افتح راديو أطلس</a> '
             + '<a class="btn ghost" href="./">كل الدول</a></p></header>'
             + '<main><ol class="stations">\n' + items + "\n</ol>" + more
+            + legend + related_html
             + '<p class="upd">آخر تحديث للكتالوج: ' + _cp_escape(updated) + "</p></main>"
             + '<footer>صفحة متولدة آليًا من كتالوج <a href="' + SITE_URL
             + '">راديو أطلس</a></footer>'
@@ -543,11 +742,13 @@ def generate_country_pages(snapshot_path, out_root=None):
     (countries_dir / "index.html").write_text(
         _cp_index_page(ranked), encoding="utf-8"
     )
+    _prune_stale_pages(countries_dir, {cc.lower() + ".html" for cc, _ in ranked} | {"index.html"})
 
     write_sitemap(root, sitemap_urls)
     robots = "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "sitemap.xml\n"
     (root / "robots.txt").write_text(robots, encoding="utf-8")
     print("country pages: " + str(len(ranked)) + " country pages + sitemap + robots")
+
 
 def write_sitemap(root, urls):
     """Write sitemap.xml with the given URL list (dedup, first-come order)."""
@@ -572,8 +773,6 @@ def _sitemap_locs(root):
     if not path.exists():
         return []
     return [html.unescape(url) for url in re.findall(r"<loc>(.*?)</loc>", path.read_text(encoding="utf-8"))]
-
-
 
 # ---------------------------------------------------------------------------
 # Static genre & language landing pages (SEO): generated from the stations
@@ -642,12 +841,47 @@ GENRE_TITLES_AR = {
     "chill": "التشيل والاسترخاء", "world": "الموسيقى العالمية",
 }
 
-# Non-Latin language endonyms mapped by hand; Latin-script languages fold
-# and slug automatically.
+# Language page aliases. Keys are FOLDED forms (lowercase, Latin accents
+# stripped, whitespace collapsed — non-Latin strings survive folding), values
+# are the canonical page slug. This folds spelling variants and synonym
+# endonyms into ONE canonical page per language so the directory stops
+# spawning overlapping pages (romana/romania/romanian, portugues-brasil vs
+# brazilian-portuguese, castellano vs spanish, british/american-english vs
+# english, deutsch vs german, nederlands vs dutch, farsi vs persian,
+# berber vs amazigh, ...). Meaningful regional variants (Brazilian
+# Portuguese) keep their own page.
 LANGUAGE_SEO_ALIASES = {
+    # Non-Latin endonyms (unchanged by folding).
     "中文": "chinese", "中文（繁体）": "chinese", "中文（简体）": "chinese",
     "日本語": "japanese", "한국어": "korean", "русский": "russian",
-    "ελληνικά": "greek", "العربية": "arabic",
+    "ελληνικά": "greek", "العربية": "arabic", "فارسی": "persian",
+    "پارسی": "persian", "українська": "ukrainian", "हिन्दी": "hindi",
+    # Latin-script variants and synonyms (folded keys).
+    "romana": "romanian", "romanian": "romanian", "romania": "romanian",
+    "romaneste": "romanian", "roumain": "romanian",
+    "portugues brasil": "brazilian-portuguese",
+    "portugues do brasil": "brazilian-portuguese",
+    "brazilian portuguese": "brazilian-portuguese",
+    "portuguese brazil": "brazilian-portuguese",
+    "portugues brazilian": "brazilian-portuguese",
+    "deutsch": "german", "deutsche": "german",
+    "nederlands": "dutch",
+    "castellano": "spanish", "espanol": "spanish", "castilian": "spanish",
+    "castellano espanol": "spanish", "espanol castellano": "spanish",
+    "espanol mexico": "spanish", "mexican spanish": "spanish",
+    "espanol latino": "spanish",
+    "british english": "english", "american english": "english",
+    "farsi": "persian", "dari": "persian",
+    "berber": "amazigh", "tamazight": "amazigh",
+    "francais": "french", "francaise": "french",
+    "italiano": "italian", "portugues": "portuguese",
+    "turkce": "turkish", "svenska": "swedish", "hrvatski": "croatian",
+    "srpski": "serbian", "magyar": "hungarian", "polski": "polish",
+    "bulgarski": "bulgarian", "cestina": "czech", "cesky": "czech",
+    "kurdi": "kurdish", "kiswahili": "swahili", "soomaali": "somali",
+    "bahasa indonesia": "indonesian", "bahasa melayu": "malay",
+    "tieng viet": "vietnamese", "arabe": "arabic",
+    "eng": "english",
 }
 
 LANGUAGE_TITLES_AR = {
@@ -661,6 +895,12 @@ LANGUAGE_TITLES_AR = {
     "swahili": "السواحلية", "somali": "الصومالية", "berber": "الأمازيغية",
     "amazigh": "الأمازيغية", "nederlands": "الهولندية",
     "deutsch": "الألمانية", "castellano": "الإسبانية",
+    # Arabic labels for every canonical slug the alias table can produce —
+    # a generated page must never fall back to its raw Latin slug.
+    "romanian": "الرومانية", "brazilian-portuguese": "البرتغالية البرازيلية",
+    "swedish": "السويدية", "croatian": "الكرواتية", "serbian": "الصربية",
+    "hungarian": "الهنغارية", "polish": "البولندية", "bulgarian": "البلغارية",
+    "czech": "التشيكية", "vietnamese": "الفيتنامية", "ukrainian": "الأوكرانية",
 }
 
 LANGUAGE_JUNK = frozenset({
@@ -698,22 +938,66 @@ def _genre_key_for_tag(tag):
 
 
 def _language_slug(value):
-    """Stable page slug for one raw language name, or '' when unusable."""
-    raw = " ".join(str(value or "").split())
-    if raw in LANGUAGE_SEO_ALIASES:
-        return LANGUAGE_SEO_ALIASES[raw]
+    """Stable canonical page slug for one raw language name, or '' when
+    unusable. Alias folding runs BEFORE slugging so equivalent spellings
+    (Romana/Romania/Romanian, Deutsch/German, Castellano/Spanish, ...) land
+    on one canonical page instead of spawning overlapping directories."""
     folded = _seo_fold(value)
     if not folded or folded in LANGUAGE_JUNK:
         return ""
+    if folded in LANGUAGE_SEO_ALIASES:
+        return LANGUAGE_SEO_ALIASES[folded]
     slug = _seo_slug(folded)
     if not slug or not any(ch.isalpha() for ch in slug):
         return ""
     return slug
 
 
+def _genre_language_groups(stations):
+    """Deduped, canonically-folded genre/language buckets.
+
+    One bucket per canonical genre/language key; each station appears ONCE
+    per bucket even when several synonymous raw tags/language aliases map
+    to the same canonical classification (station identity = its canonical
+    stream URL key, never name similarity). Curated stations keep their
+    catalog-order priority because insertion order is preserved."""
+    by_genre = {}
+    by_lang = {}
+    for station in stations:
+        cc = str(station.get("cc") or station.get("countrycode") or "").upper()
+        if cc == "IL":
+            continue
+        skey = station_url_key(station.get("url")) or (
+            "raw:" + str(station.get("url") or ""))
+        for tag in str(station.get("tags") or "").replace(";", ",").split(","):
+            key = _genre_key_for_tag(tag)
+            if key:
+                bucket = by_genre.setdefault(key, {})
+                bucket.setdefault(skey, station)
+        for part in str(station.get("language") or "").split(","):
+            slug = _language_slug(part)
+            if slug:
+                bucket = by_lang.setdefault(slug, {})
+                bucket.setdefault(skey, station)
+    return by_genre, by_lang
+
+
+def _eligible_keys(groups, minimum, maximum):
+    """Ranked [(key, unique_stations)] over the minimum plus the eligible
+    key set (the page universe) derived from it."""
+    ranked = sorted(
+        (kv for kv in groups.items() if len(kv[1]) >= minimum),
+        key=lambda kv: (-len(kv[1]), kv[0]),
+    )[:maximum]
+    return ranked, {key for key, _ in ranked}
+
+
 def generate_genre_language_pages(snapshot_path, out_root=None):
     """Generate static genre/language landing pages into genres/ and
-    languages/ and append their canonical URLs to the sitemap (P2-2)."""
+    languages/ and REBUILD their sitemap section (P2-2, G-09). Stale slugs
+    are pruned from disk and from the sitemap every run; legacy alias URLs
+    that already had pages get a noindex redirect stub so old links and
+    search signals consolidate onto the canonical page."""
     snapshot = json.loads(Path(snapshot_path).read_text(encoding="utf-8"))
     stations = snapshot.get("stations") or []
     if len(stations) < 100:
@@ -721,41 +1005,44 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
         return
     root = Path(out_root) if out_root else REPO_ROOT
     updated = str(snapshot.get("updated") or "")
+    checks, checks_updated = _load_stream_checks(snapshot_path)
 
-    by_genre = {}
-    by_lang = {}
+    by_genre, by_lang = _genre_language_groups(stations)
+    genres, genre_pages = _eligible_keys(by_genre, GENRE_PAGE_MIN, GENRE_PAGE_MAX)
+    langs, lang_pages = _eligible_keys(by_lang, LANGUAGE_PAGE_MIN, LANGUAGE_PAGE_MAX)
+
+    # Legacy alias slugs that still gather enough stations to have had a
+    # page of their own once: generate a noindex redirect stub pointing at
+    # the canonical page (GitHub Pages cannot serve real HTTP redirects).
+    alias_groups = {}
     for station in stations:
         cc = str(station.get("cc") or station.get("countrycode") or "").upper()
         if cc == "IL":
             continue
-        for tag in str(station.get("tags") or "").replace(";", ",").split(","):
-            key = _genre_key_for_tag(tag)
-            if key:
-                by_genre.setdefault(key, []).append(station)
+        skey = station_url_key(station.get("url")) or (
+            "raw:" + str(station.get("url") or ""))
         for part in str(station.get("language") or "").split(","):
-            slug = _language_slug(part)
-            if slug:
-                by_lang.setdefault(slug, []).append(station)
-
-    genres = sorted(
-        (kv for kv in by_genre.items() if len(kv[1]) >= GENRE_PAGE_MIN),
-        key=lambda kv: (-len(kv[1]), kv[0]),
-    )[:GENRE_PAGE_MAX]
-    langs = sorted(
-        (kv for kv in by_lang.items() if len(kv[1]) >= LANGUAGE_PAGE_MIN),
-        key=lambda kv: (-len(kv[1]), kv[0]),
-    )[:LANGUAGE_PAGE_MAX]
+            folded = _seo_fold(part)
+            if not folded or folded in LANGUAGE_JUNK:
+                continue
+            canonical = _language_slug(part)
+            alias_slug = _seo_slug(folded)
+            if canonical and alias_slug and alias_slug != canonical:
+                bucket = alias_groups.setdefault(
+                    alias_slug, {"canonical": canonical, "stations": {}})
+                bucket["stations"].setdefault(skey, station)
 
     sitemap_urls = []
     pages_meta = (
-        ("genres", genres, GENRE_TITLES_AR, GENRE_PAGE_STATIONS),
-        ("languages", langs, LANGUAGE_TITLES_AR, LANGUAGE_PAGE_STATIONS),
+        ("genres", genres, GENRE_TITLES_AR, GENRE_PAGE_STATIONS, GENRE_PAGE_MIN),
+        ("languages", langs, LANGUAGE_TITLES_AR, LANGUAGE_PAGE_STATIONS, LANGUAGE_PAGE_MIN),
     )
-    for folder, ranked, titles, per_page in pages_meta:
+    for folder, ranked, titles, per_page, page_min in pages_meta:
         if not ranked:
             continue
         pages_dir = root / folder
         pages_dir.mkdir(parents=True, exist_ok=True)
+        keep = {"index.html"}
         index_items = []
         for key, group in ranked:
             count = len(group)
@@ -766,16 +1053,15 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
                 + " محطة إذاعة | راديو أطلس"
             )
             description = (
-                "استمع لأشهر محطات الراديو " + label + " مباشرة: " + str(count)
-                + " محطة إذاعية مع تشغيل فوري وبحث وتصنيف على راديو أطلس."
-            )
-            keywords = (
-                "راديو " + label + " مباشر, إذاعة " + label
-                + ", محطات راديو " + label
-                + ", راديو اونلاين, بث مباشر, استماع مباشر, راديو مباشر"
+                "استمع لمحطات الراديو " + label + ": " + str(count)
+                + " محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي"
+                " — أشهر محطات " + label + " على راديو أطلس."
             )
             shown = group[:per_page]
-            items = "\n".join(_cp_station_li(s) for s in shown)
+            items = "\n".join(
+                _cp_station_li(s, checks.get(station_url_key(s.get("url"))))
+                for s in shown
+            )
             more = ""
             if count > len(shown):
                 more = (
@@ -783,18 +1069,52 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
                     + " محطة من أصل " + str(count) + ' — كل المحطات متاحة في <a href="'
                     + SITE_URL + '">التطبيق الرئيسي</a>.</p>'
                 )
+            canonical_index = SITE_URL + folder + "/"
+            trail = [
+                ("الرئيسية", SITE_URL),
+                ("محطات الراديو حسب " + ("النوع" if folder == "genres" else "اللغة"),
+                 canonical_index),
+                (label, canonical),
+            ]
+            # Related directories: the neighbors around this page in the
+            # same ranked list (genuine cross-navigation, not a link farm).
+            neighbors = []
+            position = next(i for i, kv in enumerate(ranked) if kv[0] == key)
+            for offset in (1, -1, 2, -2, 3, -3):
+                idx = position + offset
+                if 0 <= idx < len(ranked) and ranked[idx][0] != key:
+                    nkey, ngroup = ranked[idx]
+                    nlabel = titles.get(nkey, nkey)
+                    neighbors.append(
+                        '<a href="' + SITE_URL + folder + "/" + nkey + '.html">'
+                        + ("📻 " if folder == "genres" else "🗣 ")
+                        + _cp_escape(nlabel) + " ("
+                        + str(len(ngroup)) + ")</a>"
+                    )
+                if len(neighbors) >= 6:
+                    break
+            legend = ""
+            if checks_updated:
+                legend = _CP_LEGEND
             page = (
-                _cp_head(title, description, canonical, keywords)
+                _cp_head(title, description, canonical,
+                         graph=[_cp_breadcrumbs(trail),
+                                _cp_item_list(shown, per_page)])
+                + _cp_crumbs_html(trail)
                 + '<header class="hero"><h1>📻 راديو ' + _cp_escape(label)
                 + ' <span class="n">' + str(count)
-                + " محطة بث مباشر</span></h1>"
+                + " محطة في الكتالوج</span></h1>"
                 + '<p class="tag">دليل محطات الإذاعة ' + _cp_escape(label)
-                + " — روابط تشغيل مباشر تعمل داخل التطبيق مع مؤشر حالة البث.</p>"
+                + " — روابط تشغيل داخل التطبيق، وحالة البث حسب آخر فحص آلي للكتالوج."
+                + (" فحص بتاريخ " + _cp_escape(checks_updated[:10]) + "." if checks_updated else "")
+                + "</p>"
                 + '<p class="cta"><a class="btn" href="' + SITE_URL
                 + '">📻 افتح راديو أطلس</a> <a class="btn ghost" href="./">'
                 + ("كل الأنواع" if folder == "genres" else "كل اللغات")
                 + '</a></p></header>'
                 + '<main><ol class="stations">\n' + items + "\n</ol>" + more
+                + legend
+                + (('<ul class="rel">' + "".join(neighbors) + "</ul>") if neighbors else "")
                 + '<p class="upd">آخر تحديث للكتالوج: ' + _cp_escape(updated)
                 + "</p></main>"
                 + '<footer>صفحة متولدة آليًا من كتالوج <a href="' + SITE_URL
@@ -803,10 +1123,44 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
             )
             (pages_dir / (key + ".html")).write_text(page, encoding="utf-8")
             sitemap_urls.append(canonical)
+            keep.add(key + ".html")
             index_items.append(
                 '<li><a href="' + key + '.html">' + _cp_escape(label)
                 + ' <span class="cnt">(' + str(count) + " محطة)</span></a></li>"
             )
+
+        # Legacy language-alias redirect stubs for this folder.
+        if folder == "languages":
+            for alias_slug, bucket in sorted(alias_groups.items()):
+                canonical_slug = bucket["canonical"]
+                group = bucket["stations"]
+                if canonical_slug not in lang_pages:
+                    continue
+                if len(group) < page_min:
+                    continue
+                canonical = SITE_URL + folder + "/" + canonical_slug + ".html"
+                stub = (
+                    _cp_head(
+                        "راديو " + canonical_slug + " — انتقلت الصفحة | راديو أطلس",
+                        "انتقلت هذه الصفحة إلى صفحة اللغة القانونية على راديو أطلس.",
+                        canonical,
+                    ).replace(
+                        '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
+                        '<meta name="robots" content="noindex, follow">\n'
+                        '<meta http-equiv="refresh" content="0; url=' + canonical + '">',
+                    )
+                    + '<header class="hero"><h1>↪ انتقلت الصفحة</h1>'
+                    + '<p class="tag">هذا العنوان القديم أصبح جزءًا من الصفحة القانونية:</p>'
+                    + '<p class="cta"><a class="btn" href="' + canonical
+                    + '">اذهب إلى الصفحة الحالية</a></p></header>'
+                    + '<main><p>لو لم يتم نقلك تلقائيًا، '
+                    + '<a href="' + canonical + '">اضغط هنا</a>.</p></main>'
+                    + '<footer>صفحة متولدة آليًا من كتالوج <a href="' + SITE_URL
+                    + '">راديو أطلس</a></footer>'
+                    + "</body>\n</html>\n"
+                )
+                (pages_dir / (alias_slug + ".html")).write_text(stub, encoding="utf-8")
+                keep.add(alias_slug + ".html")
 
         if folder == "genres":
             index_title = "محطات الراديو حسب النوع — دليل عربي | راديو أطلس"
@@ -822,12 +1176,11 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
                 "تصفح محطات البث الإذاعي حسب اللغة: العربية، الإنجليزية،"
                 " الفرنسية، التركية ولغات أخرى — مع تشغيل مباشر."
             )
-        index_keywords = (
-            "راديو حسب النوع, راديو حسب اللغة, محطات راديو, بث مباشر,"
-            " راديو اونلاين, استماع مباشر, راديو عربي, راديو عالمي"
-        )
+        trail_index = [("الرئيسية", SITE_URL), (index_h1.strip("🎼🗣 "), canonical_index)]
         index_page = (
-            _cp_head(index_title, index_desc, SITE_URL + folder + "/", index_keywords)
+            _cp_head(index_title, index_desc, canonical_index,
+                     graph=[_cp_breadcrumbs(trail_index)])
+            + _cp_crumbs_html(trail_index)
             + '<header class="hero"><h1>' + index_h1 + "</h1>"
             + '<p class="tag">صفحات لكل نوع ولغة مع أشهر المحطات وروابط تشغيل مباشر داخل التطبيق.</p>'
             + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 افتح راديو أطلس</a></p></header>'
@@ -838,18 +1191,247 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
             + "</body>\n</html>\n"
         )
         (pages_dir / "index.html").write_text(index_page, encoding="utf-8")
-        sitemap_urls.append(SITE_URL + folder + "/")
+        sitemap_urls.append(canonical_index)
+
+        removed = _prune_stale_pages(pages_dir, keep)
+        if removed:
+            print(folder + ": pruned stale pages: " + ", ".join(removed))
 
     if not sitemap_urls:
         print("genre/language pages: no genres/languages over the minimum — nothing generated")
         return
-    existing = _sitemap_locs(root)
+    # Rebuild (not append): stale genre/language URLs from previous runs can
+    # never survive in the sitemap.
+    existing = [
+        url for url in _sitemap_locs(root)
+        if "/genres/" not in url and "/languages/" not in url and "/en/" not in url
+    ]
     write_sitemap(root, existing + sitemap_urls)
     print(
         "genre/language pages: "
         + str(len(genres)) + " genre pages + "
-        + str(len(langs)) + " language pages + sitemap updated"
+        + str(len(langs)) + " language pages + sitemap rebuilt"
     )
+
+
+# ---------------------------------------------------------------------------
+# English pilot pages (flag-gated): never published by default. Set
+# RADIO_SEO_EN_PILOT=1 to generate the three verified-quality pages below
+# (en/countries/us.html, en/countries/gb.html, en/languages/english.html)
+# plus reciprocal hreflang annotations on their Arabic twins. The sitemap
+# only carries them while the flag is on.
+# ---------------------------------------------------------------------------
+
+EN_PILOT_ENV = "RADIO_SEO_EN_PILOT"
+EN_PILOT_COUNTRIES = ("US", "GB")
+EN_PILOT_COUNTRY_NAMES = {"US": "the United States", "GB": "the United Kingdom"}
+
+
+def en_pilot_enabled():
+    return os.environ.get(EN_PILOT_ENV, "") == "1"
+
+
+def _en_alternates(canonical, arabic):
+    return [
+        ("ar", arabic),
+        ("en", canonical),
+        ("x-default", arabic),
+    ]
+
+
+def _hreflang_links(canonical, arabic):
+    return (
+        '<link rel="alternate" hreflang="ar" href="' + arabic + '">\n'
+        '<link rel="alternate" hreflang="en" href="' + canonical + '">\n'
+        '<link rel="alternate" hreflang="x-default" href="' + arabic + '">\n'
+    )
+
+
+def _inject_hreflang(path, canonical, arabic):
+    """Add reciprocal hreflang annotations to an already-generated Arabic
+    twin page (idempotent)."""
+    try:
+        html_text = path.read_text(encoding="utf-8")
+    except OSError:
+        return
+    marker = '<link rel="canonical" href="' + arabic + '">'
+    links = _hreflang_links(canonical, arabic)
+    if '<link rel="alternate" hreflang="en" href="' + canonical + '">' in html_text:
+        return
+    if marker and marker in html_text:
+        html_text = html_text.replace(marker, marker + "\n" + links.rstrip("\n"), 1)
+        path.write_text(html_text, encoding="utf-8")
+
+
+def generate_english_pilot(snapshot_path, out_root=None):
+    """Generate the three flag-gated English pilot pages with genuine
+    English content derived from the validated catalog."""
+    if not en_pilot_enabled():
+        return
+    snapshot = json.loads(Path(snapshot_path).read_text(encoding="utf-8"))
+    stations = snapshot.get("stations") or []
+    if len(stations) < 100:
+        print("english pilot: snapshot too small — skipping", file=sys.stderr)
+        return
+    root = Path(out_root) if out_root else REPO_ROOT
+    updated = str(snapshot.get("updated") or "")
+    checks, checks_updated = _load_stream_checks(snapshot_path)
+    by_genre, by_lang = _genre_language_groups(stations)
+
+    en_dir = root / "en"
+    sitemap_urls = []
+
+    for cc in EN_PILOT_COUNTRIES:
+        group = [
+            s for s in stations
+            if str(s.get("cc") or s.get("countrycode") or "").upper() == cc
+        ]
+        if not group:
+            continue
+        name = EN_PILOT_COUNTRY_NAMES[cc]
+        canonical = SITE_URL + "en/countries/" + cc.lower() + ".html"
+        arabic = SITE_URL + "countries/" + cc.lower() + ".html"
+        title = (
+            "Radio Stations in " + name + " — Listen Live Online | Radio Atlas"
+        )
+        description = (
+            "Browse " + str(len(group)) + " radio stations from " + name
+            + " in the Radio Atlas catalog, with direct links into the free "
+            "web app and stream status from the latest automated check."
+        )
+        trail = [
+            ("Home", SITE_URL),
+            ("Countries", SITE_URL + "countries/"),
+            ("Radio in " + name, canonical),
+        ]
+        page = (
+            _cp_head(title, description, canonical, lang="en",
+                     alternates=_en_alternates(canonical, arabic),
+                     graph=[_cp_breadcrumbs(trail),
+                            _cp_item_list(group[:COUNTRY_PAGE_STATIONS],
+                                          COUNTRY_PAGE_STATIONS)],
+                     asset_prefix="../../")
+            + _cp_crumbs_html(trail)
+            + '<header class="hero"><h1>📻 Radio stations in ' + _cp_escape(name)
+            + ' <span class="n">' + str(len(group))
+            + " stations in the catalog</span></h1>"
+            + '<p class="tag">A directory of radio stations from ' + _cp_escape(name)
+            + " — every link opens the free Radio Atlas web app. Stream status "
+            "comes from the latest automated catalog check and is a snapshot, "
+            "not a guarantee.</p>"
+            + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 Open Radio Atlas</a> '
+            + '<a class="btn ghost" href="' + arabic + '">العربية</a></p></header>'
+            + '<main><ol class="stations">\n'
+            + "\n".join(
+                _cp_station_li(s, checks.get(station_url_key(s.get("url"))))
+                for s in group[:COUNTRY_PAGE_STATIONS]
+            )
+            + "\n</ol>"
+            + '<p class="more">Showing the top ' + str(min(len(group), COUNTRY_PAGE_STATIONS))
+            + " of " + str(len(group)) + ' — the full list lives in <a href="'
+            + SITE_URL + '">the app</a>.</p>'
+            + _CP_LEGEND
+            + '<p class="upd">Catalog updated: ' + _cp_escape(updated) + "</p></main>"
+            + '<footer>Page generated from the <a href="' + SITE_URL
+            + '">Radio Atlas</a> catalog</footer>'
+            + "</body>\n</html>\n"
+        )
+        target = en_dir / "countries"
+        target.mkdir(parents=True, exist_ok=True)
+        (target / (cc.lower() + ".html")).write_text(page, encoding="utf-8")
+        sitemap_urls.append(canonical)
+        _inject_hreflang(root / "countries" / (cc.lower() + ".html"), canonical, arabic)
+
+    english_group = by_lang.get("english") or {}
+    if english_group:
+        group = list(english_group.values())
+        canonical = SITE_URL + "en/languages/english.html"
+        arabic = SITE_URL + "languages/english.html"
+        title = "English Radio Stations — Listen Live Online | Radio Atlas"
+        description = (
+            "Browse " + str(len(group)) + " English-language radio stations in "
+            "the Radio Atlas catalog, with direct links into the free web app "
+            "and stream status from the latest automated check."
+        )
+        trail = [
+            ("Home", SITE_URL),
+            ("Languages", SITE_URL + "languages/"),
+            ("English radio", canonical),
+        ]
+        page = (
+            _cp_head(title, description, canonical, lang="en",
+                     alternates=_en_alternates(canonical, arabic),
+                     graph=[_cp_breadcrumbs(trail),
+                            _cp_item_list(group[:LANGUAGE_PAGE_STATIONS],
+                                          LANGUAGE_PAGE_STATIONS)],
+                     asset_prefix="../../")
+            + _cp_crumbs_html(trail)
+            + '<header class="hero"><h1>📻 English radio stations'
+            + ' <span class="n">' + str(len(group))
+            + " stations in the catalog</span></h1>"
+            + '<p class="tag">English-language stations from around the world — '
+            "every link opens the free Radio Atlas web app. Stream status comes "
+            "from the latest automated catalog check and is a snapshot, not a "
+            "guarantee.</p>"
+            + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 Open Radio Atlas</a> '
+            + '<a class="btn ghost" href="' + arabic + '">العربية</a></p></header>'
+            + '<main><ol class="stations">\n'
+            + "\n".join(
+                _cp_station_li(s, checks.get(station_url_key(s.get("url"))))
+                for s in group[:LANGUAGE_PAGE_STATIONS]
+            )
+            + "\n</ol>"
+            + '<p class="more">Showing the top ' + str(min(len(group), LANGUAGE_PAGE_STATIONS))
+            + " of " + str(len(group)) + ' — the full list lives in <a href="'
+            + SITE_URL + '">the app</a>.</p>'
+            + _CP_LEGEND
+            + '<p class="upd">Catalog updated: ' + _cp_escape(updated) + "</p></main>"
+            + '<footer>Page generated from the <a href="' + SITE_URL
+            + '">Radio Atlas</a> catalog</footer>'
+            + "</body>\n</html>\n"
+        )
+        target = en_dir / "languages"
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "english.html").write_text(page, encoding="utf-8")
+        sitemap_urls.append(canonical)
+        _inject_hreflang(root / "languages" / "english.html", canonical, arabic)
+
+    if not sitemap_urls:
+        print("english pilot: no eligible pages generated", file=sys.stderr)
+        return
+    write_sitemap(root, _sitemap_locs(root) + sitemap_urls)
+    print("english pilot: " + str(len(sitemap_urls)) + " pages + sitemap updated")
+
+
+def write_catalog_stats(stations, snapshot):
+    """Single source of truth for catalog totals (SEO pages, homepage copy
+    and QA gates). Called ONLY from successful publish paths — failed or
+    partial catalog updates can never overwrite the last valid stats."""
+    countries = set()
+    https_eligible = 0
+    for station in stations:
+        cc = str(station.get("cc") or station.get("countrycode") or "").upper()
+        if cc and cc != "IL":
+            countries.add(cc)
+        if station_url_key(station.get("url")).startswith("https://"):
+            https_eligible += 1
+    payload = {
+        "updated": str(snapshot.get("updated") or ""),
+        "count": len(stations),
+        "https_eligible": https_eligible,
+        "countries": len(countries),
+        "note": (
+            "count = catalog rows from all sources (deduped by canonical URL); "
+            "not all rows are verified playable — see data/stream_checks.json"
+        ),
+    }
+    write_json(DATA_DIR / "catalog_stats.json", payload)
+    print(
+        "catalog stats: " + str(payload["count"]) + " stations ("
+        + str(https_eligible) + " https-eligible, " + str(len(countries))
+        + " countries)"
+    )
+
 
 def fetch_json(url, params=None, attempts=3, timeout=90):
     if params:
@@ -2894,6 +3476,9 @@ def main():
                 now_iso,
             )
             write_quality_report(stations, now_iso)
+            write_catalog_stats(stations, {
+                "updated": now_iso,
+            })
         except Exception as e:  # noqa: BLE001
             print(f"stations FAILED: {e} — preserving last good snapshot", file=sys.stderr)
             curated = None
@@ -2913,6 +3498,9 @@ def main():
                     publish_station_catalog(merged, previous_rows, now_iso)
                     print(f"stations: merged curated data into existing snapshot ({merged['count']})")
                     ok = True
+                    write_catalog_stats(merged.get("stations") or [], {
+                        "updated": str(merged.get("updated") or now_iso),
+                    })
                 else:
                     print("stations: fallback merge unavailable — keeping last snapshot", file=sys.stderr)
             except Exception as fallback_error:  # noqa: BLE001
@@ -2931,6 +3519,12 @@ def main():
             generate_genre_language_pages(DATA_DIR / "stations.json")
         except Exception as e:  # noqa: BLE001
             print(f"genre/language pages FAILED: {e} — keeping last generated pages", file=sys.stderr)
+
+    if mode in {"all", "stations"} and en_pilot_enabled():
+        try:
+            generate_english_pilot(DATA_DIR / "stations.json")
+        except Exception as e:  # noqa: BLE001
+            print(f"english pilot pages FAILED: {e} — skipping", file=sys.stderr)
 
     if mode in {"all", "stations"}:
         try:
