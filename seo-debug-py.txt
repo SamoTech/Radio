@@ -59,25 +59,24 @@ Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 Release provenance error: require attempts 1..20, delay 0..60, deadline >0..540
 .Published release not yet verified (attempt 1/2): <urlopen error network>
-......................................................Fgenre/language pages: snapshot too small — skipping
-E......FF...country pages: snapshot too small — skipping
+......................................................FF....F.E....country pages: snapshot too small — skipping
 genre/language pages: snapshot too small — skipping
 english pilot: snapshot too small — skipping
 ..........................................................
 ======================================================================
-ERROR: test_escaping_of_hostile_station_metadata (test_seo_pages.SeoDirectoryGenerationTests.test_escaping_of_hostile_station_metadata)
+ERROR: test_stale_generated_pages_are_pruned_from_disk (test_seo_pages.SeoDirectoryGenerationTests.test_stale_generated_pages_are_pruned_from_disk)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 240, in test_escaping_of_hostile_station_metadata
-    page = (self.root / "genres" / "news.html").read_text(encoding="utf-8")
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 315, in test_stale_generated_pages_are_pruned_from_disk
+    stub = (self.root / "languages" / "romana.html").read_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
     with self.open(mode='r', encoding=encoding, errors=errors) as f:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
     return io.open(self, mode, buffering, encoding, errors, newline)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmps7qdk8za/genres/news.html'
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpz33krz9n/languages/romana.html'
 
 ======================================================================
 FAIL: test_duplicate_station_identity_appears_once (test_seo_pages.SeoDirectoryGenerationTests.test_duplicate_station_identity_appears_once)
@@ -85,26 +84,26 @@ FAIL: test_duplicate_station_identity_appears_once (test_seo_pages.SeoDirectoryG
 Traceback (most recent call last):
   File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 196, in test_duplicate_station_identity_appears_once
     self.assertEqual(news.count("Dup A"), 1)
-AssertionError: 0 != 1
+AssertionError: 2 != 1
 
 ======================================================================
-FAIL: test_stale_generated_pages_are_pruned_from_disk (test_seo_pages.SeoDirectoryGenerationTests.test_stale_generated_pages_are_pruned_from_disk)
+FAIL: test_escaping_of_hostile_station_metadata (test_seo_pages.SeoDirectoryGenerationTests.test_escaping_of_hostile_station_metadata)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 303, in test_stale_generated_pages_are_pruned_from_disk
-    self.assertFalse((self.root / "languages" / "romana.html").exists())
-AssertionError: True is not false
+  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 246, in test_escaping_of_hostile_station_metadata
+    self.assertNotIn("<script>", blob)
+AssertionError: '<script>' unexpectedly found in '{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "\\u0627\\u0644\\u0631\\u0626\\u064a\\u0633\\u064a\\u0629", "item": "https://samotech.github.io/Radio/"}, {"@type": "ListItem", "position": 2, "name": "\\u0645\\u062d\\u0637\\u0627\\u062a \\u0627\\u0644\\u0631\\u0627\\u062f\\u064a\\u0648 \\u062d\\u0633\\u0628 \\u0627\\u0644\\u0646\\u0648\\u0639", "item": "https://samotech.github.io/Radio/genres/"}, {"@type": "ListItem", "position": 3, "name": "\\u0627\\u0644\\u0623\\u062e\\u0628\\u0627\\u0631", "item": "https://samotech.github.io/Radio/genres/news.html"}]}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "<script>alert(1)</script>\\" onmouseover=\\"x", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Fh.test%2Flive%22%20data-x%3D%22"}, {"@type": "ListItem", "position": 2, "name": "F0", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff0.test%2Flive"}, {"@type": "ListItem", "position": 3, "name": "F1", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff1.test%2Flive"}, {"@type": "ListItem", "position": 4, "name": "F2", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff2.test%2Flive"}, {"@type": "ListItem", "position": 5, "name": "F3", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff3.test%2Flive"}, {"@type": "ListItem", "position": 6, "name": "F4", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff4.test%2Flive"}, {"@type": "ListItem", "position": 7, "name": "F5", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff5.test%2Flive"}, {"@type": "ListItem", "position": 8, "name": "F6", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff6.test%2Flive"}, {"@type": "ListItem", "position": 9, "name": "F7", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff7.test%2Flive"}, {"@type": "ListItem", "position": 10, "name": "F8", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff8.test%2Flive"}, {"@type": "ListItem", "position": 11, "name": "F9", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff9.test%2Flive"}, {"@type": "ListItem", "position": 12, "name": "F10", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff10.test%2Flive"}, {"@type": "ListItem", "position": 13, "name": "F11", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff11.test%2Flive"}, {"@type": "ListItem", "position": 14, "name": "F12", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff12.test%2Flive"}, {"@type": "ListItem", "position": 15, "name": "F13", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff13.test%2Flive"}, {"@type": "ListItem", "position": 16, "name": "F14", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff14.test%2Flive"}, {"@type": "ListItem", "position": 17, "name": "F15", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff15.test%2Flive"}, {"@type": "ListItem", "position": 18, "name": "F16", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff16.test%2Flive"}, {"@type": "ListItem", "position": 19, "name": "F17", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff17.test%2Flive"}, {"@type": "ListItem", "position": 20, "name": "F18", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff18.test%2Flive"}, {"@type": "ListItem", "position": 21, "name": "F19", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff19.test%2Flive"}, {"@type": "ListItem", "position": 22, "name": "F20", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff20.test%2Flive"}, {"@type": "ListItem", "position": 23, "name": "F21", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff21.test%2Flive"}, {"@type": "ListItem", "position": 24, "name": "F22", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff22.test%2Flive"}, {"@type": "ListItem", "position": 25, "name": "F23", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff23.test%2Flive"}, {"@type": "ListItem", "position": 26, "name": "F24", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff24.test%2Flive"}, {"@type": "ListItem", "position": 27, "name": "F25", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff25.test%2Flive"}, {"@type": "ListItem", "position": 28, "name": "F26", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff26.test%2Flive"}, {"@type": "ListItem", "position": 29, "name": "F27", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff27.test%2Flive"}, {"@type": "ListItem", "position": 30, "name": "F28", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff28.test%2Flive"}, {"@type": "ListItem", "position": 31, "name": "F29", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff29.test%2Flive"}, {"@type": "ListItem", "position": 32, "name": "F30", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff30.test%2Flive"}, {"@type": "ListItem", "position": 33, "name": "F31", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff31.test%2Flive"}, {"@type": "ListItem", "position": 34, "name": "F32", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff32.test%2Flive"}, {"@type": "ListItem", "position": 35, "name": "F33", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff33.test%2Flive"}, {"@type": "ListItem", "position": 36, "name": "F34", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff34.test%2Flive"}, {"@type": "ListItem", "position": 37, "name": "F35", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff35.test%2Flive"}, {"@type": "ListItem", "position": 38, "name": "F36", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff36.test%2Flive"}, {"@type": "ListItem", "position": 39, "name": "F37", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff37.test%2Flive"}, {"@type": "ListItem", "position": 40, "name": "F38", "url": "https://samotech.github.io/Radio/#play=https%3A%2F%2Ff38.test%2Flive"}]}]}'
 
 ======================================================================
-FAIL: test_unique_titles_descriptions_and_correct_canonicals (test_seo_pages.SeoDirectoryGenerationTests.test_unique_titles_descriptions_and_correct_canonicals)
+FAIL: test_legacy_alias_slug_gets_noindex_redirect_stub (test_seo_pages.SeoDirectoryGenerationTests.test_legacy_alias_slug_gets_noindex_redirect_stub)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 268, in test_unique_titles_descriptions_and_correct_canonicals
-    self.assertIn(page.name, canonical)
-AssertionError: 'index.html' not found in 'https://samotech.github.io/Radio/genres/'
+  File "/home/runner/work/Radio/Radio/tests/test_seo_pages.py", line 176, in test_legacy_alias_slug_gets_noindex_redirect_stub
+    self.assertTrue(stub.exists())
+AssertionError: False is not true
 
 ----------------------------------------------------------------------
-Ran 214 tests in 8.828s
+Ran 214 tests in 8.766s
 
 FAILED (failures=3, errors=1)
 country pages: 1 country pages + sitemap + robots
@@ -144,6 +143,7 @@ country pages: 1 country pages + sitemap + robots
 genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
 genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
+genre/language pages: 1 genre pages + 0 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
 genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
@@ -160,6 +160,7 @@ country pages: 1 country pages + sitemap + robots
 genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
 genres: pruned stale pages: jazz.html
+languages: pruned stale pages: dead-slug.html, romana.html
 genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
 country pages: 1 country pages + sitemap + robots
 genre/language pages: 2 genre pages + 1 language pages + sitemap rebuilt
