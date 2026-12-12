@@ -262,9 +262,8 @@ async function checkMobileLayout(page,language) {
       ws.onClose(cleanup);
     });
     const catalog=JSON.parse(fs.readFileSync('data/kiwisdr.json','utf8')).receivers;
-    let fixtureReceivers=null;
     if(!live){
-      fixtureReceivers=recordedReceiverChoices(catalog,recording.receiver);
+      const fixtureReceivers=recordedReceiverChoices(catalog,recording.receiver);
       await page.route('**/data/kiwisdr.json',route=>route.fulfill({status:200,contentType:'application/json',
         body:JSON.stringify({updated:recording.recorded,receivers:fixtureReceivers})}));
     }
@@ -272,7 +271,7 @@ async function checkMobileLayout(page,language) {
     await page.locator('#mobile-nav-sdr').click();
     await page.waitForFunction(()=>window.RA_MODULES&&RA_MODULES.sdr);
     await page.waitForFunction(()=>state.receivers&&state.receivers.length>=2);
-    let receivers=live?catalog.filter(x=>Number(x.ext_api)>0&&x.online!==false&&Number(x.users)<Number(x.max_users)&&x.url.startsWith('http:')).slice(0,3):[{url:fixtureReceivers[0].url,name:'Recorded KiwiSDR PCM'}];
+    let receivers=live?catalog.filter(x=>Number(x.ext_api)>0&&x.online!==false&&Number(x.users)<Number(x.max_users)&&x.url.startsWith('http:')).slice(0,3):[{url:recording.receiver,name:'Recorded KiwiSDR PCM'}];
     if(process.env.KIWI_QA_RECEIVERS) {
       const requested=JSON.parse(process.env.KIWI_QA_RECEIVERS);
       assert.ok(live && Array.isArray(requested) && requested.length>=1 && requested.length<=3,'live receivers must be an array of 1–3 URLs');
