@@ -1,0 +1,53 @@
+name: CI Debug (temporary)
+on:
+  push:
+    branches: [feat/seo-generator-engine]
+permissions:
+  contents: write
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Capture python test output
+        run: |
+          python -m py_compile scripts/update_data.py > seo-debug-pycompile.txt 2>&1 || true
+          python -m unittest discover -s tests -p 'test_*.py' > seo-debug-py.txt 2>&1 || true
+          tail -c 20000 seo-debug-py.txt || true
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          package-manager-cache: false
+          node-version: "22"
+      - name: Capture browser QA output
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1 > seo-debug-npm.txt 2>&1 || true
+          npx playwright install --with-deps chromium >> seo-debug-npm.txt 2>&1 || true
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/srv.log 2>&1 &
+          SRV=$!
+          sleep 3
+          RADIO_QA_BASE=http://127.0.0.1:8765/ node scripts/browser_qa.cjs > seo-debug-bqa1.txt 2>&1 || true
+          RADIO_QA_BASE=http://127.0.0.1:8765/ node scripts/pwa_upgrade_qa.cjs > seo-debug-bqa2.txt 2>&1 || true
+          RADIO_QA_BASE=http://127.0.0.1:8765/ node scripts/kiwi_audio_qa.cjs > seo-debug-bqa3.txt 2>&1 || true
+          RADIO_QA_BASE=http://127.0.0.1:8765/ node scripts/sdr_studio_qa.cjs > seo-debug-bqa4.txt 2>&1 || true
+          RADIO_QA_BASE=http://127.0.0.1:8765/ node scripts/openwebrx_audio_qa.cjs > seo-debug-bqa5.txt 2>&1 || true
+          kill $SRV || true
+          echo '--- bqa1 tail ---'
+          tail -c 2500 seo-debug-bqa1.txt || true
+          echo '--- bqa2 tail ---'
+          tail -c 2500 seo-debug-bqa2.txt || true
+          echo '--- bqa3 tail ---'
+          tail -c 2500 seo-debug-bqa3.txt || true
+          echo '--- bqa4 tail ---'
+          tail -c 2500 seo-debug-bqa4.txt || true
+          echo '--- bqa5 tail ---'
+          tail -c 2500 seo-debug-bqa5.txt || true
+      - name: Publish debug logs
+        run: |
+          git config user.email ci-debug@users.noreply.github.com
+          git config user.name ci-debug
+          git add seo-debug-*.txt
+          git commit -m "chore(debug): capture SEO CI failure output"
+          git push
