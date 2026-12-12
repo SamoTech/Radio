@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: recorded receiver choices must remain catalog-listed
+    at recordedReceiverChoices (/home/runner/work/Radio/Radio/scripts/kiwi_recorded_fixture.cjs:11:10)
+    at /home/runner/work/Radio/Radio/scripts/kiwi_audio_qa.cjs:266:30 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
