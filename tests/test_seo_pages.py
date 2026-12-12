@@ -124,7 +124,7 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
 
     def _build_snapshot(self, root):
         stations = []
-        for i in range(45):
+        for i in range(39):
             stations.append(station(
                 "أخبار %d" % i, "https://n%d.test/live" % i,
                 tags="news,iprd", language="Romana"))
@@ -132,7 +132,7 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
             stations.append(station(
                 "توب %d" % i, "https://t%d.test/live" % i,
                 tags="Top 40,top40", language="Romanian"))
-        for i in range(12):
+        for i in range(20):
             stations.append(station(
                 "جاز %d" % i, "https://j%d.test/live" % i,
                 tags="jazz", language="Castellano"))
@@ -233,7 +233,7 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
             'https://h.test/live" data-x="', tags="news",
             language='<b>romanian</b>')]
         hostile += [station("F%d" % i, "https://f%d.test/live" % i, tags="news")
-                    for i in range(45)]
+                    for i in range(105)]
         path = self.root / "hostile.json"
         path.write_text(json.dumps(snapshot(hostile)), encoding="utf-8")
         MODULE.generate_genre_language_pages(path, out_root=str(self.root))
@@ -265,7 +265,13 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
                 r'<link rel="canonical" href="(.*?)"', html_text).group(1)
             self.assertTrue(
                 canonical.startswith(MODULE.SITE_URL), canonical)
-            self.assertIn(page.name, canonical)
+            if page.name == "index.html":
+                self.assertTrue(canonical.endswith("/"), canonical)
+            elif "noindex" in html_text:
+                # redirect stub: canonical points at the target page
+                pass
+            else:
+                self.assertIn(page.name, canonical)
 
     def test_sitemap_rebuild_prunes_stale_and_keeps_unique(self):
         stale = MODULE.SITE_URL
@@ -296,11 +302,19 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
         (self.root / "genres" / "jazz.html").write_text(
             "<html>stale</html>", encoding="utf-8")
         (self.root / "languages").mkdir(parents=True, exist_ok=True)
+        # a legacy alias slug is NOT stale anymore: SEO-1 replaces it with a
+        # noindex redirect stub onto the canonical page
         (self.root / "languages" / "romana.html").write_text(
+            "<html>stale</html>", encoding="utf-8")
+        # a truly dead slug goes away
+        (self.root / "languages" / "dead-slug.html").write_text(
             "<html>stale</html>", encoding="utf-8")
         self._run()
         self.assertFalse((self.root / "genres" / "jazz.html").exists())
-        self.assertFalse((self.root / "languages" / "romana.html").exists())
+        self.assertFalse((self.root / "languages" / "dead-slug.html").exists())
+        stub = (self.root / "languages" / "romana.html").read_text(
+            encoding="utf-8")
+        self.assertIn('content="noindex', stub)
 
     def test_breadcrumbs_and_internal_links_present(self):
         self._run()
