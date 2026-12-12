@@ -480,10 +480,10 @@ class SmallSnapshotProtectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             stations = [station("S%d" % i, "https://s%d.test/live" % i,
-                                tags="news") for i in range(45)]
+                                tags="news") for i in range(55)]
             stations += [station("T%d" % i, "https://t%d.test/live" % i,
                                  tags="rock", language="english")
-                         for i in range(45)]
+                         for i in range(55)]
             path = root / "stations.json"
             path.write_text(json.dumps(snapshot(stations)), encoding="utf-8")
             (root / "stream_checks.json").write_text("{not json", encoding="utf-8")

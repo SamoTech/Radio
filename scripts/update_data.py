@@ -1045,6 +1045,9 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
         keep = {"index.html"}
         index_items = []
         for key, group in ranked:
+            # group is {station_url_key: station}; insertion order = catalog
+            # priority, first occurrence wins the dedup.
+            group = list(group.values())
             count = len(group)
             label = titles.get(key, key)
             canonical = SITE_URL + folder + "/" + key + ".html"

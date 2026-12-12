@@ -45,7 +45,8 @@ class CountryPagesTests(unittest.TestCase):
             self.assertEqual(collection["@type"], "CollectionPage")
             self.assertEqual(collection["url"], MODULE.SITE_URL + "countries/eg.html")
             self.assertEqual(collection["inLanguage"], "ar")
-            self.assertIn('name="keywords"', page)
+            # SEO-1: the obsolete meta keywords tag is intentionally gone.
+            self.assertNotIn('name="keywords"', page)
             self.assertNotIn("il.example", page)
             self.assertEqual(len(page.split("<li>")) - 1, 60)
             sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -80,7 +81,10 @@ class SeoGenreLanguagePagesTests(unittest.TestCase):
 
     def test_seo_fold_and_slug(self):
         self.assertEqual(MODULE._seo_slug("Café Français"), "cafe-francais")
-        self.assertEqual(MODULE._language_slug("Français"), "francais")
+        # SEO-1: raw French endonyms fold onto the canonical catalog key
+        # "french" so francais.html and french.html stop being duplicates;
+        # the legacy francais URL gets a noindex redirect stub instead.
+        self.assertEqual(MODULE._language_slug("Français"), "french")
         self.assertEqual(MODULE._language_slug("العربية"), "arabic")
         self.assertEqual(MODULE._language_slug("中文（繁体）"), "chinese")
         self.assertEqual(MODULE._language_slug(""), "")
