@@ -1,5 +1,10 @@
 # حالة Radio Atlas — لقطة 2026-11-22
 
+## تحديث 2026-12-12 — SEO-1 هندسة SEO لمولّد الأدلة (محلي، بانتظار الاعتماد)
+
+- منفذ محليًا في scripts/update_data.py: تطبيع مرادفات اللغات إلى صفحات كانونية + كعبات noindex للروابط القديمة + منع تكرار المحطات + علامات توفر صادقة (✓/؟/✗/·) + JSON-LD (BreadcrumbList/ItemList) + سلاسل تنقّل + إعادة بناء sitemap وحذف المهجور + data/catalog_stats.json كمصدر وحيد لعدد المحطات + صفحات إنجليزية تجريبية مُقفلة خلف RADIO_SEO_EN_PILOT=1. الرئيسية: توحيد 50,000/56 ألف إلى 75,000/75 ألف وحذف meta keywords. sw v110. التفاصيل والأدلة: [تدقيق SEO](SEO_AUDIT_2026-12-12.md) وخطة النمو [SEO_INTERNATIONAL_GROWTH.md](SEO_INTERNATIONAL_GROWTH.md).
+- **لم يتحقق بعد:** تشغيل الاختبارات (بلا Python/Node محليًا — إلزامي في Validate)، قياس Lighthouse قبل/بعد، بيانات GSC الحية (غير متاحة). لا نشر ولا صفحات إنجليزية قبل موافقة المالك.
+
 > تحديث البنية — 2026-11-25: الأرقام التالية لقطة تاريخية من22نوفمبر. خط الأساس المعاد قياسه على `7e22c4f34f236c0e478942df41bc4d453820de9b`: SWv103، كتالوجv40 وعدد61,303. نُشر إصلاح Pages [#185](https://github.com/SamoTech/Radio/pull/185) على `601d38c096bc616727b56d42b3e973ab3340f468` ونجح [update/deploy/verify](https://github.com/SamoTech/Radio/actions/runs/45658149042). تغييرات عزل الإنتاج وschema2 مرشحة في هذه المهمة وليست شهادة نشر مسبقة؛ راجع [التحقق](PRODUCTION_VERIFICATION.md) و[سياسة الحزمة](PRODUCTION_ARTIFACT.md).
 
 ## تحديث 2026-11-30 — SDR-12 تحسين أداء التحميل
