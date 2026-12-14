@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T15:58:19+00:00",
+ "updated": "2026-12-14T17:24:35+00:00",
  "checked": 1185,
- "alive": 1056,
+ "alive": 1055,
  "results": {
   "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service": {
    "alive": true,
@@ -456,7 +456,7 @@
   },
   "https://radio.yabiladi.com:8102/;stream.mp3": {
    "alive": true,
-   "code": 401,
+   "code": 200,
    "strategy": "bot"
   },
   "https://streaming2.toutech.net:8000/jawharafm": {
@@ -836,12 +836,37 @@
    "code": 200,
    "strategy": "bot"
   },
+  "https://www.dailymotion.com/video/x8n6dyz": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
   "https://www.dailymotion.com/video/x84wyku": {
    "alive": true,
    "code": 200,
    "strategy": "bot"
   },
+  "https://www.dailymotion.com/video/x8n6dt3": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8n6eci": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8n6drt": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
   "https://www.dailymotion.com/video/x8n6dzo": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8n6ebs": {
    "alive": true,
    "code": 200,
    "strategy": "bot"
@@ -857,6 +882,26 @@
    "strategy": "bot"
   },
   "https://www.dailymotion.com/video/xakfzv2": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8n6e6w": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8n6ea6": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8of06x": {
+   "alive": true,
+   "code": 200,
+   "strategy": "bot"
+  },
+  "https://www.dailymotion.com/video/x8n6e96": {
    "alive": true,
    "code": 200,
    "strategy": "bot"
@@ -970,11 +1015,6 @@
    "strategy": "bot"
   },
   "https://s47.radiolize.com/radio/8240/radio.mp3": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://das-edge16-live365-dal02.cdnstream.com/a63504": {
    "alive": true,
    "code": 200,
    "strategy": "bot"
@@ -3634,9 +3674,10 @@
    "strategy": "bot"
   },
   "https://mettaswara.com:8700/theonest": {
-   "alive": true,
-   "code": 206,
-   "strategy": "bot"
+   "alive": false,
+   "code": 0,
+   "strategy": "googlebot",
+   "maybe_alive": true
   },
   "https://s12.myradiostream.com:5608/listen.mp3": {
    "alive": true,
@@ -3758,7 +3799,7 @@
   "https://stream.rcs.revma.com/cptzsdc9grruv": {
    "alive": true,
    "code": 200,
-   "strategy": "bot"
+   "strategy": "browser"
   },
   "https://contact2.ice.infomaniak.ch/contact2-192.mp3": {
    "alive": true,
@@ -4141,7 +4182,7 @@
   "https://radiomastergold.ice.infomaniak.ch/gold.aac": {
    "alive": false,
    "code": 404,
-   "strategy": "curl_cffi"
+   "strategy": "bot"
   },
   "https://breisgaulive.stream.laut.fm/breisgaulive?t302=2026-06-10_08-00-24&uuid=0b4c7ee7-66ce-482c-bbce-8c5b843708f6": {
    "alive": true,
@@ -4292,7 +4333,7 @@
   "https://radiozender.mpbnetwerken.nl/radioulster.mp3": {
    "alive": false,
    "code": 301,
-   "strategy": "bot",
+   "strategy": "browser",
    "maybe_alive": true
   },
   "https://radio21.streamabc.net/radio21-helmstedt-mp3-192-8898776?sABC=6n29199r%230%23qs606978q0q2r8oqnpo1o66p9n1qn892%23&aw_0_1st.playerid=&amsparams=playerid:;skey:1781078430": {
@@ -4865,7 +4906,7 @@
   },
   "https://streaming.hotmixradio.com/hotmix-2000-fr-mp3?": {
    "alive": true,
-   "code": 206,
+   "code": 200,
    "strategy": "bot"
   },
   "https://streaming.hotmixradio.com/hotmix-2000-en-mp3?": {
@@ -5399,7 +5440,7 @@
   },
   "https://streaming.hotmixradio.com/hotmix-2010-en-mp3?": {
    "alive": true,
-   "code": 206,
+   "code": 200,
    "strategy": "bot"
   },
   "https://audiotainment-sw.streamabc.net/atsw-2010er-mp3-128-5629422?sABC=6n272r93%230%23pssns1378n69n37q99qo17p9n86qqp7q%23enqvbfcvaare&aw_0_1st.playerid=radiospinner&amsparams=playerid:radiospinner;skey:1780952723": {
@@ -5509,9 +5550,10 @@
    "strategy": "bot"
   },
   "https://streaming.livespanel.com:9170/stream": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
+   "alive": false,
+   "code": 0,
+   "strategy": "googlebot",
+   "maybe_alive": true
   },
   "https://rnrw.stream12.radiohost.de/rnrw-deinradio03_mp3-192?sid=01a1&kombi=mms&ar-distributor=ffa0&upd-meta&upd-scheme=https&ref=ffa0&amsparams=ffa0&_art=dD0xNzgwOTA0MDY0JmQ9MDkxYmJjMzVmMjAwN2M3ZDVhNGE#EXTM3U": {
    "alive": true,
@@ -5921,10 +5963,9 @@
    "strategy": "bot"
   },
   "https://www.toppersvantoen.com/listen.pls": {
-   "alive": false,
-   "code": 0,
-   "strategy": "googlebot",
-   "maybe_alive": true
+   "alive": true,
+   "code": 206,
+   "strategy": "bot"
   },
   "https://radio-expansie.nl/interessante-websites/": {
    "alive": true,
@@ -5952,46 +5993,6 @@
    "strategy": "bot"
   },
   "https://listen.011fm.com/stream03#EXTM3U": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://fluxfm.streamabc.net/flx-event04-mp3-320-5268754?sABC=6202r047%230%23sorr1p583723p06268o324o2ps5n399q%23fgernzf.syhksz.qr&amsparams=playerid:streams.fluxfm.de;skey:1644355655": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://fluxfm.streamabc.net/flx-metalfm-mp3-320-9154971?sABC=6202r2p8%230%23sorr1p583723p06268o324o2ps5n399q%23fgernzf.syhksz.qr&amsparams=playerid:streams.fluxfm.de;skey:1644356296#EXTM3U": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://stream.radioclub80.cl:8032/stream.euro80mp3": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://s31.myradiostream.com/:64442/;": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://s2.mexside.net:7017/;": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://stream1.rcast.net/73326": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://das-edge12-live365-dal02.cdnstream.com/a21353": {
-   "alive": true,
-   "code": 200,
-   "strategy": "bot"
-  },
-  "https://jukejoint.stream.laut.fm/jukejoint?t302=2026-06-08_07-29-27&uuid=26713626-764e-46fd-8ccf-86eb7db42b5d": {
    "alive": true,
    "code": 200,
    "strategy": "bot"
