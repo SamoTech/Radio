@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T21:40:59+00:00",
+ "updated": "2026-12-16T13:28:01+00:00",
  "source": "own website scraper (broadcaster portals + curated station sites)",
  "count": 7,
  "sites": [
@@ -208,8 +208,8 @@
    "streams": [
     "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web&quot;,&quot;title&quot;:&quot;Deutschlandfunk",
     "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web",
-    "https://ondemand-mp3.dradio.de/file/dradio/2026/12/15/nach_dem_zdf_magazin_royale_was_tut_investigative_satire_dlf_20261215_1630_a2a9efd9.mp3",
-    "https://download.deutschlandfunk.de/file/dradio/2026/12/15/nach_dem_zdf_magazin_royale_was_tut_investigative_satire_dlf_20261215_1630_a2a9efd9.mp3"
+    "https://ondemand-mp3.dradio.de/file/dradio/2026/12/16/interview_zu_freihandelsabkommen_eu_und_indien_mit_prof_dlf_20261216_1220_ab9ed5cd.mp3",
+    "https://download.deutschlandfunk.de/file/dradio/2026/12/16/interview_zu_freihandelsabkommen_eu_und_indien_mit_prof_dlf_20261216_1220_ab9ed5cd.mp3"
    ]
   },
   {
@@ -321,6 +321,30 @@
    "streams": [
     "https://snrtlive.ma/fr/radio-regionale"
    ]
+  },
+  {
+   "site": "https://www.nilefm.com/listen-live",
+   "name": "نايل إف إم — Nile FM 104.2",
+   "cc": "EG",
+   "lang": "",
+   "tags": "",
+   "official": false,
+   "catalog": false,
+   "fetch_strategy": "bot",
+   "fetch_error": "",
+   "streams": []
+  },
+  {
+   "site": "https://www.nogoumfm.net/live-radio-stream/",
+   "name": "نجوم إف إم — Nogoum FM 100.6",
+   "cc": "EG",
+   "lang": "",
+   "tags": "",
+   "official": false,
+   "catalog": false,
+   "fetch_strategy": "bot",
+   "fetch_error": "",
+   "streams": []
   },
   {
    "site": "https://www.mia.gov.bh/media-center/bahrain-fm-93-3/",

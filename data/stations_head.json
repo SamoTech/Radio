@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T21:40:59+00:00",
+ "updated": "2026-12-16T13:28:01+00:00",
  "source": "Radio-Browser + IPRD + verified-streams + Icecast YP + community playlists + own scraper + Dailymotion (multi-source)",
  "count": 2500,
  "stations": [
@@ -11,7 +11,12 @@
    "tags": "رسمي,news,world",
    "codec": "AAC",
    "bitrate": 96,
-   "website": "https://www.bbc.com/ws"
+   "website": "https://www.bbc.com/ws",
+   "official": true,
+   "broadcaster": "BBC",
+   "fallbacks": [
+    "https://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio%3d320000.norewind.m3u8"
+   ]
   },
   {
    "name": "France Inter",
@@ -21,7 +26,15 @@
    "tags": "رسمي,news",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.radiofrance.fr/franceinter"
+   "website": "https://www.radiofrance.fr/franceinter",
+   "official": true,
+   "broadcaster": "Radio France / France Médias Monde",
+   "fallbacks": [
+    "https://icecast.radiofrance.fr/franceinter-hifi.aac",
+    "https://stream.radiofrance.fr/franceinter/franceinter_hifi.m3u8?id=radiofrance",
+    "https://stream.radiofrance.fr/franceinter/franceinter.m3u8?id=radiofrance",
+    "https://stream.radiofrance.fr/franceinter/franceinter_hifi.m3u8"
+   ]
   },
   {
    "name": "franceinfo",
@@ -31,7 +44,14 @@
    "tags": "رسمي,news",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.franceinfo.fr/"
+   "website": "https://www.franceinfo.fr/",
+   "official": true,
+   "broadcaster": "Radio France / France Médias Monde",
+   "fallbacks": [
+    "https://stream.radiofrance.fr/franceinfo/franceinfo_hifi.m3u8",
+    "https://stream.radiofrance.fr/franceinfo/franceinfo_hifi.m3u8?id=radiofrance",
+    "https://icecast.radiofrance.fr/franceinfo-lofi.aac"
+   ]
   },
   {
    "name": "RFI — Radio France Internationale",
@@ -41,7 +61,9 @@
    "tags": "رسمي,world,news",
    "codec": "MP3",
    "bitrate": 96,
-   "website": "https://www.rfi.fr/"
+   "website": "https://www.rfi.fr/",
+   "official": true,
+   "broadcaster": "Radio France / France Médias Monde"
   },
   {
    "name": "Monte Carlo Doualiya — مونت كارلو دولي",
@@ -51,21 +73,27 @@
    "tags": "رسمي,arabic,news",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.mc-doualiya.com/"
+   "website": "https://www.mc-doualiya.com/",
+   "official": true,
+   "broadcaster": "Radio France / France Médias Monde"
   },
   {
    "name": "Deutschlandfunk",
    "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
    "fallbacks": [
     "https://st01.sslstream.dlf.de/dlf/01/mid/aac/stream.aac?aggregator=web",
-    "https://st01.sslstream.dlf.de/dlf/01/high/opus/stream.opus?aggregator=web"
+    "https://st01.sslstream.dlf.de/dlf/01/high/opus/stream.opus?aggregator=web",
+    "https://d141.rndfnk.com/ard/dlf/01/opus/24/stream.opus?aggregator=web&sid=22ZJLAUb2eK9bXfh8oIr9KM3BXR&token=l3thZManQooaagR6d_98LnMDRQTl4ez5xA1Xuhigsi0&tvf=EDQflYiqwhZkMTQxLnJuZGZuay5jb20",
+    "https://f141.rndfnk.com/ard/dlf/01/opus/64/stream.opus?sid=22bA531ukoMUcrobBWIwdk2yS4W&token=U2XmX_YShAuT1iM6YVYBTRrdKwQB_rLQms_gWeCybTg&tvf=y9WZcwTewhZmMTQxLnJuZGZuay5jb20"
    ],
    "cc": "DE",
    "language": "german",
    "tags": "رسمي,news",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.deutschlandfunk.de/"
+   "website": "https://www.deutschlandfunk.de/",
+   "official": true,
+   "broadcaster": "ARD / Deutschlandradio / DW"
   },
   {
    "name": "SWR3",
@@ -75,7 +103,15 @@
    "tags": "رسمي,pop,music",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.swr3.de/"
+   "website": "https://www.swr3.de/",
+   "official": true,
+   "broadcaster": "ARD / Deutschlandradio / DW",
+   "fallbacks": [
+    "https://liveradio.swr.de/sw282p3/swr3/play.mp3",
+    "https://liveradio.swr.de/sw890cl/swr3/",
+    "https://liveradio.swr.de/sw331ch/swr3/play.aac",
+    "https://liveradio.swr.de/sw73hl2/swr3/play.m3u8"
+   ]
   },
   {
    "name": "NPO Radio 1",
@@ -85,7 +121,14 @@
    "tags": "رسمي,news",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.nporadio1.nl/"
+   "website": "https://www.nporadio1.nl/",
+   "official": true,
+   "broadcaster": "NPO",
+   "fallbacks": [
+    "https://icecast.omroep.nl/radio1-sb-aac",
+    "https://icecast.omroep.nl/radio1-bb-aac",
+    "https://icecast.omroep.nl/radio1-sb-mp3"
+   ]
   },
   {
    "name": "NPO Radio 2",
@@ -95,7 +138,9 @@
    "tags": "رسمي,music",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://www.nporadio2.nl/"
+   "website": "https://www.nporadio2.nl/",
+   "official": true,
+   "broadcaster": "NPO"
   },
   {
    "name": "ORF Radio Tirol",
@@ -105,7 +150,9 @@
    "tags": "رسمي,regional",
    "codec": "MP3",
    "bitrate": 128,
-   "website": "https://tirol.orf.at/"
+   "website": "https://tirol.orf.at/",
+   "official": true,
+   "broadcaster": "ORF"
   },
   {
    "name": "الإذاعة الوطنية — Al Idaa Al Watania",
@@ -117,7 +164,9 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/alidaa-alwatania",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true,
+   "broadcaster": "SNRT"
   },
   {
    "name": "الإذاعة الأمازيغية — Al Idaa Al Amazighia",
@@ -129,7 +178,9 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/alidaa-alamazighia",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true,
+   "broadcaster": "SNRT"
   },
   {
    "name": "إذاعة محمد السادس للقرآن الكريم",
@@ -141,19 +192,22 @@
    "bitrate": 0,
    "tokenEndpoint": "https://token.easybroadcast.io/all",
    "tokenType": "easy_b",
-   "website": "https://snrtlive.ma/fr/idaat-mohammed-assadiss"
+   "website": "https://snrtlive.ma/fr/idaat-mohammed-assadiss",
+   "official": true,
+   "broadcaster": "SNRT"
   },
   {
    "name": "شان إنتر — Chaîne Inter",
    "url": "https://cdn.live.easybroadcast.io/ts_live/radio_inter/playlist.m3u8",
    "cc": "MA",
-   "language": "arabic,french",
+   "language": "arabic, french",
    "tags": "رسمي,official,snrt,arabic,maroc,music",
    "codec": "AAC",
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/chaine-inter",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة مراكش — Marrakech",
@@ -165,7 +219,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة تطوان — Tétouan",
@@ -177,7 +232,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة العيون — Laâyoune",
@@ -189,7 +245,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة طنجة — Tanger",
@@ -201,7 +258,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة فاس — Fès",
@@ -213,7 +271,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة وجدة — Oujda",
@@ -225,7 +284,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة الداخلة — Dakhla",
@@ -237,7 +297,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة الدار البيضاء — Casablanca",
@@ -249,7 +310,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة الحسيمة — Al Hoceima",
@@ -261,7 +323,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة أكادير — Agadir",
@@ -273,7 +336,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "إذاعة مكناس — Meknès",
@@ -285,7 +349,8 @@
    "bitrate": 0,
    "website": "https://snrtlive.ma/fr/radio-regionale",
    "tokenEndpoint": "https://token.easybroadcast.io/all",
-   "tokenType": "easy_b"
+   "tokenType": "easy_b",
+   "official": true
   },
   {
    "name": "ሬድዮ ኤሪ-ወንጌል — Radio Eri-Wengel",
@@ -402,7 +467,9 @@
    "language": "english",
    "tags": "uae,music",
    "codec": "AAC",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "هيئات الإعلام الحكومية (أبوظبي / دبي / الشارقة)"
   },
   {
    "name": "إذاعة السوبر ستيشن الكويتية — Super Station",
@@ -420,7 +487,10 @@
    "language": "arabic",
    "tags": "عربي,arabic,jordan,quran,قرآن",
    "codec": "AAC",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "مؤسسة الإذاعة والتلفزيون الأردنية",
+   "website": "https://www.jrtv.jo/"
   },
   {
    "name": "DW عربي — دويتشه فيله",
@@ -429,7 +499,10 @@
    "language": "arabic",
    "tags": "عربي,arabic,news,أخبار",
    "codec": "AAC",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "ARD / Deutschlandradio / DW",
+   "website": "https://www.ardaudiothek.de/"
   },
   {
    "name": "راديو القرآن الكريم — Mp3Quran Mix",
@@ -497,6 +570,10 @@
   {
    "name": "نايل إف إم — Nile FM 104.2",
    "url": "https://audio.nrpstream.com/listen/nile_fm/radio.mp3",
+   "fallbacks": [
+    "https://audio.nrpstream.com/hls/nile_fm/live.m3u8"
+   ],
+   "website": "https://www.nilefm.com/listen-live",
    "cc": "EG",
    "language": "english",
    "tags": "عربي,arabic,egypt,music",
@@ -506,6 +583,7 @@
   {
    "name": "نجوم إف إم — Nogoum FM 100.6",
    "url": "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3",
+   "website": "https://www.nogoumfm.net/live-radio-stream/",
    "cc": "EG",
    "language": "arabic",
    "tags": "عربي,arabic,egypt,music",
@@ -519,7 +597,10 @@
    "language": "arabic",
    "tags": "عربي,arabic,egypt,quran,قرآن",
    "codec": "MP3",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)",
+   "website": "https://www.maspero.eg/"
   },
   {
    "name": "راديو 9090 — Radio 9090 FM",
@@ -730,13 +811,15 @@
    "tags": "عربي,arabic,bahrain,رسمي,official",
    "codec": "AAC",
    "bitrate": 0,
-   "website": "https://www.mia.gov.bh/media-center/bahrain-fm-93-3/"
+   "website": "https://www.mia.gov.bh/media-center/bahrain-fm-93-3/",
+   "official": true,
+   "broadcaster": "هيئة شؤون الإعلام"
   },
   {
    "name": "بيور إف إم — Beur FM",
    "url": "https://beurfm.ice.infomaniak.ch/beurfm-high.mp3",
    "cc": "DZ",
-   "language": "arabic,french",
+   "language": "arabic, french",
    "tags": "عربي,arabic,algeria,جزائر,music",
    "codec": "MP3",
    "bitrate": 128
@@ -798,7 +881,9 @@
    "tags": "عربي,arabic,mauritania,موريتانيا,news",
    "codec": "AAC",
    "bitrate": 64,
-   "website": "http://www.radiomauritanie.mr/"
+   "website": "http://www.radiomauritanie.mr/",
+   "official": true,
+   "broadcaster": "إذاعة موريتانيا"
   },
   {
    "name": "راديو RIM H24",
@@ -813,14 +898,14 @@
    "name": "راديوما — RADIOMA",
    "url": "https://stream.zeno.fm/du2izs2nmquvv",
    "cc": "MR",
-   "language": "arabic,french",
+   "language": "arabic, french",
    "tags": "عربي,arabic,mauritania,موريتانيا,music,culture",
    "codec": "MP3",
    "bitrate": 128
   },
   {
    "name": "راديو عمرو دياب — Amr Diab Radio",
-   "url": "https://stream-40.zeno.fm/xa4yhh4k838uv",
+   "url": "https://stream.zeno.fm/xa4yhh4k838uv",
    "cc": "EG",
    "language": "arabic",
    "tags": "عربي,arabic,egypt,مصر,music",
@@ -930,7 +1015,7 @@
    "name": "Hits 1 Algérie — هيتس ون",
    "url": "https://radio12.pro-fhi.net/listen/whmnrlow/stream",
    "cc": "DZ",
-   "language": "french,arabic",
+   "language": "french, arabic",
    "tags": "عربي,arabic,algeria,جزائر,hits,music",
    "codec": "MP3",
    "bitrate": 256
@@ -948,7 +1033,7 @@
    "name": "France Maghreb 2 — فرانس ماغريب",
    "url": "https://francemaghreb2.ice.infomaniak.ch/francemaghreb2-high.mp3",
    "cc": "DZ",
-   "language": "arabic,french",
+   "language": "arabic, french",
    "tags": "عربي,arabic,algeria,جزائر,music",
    "codec": "MP3",
    "bitrate": 128
@@ -957,11 +1042,13 @@
    "name": "جيل إف إم — Jil FM",
    "url": "https://webradio1.tda.dz:8001/Jeunesse_64K.mp3",
    "cc": "DZ",
-   "language": "arabic,french",
+   "language": "arabic, french",
    "tags": "عربي,arabic,algeria,جزائر,رسمي,official,tda,youth",
    "codec": "MP3",
    "bitrate": 64,
-   "website": "https://www.tda.dz/"
+   "website": "https://www.tda.dz/",
+   "official": true,
+   "broadcaster": "Radio Algérienne"
   },
   {
    "name": "إذاعة أصوات — Aswat FM",
@@ -985,7 +1072,7 @@
    "name": "هيت راديو المغرب — Hit Radio Maroc",
    "url": "https://stream.zeno.fm/une3a02mb",
    "cc": "MA",
-   "language": "arabic,french",
+   "language": "arabic, french",
    "tags": "عربي,arabic,maroc,hits,music",
    "codec": "MP3",
    "bitrate": 128
@@ -1082,7 +1169,7 @@
   },
   {
    "name": "راديو الشناشيل — Radio Shanasheel",
-   "url": "https://stream-152.zeno.fm/a33ka0d94p8uv",
+   "url": "https://stream.zeno.fm/a33ka0d94p8uv",
    "cc": "IQ",
    "language": "arabic",
    "tags": "عربي,arabic,iraq,عراق,music",
@@ -1102,7 +1189,7 @@
    "name": "مود إف إم — Mood FM",
    "url": "https://securestreams2.autopo.st:1241/live",
    "cc": "JO",
-   "language": "arabic,english",
+   "language": "arabic, english",
    "tags": "عربي,arabic,jordan,music",
    "codec": "MP3",
    "bitrate": 128
@@ -1111,7 +1198,7 @@
    "name": "بيت إف إم — Beat FM",
    "url": "https://securestreams2.autopo.st:1242/live",
    "cc": "JO",
-   "language": "arabic,english",
+   "language": "arabic, english",
    "tags": "عربي,arabic,jordan,music",
    "codec": "MP3",
    "bitrate": 128
@@ -1145,7 +1232,7 @@
   },
   {
    "name": "إعمار إف إم — Emaar FM",
-   "url": "https://stream-149.zeno.fm/4luag56o066uv",
+   "url": "https://stream.zeno.fm/4luag56o066uv",
    "cc": "SY",
    "language": "arabic",
    "tags": "عربي,arabic,syria,music",
@@ -1204,7 +1291,8 @@
    "language": "arabic",
    "tags": "عربي,arabic,oman,رسمي,official,quran,قرآن",
    "codec": "AAC",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true
   },
   {
    "name": "هلا إف إم — عُمان — Hala FM",
@@ -1231,7 +1319,10 @@
    "language": "arabic",
    "tags": "عربي,arabic,kuwait,كويت,رسمي,official",
    "codec": "AAC",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "وزارة الإعلام الكويتية",
+   "website": "https://www.media.gov.kw/"
   },
   {
    "name": "راديو الحارة — Radio alHara",
@@ -1285,7 +1376,10 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)",
+   "website": "https://www.maspero.eg/"
   },
   {
    "name": "El Radio 90.9",
@@ -1429,7 +1523,9 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "هيئات الإعلام الحكومية (أبوظبي / دبي / الشارقة)"
   },
   {
    "name": "Zayed Radio 97.6",
@@ -1483,7 +1579,10 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "المؤسسة القطرية للإعلام",
+   "website": "https://www.qmc.qa/"
   },
   {
    "name": "QBS Radio 97.5",
@@ -1492,7 +1591,13 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "المؤسسة القطرية للإعلام",
+   "website": "https://www.qmc.qa/",
+   "fallbacks": [
+    "https://live.kwikmotion.com/qmcqbsradiolive/qbsradio/playlist.m3u8"
+   ]
   },
   {
    "name": "Urdu Radio 107.0",
@@ -1501,7 +1606,10 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "المؤسسة القطرية للإعلام",
+   "website": "https://www.qmc.qa/"
   },
   {
    "name": "RK 99.7",
@@ -1550,7 +1658,7 @@
   },
   {
    "name": "Radio Albachaer",
-   "url": "https://stream-169.zeno.fm/q3wqw4ahtuhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxM3dxdzRhaHR1aHZ2IiwiaG9zdCI6InN0cmVhbS0xNjkuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IjZxMXJEcFBkVG8yQTVjeXZfdzFSMVEiLCJpYXQiOjE3NDA2MDQxMjYsImV4cCI6MTc0MDYwNDE4Nn0.Ix9UYEjMMZvTpgStUkzyzuLq7q4ZZdgmpZywKdpY2Pc",
+   "url": "https://stream.zeno.fm/q3wqw4ahtuhvv",
    "cc": "LB",
    "language": "arabic",
    "tags": "عربي,arab",
@@ -1573,7 +1681,10 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "الهيئة العامة للإذاعة والتلفزيون الفلسطينية",
+   "website": "https://www.pbc.ps/"
   },
   {
    "name": "Al Rasheed 91.5",
@@ -1636,7 +1747,9 @@
    "language": "arabic",
    "tags": "عربي,arab",
    "codec": "",
-   "bitrate": 0
+   "bitrate": 0,
+   "official": true,
+   "broadcaster": "Radio Muqdisho"
   },
   {
    "name": "Bissan 99.9",
@@ -1663,7 +1776,8 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6dyz"
+   "website": "https://www.dailymotion.com/video/x8n6dyz",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
   },
   {
    "name": "إذاعة القرآن الكريم",
@@ -1681,7 +1795,8 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6dt3"
+   "website": "https://www.dailymotion.com/video/x8n6dt3",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
   },
   {
    "name": "إذاعة البرنامج الثقافي",
@@ -1690,7 +1805,17 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6eci"
+   "website": "https://www.dailymotion.com/video/x8n6eci",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
+  },
+  {
+   "name": "راديو مصر",
+   "url": "https://www.dailymotion.com/video/x8n6dpk",
+   "cc": "EG",
+   "language": "arabic",
+   "tags": "رسمي,official,dailymotion",
+   "official": true,
+   "website": "https://www.dailymotion.com/video/x8n6dpk"
   },
   {
    "name": "إذاعة الشرق الأوسط",
@@ -1699,7 +1824,8 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6drt"
+   "website": "https://www.dailymotion.com/video/x8n6drt",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
   },
   {
    "name": "إذاعة الشباب والرياضة",
@@ -1708,7 +1834,8 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6dzo"
+   "website": "https://www.dailymotion.com/video/x8n6dzo",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
   },
   {
    "name": "إذاعة القاهرة الكبرى",
@@ -1717,7 +1844,8 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6ebs"
+   "website": "https://www.dailymotion.com/video/x8n6ebs",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
   },
   {
    "name": "إذاعة صوت العرب",
@@ -1726,7 +1854,17 @@
    "language": "arabic",
    "tags": "رسمي,official,dailymotion",
    "official": true,
-   "website": "https://www.dailymotion.com/video/x8n6dqq"
+   "website": "https://www.dailymotion.com/video/x8n6dqq",
+   "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)"
+  },
+  {
+   "name": "إذاعة الوادي الجديد",
+   "url": "https://www.dailymotion.com/video/x9p4ebk",
+   "cc": "EG",
+   "language": "arabic",
+   "tags": "رسمي,official,dailymotion",
+   "official": true,
+   "website": "https://www.dailymotion.com/video/x9p4ebk"
   },
   {
    "name": "الإذاعة التعليمية",
@@ -1794,7 +1932,7 @@
   {
    "name": "Allzic Radio – Années 2000",
    "url": "https://allzic49.ice.infomaniak.ch/allzic49.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -1965,6 +2103,15 @@
   {
    "name": "Student Radio NLN",
    "url": "https://s47.radiolize.com/radio/8240/radio.mp3",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Angel Fire Radio",
+   "url": "https://das-edge16-live365-dal02.cdnstream.com/a63504",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -2577,7 +2724,7 @@
   {
    "name": "RDMIX LOVE SONGS",
    "url": "https://maggie.torontocast.com:8022/stream",
-   "cc": "",
+   "cc": "CA",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -4080,7 +4227,7 @@
   {
    "name": "Always Music radio",
    "url": "https://alwaysmusic.stream.laut.fm/alwaysmusic",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -4863,6 +5010,15 @@
   {
    "name": "Music 4 U radio",
    "url": "https://music-4-u.stream.laut.fm/music-4-u?t302=2026-06-10_07-58-50&uuid=60965f50-a915-40d8-9d16-b3aee3bf8df8",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Lradio radio",
+   "url": "https://listen.radioking.com/radio/267025/stream/312298",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -5700,7 +5856,7 @@
   {
    "name": "Italo Disco",
    "url": "https://streaming.brol.tech/rtfmlounge",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -6294,7 +6450,7 @@
   {
    "name": "100% 80's",
    "url": "https://100radio-80.ice.infomaniak.ch/100radio-80-128.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -6348,7 +6504,7 @@
   {
    "name": "Forum 2000",
    "url": "https://forum2000.ice.infomaniak.ch/forum2000.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -6366,7 +6522,7 @@
   {
    "name": "Générations R&B Gold",
    "url": "https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -6384,7 +6540,7 @@
   {
    "name": "Like One",
    "url": "https://likeradiostream.com/likeoneuk",
-   "cc": "",
+   "cc": "GB",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -6402,7 +6558,7 @@
   {
    "name": "Radio 105 Network Hits",
    "url": "https://icy.unitedradio.it/105Hits.mp3",
-   "cc": "",
+   "cc": "IT",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -7086,7 +7242,7 @@
   {
    "name": "M Radio - Voix Féminines",
    "url": "https://mfmwr-013.ice.infomaniak.ch/mfmwr-013.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -7248,7 +7404,7 @@
   {
    "name": "Cleansing 2000's Radio",
    "url": "https://hemnos.cdnstream.com/1463_128",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -7833,7 +7989,7 @@
   {
    "name": "Wit FM 2000 Radio",
    "url": "https://wit2000.ice.infomaniak.ch/wit2000.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -7914,7 +8070,7 @@
   {
    "name": "Super Throwback Party Radio",
    "url": "https://hestia.cdnstream.com/1543_128",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8031,7 +8187,7 @@
   {
    "name": "LabsFM Mecklenburg-Vorpommern Radio",
    "url": "https://pixelradio.stream.laut.fm/pixelradio",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8184,7 +8340,7 @@
   {
    "name": "Vibration FM 2000 Radio",
    "url": "https://vibration2000.ice.infomaniak.ch/vibration2000.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8256,7 +8412,7 @@
   {
    "name": "Radio 105 2k & More",
    "url": "https://icy.unitedradio.it/1052kandMore.mp3",
-   "cc": "",
+   "cc": "IT",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8328,7 +8484,7 @@
   {
    "name": "Voltage 2000 Radio",
    "url": "https://voltage2000.ice.infomaniak.ch/voltage2000-128.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8337,7 +8493,7 @@
   {
    "name": "R101 Enjoy The Music Radio",
    "url": "https://icy.unitedradio.it/101Legend.aac",
-   "cc": "",
+   "cc": "IT",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8614,15 +8770,6 @@
    "bitrate": 0
   },
   {
-   "name": "Fusion Radio",
-   "url": "https://global.citrus3.com:8010/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "Radio Frankenmeile 2",
    "url": "https://radiofrankenmeile2.stream.laut.fm/radiofrankenmeile2",
    "cc": "",
@@ -8688,7 +8835,7 @@
   {
    "name": "Gem 00s Radio",
    "url": "https://ec5.yesstreaming.net:3590/stream",
-   "cc": "",
+   "cc": "GB",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8706,7 +8853,7 @@
   {
    "name": "Allzic Radio Rap US",
    "url": "https://allzic01.ice.infomaniak.ch/allzic01.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -8715,7 +8862,7 @@
   {
    "name": "Nurse FM Radio",
    "url": "https://nursefm.stream.laut.fm/nursefm",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -9336,7 +9483,7 @@
   {
    "name": "R101 2K",
    "url": "https://icy.unitedradio.it/R1012000.aac",
-   "cc": "",
+   "cc": "IT",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -9687,7 +9834,7 @@
   {
    "name": "CityMusic Radio",
    "url": "https://play.citymusic.be/citymusic.mp3",
-   "cc": "",
+   "cc": "BE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -10020,7 +10167,7 @@
   {
    "name": "WKHR FM 91.5",
    "url": "https://ice64.securenetsystems.net/WKHR",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -10074,7 +10221,7 @@
   {
    "name": "Swing FM",
    "url": "https://swingfm.ice.infomaniak.ch/swingfm-128.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -10119,7 +10266,7 @@
   {
    "name": "Radio Montmartre",
    "url": "https://montmartre.ice.infomaniak.ch/montmartre.aac",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -10173,7 +10320,7 @@
   {
    "name": "RCS Network Story",
    "url": "https://ice12.fluidstream.net/fluid1202.mp3",
-   "cc": "",
+   "cc": "IT",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -10722,7 +10869,7 @@
   {
    "name": "Powerhitz.com - Timeblender",
    "url": "https://live.powerhitz.com/timeblender?aw_0_req.gdpr=true",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -11233,15 +11380,6 @@
    "bitrate": 0
   },
   {
-   "name": "Rádio Alvorada do Sertão - Rede Emersat radio",
-   "url": "https://stm25.xcast.com.br:9524/stream",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
    "name": "My Parents' Radio",
    "url": "https://das-edge12-live365-dal02.cdnstream.com/a47709",
    "cc": "",
@@ -11424,7 +11562,7 @@
   {
    "name": "ROCKIN 247 RADIO",
    "url": "https://s4.radio.co/s0f3a44a66/listen",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -11487,7 +11625,7 @@
   {
    "name": "1 Oldies",
    "url": "https://1-oldies.stream.laut.fm/1-oldies",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -11694,7 +11832,7 @@
   {
    "name": "Allzic Radio 50s",
    "url": "https://allzic29.ice.infomaniak.ch/allzic29.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -12126,7 +12264,7 @@
   {
    "name": "WGNY - Fox Oldies (Rosendale)",
    "url": "https://ice64.securenetsystems.net/WGNYFM",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -12198,7 +12336,7 @@
   {
    "name": "Big R Radio - Golden Oldies",
    "url": "https://bigrradio.cdnstream1.com/5198_128",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -12243,7 +12381,7 @@
   {
    "name": "Royal Harbour Radio",
    "url": "https://s9.citrus3.com:8402/stream",
-   "cc": "",
+   "cc": "GB",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -12990,7 +13128,7 @@
   {
    "name": "Classic Oldies Radio",
    "url": "https://streaming.radio.co/s88a0bddf2/listen",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -13269,7 +13407,7 @@
   {
    "name": "iHeartRadio 50s y 60s Hits",
    "url": "https://26433.live.streamtheworld.com/977_OLDIES_SC",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -13458,7 +13596,7 @@
   {
    "name": "Terry Callaghan's Real Oldies Channel Radio",
    "url": "https://ec4.yesstreaming.net:2730/",
-   "cc": "",
+   "cc": "CA",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -13935,7 +14073,7 @@
   {
    "name": "Humboldt 101",
    "url": "https://ais-sa2.cdnstream1.com/2188_64.aac",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -13953,7 +14091,7 @@
   {
    "name": "M Radio Annees 6070",
    "url": "https://mfmwr-022.ice.infomaniak.ch/mfmwr-022.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14088,7 +14226,7 @@
   {
    "name": "Rádio Vlna",
    "url": "https://stream.radiovlna.sk/vlna-hi.mp3",
-   "cc": "",
+   "cc": "SK",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14232,7 +14370,7 @@
   {
    "name": "Radio Emotion",
    "url": "https://radioemotion.ice.infomaniak.ch/radioemotion-128.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14241,7 +14379,7 @@
   {
    "name": "Retro Radio",
    "url": "https://streammp3.retro-radio.dk/retro-mp3",
-   "cc": "",
+   "cc": "DK",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14835,7 +14973,7 @@
   {
    "name": "KONA Stream",
    "url": "https://jenny.torontocast.com:9002/stereo",
-   "cc": "",
+   "cc": "CA",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14853,7 +14991,7 @@
   {
    "name": "RadioMonster.FM - Evergreens",
    "url": "https://ic.radiomonster.fm/evergreens.ultra",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -15006,7 +15144,7 @@
   {
    "name": "United Music Hits 60",
    "url": "https://icy.unitedradio.it/um054.mp3",
-   "cc": "",
+   "cc": "IT",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -15015,7 +15153,7 @@
   {
    "name": "Moshhead",
    "url": "https://moshhead.stream.laut.fm/moshhead",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -15510,7 +15648,7 @@
   {
    "name": "Rockin&amp#39-C",
    "url": "https://rockinc.stream.laut.fm/rockin_c",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -15690,7 +15828,7 @@
   {
    "name": "Joya 93.7 FM",
    "url": "https://18853.live.streamtheworld.com/XEJP_FMAAC_SC",
-   "cc": "",
+   "cc": "MX",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -15753,7 +15891,7 @@
   {
    "name": "Skuizz Hits 50s- 70s",
    "url": "https://traxx023.ice.infomaniak.ch/traxx023-1.mp3",
-   "cc": "",
+   "cc": "CH",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -16419,7 +16557,7 @@
   {
    "name": "KMUN",
    "url": "https://ice5.securenetsystems.net/KMUN",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -16491,7 +16629,7 @@
   {
    "name": "Christmas Songs Radio",
    "url": "https://cheetah.streemlion.com:1050/stream",
-   "cc": "",
+   "cc": "CA",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -16617,7 +16755,7 @@
   {
    "name": "Ретро FM",
    "url": "https://emgregion.hostingradio.ru:8064/moscow.retrofm.mp3",
-   "cc": "",
+   "cc": "RU",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -19326,7 +19464,7 @@
   {
    "name": "Ретроклуб",
    "url": "https://retroclub.hostingradio.ru/retroclub128.aacp",
-   "cc": "",
+   "cc": "RU",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -19947,7 +20085,7 @@
   {
    "name": "WSPT 97.9 FM",
    "url": "https://ice7.securenetsystems.net/CWTO",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -20172,7 +20310,7 @@
   {
    "name": "Radio Unique Romania",
    "url": "https://listen.radiounique.ro:8106/live",
-   "cc": "",
+   "cc": "RO",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -20568,7 +20706,7 @@
   {
    "name": "M RADIO - YÉYÉ",
    "url": "https://mfmwr-009.ice.infomaniak.ch/mfmwr-009.mp3",
-   "cc": "",
+   "cc": "FR",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -20658,7 +20796,7 @@
   {
    "name": "Drive 105 Radio",
    "url": "https://icecast.easystream.co.uk:8000/drive105",
-   "cc": "",
+   "cc": "GB",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -20892,7 +21030,7 @@
   {
    "name": "Olympia Classics Radio",
    "url": "https://streams.olympia-classics.nl/classics",
-   "cc": "",
+   "cc": "NL",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -21432,7 +21570,7 @@
   {
    "name": "Cleansing 50's Radio",
    "url": "https://hemnos.cdnstream.com/1464_128",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -21810,7 +21948,7 @@
   {
    "name": "RadioApex",
    "url": "https://radioapex.stream.laut.fm/radioapex",
-   "cc": "",
+   "cc": "DE",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -22080,7 +22218,7 @@
   {
    "name": "BigR - 70s and 80s Pop Mix",
    "url": "https://bigrradio.cdnstream1.com/5181_128",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -22548,24 +22686,6 @@
   {
    "name": "Remember Radio",
    "url": "https://remember-radio.stream.laut.fm/remember-radio?ref=radiode&t302=2026-06-12_21-19-00&uuid=2403b78b-53d0-4628-9562-e862a1a01b45",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "RETROWELLE",
-   "url": "https://retrowelle.stream.laut.fm/retrowelle?ref=radiode&t302=2026-06-12_21-19-00&uuid=f321ff76-6ac3-452d-bd24-88bf0ea9d304",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "skyradiofm",
-   "url": "https://skyradiofm.stream.laut.fm/skyradiofm?ref=radiode&t302=2026-06-12_21-19-00&uuid=57b35507-78a1-4495-97c3-560e75e1a2ae",
    "cc": "",
    "language": "",
    "tags": "community",
