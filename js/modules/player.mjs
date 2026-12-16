@@ -30,6 +30,7 @@ var STR_PLAYER = {
     dm_notice_title: 'بث إذاعات ماسبيرو',
     dm_notice_body: 'قناة ماسبيرو الرسمية على Dailymotion بتسمح بتشغيل بث الإذاعات من موقعها بس، فمش بنقدر نشغّلها داخل التطبيق. افتحها على Dailymotion في نافذة جديدة وهتبث معاك فورًا',
     dm_am: 'جرّب تسمعها هنا من راديو AM',
+    player_dead_site: 'اسمعها من موقع الإذاعة ↗',
     dm_notice_btn: 'افتح البث على Dailymotion ↗',
     sleep_aria: 'مؤقت النوم',
     sleep_set: 'البث هيقف بعد {n} دقيقة',
@@ -69,6 +70,7 @@ var STR_PLAYER = {
     dm_notice_title: 'Maspero radios broadcast',
     dm_notice_body: 'Maspero\\u2019s official Dailymotion channel only allows playback on its own website, so the stream cannot run inside the app. Open it on Dailymotion in a new tab and it will play right away',
     dm_am: 'Try it here on AM radio',
+    player_dead_site: 'Listen on the station website ↗',
     dm_notice_btn: 'Open stream on Dailymotion ↗',
     sleep_aria: 'Sleep timer',
     sleep_set: 'Playback stops in {n} min',
@@ -408,6 +410,9 @@ function setPlayerStatus(kind) {
   var stage=$('player-stage-status');
   if(stage){stage.textContent=t(key);stage.classList.toggle('dead',kind==='dead');}
   var retry=$('player-retry');if(retry)retry.hidden=kind!=='dead';
+  /* A station that left its open stream still plays on its own page. */
+  var site=$('player-dead-site'),page=kind==='dead'&&state.playbackStation&&state.playbackStation.website;
+  if(site){site.hidden=!page;if(page)site.href=page;}
   state.isAudioPlaying=kind==='live';
   syncActiveStationCards();
 }
@@ -958,6 +963,8 @@ export function boot() {
     // which left a dead station on "connecting" for good.
     if (ownPause) { ownPause = false; return; }
     if (this.ended) return;
+    // A late pause must not relabel a station whose sources all failed.
+    if (state.playbackAttemptFailed && state.playbackIndex >= state.playbackSources.length) return;
     clearSourceWatchdog();
     clearStallRecovery();
     liveSince = 0;

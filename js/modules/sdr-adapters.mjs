@@ -16,7 +16,7 @@ export function validateReceiverUrl(raw) {
   } catch (e) { return ''; }
 }
 export function nativeKiwiAllowed(row) {
-  return !!row && row.type === 'kiwi' && row.online === true && Number.isFinite(row.extApi) && row.extApi > 0 &&
+  return !!row && row.type === 'kiwi' && (row.online === true || row.lastSeen > 0) && Number.isFinite(row.extApi) && row.extApi > 0 &&
     Number.isFinite(row.users) && row.users >= 0 && Number.isFinite(row.maxUsers) && row.maxUsers > row.users && !!validateReceiverUrl(row.url);
 }
 export function nativeOpenWebRxAllowed(row) {

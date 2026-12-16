@@ -20,6 +20,7 @@ import urllib.parse
 from pathlib import Path
 
 REGISTRY_PATH = Path(__file__).resolve().parent / "public_broadcasters.json"
+CURATED_PATH = Path(__file__).with_name("arabic_stations.json")
 SHARD_DIR = "by_country"
 RELIGION_SHARD = "religion"
 INDEX_FILE = "countries_index.json"
@@ -160,13 +161,30 @@ def mark_official(stations, registry):
     return stations
 
 
+# Directory entries named after a station they do not carry. Checked live on
+# 2026-12-16: each of these streams announces itself as "Arab Mix FM".
+RELABEL = {
+    "https://stream.zeno.fm/" + mount: "Arab Mix FM"
+    for mount in ("qb1zvsykm98uv", "z803g250uchvv", "0ms1g2tgr18uv", "cqd6hz68m98uv")
+}
+
+
+def load_curated(path=CURATED_PATH):
+    """Reviewed links and backups, applied at deploy without a new crawl."""
+    return {row["url"]: {k: row[k] for k in ("website", "fallbacks") if row.get(k)}
+            for row in json.loads(Path(path).read_text(encoding="utf-8")) if row.get("url")}
+
+
 def shape_catalog(stations, registry=None):
     """Clean, de-duplicate and tag rows. Order of first appearance is kept."""
+    curated = load_curated()
     out, seen = [], {}
     for source in stations:
         url = clean_stream_url(source.get("url"))
         key = re.sub(r"^https?://", "", url.split("#", 1)[0], flags=re.I)
-        row = dict(source, url=url)
+        row = {**source, **curated.get(url, {}), "url": url}
+        if url in RELABEL:
+            row["name"] = RELABEL[url]
         language = clean_languages(row.get("language"))
         if language != (row.get("language") or ""):
             row["language"] = language
