@@ -15,6 +15,7 @@ var STR_PLAYER = {
     player_play_aria: 'تشغيل',
     player_pause_aria: 'إيقاف مؤقت',
     player_status_connecting: 'جارٍ الاتصال…',
+    player_status_reconnecting: '↻ الصوت وقف، بنرجّعه…',
     player_status_trying: 'جرّبنا مصدر بديل… ({i}/{n})',
     player_status_live: '● يبث الآن',
     player_status_paused: '⏸ متوقف مؤقتًا',
@@ -52,6 +53,7 @@ var STR_PLAYER = {
     player_play_aria: 'Play',
     player_pause_aria: 'Pause',
     player_status_connecting: 'Connecting…',
+    player_status_reconnecting: '↻ Audio dropped, reconnecting…',
     player_status_trying: 'Trying another source… ({i}/{n})',
     player_status_live: '● On air',
     player_status_paused: '⏸ Paused',
@@ -124,6 +126,49 @@ function armSourceWatchdog(generation, index, url) {
 }
 
 
+/* A live station that goes silent is reconnected on the same source first
+   (2s, 5s, 12s), then handed to its backup mounts. A pause by the listener or a
+   newer station always cancels the pending attempt. */
+var STALL_MS = 10000;
+var RECONNECT_DELAYS_MS = [2000, 5000, 12000];
+var stallTimer = null, reconnectTimer = null, reconnectTries = 0, liveSince = 0;
+function clearStallRecovery() {
+  clearTimeout(stallTimer);clearTimeout(reconnectTimer);
+  stallTimer = reconnectTimer = null;
+}
+function reconnectLive(reason) {
+  if (reconnectTimer || !liveSince || !state.playbackSources.length) return;
+  clearTimeout(stallTimer);stallTimer = null;
+  var generation = state.playbackGeneration, url = state.playbackSources[state.playbackIndex];
+  if (reconnectTries >= RECONNECT_DELAYS_MS.length) {
+    liveSince = 0;
+    failCurrentPlayback(generation, reason, url);
+    return;
+  }
+  var delay = navigator.onLine === false ? 30000 : RECONNECT_DELAYS_MS[reconnectTries];
+  setPlayerStatus('reconnecting');
+  reconnectTimer = setTimeout(function () {
+    reconnectTimer = null;
+    if (generation !== state.playbackGeneration || receiverPanelActive()) return;
+    reconnectTries += 1;
+    startCurrentPlayback(generation, true);
+  }, delay);
+}
+var ownPause = false;
+function haltAudio(audio) {
+  if (!audio.paused) ownPause = true;
+  audio.pause();
+}
+function watchStall() {
+  if (stallTimer || reconnectTimer || !liveSince) return;
+  var at = $('audio').currentTime;
+  stallTimer = setTimeout(function () {
+    stallTimer = null;
+    var audio = $('audio');
+    if (!audio.paused && audio.currentTime === at) reconnectLive('live stream stalled');
+  }, STALL_MS);
+}
+
 function destroyHls() {
   if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
 }
@@ -167,10 +212,13 @@ function failCurrentPlayback(generation, reason, sourceUrl) {
   // working fallback after playbackIndex has already advanced.
   if (generation !== state.playbackGeneration || state.playbackAttemptFailed ||
       (sourceUrl && state.playbackSources[state.playbackIndex] !== sourceUrl)) return;
+  if (liveSince && reconnectTries < RECONNECT_DELAYS_MS.length) { reconnectLive(reason); return; }
   state.playbackAttemptFailed = true;
+  reconnectTries = 0;
+  liveSince = 0;
   destroyHls();
   var audio = $('audio');
-  audio.pause();
+  haltAudio(audio);
   audio.removeAttribute('src');
   state.playbackIndex += 1;
   if (state.playbackIndex < state.playbackSources.length) {
@@ -251,14 +299,14 @@ function attachHls(url, generation, station) {
   hls.attachMedia(audio);
   return true;
 }
-function startCurrentPlayback(generation) {
+function startCurrentPlayback(generation, reconnecting) {
   if (generation !== state.playbackGeneration || (typeof receiverPanelActive === 'function' && receiverPanelActive())) return;
   var baseUrl = state.playbackSources[state.playbackIndex];
   if (!baseUrl) { failCurrentPlayback(generation, 'No source URL'); return; }
   state.playbackAttemptFailed = false;
   var audio = $('audio');
   destroyHls();
-  audio.pause();
+  haltAudio(audio);
   audio.removeAttribute('src');
   var ext = $('player-ext');
   // The open-direct link must always point at the station's real URL, never
@@ -276,7 +324,9 @@ function startCurrentPlayback(generation) {
   }
   var station = state.playbackStation;
   var requiresTokenLoader = station && station.tokenEndpoint && station.tokenType === 'easy_b';
-  if (state.playbackIndex > 0) setPlayerStatusTrying();
+  if (!reconnecting) liveSince = 0;
+  if (reconnecting) setPlayerStatus('reconnecting');
+  else if (state.playbackIndex > 0) setPlayerStatusTrying();
   armSourceWatchdog(generation, state.playbackIndex, baseUrl);
   var needsHlsJs = isHlsUrl(baseUrl) && (requiresTokenLoader || !audio.canPlayType('application/vnd.apple.mpegurl'));
   if (needsHlsJs) {
@@ -350,7 +400,7 @@ function syncActiveStationCards(){
 function setPlayerStatus(kind) {
   var el = $('player-status');
   if (!el) return;
-  var key = { connecting: 'player_status_connecting', live: 'player_status_live', paused: 'player_status_paused', dead: 'player_status_dead' }[kind] || 'player_status_connecting';
+  var key = { connecting: 'player_status_connecting', reconnecting: 'player_status_reconnecting', live: 'player_status_live', paused: 'player_status_paused', dead: 'player_status_dead' }[kind] || 'player_status_connecting';
   el.textContent = t(key);
   el.classList.toggle('dead', kind === 'dead');
   var stage=$('player-stage-status');
@@ -486,6 +536,9 @@ function play(url, name) {
     saverStation ? url : '',
     relayUrl
   );
+  clearStallRecovery();
+  reconnectTries = 0;
+  liveSince = 0;
   state.playbackIndex = 0;
   state.playbackGeneration += 1;
   var generation = state.playbackGeneration;
@@ -779,7 +832,8 @@ export function boot() {
     toggle.setAttribute('aria-label', t(key));
   }
   toggle.addEventListener('click', function () {
-    if (audio.paused) audio.play().catch(syncToggle);
+    if (reconnectTimer && audio.paused) { clearStallRecovery();startCurrentPlayback(state.playbackGeneration, true); }
+    else if (audio.paused) audio.play().catch(syncToggle);
     else audio.pause();
   });
   ['play', 'pause', 'ended', 'emptied'].forEach(function (event) {
@@ -822,6 +876,8 @@ export function boot() {
   });
   $('player-close').addEventListener('click', function () {
     clearSourceWatchdog();
+    clearStallRecovery();
+    liveSince = 0;
     state.playbackGeneration += 1;
     state.playbackSources = [];
     state.playbackStation = null;
@@ -866,6 +922,8 @@ export function boot() {
   var measuredGeneration = -1;
   $('audio').addEventListener('playing', function () {
     clearSourceWatchdog();
+    clearStallRecovery();
+    liveSince = Date.now();
     if (measuredGeneration !== state.playbackGeneration) {
       measuredGeneration = state.playbackGeneration;
       if (window.radioAtlasTrack) window.radioAtlasTrack('station_play');
@@ -875,13 +933,31 @@ export function boot() {
     if (!visRaf && !controls.hidden && !$('player-vis').hidden) visRaf = requestAnimationFrame(visFrame);
   });
   $('audio').addEventListener('pause', function () {
+    // The event of our own pause between sources arrives after the next attempt
+    // has started. Treating it as the listener's used to cancel the 9s watchdog,
+    // which left a dead station on "connecting" for good.
+    if (ownPause) { ownPause = false; return; }
+    if (this.ended) return;
     clearSourceWatchdog();
+    clearStallRecovery();
+    liveSince = 0;
     setPlayerStatus('paused');
     setMediaPlaybackState('paused');
     visStop();
   });
-  $('audio').addEventListener('waiting', function () { setPlayerStatus('connecting'); });
-  $('audio').addEventListener('stalled', function () { setPlayerStatus('connecting'); });
+  $('audio').addEventListener('waiting', function () { if (!reconnectTimer) setPlayerStatus('connecting'); watchStall(); });
+  // "stalled" also fires while buffered audio is still playing, so it only arms
+  // the silence check and never replaces the live status by itself.
+  $('audio').addEventListener('stalled', watchStall);
+  $('audio').addEventListener('ended', function () { reconnectLive('live stream ended'); });
+  $('audio').addEventListener('timeupdate', function () {
+    if (liveSince && reconnectTries && Date.now() - liveSince > 30000) reconnectTries = 0;
+  });
+  window.addEventListener('online', function () {
+    if (!reconnectTimer) return;
+    clearTimeout(reconnectTimer);reconnectTimer = null;
+    startCurrentPlayback(state.playbackGeneration, true);
+  });
   $('audio').addEventListener('error', function () {
     if (hls || !state.playbackSources.length) return;
     var source = $('audio').currentSrc;
@@ -890,6 +966,7 @@ export function boot() {
     }
   });
   $('audio').addEventListener('play', function () {
+    ownPause = false; // load() may drop the queued pause event
     // Native controls, keyboard and Media Session can resume the existing source.
     if (!this.paused && typeof RA_MODULES !== 'undefined' && RA_MODULES.sdr && typeof RA_MODULES.sdr.stopReceivers === 'function') RA_MODULES.sdr.stopReceivers();
     state.playbackRequestedInSession = true;

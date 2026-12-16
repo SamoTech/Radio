@@ -13,6 +13,8 @@ function renderMobileHomePreview(home){
     seen[s.url]=true;candidates.push(s);
   }
   if(state.history&&state.history.length)add(stationByUrl(state.history[0].url));
+  /* The visitor's own country first, and only stations that answered a probe. */
+  homeList().filter(function(s){var c=state.streamChecks&&state.streamChecks[s.url];return c&&c.alive;}).slice(0,2).forEach(add);
   featuredList().slice(0,6).forEach(add);
   if(candidates.length<3)homeList().slice(0,6).forEach(add);
   wrap.hidden=!candidates.length;

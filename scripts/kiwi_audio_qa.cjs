@@ -215,6 +215,8 @@ async function checkMobileLayout(page,language) {
         return connect.call(this,destination,...args);
       };
     });
+    // These checks cover the advanced SDR view; easy mode is the listener default.
+    await context.addInitScript(()=>{try{localStorage.setItem('ra-sdr-mode','pro');}catch{}});
     const page=await context.newPage();
     // WebSocket.onerror hides the HTTP response: capture it via CDP only.
     // Never retain client IP, cookies, full headers or WebSocket payloads.

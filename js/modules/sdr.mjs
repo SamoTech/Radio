@@ -2045,7 +2045,10 @@ function kiwiNavigateReceiver(direction) {
    alternative that covers the current dial frequency. Tuning lives in the
    modal's own inputs, so switching preserves frequency, mode and filters. */
 var kiwiFallbackTarget = null;
+var kiwiPreferredFallback = null; // easy mode knows which area hears the signal
 function kiwiFallbackReceiver(failedUrl) {
+  var preferred = kiwiPreferredFallback && kiwiPreferredFallback(failedUrl);
+  if (preferred) return preferred;
   var rows = kiwiHealthyChoices().filter(function (r) {
     return !(kiwiCurrentReceiver && kiwiSameReceiver(r.url, kiwiCurrentReceiver.url)) && !kiwiSameReceiver(r.url, failedUrl);
   });
@@ -2100,6 +2103,17 @@ function kiwiMaybeAutoFallback(failedUrl) {
     openKiwiAudio(target.url,target.name);
   },KIWI_AUTO_FALLBACK_DELAY_MS);
   return true;
+}
+/* Easy mode (sdr-easy.mjs) sets the same inputs the advanced view shows. */
+function kiwiTuneTo(frequency, mode, step) {
+  var values = {'kiwi-freq':Number(frequency),'kiwi-mode':mode,'kiwi-bandwidth':'normal','kiwi-step':step,'kiwi-squelch':'0'};
+  for (var id in values) if ($(id)) $(id).value = String(values[id]);
+  if ($('kiwi-agc')) $('kiwi-agc').checked = true;
+  kiwiUpdateControls();
+  if (kiwiReady) { kiwiSendControl(kiwiAgcCommand());kiwiSendTune(); }
+}
+function kiwiProvenAudio(url) {
+  return directAudioChecks.has(directResultKey('kiwi',url)) || (directSessionResults.get(directResultKey('kiwi',url)) || {}).status === 'verified';
 }
 function kiwiReconnect() {
   if (kiwiCurrentReceiver) openKiwiAudio(kiwiCurrentReceiver.url,kiwiCurrentReceiver.name);
@@ -2742,7 +2756,10 @@ function kiwiScanUse(freqText) {
 }
 
 
-var API = { stopReceivers:stopReceivers, openOpenWebRx:openOpenWebRx,closeOpenWebRx:closeOpenWebRx,owrxDiagnostics:owrxDiagnostics, reconnectKiwi: kiwiReconnect, navigateKiwi: kiwiNavigateReceiver, restoreKiwi: kiwiRestoreSession, kiwiDiagnostics: function () { return Object.assign({contextState:kiwiAudioCtx ? kiwiAudioCtx.state : 'closed',retries:kiwiRetryCount,receiver:kiwiCurrentReceiver ? kiwiCurrentReceiver.url : '',failureCode:kiwiLastFailureCode,closeCode:kiwiLastCloseCode,bufferTargetMs:kiwiBufferTargetMs,cooldowns:kiwiHealthCooldownSummary(),memoryCount:kiwiReadMemories().length,baseLatency:(kiwiAudioCtx && Number.isFinite(kiwiAudioCtx.baseLatency)) ? kiwiAudioCtx.baseLatency : null,outputLatency:(kiwiAudioCtx && Number.isFinite(kiwiAudioCtx.outputLatency)) ? kiwiAudioCtx.outputLatency : null}, kiwiStats); }, renderSDR: renderSDR, renderWspr: renderWspr, renderWebSdrs: renderWebSdrs, renderSatnogs: renderSatnogs, renderSpace: renderSpace, renderEibi: renderEibi, buildBandFilter: buildBandFilter, openSDR: openSDR, closeSDR: closeSDR, openKiwiAudio: openKiwiAudio, closeKiwiAudio: closeKiwiAudio, scanKiwiStart: kiwiScanStart, scanKiwiPause: kiwiScanPause, scanKiwiResume: kiwiScanResume, scanKiwiStop: kiwiScanStop };
+var API = { stopReceivers:stopReceivers, openOpenWebRx:openOpenWebRx,closeOpenWebRx:closeOpenWebRx,owrxDiagnostics:owrxDiagnostics, reconnectKiwi: kiwiReconnect, navigateKiwi: kiwiNavigateReceiver, restoreKiwi: kiwiRestoreSession, kiwiDiagnostics: function () { return Object.assign({contextState:kiwiAudioCtx ? kiwiAudioCtx.state : 'closed',retries:kiwiRetryCount,receiver:kiwiCurrentReceiver ? kiwiCurrentReceiver.url : '',failureCode:kiwiLastFailureCode,closeCode:kiwiLastCloseCode,bufferTargetMs:kiwiBufferTargetMs,cooldowns:kiwiHealthCooldownSummary(),memoryCount:kiwiReadMemories().length,baseLatency:(kiwiAudioCtx && Number.isFinite(kiwiAudioCtx.baseLatency)) ? kiwiAudioCtx.baseLatency : null,outputLatency:(kiwiAudioCtx && Number.isFinite(kiwiAudioCtx.outputLatency)) ? kiwiAudioCtx.outputLatency : null}, kiwiStats); }, renderSDR: renderSDR, renderWspr: renderWspr, renderWebSdrs: renderWebSdrs, renderSatnogs: renderSatnogs, renderSpace: renderSpace, renderEibi: renderEibi, buildBandFilter: buildBandFilter, openSDR: openSDR, closeSDR: closeSDR, openKiwiAudio: openKiwiAudio, closeKiwiAudio: closeKiwiAudio, scanKiwiStart: kiwiScanStart, scanKiwiPause: kiwiScanPause, scanKiwiResume: kiwiScanResume, scanKiwiStop: kiwiScanStop,
+  preferFallback: function (pick) { kiwiPreferredFallback = pick; }, tuneKiwi: kiwiTuneTo, stepKiwi: kiwiStepTune, kiwiChoices: kiwiHealthyChoices, kiwiProven: kiwiProvenAudio, warmAudio: sdrWarmAudioContext,
+  kiwiCurrentUrl: function () { return kiwiCurrentReceiver && !$('kiwi-modal').hidden ? kiwiCurrentReceiver.url : ''; },
+  kiwiOnAirNow: function (row) { return kiwiEibiOnAirNow(row,kiwiUtcNowMin()); } };
 var booted = false;
 export function boot() {
   if (booted) return API;

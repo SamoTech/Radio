@@ -43,6 +43,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Serve the checkout and exercise it with real Chromium
         run: |
+          python scripts/catalog_shape.py
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/radio-atlas-local-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT

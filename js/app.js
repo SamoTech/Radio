@@ -8,6 +8,7 @@ var RB_APIS = [
   'https://nl1.api.radio-browser.info/json'
 ];
 var FM_PAGE = 120;
+var HOME_PAGE = 12;
 var LANGUAGE_ALIASES = {
   arabic:['arabic','ar','arab','العربية','العربيه','عربي','عربية'],
   english:['english','en','انجليزي','انجليزيه','الانجليزيه','الانجليزية','إنجليزي','الإنجليزية'],
@@ -59,7 +60,23 @@ var LANGUAGE_ALIASES = {
   amazigh:['amazigh','berber','tamazight','kabyle','tarifit','tachelhit','chleuh','أمازيغية'],
   creole:['creole','kreyol','haitian creole','pidgin'],
   quechua:['quechua','qu'], guarani:['guarani','gn'], aymara:['aymara','ay'],
-  burmese:['burmese','my'], khmer:['khmer','km'], lao:['lao','lo'], mongolian:['mongolian','mn']
+  burmese:['burmese','my'], khmer:['khmer','km'], lao:['lao','lo'], mongolian:['mongolian','mn'],
+  belarusian:['belarusian','беларуская'], luganda:['luganda'], akan:['akan','twi'], chichewa:['chichewa'],
+  malagasy:['malagasy','malgache'], kinyarwanda:['kinyarwanda'], javanese:['javanese','bahasa jawa'],
+  tatar:['tatar'], uyghur:['uyghur','uighur'], tibetan:['tibetan'], kyrgyz:['kyrgyz'], tajik:['tajik'],
+  turkmen:['turkmen'], papiamento:['papiamento','papiamentu'], faroese:['faroese'], maori:['maori','te reo maori'],
+  samoan:['samoan'], fijian:['fijian'], montenegrin:['montenegrin','montenegro']
+};
+/* Common country, dialect and misspelled forms found in upstream rows. */
+var LANGUAGE_EXTRA = {
+  romania:'romanian', moldovian:'romanian', moldovan:'romanian', flemish:'dutch', flammish:'dutch', nederland:'dutch',
+  nederlandstalig:'dutch', espanish:'spanish', spanol:'spanish', spain:'spanish', espana:'spanish', latino:'spanish',
+  deutch:'german', gernan:'german', schweizerdeutsch:'german', norddeutsch:'german', brasil:'portuguese',
+  'pt-br':'portuguese', 'pt-pt':'portuguese', brazilian:'portuguese', brasileiro:'portuguese', portugues:'portuguese',
+  ukranian:'ukrainian', turkisch:'turkish', francaise:'french', frances:'french', franch:'french', korea:'korean',
+  estonia:'estonian', croatia:'croatian', cesky:'czech', slovenski:'slovenian', euskera:'basque', hokkien:'chinese',
+  hakka:'chinese', teochew:'chinese', haitian:'creole', sinhalese:'sinhala', русскии:'russian', ру:'russian',
+  arapca:'arabic', arabesk:'arabic', tunisian:'arabic', moroccan:'arabic', ingles:'english', englisch:'english'
 };
 /* Pre-normalized language aliases. */
 var LANGUAGE_ALIAS_INDEX = (function () {
@@ -87,7 +104,10 @@ var LANGUAGE_LABELS = {
     lithuanian:'ليتواني',latvian:'لاتفي',estonian:'إستوني',icelandic:'آيسلندي',irish:'أيرلندي',welsh:'ويلزي',
     catalan:'كتالوني',galician:'غاليسي',basque:'باسكي',maltese:'مالطي',afrikaans:'أفريكانية',
     luxembourgish:'لوكسمبورغي',esperanto:'إسبرانتو',amazigh:'أمازيغي',creole:'كريول',quechua:'كيتشوا',
-    guarani:'غواراني',aymara:'أيمارا',burmese:'بورمي',khmer:'خميري',lao:'لاوي',mongolian:'منغولي'},
+    guarani:'غواراني',aymara:'أيمارا',burmese:'بورمي',khmer:'خميري',lao:'لاوي',mongolian:'منغولي',
+    belarusian:'بيلاروسي',luganda:'لوغندا',akan:'أكان',chichewa:'شيشيوا',malagasy:'ملغاشي',kinyarwanda:'كينيارواندا',
+    javanese:'جاوي',tatar:'تتاري',uyghur:'أويغوري',tibetan:'تبتي',kyrgyz:'قيرغيزي',tajik:'طاجيكي',turkmen:'تركماني',
+    papiamento:'بابيامنتو',faroese:'فاروي',maori:'ماوري',samoan:'ساموي',fijian:'فيجي',montenegrin:'مونتينيغري'},
   en:{}
 };
 function languageLabel(key) {
@@ -134,7 +154,15 @@ function canonicalLanguage(value) {
   /* Normalize accents and punctuation before matching. */
   try { raw=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,''); } catch(e) {}
   raw=raw.replace(/[\u064B-\u065F\u0670]/g,'').replace(/['\u2018\u2019`´]/g,'').replace(/\s+/g,' ').trim();
-  return LANGUAGE_ALIAS_INDEX[raw] || raw;
+  if (LANGUAGE_ALIAS_INDEX[raw]) return LANGUAGE_ALIAS_INDEX[raw];
+  /* "american english", "espanol mexico", "kurdish." carry one known language. */
+  var words=raw.split(/[^\p{L}-]+/u);
+  for (var i=0;i<words.length;i++) {
+    var word=words[i];
+    if (LANGUAGE_EXTRA[word]) return LANGUAGE_EXTRA[word];
+    if (word.length>3 && LANGUAGE_ALIAS_INDEX[word]) return LANGUAGE_ALIAS_INDEX[word];
+  }
+  return raw;
 }
 function normalizeSearchText(value) {
   var text=String(value||'').toLocaleLowerCase();
@@ -167,6 +195,17 @@ var CHIP_TAGS = {
 var STR = {
   ar: {
     station_filters: 'فلاتر المحطات',
+    group_official: '🏛 الإذاعات الرسمية',
+    group_other: 'باقي الإذاعات',
+    home_country_aria: 'اختر بلدك',
+    countries_title: 'الإذاعات حسب الدولة',
+    countries_all: 'كل الدول ({n})',
+    countries_less: 'الدول العربية بس',
+    country_back: 'كل الدول',
+    full_loading: 'بنجهّز الكتالوج الكامل للبحث…',
+    listen_try: '▶ جرّب هنا',
+    chip_audio: '✔ الصوت متأكد',
+    chip_external: '↗ يفتح في موقعه',
     locale: 'ar-EG',
     dateLocale: 'ar',
     dir: 'rtl',
@@ -183,7 +222,7 @@ var STR = {
     tab_eg: '🇪🇬 مصر',
     tab_sdr: 'أجهزة الاستقبال SDR',
     featured_title: 'الأشهر عالميًا وعربيًا',
-    home_grid_title: '🏛 الرسمية · 🇪🇬 مصر',
+    home_grid_title: 'إذاعات بلدك',
     search_fm_ph: 'ابحث بالاسم أو الدولة أو اللغة أو الفئة…',
     fm_search_aria:'البحث عن محطات الراديو',
     fm_search_input_aria:'ابحث باسم المحطة أو الدولة أو اللغة أو الفئة',
@@ -222,7 +261,7 @@ var STR = {
     saver_off: '🔋 توفير البيانات متوقف',
     title_playing: '{n} ▶ | راديو أطلس',
     quick_bar_aria: 'الأشهر — تشغيل سريع من أي صفحة',
-    fm_hint: 'الرئيسية تعرض الأشهر والرسمية ومحطات مصر فقط — ابحث أو استخدم الفلاتر لتصفح الكتالوج الكامل (أكثر من 75 ألف محطة). زر «بحث مباشر» يستعلم لحظيًا من المصدر.',
+    fm_hint: 'الإذاعات الرسمية لكل دولة في الأول، وباقي إذاعاتها بعدها. اختار دولة أو ابحث في الكتالوج الكامل.',
     chip_all: '✨ الكل',
     chip_fav: '⭐ المفضلة',
     chip_arabic: '🎙 عربي',
@@ -241,7 +280,7 @@ var STR = {
     you_from: 'أنت تزور من',
     stream_ok: 'استجاب للبث في فحص التحديث الأخير',
     stream_dead: 'لم يستجب في فحص التحديث الأخير — ممكن يشتغل من متصفحك',
-    chip_alive: '✔ شغال',
+    chip_alive: '✔ السيرفر بيرد',
     chip_dead: '✖ لا يستجيب',
     stream_maybe: 'سيرفرنا مأقدرنش يوصله (بلوك جغرافي أو قيود شبكة) — لكن ممكن يشتغل عندك عادي، جرّبها',
     chip_maybe: '؟ جرّبها',
@@ -270,6 +309,17 @@ var STR = {
     module_load_failed: 'تعذّر تحميل المشغّل — تحقّق من الاتصال وحاول تاني.'
   },
   en: {
+    group_official: '🏛 Official stations',
+    group_other: 'More stations',
+    home_country_aria: 'Choose your country',
+    countries_title: 'Stations by country',
+    countries_all: 'All countries ({n})',
+    countries_less: 'Arab countries only',
+    country_back: 'All countries',
+    full_loading: 'Preparing the full catalog for search…',
+    listen_try: '▶ Try here',
+    chip_audio: '✔ audio confirmed',
+    chip_external: '↗ opens on its site',
     station_filters: 'Station filters',
     locale: 'en-US',
     dateLocale: 'en',
@@ -287,7 +337,7 @@ var STR = {
     tab_eg: '🇪🇬 Egypt',
     tab_sdr: 'SDR Receivers',
     featured_title: 'Most popular worldwide & Arabic',
-    home_grid_title: '🏛 Official · 🇪🇬 Egypt',
+    home_grid_title: 'Stations in your country',
     search_fm_ph: 'Search by station, country, language, or category…',
     fm_search_aria:'Search radio stations',
     fm_search_input_aria:'Search by station, country, language, or category',
@@ -326,7 +376,7 @@ var STR = {
     saver_off: '🔋 Data saver off',
     title_playing: '{n} ▶ | Radio Atlas',
     quick_bar_aria: 'Most famous — quick play from any tab',
-    fm_hint: 'Home shows only the most famous, official and Egyptian stations — search or use the filters to browse the full 75k+ catalog. Live Search queries the source in real time.',
+    fm_hint: 'Each country lists its official stations first, then the rest. Pick a country or search the full catalog.',
     chip_all: '✨ All',
     chip_fav: '⭐ Favorites',
     chip_arabic: '🎙 Arabic',
@@ -345,7 +395,7 @@ var STR = {
     you_from: 'You are visiting from',
     stream_ok: 'Responded in the latest refresh probe',
     stream_dead: 'Did not respond in the latest refresh probe — may still play in your browser',
-    chip_alive: '✔ live',
+    chip_alive: '✔ server answers',
     chip_dead: '✖ no reply',
     stream_maybe: 'Our probe could not reach it (geo or network block) — it may still play fine for you, give it a try',
     chip_maybe: '? Try it',
@@ -438,6 +488,7 @@ function renderWebSdrs() { raModuleCall('sdr', 'renderWebSdrs'); }
 function renderSatnogs() { raModuleCall('sdr', 'renderSatnogs'); }
 function renderSpace() { raModuleCall('sdr', 'renderSpace'); }
 function renderEibi() { raModuleCall('sdr', 'renderEibi'); }
+function renderSdrEasy() { raModuleCall('sdr-easy', 'renderEasy'); }
 function buildBandFilter() { raModuleCall('sdr', 'buildBandFilter'); }
 function renderMap() { raModuleCall('map', 'renderMap'); }
 function renderFav() { raModuleCall('regions', 'renderFav'); }
@@ -448,7 +499,7 @@ function shareStation(url, name) { loadModule('tools').then(function (m) { m.sha
 function reportStation(url, name) { loadModule('tools').then(function (m) { m.reportStation(url, name); }); }
 function playRandomStation() { loadModule('tools').then(function (m) { m.playRandomStation(); }); }
 function handleShareHash() { loadModule('tools').then(function (m) { m.handleShareHash(); }); }
-function paletteOpen() { loadModule('tools').then(function (m) { m.paletteOpen(); }); }
+function paletteOpen() { if (!isLightMode()) ensureFullCatalog(); loadModule('tools').then(function (m) { m.paletteOpen(); }); }
 function paletteClose() { raModuleCall('tools', 'paletteClose'); }
 
 
@@ -462,6 +513,10 @@ var state = {
   webLimits: { websdr: 150, owrx: 150, satnogs: 150 },
   filters: { q: '', band: 'all', sort: 'snr', onlineOnly: true, freeOnly: false, minSnr: 0, httpsOnly: false, rxType: 'all' },
   fm: [],
+  fmFull: false,
+  fmFullLoading: false,
+  countries: [],
+  homeCountry: 'EG',
   fmFilters: { q: '', country: '', language: '', tag: '', chip: '' },
   fmLimit: FM_PAGE,
   fmLive: false,
@@ -530,6 +585,30 @@ function safeHttpsUrl(value) {
   return url && /^https:/i.test(url) ? url : '';
 }
 
+/* Twin of clean_stream_url() in scripts/catalog_shape.py: the permanent Zeno
+   and RadioJar address redirects to a fresh session token on every request. */
+function cleanStreamUrl(value) {
+  var u;
+  try { u = new URL(String(value || '')); } catch (e) { return String(value || ''); }
+  if (u.port || !/^https?:$/.test(u.protocol) || !/^\/[A-Za-z0-9_.-]+$/.test(u.pathname)) return String(value);
+  var host = u.hostname.toLowerCase();
+  if (/^stream(-\d+)?\.zeno\.fm$/.test(host) || (/^stream-\d+\.surfernetwork\.com$/.test(host) && u.searchParams.has('zt'))) {
+    return 'https://stream.zeno.fm' + u.pathname;
+  }
+  if (host === 'stream.radiojar.com' || /^n[0-9a-f]{2}[a-z]?\.radiojar\.com$/.test(host)) return 'https://stream.radiojar.com' + u.pathname;
+  return String(value);
+}
+/* A secure page cannot play plain HTTP. Servers on the default port often
+   answer on HTTPS too, so offer one in-app attempt beside the external link. */
+function httpsTwin(value) {
+  try {
+    var u = new URL(String(value || ''));
+    if (u.protocol !== 'http:' || u.port || u.username || u.password || /^[\d.]+$/.test(u.hostname)) return '';
+    u.protocol = 'https:';
+    return safeHttpsUrl(u.toString());
+  } catch (e) { return ''; }
+}
+
 function buildPlaybackSourceList(p,f,o,r) {
   var s=[],a=[p].concat(Array.isArray(f)?f.slice(0,16):[],[o,r]);
   a.forEach(function(v,i){v=safeHttpsUrl(v);if(v&&s.length<(i===a.length-1?5:4)&&s.indexOf(v)<0)s.push(v);});
@@ -571,8 +650,11 @@ function applyI18n() {
 }
 
 function rebuildDynamic() {
+  renderHomeCountrySelect();
+  renderCatalogState();
   buildBandFilter();
   renderSDR();
+  renderSdrEasy();
   buildFMFacets();
   renderChips();
   renderFM();
@@ -692,10 +774,12 @@ function buildFMFacets() {
     if (!(tags in tagKeys)) tagKeys[tags]=splitList(normalizeCategories(tags));
     tagKeys[tags].forEach(function(tag){categories[tag]=(categories[tag]||0)+1;});
   });
+  if(!state.fmFull)state.countries.forEach(function(row){countries[row.cc]=row.n;});
   var countryItems=Object.keys(countries).map(function(k){
     var name=regionName(k,k);return {value:k,name:name,label:flagOf(k)+' '+name+' ('+countries[k]+')'};
   }).sort(function(a,b){return a.name.localeCompare(b.name,state.lang);});
-  var langItems=Object.keys(langs).map(function(k){
+  /* Free-text upstream values ("Pop music", "123", links) are not languages. */
+  var langItems=Object.keys(langs).filter(function(k){return !!LANGUAGE_ALIASES[k];}).map(function(k){
     return {value:k,count:langs[k],label:languageLabel(k)+' ('+langs[k]+')'};
   }).sort(function(a,b){ return b.count-a.count || a.value.localeCompare(b.value); });
   var labels=CATEGORY_LABELS[state.lang]||CATEGORY_LABELS.en;
@@ -756,12 +840,13 @@ function catalogStations(rows) {
 
 function normalizeFm(s, language, tags) {
   return {
-    name:s.name||'—',url:safeHttpUrl(s.url_resolved||s.url||''),cc:String(s.countrycode||s.cc||'').toUpperCase(),
+    name:s.name||'—',url:safeHttpUrl(cleanStreamUrl(s.url_resolved||s.url||'')),cc:String(s.countrycode||s.cc||'').toUpperCase(),
     language:language,tags:tags,official:isOfficialStation(s),
     codec:s.codec||'',bitrate:s.bitrate||0,
     fallbacks:Array.isArray(s.fallbacks)?s.fallbacks.map(safeHttpsUrl).filter(Boolean):[],
     website:safeHttpUrl(s.website||s.officialUrl||''),
     favicon:safeHttpsUrl(s.favicon||s.logo||''),
+    broadcaster:s.broadcaster||'',st:s.st||'',
     tokenEndpoint:safeHttpsUrl(s.tokenEndpoint||''),
     tokenType:s.tokenType||''
   };
@@ -770,6 +855,12 @@ function normalizeFm(s, language, tags) {
 function stationArtwork(s,kind){
   var src=safeHttpsUrl(s&&s.favicon);
   return '<span class="station-art station-art-'+(kind==='player'?'player':'card')+'" aria-hidden="true"><span class="station-art-fallback">📻</span>'+(src?'<img class="station-art-image" src="'+esc(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</span>';
+}
+var STATION_STATUS = {
+  a:{alive:true,audio:true}, r:{alive:true}, m:{alive:false,maybe_alive:true}, d:{alive:false}, x:{alive:false,external:true}
+};
+function rememberStatuses(rows) {
+  rows.forEach(function (s) { if (STATION_STATUS[s.st]) state.streamChecks[s.url] = STATION_STATUS[s.st]; });
 }
 function cardFm(s){
   var url=esc(s.url),name=esc(s.name),fav=!!state.favs[s.url],lang=state.lang==='ar';
@@ -781,18 +872,18 @@ function cardFm(s){
   var check=state.streamChecks&&state.streamChecks[s.url],chips='';
   if(isOfficialStation(s))chips+='<span class="chip official">🏛 '+(lang?'رسمي':'Official')+'</span>';
   if(check){
-    var status=check.alive?'ok':check.maybe_alive?'maybe':'dead';
-    var key=check.alive?'chip_alive':check.maybe_alive?'chip_maybe':'chip_dead';
+    var status=check.alive?'ok':check.maybe_alive||check.external?'maybe':'dead';
+    var key=check.external?'chip_external':check.audio?'chip_audio':check.alive?'chip_alive':check.maybe_alive?'chip_maybe':'chip_dead';
     chips+='<span class="chip '+status+'">'+esc(t(key))+'</span>';
   }
   var stream=safeHttpUrl(s.url),action=stream&&/^https:/i.test(stream)
     ?'<button class="open play station-play" type="button" data-url="'+esc(stream)+'" data-name="'+name+'">'+esc(t('listen'))+'</button>'
-    :stream?'<a class="open http-warning" href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">HTTP — '+(lang?'فتح خارجي فقط':'open externally only')+'</a>'
+    :stream?(httpsTwin(stream)?'<button class="open play station-play" type="button" data-url="'+esc(httpsTwin(stream))+'" data-name="'+name+'">'+esc(t('listen_try'))+'</button>':'')+'<a class="open http-warning" href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">HTTP — '+(lang?'فتح خارجي فقط':'open externally only')+'</a>'
     :'<span class="meta">'+(lang?'رابط البث غير صالح':'Invalid stream URL')+'</span>';
   var button=function(cls,label,attr,icon){return '<button class="'+cls+'" type="button" aria-label="'+esc(t(label))+'" '+attr+'="'+url+'" data-name="'+name+'">'+icon+'</button>';};
   var heart='<button class="fav'+(fav?' active':'')+'" type="button" aria-pressed="'+fav+'" aria-label="'+esc(t('fav_aria'))+'" data-fav-url="'+url+'" data-name="'+name+'">'+(fav?'❤️':'🤍')+'</button>';
   var website=safeHttpUrl(s.website),link=website?'<a class="station-website official-link" href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">'+esc(t('open_official_site'))+'</a>':'';
-  return '<article class="card station-card'+(playing?' is-playing':'')+'" data-station-url="'+url+'"><div class="station-card-top">'
+  return '<article class="card station-card'+(playing?' is-playing':'')+'" data-station-url="'+url+'"'+(s.broadcaster?' title="'+esc(s.broadcaster)+'"':'')+'><div class="station-card-top">'
     +stationArtwork(s,'card')+'<div class="station-card-title"><h3>'+name+'</h3><div class="station-card-details">'+details.join(' · ')+'</div></div>'+heart+'</div>'
     +(chips?'<div class="chips station-card-chips">'+chips+'</div>':'')+'<div class="station-card-actions">'+action
     +button('share','share_aria','data-share-url','🔗')+button('report','report_aria','data-report-url','🚩')+'</div>'+link+'</article>';
@@ -838,6 +929,12 @@ function currentFMList() {
     var key = url.replace(/#.*$/, '').toLowerCase();
     if (seen[key]) return false;
     seen[key] = true;
+    /* One card per official station: its other mounts are its fallbacks. */
+    if (isOfficialStation(station) && station.fallbacks && station.fallbacks.length && safeHttpsUrl(station.url)) {
+      var group = station.cc + '|' + homeNameKey(station);
+      if (seen[group]) return false;
+      seen[group] = true;
+    }
     return true;
   });
   return list.sort(function(a,b){
@@ -870,21 +967,19 @@ function homeNameKey(s) {
 }
 function homeList() {
   var seen = {};
-  var feat = featuredList();
-  for (var i = 0; i < feat.length; i++) seen[feat[i].url] = 1;
   var out = [];
   var st = state.fm || [];
   for (var j = 0; j < st.length; j++) {
     var s = st[j];
-    if (seen[s.url] || s.cc !== 'EG' || isHomeJunkName(s.name)) continue;
+    if (seen[s.url] || s.cc !== state.homeCountry || isHomeJunkName(s.name)) continue;
     seen[s.url] = 1; out.push(s);
   }
-  /* أفضلية الترتيب: قابل للتشغيل داخل التطبيق ← رسمي ← HTTPS ← أعلى bitrate */
+  /* أفضلية الترتيب: رسمي ← قابل للتشغيل داخل التطبيق ← HTTPS ← أعلى bitrate */
   out.sort(function (a, b) {
-    var da = isDmEmbed(a.url) ? 1 : 0, db = isDmEmbed(b.url) ? 1 : 0;
-    if (da !== db) return da - db;
     var oa = isOfficialStation(a) ? 0 : 1, ob = isOfficialStation(b) ? 0 : 1;
     if (oa !== ob) return oa - ob;
+    var da = isDmEmbed(a.url) ? 1 : 0, db = isDmEmbed(b.url) ? 1 : 0;
+    if (da !== db) return da - db;
     var ha = /^https:/i.test(a.url) ? 0 : 1, hb = /^https:/i.test(b.url) ? 0 : 1;
     if (ha !== hb) return ha - hb;
     return (b.bitrate || 0) - (a.bitrate || 0);
@@ -897,17 +992,34 @@ function homeList() {
     var it = out[k];
     var key = homeNameKey(it);
     if (!key) { deduped.push(it); continue; }
-    if (byKey[key]) continue;
-    var dupe = false;
-    for (var m = 0; m < keys.length; m++) {
-      if (keys[m].length >= 8 && (keys[m].indexOf(key) !== -1 || key.indexOf(keys[m]) !== -1)) { dupe = true; break; }
+    var twin = byKey[key] ? key : '';
+    for (var m = 0; !twin && m < keys.length; m++) {
+      if (keys[m].length >= 8 && (keys[m].indexOf(key) !== -1 || key.indexOf(keys[m]) !== -1)) twin = keys[m];
     }
-    if (dupe) continue;
-    byKey[key] = 1; keys.push(key); deduped.push(it);
+    if (twin) {
+      /* Same station: the in-app stream takes the official video page's place. */
+      var at = deduped.indexOf(byKey[twin]);
+      if (at !== -1 && isDmEmbed(byKey[twin].url) && !isDmEmbed(it.url) && safeHttpsUrl(it.url)) {
+        it.official = true;
+        deduped[at] = byKey[twin] = it;
+      }
+      continue;
+    }
+    byKey[key] = it; keys.push(key); deduped.push(it);
   }
   return deduped;
 }
 
+
+/* Official stations are each country's base; its other stations follow. */
+function groupedCards(shown, all, grouped) {
+  if (!grouped) return shown.map(cardFm).join('');
+  var total = all.filter(isOfficialStation).length;
+  var head = function (key, n) { return '<h3 class="station-group">' + esc(t(key)) + ' <span>' + fmtNum(n) + '</span></h3>'; };
+  var official = shown.filter(isOfficialStation), rest = shown.filter(function (s) { return !isOfficialStation(s); });
+  return (official.length ? head('group_official', total) + official.map(cardFm).join('') : '')
+    + (rest.length ? head('group_other', all.length - total) + rest.map(cardFm).join('') : '');
+}
 
 function renderFM() {
   renderFeatured();
@@ -922,15 +1034,21 @@ function renderFM() {
   state.playerQueue = list.filter(function (s) { return !!safeHttpsUrl(s.url); });
   var homeTitle = $('home-grid-title');
   if (homeTitle) homeTitle.hidden = !home;
+  renderCountryBrowser(home);
+  var back = $('country-head');
+  if (back) {
+    back.hidden = !state.fmFilters.country;
+    if (!back.hidden) $('country-head-name').textContent = countryLabel(state.fmFilters.country);
+  }
   $('count-fm').textContent = t('stations').replace('{n}', fmtNum(list.length));
   if (!list.length) {
     grid.innerHTML = '<div class="empty">' + esc(t('no_match_fm')) + '</div>';
     return;
   }
-  var shown = list.slice(0, state.fmLimit);
-  var html = shown.map(cardFm).join('');
-  if (list.length > state.fmLimit) {
-    html += '<div class="more-wrap"><button id="fm-more" class="btn ghost" type="button">' + esc(t('more_btn').replace('{n}', fmtNum(list.length - state.fmLimit))) + '</button></div>';
+  var limit = home && state.fmLimit === FM_PAGE ? HOME_PAGE : state.fmLimit;
+  var html = groupedCards(list.slice(0, limit), list, home || !!state.fmFilters.country);
+  if (list.length > limit) {
+    html += '<div class="more-wrap"><button id="fm-more" class="btn ghost" type="button">' + esc(t('more_btn').replace('{n}', fmtNum(list.length - limit))) + '</button></div>';
   }
   grid.innerHTML = html;
 }
@@ -1081,6 +1199,14 @@ async function finishStations(rows) {
     if (i) await new Promise(function (resume) { setTimeout(resume, 0); });
     stations.push(...catalogStations(rows.slice(i, i + 768)));
   }
+  // Rows already on screen carry official marks, status and backup mounts.
+  var known = Object.create(null);
+  state.fm.forEach(function (s) { known[s.url] = s; });
+  if (state.fm.length) {
+    stations = stations.map(function (s) { var kept = known[s.url]; if (kept) delete known[s.url]; return kept || s; });
+    for (var url in known) stations.unshift(known[url]);
+  }
+  state.fmFull = true;
   renderCatalog(stations);
   initTrending();
   initResume();
@@ -1095,8 +1221,168 @@ function loadStations() {
   });
 }
 
+/* ===== Listener-first boot: small files first, the full catalog on demand ===== */
+var catalogShards = Object.create(null);
+var fullCatalogPromise = null;
+
+function mergeStations(rows) {
+  var known = Object.create(null);
+  state.fm.forEach(function (s) { known[s.url] = s; });
+  var added = rows.filter(function (s) {
+    var old = known[s.url];
+    if (!old) { known[s.url] = s; return true; }
+    old.official = old.official || s.official;
+    ['st', 'broadcaster', 'website', 'favicon'].forEach(function (key) { if (!old[key]) old[key] = s[key]; });
+    if (!old.fallbacks.length) old.fallbacks = s.fallbacks;
+    return false;
+  });
+  rememberStatuses(rows);
+  if (added.length) state.fm = state.fm.concat(added);
+  return added.length;
+}
+function refreshLists() { buildFMFacets(); renderFM(); renderFav(); renderEG(); renderAR(); renderRel(); }
+
+/* One country (or 'religion') is a few kilobytes; each file loads once. */
+function loadShard(name) {
+  name = String(name || '').toLowerCase();
+  if (!/^([a-z]{2}|religion)$/.test(name) || state.fmFull) return Promise.resolve(0);
+  if (!catalogShards[name]) {
+    catalogShards[name] = fetchJSON('data/by_country/' + name + '.json').then(function (data) {
+      return mergeStations(catalogStations(data.stations));
+    }).catch(function (error) { delete catalogShards[name]; throw error; });
+  }
+  return catalogShards[name];
+}
+function loadShards(names) {
+  return Promise.all(names.map(function (name) { return loadShard(name).catch(function () { return 0; }); }))
+    .then(function (counts) { if (counts.some(Boolean)) refreshLists(); });
+}
+function loadCountry(cc) {
+  return loadShard(cc).then(function (added) { if (added) refreshLists(); }, function () { return ensureFullCatalog(); });
+}
+function isLightMode() {
+  var c = navigator.connection;
+  return isDataSaver() || !!(c && c.saveData);
+}
+function ensureFullCatalog() {
+  if (state.fmFull) return Promise.resolve();
+  if (!fullCatalogPromise) {
+    state.fmFullLoading = true;
+    renderCatalogState();
+    fullCatalogPromise = loadStations().catch(function () {}).then(function () {
+      state.fmFullLoading = false;
+      if (!state.fmFull) fullCatalogPromise = null;
+      renderCatalogState();
+    });
+  }
+  return fullCatalogPromise;
+}
+function renderCatalogState() {
+  var el = $('catalog-state');
+  if (el) { el.hidden = !state.fmFullLoading; el.textContent = t('full_loading'); }
+}
+var ARAB_CC = ['EG','SA','MA','DZ','TN','AE','LB','SY','IQ','JO','QA','YE','KW','BH','OM','PS','LY','SD','SO','MR','KM','DJ'];
+/* Fetch only what the current filters need. */
+function loadForFilters() {
+  var f = state.fmFilters;
+  if (f.country) loadCountry(f.country);
+  if (f.chip === 'arabic') loadShards(ARAB_CC);
+  if (f.chip === 'quran') loadShards(['religion']);
+  var typed = normalizeSearchText(f.q).length >= 2;
+  if (typed && !state.fmFull) quickLiveSearch(f.q);
+  var wide = typed || f.language || f.tag || (f.chip && ['arabic', 'quran', 'fav'].indexOf(f.chip) === -1);
+  if (wide && !f.country && !(typed && isLightMode())) ensureFullCatalog();
+}
+/* Answer a search from the source directly while the catalog is loading. */
+function quickLiveSearch(q) {
+  var requestId = fmSearchSequence;
+  fetchRB(['limit=60', 'hidebroken=true', 'order=clickcount', 'reverse=true', 'name=' + encodeURIComponent(q)]).then(function (rows) {
+    if (requestId !== fmSearchSequence || state.fmFull) return;
+    state.fmLive = true;
+    state.fmLiveRows = catalogStations(rows);
+    renderFM();
+  }).catch(function () {});
+}
+
+var ZONE_COUNTRY = {
+  'Africa/Cairo':'EG','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Kuwait':'KW','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Muscat':'OM',
+  'Asia/Aden':'YE','Asia/Baghdad':'IQ','Asia/Amman':'JO','Asia/Beirut':'LB','Asia/Damascus':'SY','Asia/Gaza':'PS','Asia/Hebron':'PS',
+  'Africa/Tripoli':'LY','Africa/Khartoum':'SD','Africa/Tunis':'TN','Africa/Algiers':'DZ','Africa/Casablanca':'MA','Africa/Nouakchott':'MR',
+  'Africa/Mogadishu':'SO','Africa/Djibouti':'DJ','Indian/Comoro':'KM','Europe/Istanbul':'TR','Asia/Tehran':'IR','Europe/London':'GB',
+  'Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Rome':'IT','Europe/Madrid':'ES','Europe/Amsterdam':'NL','Europe/Brussels':'BE',
+  'Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI',
+  'Europe/Athens':'GR','Europe/Warsaw':'PL','Europe/Prague':'CZ','Europe/Bucharest':'RO','Europe/Moscow':'RU','Europe/Kyiv':'UA',
+  'Europe/Lisbon':'PT','Europe/Dublin':'IE','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US',
+  'America/Toronto':'CA','America/Vancouver':'CA','America/Sao_Paulo':'BR','America/Mexico_City':'MX','America/Argentina/Buenos_Aires':'AR',
+  'Asia/Karachi':'PK','Asia/Kolkata':'IN','Asia/Dhaka':'BD','Asia/Jakarta':'ID','Asia/Kuala_Lumpur':'MY','Asia/Singapore':'SG',
+  'Asia/Manila':'PH','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Shanghai':'CN','Australia/Sydney':'AU','Australia/Melbourne':'AU',
+  'Pacific/Auckland':'NZ','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Africa/Addis_Ababa':'ET'
+};
+function initialCountry() {
+  try { var saved = localStorage.getItem('ra-country'); if (/^[A-Z]{2}$/.test(saved || '')) return saved; } catch (e) {}
+  try { return ZONE_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'EG'; } catch (e) { return 'EG'; }
+}
+function setHomeCountry(cc) {
+  if (!/^[A-Z]{2}$/.test(cc)) return;
+  state.homeCountry = cc;
+  state.fmLimit = FM_PAGE;
+  try { localStorage.setItem('ra-country', cc); } catch (e) {}
+  renderFM();
+  loadCountry(cc);
+}
+function countryLabel(cc) { return flagOf(cc) + ' ' + regionName(cc, cc); }
+function sortedCountries() {
+  return state.countries.map(function (row) { return { cc: row.cc, n: row.n, o: row.o, name: regionName(row.cc, row.cc) }; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name, state.lang); });
+}
+function renderHomeCountrySelect() {
+  var sel = $('home-country');
+  if (!sel || !state.countries.length) return;
+  sel.innerHTML = sortedCountries().map(function (row) {
+    return '<option value="' + row.cc + '">' + esc(flagOf(row.cc) + ' ' + row.name) + '</option>';
+  }).join('');
+  sel.value = state.homeCountry;
+}
+/* Country tiles: Arab countries first, the rest behind one button. */
+function renderCountryBrowser(home) {
+  var box = $('country-browser'), f = state.fmFilters;
+  if (!box) return;
+  var idle = !f.q && !f.country && !f.language && !f.tag && !f.chip && !state.fmLive;
+  box.hidden = !state.countries.length || !idle || (home && window.matchMedia && window.matchMedia('(max-width:720px)').matches);
+  if (box.hidden) return;
+  var key = state.lang + state.countriesOpen + state.countries.length;
+  if (box.getAttribute('data-key') === key) return;
+  box.setAttribute('data-key', key);
+  var rows = sortedCountries();
+  var arab = ARAB_CC.map(function (cc) { return rows.filter(function (r) { return r.cc === cc; })[0]; }).filter(Boolean);
+  var tiles = (state.countriesOpen ? arab.concat(rows.filter(function (r) { return ARAB_CC.indexOf(r.cc) === -1; })) : arab.slice(0, 12)).map(function (r) {
+    return '<button class="country-tile" type="button" data-country="' + r.cc + '"><span class="country-flag" aria-hidden="true">' + flagOf(r.cc) + '</span><strong>' + esc(r.name) + '</strong><small>'
+      + (r.o ? '🏛 ' + fmtNum(r.o) + ' · ' : '') + esc(t('stations').replace('{n}', fmtNum(r.n))) + '</small></button>';
+  }).join('');
+  $('country-tiles').innerHTML = tiles;
+  $('country-more').textContent = state.countriesOpen ? t('countries_less') : t('countries_all').replace('{n}', fmtNum(rows.length));
+}
+
+function bootCatalog() {
+  return Promise.all([fetchJSON('data/stations_start.json'), fetchJSON('data/countries_index.json')]).then(function (data) {
+    state.countries = data[1].countries.filter(function (row) { return row.cc !== 'IL'; });
+    var rows = catalogStations(data[0].stations);
+    rememberStatuses(rows);
+    renderHomeCountrySelect();
+    renderCatalog(rows);
+    initTrending();
+    initResume();
+    handleShareHash();
+    return loadCountry(state.homeCountry);
+  }, function (error) {
+    // A source checkout without the derived files still works.
+    console.warn('listener catalog:', error);
+    return ensureFullCatalog();
+  });
+}
+
 function legacyLoadStations() {
-  return fetchJSON('data/stations_head.json').then(function (data) {
+  return (state.fm.length ? Promise.resolve(null) : fetchJSON('data/stations_head.json')).then(function (data) {
     if (data && Array.isArray(data.stations)) {
       renderCatalog(catalogStations(data.stations));
     }
@@ -1122,7 +1408,12 @@ function legacyLoadStations() {
 
 function loadStreamChecks() {
   fetchJSON('data/stream_checks.json').then(function (d) {
-    if (d && d.results) { state.streamChecks = d.results; renderFM(); renderEG(); renderAR(); renderRel(); }
+    if (d && d.results) {
+      // Listener files carry a stricter status; only fill what they lack.
+      for (var url in d.results) {
+        if (!state.streamChecks[url]) state.streamChecks[url] = isDmEmbed(url) ? STATION_STATUS.x : d.results[url];
+      }
+      renderFM(); renderEG(); renderAR(); renderRel(); }
   }).catch(function () {});
 }
 
@@ -1142,6 +1433,7 @@ function egAliveRank(s) {
   if (c && c.alive) return 0;
   if (c && c.maybe_alive) return 1;
   if (!c) return 2;
+  if (c.external) return 2.5;
   return 3;
 }
 
@@ -1152,7 +1444,9 @@ function fmAliveSort(list) {
     if (state.streamChecks[list[i].url]) { any = true; break; }
   }
   if (!any) return list;
-  return list.slice().sort(function (a, b) { return egAliveRank(a) - egAliveRank(b); });
+  return list.slice().sort(function (a, b) {
+    return (isOfficialStation(a) ? 0 : 1) - (isOfficialStation(b) ? 0 : 1) || egAliveRank(a) - egAliveRank(b);
+  });
 }
 
 
@@ -1172,6 +1466,7 @@ function fmClientRender() {
   state.fmLimit = FM_PAGE;
   renderChips();
   renderFM();
+  loadForFilters();
 }
 
 function fetchRB(params) {
@@ -1745,9 +2040,13 @@ function initTrending() {
 
 function switchTab(x) {
   state.activeTab = x;
-  if (x === 'sdr' || x === 'map') { loadModule(x); }
+  if (x === 'sdr') { loadModule('sdr').then(function () { return loadModule('sdr-easy'); }).catch(moduleLoadFailed); }
+  else if (x === 'map') { loadModule('map'); }
   else if (x === 'fav' || x === 'ar' || x === 'rel' || x === 'eg') { loadModule('regions'); }
   if (x === 'map') renderMap();
+  if (x === 'eg') loadCountry('EG');
+  if (x === 'ar') loadShards(ARAB_CC);
+  if (x === 'rel') loadShards(['religion']);
   ['fm', 'fav', 'ar', 'rel', 'eg', 'sdr', 'map'].forEach(function (k) {
     var tab = $('tab-' + k);
     var panel = $('panel-' + k);
@@ -1900,9 +2199,7 @@ function initUI() {
     else { state.fmFilters.chip = k; }
     state.fmLive = false;
     state.fmLiveRows = [];
-    state.fmLimit = FM_PAGE;
-    renderChips();
-    renderFM();
+    fmClientRender();
   });
 
   $('qfm').addEventListener('input', function () {
@@ -1913,6 +2210,19 @@ function initUI() {
   $('qfm').addEventListener('keydown',function(e){
     if(e.key==='Escape' && this.value){this.value='';state.fmFilters.q='';fmClientRender();}
   });
+  $('home-country').addEventListener('change', function () { setHomeCountry(this.value); });
+  $('country-tiles').addEventListener('click', function (e) {
+    var tile = e.target.closest && e.target.closest('[data-country]');
+    if (!tile) return;
+    state.fmFilters.country = tile.getAttribute('data-country');
+    $('fm-country').value = state.fmFilters.country;
+    fmClientRender();
+    $('country-back').focus({ preventScroll: true });
+    $('country-head').scrollIntoView();
+  });
+  $('country-back').addEventListener('click', clearFMFilters);
+  $('country-more').addEventListener('click', function () { state.countriesOpen = !state.countriesOpen; renderFM(); });
+  document.querySelector('.station-filters').addEventListener('toggle', function () { if (this.open && !isLightMode()) ensureFullCatalog(); });
   $('fm-search-btn').addEventListener('click', searchFM);
   $('fm-random-btn').addEventListener('click', playRandomStation);
   var aliveOnlyBox = $('alive-only');
@@ -1931,7 +2241,7 @@ function initUI() {
   $('grid-fm').addEventListener('click', function (e) {
     var el = e.target;
     if (el && el.closest && el.closest('#fm-more')) {
-      state.fmLimit += FM_PAGE;
+      state.fmLimit += isHomeMode() && state.fmLimit === FM_PAGE ? 1 : FM_PAGE;
       renderFM();
     }
   });
@@ -1958,6 +2268,7 @@ function initUI() {
 function init() {
   state.favs = loadFavs();
   state.history = loadHistory();
+  state.homeCountry = initialCountry();
   initUI();
   loadModule('mobile').then(function(){if(state.fm.length)renderFM();}).catch(function(){});
   initPlayers();
@@ -1968,11 +2279,7 @@ function init() {
     if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
     setLang(savedLang === 'en' ? 'en' : 'ar');
   } catch (e) { setLang('ar'); }
-  if (window.requestIdleCallback) {
-    window.requestIdleCallback(function () { loadStations(); });
-  } else {
-    setTimeout(loadStations, 300);
-  }
+  bootCatalog();
   // SDR-12 perf: صندوق الزائر والموقع غير حرجان للاقلاع — نفس نمط محمّل الكتالوج.
   if (window.requestIdleCallback) {
     window.requestIdleCallback(function () { initVisitorBox(); initVisitorGeo(); });

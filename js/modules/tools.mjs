@@ -10,6 +10,7 @@ var STR_TOOLS = {
   ar: {
     share_copied: 'رابط المحطة اتنسخ ✔ — شاركه في أي مكان',
     random_toast: '🎲 محطة عشوائية: {name}',
+    shared_station: 'محطة من رابط',
     report_title: 'محطة مش شغالة: {name}',
     report_body: 'رابط البث:\n{url}\n\nالمشكلة (وصف موجز):\n',
     report_toast: 'فتحنا صفحة البلاغ على GitHub — كمّل الوصف وابعت 🙏',
@@ -24,6 +25,7 @@ var STR_TOOLS = {
   en: {
     share_copied: 'Station link copied ✔ — share it anywhere',
     random_toast: '🎲 Random station: {name}',
+    shared_station: 'Shared station',
     report_title: 'Broken station: {name}',
     report_body: 'Stream URL:\n{url}\n\nWhat happened (short description):\n',
     report_toast: 'Opening a GitHub report — finish the description and submit 🙏',
@@ -120,16 +122,16 @@ function palettePlayFirst() {
 
 var shareHashHandled = false;
 
-function stationShareLink(url) {
+function stationShareLink(url, name) {
   try {
-    return location.origin + location.pathname + '#play=' + encodeURIComponent(url);
+    return location.origin + location.pathname + '#play=' + encodeURIComponent(url) + (name ? '&n=' + encodeURIComponent(name) : '');
   } catch (e) { return ''; }
 }
 
 function shareStation(url, name) {
   url = safeHttpUrl(url);
   if (!url) { toast(t('toast_broken')); return; }
-  var link = stationShareLink(url);
+  var link = stationShareLink(url, name);
   if (!link) { toast(t('toast_broken')); return; }
   if (navigator.share) {
     try {
@@ -156,10 +158,11 @@ function handleShareHash() {
   try {
     var h = location.hash || '';
     if (h.indexOf('#play=') !== 0) return;
-    var url = decodeURIComponent(h.slice(6));
+    var parts = h.slice(6).split('&n=');
+    var url = cleanStreamUrl(decodeURIComponent(parts[0]));
     if (!safeHttpsUrl(url)) return;
     var station = stationByUrl(url);
-    play(url, station ? station.name : '');
+    play(url, station ? station.name : parts[1] ? decodeURIComponent(parts[1]).slice(0, 120) : t('shared_station'));
   } catch (e) {}
 }
 

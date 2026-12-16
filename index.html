@@ -81,6 +81,7 @@
       </details>
       <div class="fm-results-row"><label class="check fm-alive-check"><input id="alive-only" type="checkbox"><span data-i18n="alive_only">شغالة بس</span></label><span id="count-fm" class="count" aria-live="polite"></span><span class="fm-search-note" data-i18n="fm_search_note">البحث الفوري داخل الكتالوج المحمّل؛ «بحث مباشر» يجلب نتائج أحدث من المصدر.</span></div>
     </div>
+    <p id="catalog-state" class="catalog-state" role="status" hidden></p>
     <div id="quick-chips" class="quick-chips">
       <button class="qchip" data-chip="all" type="button" data-i18n="chip_all">✨ الكل</button>
       <button class="qchip" data-chip="fav" type="button" data-i18n="chip_fav">⭐ المفضلة</button>
@@ -90,8 +91,34 @@
       <button class="qchip" data-chip="sports" type="button" data-i18n="chip_sports">⚽ رياضة</button>
       <button class="qchip" data-chip="music" type="button" data-i18n="chip_music">🎵 موسيقى</button>
     </div>
-    <p class="hint" data-i18n="fm_hint">الرئيسية تعرض الأشهر والرسمية ومحطات مصر فقط — ابحث أو استخدم الفلاتر لتصفح الكتالوج الكامل (أكثر من 75 ألف محطة).</p>
+    <p class="hint" data-i18n="fm_hint">الإذاعات الرسمية لكل دولة في الأول، وباقي إذاعاتها بعدها. اختار دولة أو ابحث في الكتالوج الكامل.</p>
     <div id="history-row" class="history-row" hidden></div>
+    <div id="home-favorites-wrap" hidden>
+      <h2 class="featured-title" data-i18n="home_favorites_title">محطاتك المفضلة</h2>
+      <div id="home-favorites-row" class="featured-row"></div>
+    </div>
+    <div id="country-head" class="country-head" hidden>
+      <button id="country-back" class="btn ghost" type="button" data-i18n="country_back">كل الدول</button>
+      <h2 id="country-head-name"></h2>
+    </div>
+    <div id="home-grid-title" class="home-country-head" hidden>
+      <h2 class="featured-title" data-i18n="home_grid_title">إذاعات بلدك</h2>
+      <select id="home-country" data-i18n-aria="home_country_aria" aria-label="اختر بلدك"></select>
+    </div>
+    <section id="country-browser" class="country-browser" aria-labelledby="countries-title" hidden>
+      <h2 id="countries-title" class="featured-title" data-i18n="countries_title">الإذاعات حسب الدولة</h2>
+      <div id="country-tiles" class="country-tiles"></div>
+      <button id="country-more" class="btn ghost" type="button"></button>
+    </section>
+    <div id="grid-fm" class="grid" aria-live="polite" aria-busy="false"></div>
+    <div id="featured-wrap" hidden>
+      <h2 class="featured-title" data-i18n="featured_title">الأشهر عالميًا وعربيًا</h2>
+      <div id="featured-row" class="featured-row"></div>
+    </div>
+    <div id="trending-wrap" hidden>
+      <h2 class="featured-title" data-i18n="trending_title">🔥 الأكثر سماعاً</h2>
+      <div id="trending-row" class="featured-row"></div>
+    </div>
     <nav class="station-directory" aria-labelledby="station-directory-title">
       <h2 id="station-directory-title" class="featured-title">
         <span lang="ar">تصفّح دليل المحطات</span>
@@ -103,20 +130,6 @@
         <a href="languages/" class="btn ghost" data-i18n="filter_language">اللغة</a>
       </div>
     </nav>
-    <div id="home-favorites-wrap" hidden>
-      <h2 class="featured-title" data-i18n="home_favorites_title">محطاتك المفضلة</h2>
-      <div id="home-favorites-row" class="featured-row"></div>
-    </div>
-    <div id="featured-wrap" hidden>
-      <h2 class="featured-title" data-i18n="featured_title">الأشهر عالميًا وعربيًا</h2>
-      <div id="featured-row" class="featured-row"></div>
-    </div>
-    <div id="trending-wrap" hidden>
-      <h2 class="featured-title" data-i18n="trending_title">🔥 الأكثر سماعاً</h2>
-      <div id="trending-row" class="featured-row"></div>
-    </div>
-    <h2 id="home-grid-title" class="featured-title" data-i18n="home_grid_title" hidden>🏛 الرسمية · 🇪🇬 مصر</h2>
-    <div id="grid-fm" class="grid" aria-live="polite" aria-busy="false"></div>
   </section>
 
   <!-- SDR -->
@@ -149,6 +162,27 @@
   </section>
 
 <section id="panel-sdr" hidden>
+    <div class="sdr-mode" role="group" data-i18n-aria="easy_mode_aria" aria-label="طريقة استخدام الراديو">
+      <button id="sdr-mode-easy" type="button" aria-pressed="true" data-i18n="easy_mode">سهل</button>
+      <button id="sdr-mode-pro" type="button" aria-pressed="false" data-i18n="pro_mode">متقدم</button>
+    </div>
+    <div id="sdr-easy" class="sdr-easy">
+      <h2 data-i18n="easy_title">عايز تسمع إيه؟</h2>
+      <p class="hint" data-i18n="easy_intro">دي أجهزة راديو حقيقية حوالين العالم. اختار، وإحنا نختار أنسب جهاز ونضبط التردد.</p>
+      <button id="easy-resume" class="btn ghost" type="button" data-i18n="easy_resume" hidden>▶ كمّل آخر جهاز سمعته</button>
+      <div id="easy-activities" class="easy-cards">
+        <button class="easy-card" type="button" data-easy="egypt"><span class="easy-icon" aria-hidden="true">🇪🇬</span><strong data-i18n="easy_egypt">إذاعات مصر</strong><small data-i18n="easy_egypt_sub">موجة متوسطة من جهاز في قبرص</small></button>
+        <button class="easy-card" type="button" data-easy="mw"><span class="easy-icon" aria-hidden="true">📻</span><strong data-i18n="easy_mw">إذاعات الشرق الأوسط</strong><small data-i18n="easy_mw_sub">لفّ على محطات AM القوية</small></button>
+        <button class="easy-card" type="button" data-easy="sw"><span class="easy-icon" aria-hidden="true">🌍</span><strong data-i18n="easy_sw">موجات قصيرة الآن</strong><small data-i18n="easy_sw_sub">محطات دولية على الهواء حسب الجدول</small></button>
+        <button class="easy-card" type="button" data-easy="ham"><span class="easy-icon" aria-hidden="true">🎙️</span><strong data-i18n="easy_ham">هواة الراديو</strong><small data-i18n="easy_ham_sub">مكالمات حية بين الهواة</small></button>
+        <button class="easy-card" type="button" data-easy="air"><span class="easy-icon" aria-hidden="true">✈️</span><strong data-i18n="easy_air">طقس الطيران</strong><small data-i18n="easy_air_sub">نشرة شانون للطيارات فوق الأطلنطي</small></button>
+        <button class="easy-card" type="button" data-easy="time"><span class="easy-icon" aria-hidden="true">⏱️</span><strong data-i18n="easy_time">إشارة الوقت</strong><small data-i18n="easy_time_sub">دقات الساعة الذرية الأمريكية</small></button>
+      </div>
+      <h2 data-i18n="easy_now">على الهواء الآن</h2>
+      <p class="hint" data-i18n="easy_now_hint">من جدول EIBI. الجدول بيقول إنها بتبث، والسماع بيعتمد على الوقت والمسافة.</p>
+      <div id="easy-now-list" class="easy-now"></div>
+    </div>
+    <div id="sdr-pro" hidden>
     <div class="toolbar">
       <input id="q" type="search" placeholder="ابحث: اسم، بلد، نداء…" data-i18n-ph="search_sdr_ph" data-i18n-aria="search_sdr_aria">
       <select id="rx-type" title="نوع الاستقبال" data-i18n-aria="filter_rx_type_aria">
@@ -266,6 +300,7 @@
         <span id="satnogs-count" class="count">—</span>
       </div>
       <div id="grid-satnogs" class="grid"></div>
+    </div>
     </div>
   </section>
 
@@ -391,9 +426,21 @@
   <div class="modal-head">
     <div><span class="kiwi-kicker" data-i18n="kiwi_studio">استوديو الاستقبال</span><strong id="kiwi-modal-name"></strong></div>
     <div class="modal-actions">
+      <button id="kiwi-easy-more" class="btn ghost" type="button" data-i18n="easy_more">تحكم متقدم</button>
       <button id="kiwi-fullscreen" class="btn ghost" type="button" aria-pressed="false" data-i18n="kiwi_fullscreen">ملء الشاشة</button>
       <button id="kiwi-modal-close" class="btn ghost" type="button" data-i18n="close">✕ إغلاق</button>
     </div>
+  </div>
+  <div class="kiwi-easy">
+    <strong id="kiwi-easy-name"></strong>
+    <span id="kiwi-easy-freq" dir="ltr"></span>
+    <div id="kiwi-easy-signal" class="easy-signal" data-level="0"><span class="easy-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="kiwi-easy-signal-text" role="status"></span></div>
+    <div class="kiwi-easy-buttons">
+      <button id="kiwi-easy-prev" class="btn ghost" type="button" data-i18n="easy_prev">اللي قبلها</button>
+      <button id="kiwi-easy-next" class="btn primary" type="button" data-i18n="easy_next">اللي بعدها</button>
+      <button id="kiwi-easy-better" class="btn ghost" type="button" data-i18n="easy_better">جرّب جهاز تاني</button>
+    </div>
+    <small id="kiwi-easy-from"></small>
   </div>
   <p class="kiwi-explainer" data-i18n="kiwi_explainer">اضبط التردد والوضع والمرشح مباشرةً. للشلال الطيفي وملحقات الجهاز افتح واجهته الكاملة بالتردد الحالي.</p>
   <div class="kiwi-receiver-nav">

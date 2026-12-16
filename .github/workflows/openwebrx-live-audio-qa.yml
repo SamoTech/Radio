@@ -49,6 +49,7 @@ jobs:
           OWRX_QA_RECOVERY: ${{ inputs.recovery && '1' || '0' }}
           OWRX_QA_RECEIVER: ${{ inputs.receiver || 'https://sdr.v4.si/' }}
         run: |
+          python scripts/catalog_shape.py
           python -m http.server 8000 --bind 127.0.0.1 > /tmp/radio-atlas-openwebrx-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT

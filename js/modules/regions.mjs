@@ -13,7 +13,7 @@ var STR_REGIONS = {
     eg_source: 'إذاعات مصر الرسمية ↗',
     ar_hint: 'كل الإذاعات العربية من الكتالوج مجمعة حسب الدولة — الاستماع مباشر من الموقع، والمحطات الرسمية في الأول.',
     ar_count: '{n} إذاعة عربية · {c} دولة',
-    ar_top: 'أول {n} محطة من {m}',
+    ar_open: 'كل إذاعات {c} ({m})',
     rel_hint: 'كل المحطات الدينية من الكتالوج في مكان واحد — قرآن وبرامج دينية، والمحطات الرسمية في الأول.'
   },
   en: {
@@ -22,7 +22,7 @@ var STR_REGIONS = {
     eg_source: 'Official Egyptian radio ↗',
     ar_hint: 'All Arabic radio from the catalog grouped by country — plays in-app, official stations first.',
     ar_count: '{n} Arabic stations · {c} countries',
-    ar_top: 'First {n} of {m} stations',
+    ar_open: 'All stations from {c} ({m})',
     rel_hint: 'All religious stations from the catalog in one place — Quran and religious programming, official stations first.'
   }
 };
@@ -42,8 +42,8 @@ function renderFav() {
   var grid = $('grid-fav');
   var favStations = [];
   for (var url in state.favs) {
-    var s = stationByUrl(url);
-    if (s) favStations.push(s);
+    // A saved station stays listed even when its catalog row is not loaded.
+    favStations.push(stationByUrl(url) || normalizeFm(state.favs[url], state.favs[url].language || '', state.favs[url].tags || ''));
   }
   $('fav-count').textContent = t('stations').replace('{n}', fmtNum(favStations.length));
   if (!favStations.length) {
@@ -71,7 +71,7 @@ function renderEG() {
     if (ra !== rb) return ra - rb;
     return String(a.name).localeCompare(String(b.name), 'ar');
   });
-  grid.innerHTML = list.map(cardFm).join('');
+  grid.innerHTML = groupedCards(list, list, true);
 }
 
 
@@ -85,7 +85,7 @@ var ARAB_COUNTRIES = [
   ['LY', 'ليبيا'], ['SD', 'السودان'], ['SO', 'الصومال'], ['MR', 'موريتانيا'],
   ['KM', 'جزر القمر'], ['DJ', 'جيبوتي']
 ];
-var AR_PER_COUNTRY = 30;
+var AR_PER_COUNTRY = 6;
 
 
 
@@ -130,13 +130,15 @@ function renderAR() {
     groups[gcc].sort(function (a, b) {
       var oa = a.official ? 0 : 1, ob = b.official ? 0 : 1;
       if (oa !== ob) return oa - ob;
+      var ra = egAliveRank(a), rb = egAliveRank(b);
+      if (ra !== rb) return ra - rb;
       return String(a.name).localeCompare(String(b.name));
     });
     var shown = groups[gcc].slice(0, AR_PER_COUNTRY);
     html += '<h2 class="ma-group">' + flagOf(gcc) + ' ' + esc(regionName(gcc, arabCountryName(gcc))) + ' · ' + fmtNum(groups[gcc].length) + '</h2>';
     html += shown.map(cardFm).join('');
     if (groups[gcc].length > shown.length) {
-      html += '<p class="ma-count">' + esc(t('ar_top').replace('{n}', fmtNum(shown.length)).replace('{m}', fmtNum(groups[gcc].length))) + '</p>';
+      html += '<p class="ma-count"><button class="btn ghost" type="button" data-ar-country="' + gcc + '">' + esc(t('ar_open').replace('{c}', regionName(gcc, arabCountryName(gcc))).replace('{m}', fmtNum(groups[gcc].length))) + '</button></p>';
     }
   }
   grid.innerHTML = html;
@@ -170,9 +172,10 @@ function renderRel() {
     if (ra !== rb) return ra - rb;
     return String(a.name).localeCompare(String(b.name), state.lang);
   });
-  grid.innerHTML = list.map(cardFm).join('');
+  grid.innerHTML = list.slice(0, relLimit).map(cardFm).join('')
+    + (list.length > relLimit ? '<div class="more-wrap"><button class="btn ghost" type="button" data-rel-more>' + esc(t('more_btn').replace('{n}', fmtNum(list.length - relLimit))) + '</button></div>' : '');
 }
-
+var relLimit = 60;
 
 var API = { renderFav: renderFav, renderEG: renderEG, renderAR: renderAR, renderRel: renderRel };
 var booted = false;
@@ -186,6 +189,18 @@ export function boot() {
   renderEG();
   renderAR();
   renderRel();
+  $('grid-ar').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ar-country]');
+    if (!b) return;
+    state.fmFilters = { q: '', country: b.getAttribute('data-ar-country'), language: '', tag: '', chip: '' };
+    $('fm-country').value = state.fmFilters.country;
+    switchTab('fm');
+    fmClientRender();
+    window.scrollTo(0, 0);
+  });
+  $('grid-rel').addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-rel-more]')) { relLimit += 60;renderRel(); }
+  });
 
   return API;
 }

@@ -1,0 +1,117 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import catalog_shape as shape  # noqa: E402
+import stream_quality  # noqa: E402
+
+
+class CatalogShapeTests(unittest.TestCase):
+    def test_session_tokens_collapse_to_one_secure_address(self):
+        cases = {
+            "https://stream-283.surfernetwork.com/abc?zt=x.y.z": "https://stream.zeno.fm/abc",
+            "http://stream-36.zeno.fm/abc?zs=x": "https://stream.zeno.fm/abc",
+            "http://n0c.radiojar.com/8s5u?rj-ttl=5&amp;rj-tok=A": "https://stream.radiojar.com/8s5u",
+            "https://edge.surfernetwork.com/abc": "https://edge.surfernetwork.com/abc",
+            "http://n0c.radiojar.com:8000/8s5u": "http://n0c.radiojar.com:8000/8s5u",
+            "http://[broken": "http://[broken",
+        }
+        for raw, expected in cases.items():
+            self.assertEqual(shape.clean_stream_url(raw), expected)
+
+    def test_languages_drop_links_and_numbers(self):
+        self.assertEqual(shape.clean_languages("arabic, https://x.test/a, 123, d, #english"), "arabic, english")
+
+    def test_http_and_https_twins_become_one_playable_row(self):
+        rows = shape.shape_catalog([
+            {"name": "A", "url": "http://a.test/live", "cc": ""},
+            {"name": "A", "url": "https://a.test/live", "cc": "EG"}], registry={})
+        self.assertEqual([(r["url"], r["cc"]) for r in rows], [("https://a.test/live", "EG")])
+
+    def test_registry_compiles_and_every_entry_is_complete(self):
+        registry = shape.load_registry()
+        self.assertGreater(len(registry), 140)
+        self.assertNotIn("IL", registry)
+        for entries in registry.values():
+            for entry in entries:
+                self.assertTrue(entry["broadcaster"])
+                self.assertTrue(entry["hosts"] or entry["names"])
+
+    def test_official_match_needs_country_and_rejects_lookalikes(self):
+        registry = shape.load_registry()
+        def official(name, cc, url="https://relay.test/x"):
+            return shape.match_broadcaster({"name": name, "cc": cc, "url": url}, registry) is not None
+        self.assertTrue(official("NPO Radio 1", "NL"))
+        self.assertTrue(official("Any name", "DK", "https://live-icy.dr.dk/A"))
+        self.assertTrue(official("إذاعة صوت العرب", "EG"))
+        self.assertFalse(official("NPO Radio 1", "US"))
+        self.assertFalse(official("Any name", "DK", "https://evildr.dk/A"))
+        self.assertFalse(official("Radio Romanian Dance", "RO"))
+        self.assertFalse(official("Nile FM", "EG"))
+
+    def test_fallbacks_stay_inside_one_official_station(self):
+        rows = shape.shape_catalog([
+            {"name": "NPO Radio 1", "url": "https://a.test/1", "cc": "NL"},
+            {"name": "NPO Radio 1 AAC 64kbps", "url": "https://b.test/1", "cc": "NL"},
+            {"name": "NPO Radio 2", "url": "https://a.test/2", "cc": "NL"},
+            {"name": "Private 1", "url": "https://p.test/1", "cc": "NL"},
+            {"name": "Private 1", "url": "https://p.test/2", "cc": "NL"}])
+        self.assertEqual(rows[0]["fallbacks"], ["https://b.test/1"])
+        self.assertEqual(rows[1]["fallbacks"], ["https://a.test/1"])
+        self.assertTrue(all("fallbacks" not in r for r in rows[2:]))
+
+    def test_build_orders_officials_first_and_never_calls_an_answer_audio(self):
+        stations = [
+            {"name": "Private", "url": "https://p.test/", "cc": "NL"},
+            {"name": "NPO Radio 2", "url": "https://n2.test/", "cc": "NL"},
+            {"name": "NPO Radio 1", "url": "https://n1.test/", "cc": "NL"},
+            {"name": "Maspero", "url": "https://www.dailymotion.com/video/x1", "cc": "EG", "tags": "رسمي"},
+            {"name": "Hidden", "url": "https://il.test/", "cc": "IL"}]
+        checks = {"https://p.test/": {"alive": True}, "https://n2.test/": {"alive": False},
+                  "https://www.dailymotion.com/video/x1": {"alive": True}}
+        quality = {"https://n1.test/": {"status": "VERIFIED"},
+                   "https://p.test/": {"status": "TEMPORARILY_UNAVAILABLE", "consecutive_failures": 5}}
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            (data / "stations.json").write_text(json.dumps({"updated": "T", "stations": stations}))
+            (data / "stream_checks.json").write_text(json.dumps({"results": checks}))
+            (data / "stream_quality.json").write_text(json.dumps({"results": quality}))
+            (data / "by_country").mkdir()
+            (data / "by_country/zz.json").write_text("{}")
+            shape.build_listener_catalog(data)
+            first = {p.name: p.read_bytes() for p in data.rglob("*.json")}
+            shape.build_listener_catalog(data)
+            self.assertEqual(first, {p.name: p.read_bytes() for p in data.rglob("*.json")})
+            rows = json.loads((data / "by_country/nl.json").read_text())["stations"]
+            self.assertEqual([(r["name"], r["st"]) for r in rows],
+                             [("NPO Radio 1", "a"), ("NPO Radio 2", "d"), ("Private", "m")])
+            self.assertEqual(json.loads((data / "by_country/eg.json").read_text())["stations"][0]["st"], "x")
+            self.assertFalse((data / "by_country/zz.json").exists())
+            self.assertFalse((data / "by_country/il.json").exists())
+            index = json.loads((data / "countries_index.json").read_text())
+            self.assertEqual(index["countries"], [{"cc": "EG", "n": 1, "o": 1}, {"cc": "NL", "n": 3, "o": 2}])
+
+    def test_real_snapshot_first_paint_is_small_and_covers_the_world(self):
+        snapshot = json.loads((ROOT / "data/stations.json").read_text(encoding="utf-8"))
+        rows = shape.shape_catalog(snapshot["stations"])
+        head = shape.head_rows(rows)
+        self.assertLess(len(head), 800)
+        self.assertGreater(len({r["cc"] for r in rows if shape.is_official(r)}), 100)
+        self.assertEqual(len({r["url"] for r in rows}), len(rows))
+
+    def test_daily_audio_checks_favour_priority_rows_oldest_first(self):
+        rows = [{"url": "https://h{}.test/".format(i), "cc": "US"} for i in range(20)]
+        rows += [{"url": "https://o{}.test/".format(i), "cc": "EG", "official": True} for i in range(9)]
+        previous = {"https://o{}.test/".format(i): {"last_checked": "2026-12-0" + str(i + 1)} for i in range(9)}
+        picked = stream_quality.select_incremental(
+            rows, previous, "2026-12-16T00:00:00+00:00", 10, shape.is_official)
+        self.assertEqual(len(picked), 10)
+        self.assertEqual([r["url"] for r in picked[:6]], ["https://o{}.test/".format(i) for i in range(6)])
+
+
+if __name__ == "__main__":
+    unittest.main()
