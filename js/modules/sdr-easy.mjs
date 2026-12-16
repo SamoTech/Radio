@@ -17,12 +17,12 @@ var STR_EASY = {
     easy_air: 'طقس الطيران', easy_air_sub: 'نشرة شانون للطيارات فوق الأطلنطي',
     easy_time: 'إشارة الوقت', easy_time_sub: 'دقات الساعة الذرية الأمريكية',
     easy_now: 'على الهواء الآن', easy_now_hint: 'من جدول EIBI. الجدول بيقول إنها بتبث، والسماع بيعتمد على الوقت والمسافة.',
-    easy_now_empty: 'مفيش محطات عربي أو إنجليزي في الجدول دلوقتي.', easy_until: 'لحد {t}', easy_listen: '▶ اسمع',
+    easy_now_empty: 'مفيش محطات عربي أو إنجليزي في الجدول دلوقتي.', easy_until: 'لحد {t}', easy_listen: 'اسمع',
     easy_loading: 'بنجهّز قائمة الأجهزة…', easy_none: 'مفيش جهاز متاح للتردد ده دلوقتي. جرّب اختيار تاني.',
     easy_none_near: 'الجهاز القريب من مصر مشغول أو مقفول دلوقتي، والأجهزة البعيدة بتلقط محطات تانية. جرّب بعد شوية.',
     easy_prev: 'اللي قبلها', easy_next: 'اللي بعدها', easy_better: 'جرّب جهاز تاني', easy_more: 'تحكم متقدم', easy_less: 'عرض بسيط',
     easy_from: 'الجهاز: {name}', easy_wait: 'بنوصّل بالجهاز…', easy_strong: 'إشارة قوية', easy_medium: 'إشارة متوسطة', easy_weak: 'إشارة ضعيفة، جرّب جهاز تاني',
-    easy_resume: '▶ كمّل آخر جهاز سمعته'
+    easy_resume: 'كمّل آخر جهاز سمعته'
   },
   en: {
     easy_mode: 'Easy', pro_mode: 'Advanced', easy_mode_aria: 'How to use the radio',
@@ -35,12 +35,12 @@ var STR_EASY = {
     easy_air: 'Aviation weather', easy_air_sub: 'Shannon bulletin for Atlantic flights',
     easy_time: 'Time signal', easy_time_sub: 'Ticks of the US atomic clock',
     easy_now: 'On air now', easy_now_hint: 'From the EIBI schedule. Scheduled means on air; hearing it depends on time and distance.',
-    easy_now_empty: 'No Arabic or English stations on the schedule right now.', easy_until: 'until {t}', easy_listen: '▶ Listen',
+    easy_now_empty: 'No Arabic or English stations on the schedule right now.', easy_until: 'until {t}', easy_listen: 'Listen',
     easy_loading: 'Preparing the receiver list…', easy_none: 'No receiver covers this frequency right now. Try another choice.',
     easy_none_near: 'The receiver near Egypt is busy or off right now, and distant ones pick up other stations. Try again later.',
     easy_prev: 'Previous', easy_next: 'Next', easy_better: 'Try another receiver', easy_more: 'Advanced controls', easy_less: 'Simple view',
     easy_from: 'Receiver: {name}', easy_wait: 'Connecting to the receiver…', easy_strong: 'Strong signal', easy_medium: 'Fair signal', easy_weak: 'Weak signal, try another receiver',
-    easy_resume: '▶ Continue with your last receiver'
+    easy_resume: 'Continue with your last receiver'
   }
 };
 
@@ -93,7 +93,7 @@ function easyOnAir(rows, onAir, limit) {
     if (part.length < 4 || (part[2] !== 'A' && part[2] !== 'E') || part[0] === 'ISR' || x.f < 3900 || x.f > 26100) return;
     // Targets within reach of European and Middle Eastern receivers.
     if (!/^(ME|NME|EEu|WEu|CEu|SEu|NEu|Eu|[NWECS]?Af|As|WAs|CAs|SAs|IRN|TUR)$/i.test(part[3])) return;
-    if (/volmet|fax|coast|radio data|navtex|meteo/i.test(part[1]) || onAir(x) !== true) return;
+    if (/volmet|fax|rtty|coast|radio data|navtex|meteo/i.test(part[1]) || onAir(x) !== true) return;
     var key = part[1].toLowerCase();
     if (seen[key]) return;
     seen[key] = true;
@@ -121,7 +121,7 @@ function renderSchedule() {
   if (!box) return;
   var rows = scheduleNow();
   box.innerHTML = rows.map(function (x, i) {
-    return '<button class="easy-row" type="button" data-easy-now="' + i + '"><span class="easy-row-play" aria-hidden="true">▶</span><strong>' + esc(x.en) + '</strong><small dir="ltr">' +
+    return '<button class="easy-row" type="button" data-easy-now="' + i + '"><span class="easy-row-play pl" aria-hidden="true"></span><strong>' + esc(x.en) + '</strong><small dir="ltr">' +
       esc(String(x.f)) + ' kHz · ' + esc(x.lang === 'A' ? languageLabel('arabic') : languageLabel('english')) + '</small></button>';
   }).join('') || '<p class="hint">' + esc(t(state.eibi && state.eibi.length ? 'easy_now_empty' : 'easy_loading')) + '</p>';
   var last = $('sdr-resume');
@@ -162,11 +162,26 @@ function another() {
   current.keep = false;
   tune(false);
 }
+/* The activity's own frequencies, drawn to scale under the needle. */
+function paintScale(freq) {
+  var box = $('kiwi-easy-scale');
+  if (!box || !box.setAttribute) return;
+  var marks = (current ? current.activity.items.map(function (x) { return x.f; }) : [freq]).filter(function (f, i, all) { return all.indexOf(f) === i; }).sort(function (a, b) { return a - b; });
+  var low = Math.min(freq, marks[0]), high = Math.max(freq, marks[marks.length - 1]), pad = Math.max((high - low) * 0.12, 20);
+  var at = function (f) { return ((f - low + pad) / (high - low + pad * 2) * 100).toFixed(2) + '%'; };
+  var key = marks.join() + low + high;
+  if (box.getAttribute('data-key') !== key) {
+    box.setAttribute('data-key', key);
+    box.innerHTML = marks.map(function (f) { return '<b style="left:' + at(f) + '">' + f + '</b>'; }).join('') + '<i></i>';
+  }
+  box.lastChild.style.left = at(freq);
+}
 function paint() {
   if ($('kiwi-modal').hidden) return;
   var info = sdr().kiwiDiagnostics(), freq = Number($('kiwi-freq').value);
   var item = current && current.activity.items[current.index];
   if (item && item.f !== freq) item = null; // tuned by hand in the advanced view
+  paintScale(freq);
   $('kiwi-easy-name').textContent = item ? label(item) : freq + ' kHz';
   $('kiwi-easy-freq').textContent = freq + ' kHz · ' + String($('kiwi-mode').value).toUpperCase();
   var select = $('kiwi-receiver'), chosen = select.options[select.selectedIndex];

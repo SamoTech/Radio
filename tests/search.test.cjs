@@ -241,7 +241,7 @@ test('maybe-alive stations get the amber try-it chip on their card', () => {
   sandbox.state.streamChecks = { 'https://example.test/uk': { alive: false, maybe_alive: true, code: 0 } };
   const html = sandbox.cardFm({ name: 'Blocked Pro Radio', url: 'https://example.test/uk', cc: 'EG', language: 'arabic', tags: '' });
   assert.ok(html.includes('chip maybe'));
-  assert.ok(html.includes('؟ جرّبها') || html.includes('? Try it'));
+  assert.ok(html.includes('جرّبها') || html.includes('Try it'));
   sandbox.state.streamChecks = { 'https://example.test/egypt': { alive: false, code: 404 } };
   const deadCard = sandbox.cardFm({ name: 'Gone Radio', url: 'https://example.test/egypt', cc: 'EG', language: 'arabic', tags: '' });
   assert.ok(!deadCard.includes('chip maybe'));
@@ -381,7 +381,11 @@ test('P1-2: initial core payload stays under half of the pre-split monolith', ()
   // browser and official grouping must run before any lazy module. In exchange
   // the first visit stopped downloading the 17 MB catalog automatically, so the
   // data needed for first use fell from about 3.7 MB to about 35 KB compressed.
-  assert.ok(bytes < 103000, 'core js/app.js should stay under 103,000 bytes, got ' + bytes);
+  // Cap raised 103,000 -> 111,000 in UX-4 (2026-12-16): the country dial is the
+  // first thing on the page and the shared line icons replace emoji, so both
+  // must exist before any lazy module. In exchange the stylesheet lost about
+  // 30 KB of stacked themes and the page no longer waits for Google Fonts.
+  assert.ok(bytes < 111000, 'core js/app.js should stay under 111,000 bytes, got ' + bytes);
 });
 
 

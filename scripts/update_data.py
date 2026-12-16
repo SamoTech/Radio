@@ -347,13 +347,13 @@ def _cp_flag(cc):
 
 
 _CP_STYLE = (
-    ":root{--bg:#0b1220;--panel:#111a2c;--line:#22304d;--text:#e6edf7;"
-    "--muted:#8fa3c0;--accent:#22d3ee;--accent-text:#04222b}"
+    ":root{--bg:#05252b;--panel:#0a343b;--line:#1f4e55;--text:#f2f4e9;"
+    "--muted:#a6c3c1;--accent:#f3e9c9;--accent-text:#05252b}"
     "*{box-sizing:border-box}"
-    "body{margin:0;font-family:'Segoe UI',Tahoma,system-ui,sans-serif;"
+    "body{margin:0;font-family:Alexandria,'Segoe UI',Tahoma,system-ui,sans-serif;"
     "background:var(--bg);color:var(--text);line-height:1.7}"
     "a{color:var(--accent)}"
-    ".hero{padding:26px 16px 10px;text-align:center;border-bottom:1px solid var(--line)}"
+    ".hero{padding:30px 16px 14px;text-align:center;background:#0b4450;border-bottom:3px solid #ff4a38}"
     "h1{margin:0 0 6px;font-size:1.5rem}"
     "h1 .n{color:var(--accent);font-size:1rem}"
     ".tag{color:var(--muted);margin:.2rem 0 1rem;font-size:.95rem}"
@@ -457,7 +457,7 @@ def _cp_head(title, description, canonical, lang="ar", alternates=None,
         '<!DOCTYPE html>\n<html lang="' + lang + '" dir="' + direction + '">\n<head>\n'
         '<meta charset="UTF-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<meta name="theme-color" content="#0b1220">\n'
+        '<meta name="theme-color" content="#062e36">\n'
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
         '<script defer src="' + asset_prefix + 'js/analytics.js"></script>\n'
         "<title>" + _cp_escape(title) + "</title>\n"

@@ -8,12 +8,12 @@
 
 var STR_TOOLS = {
   ar: {
-    share_copied: 'رابط المحطة اتنسخ ✔ — شاركه في أي مكان',
-    random_toast: '🎲 محطة عشوائية: {name}',
+    share_copied: 'رابط المحطة اتنسخ — شاركه في أي مكان',
+    random_toast: 'محطة عشوائية: {name}',
     shared_station: 'محطة من رابط',
     report_title: 'محطة مش شغالة: {name}',
     report_body: 'رابط البث:\n{url}\n\nالمشكلة (وصف موجز):\n',
-    report_toast: 'فتحنا صفحة البلاغ على GitHub — كمّل الوصف وابعت 🙏',
+    report_toast: 'فتحنا صفحة البلاغ على GitHub — كمّل الوصف وابعت',
     palette_title: 'بحث سريع',
     palette_ph: 'ابحث: محطة، دولة، جهاز…',
     palette_input_aria: 'بحث سريع في المحطات وأجهزة الاستقبال',
@@ -23,12 +23,12 @@ var STR_TOOLS = {
     palette_kind_rx: 'استقبال'
   },
   en: {
-    share_copied: 'Station link copied ✔ — share it anywhere',
-    random_toast: '🎲 Random station: {name}',
+    share_copied: 'Station link copied — share it anywhere',
+    random_toast: 'Random station: {name}',
     shared_station: 'Shared station',
     report_title: 'Broken station: {name}',
     report_body: 'Stream URL:\n{url}\n\nWhat happened (short description):\n',
-    report_toast: 'Opening a GitHub report — finish the description and submit 🙏',
+    report_toast: 'Opening a GitHub report — finish the description and submit',
     palette_title: 'Quick search',
     palette_ph: 'Search: station, country, receiver…',
     palette_input_aria: 'Quick search across stations and receivers',

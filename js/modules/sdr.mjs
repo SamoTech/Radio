@@ -101,13 +101,13 @@ var STR_SDR = {
     free_only: 'فيه مكان فاضي',
     snr_min: 'SNR ≥',
     https_only: 'شغال داخل التطبيق',
-    sdr_hint: '🎧 شغّل أجهزة KiwiSDR المسموح بها مباشرة من راديو أطلس. أجهزة HTTP تحتاج وسيط WebSocket منشور؛ وضع التشغيل يظهر بوضوح لكل جهاز.',
+    sdr_hint: 'شغّل أجهزة KiwiSDR المسموح بها مباشرة من راديو أطلس. أجهزة HTTP تحتاج وسيط WebSocket منشور؛ وضع التشغيل يظهر بوضوح لكل جهاز.',
     no_band: 'غير محدد',
     no_match: 'مفيش نتائج مطابقة — جرب تخفف الفلاتر.',
     results: '{n} نتيجة',
     more_rx: 'عرض المزيد — باقي {n} جهاز',
     geo_fallback: 'موقعك مش متاح — الترتيب حسب المسافة من القاهرة',
-    listen_in_app: '🎧 استمع داخل التطبيق',
+    listen_in_app: 'استمع داخل التطبيق',
     open_ext: 'افتح الجهاز ↗',
     wspr_title: 'نشاط الانتشار الفعلي — WSPR (آخر ساعتين)',
     wspr_hint: 'عدد إشارات WSPR المستلمة في كل نطاق مقياس مباشر لانفتاح النطاق — وأطول المسارات أوضح دليل على المسارات المفتوحة الآن.',
@@ -146,7 +146,7 @@ var STR_SDR = {
     kiwi_prop_high: 'تردد عالٍ: يُفضَّل نهارًا',
     kiwi_prop_mid: 'نطاق انتقالي: قد يعمل نهارًا وليلًا',
     kiwi_prop_est: 'تقدير مبني على ساعتك المحلية وموضع الشمس — ليس بديلًا عن قياس الإشارة الفعلي.',
-    kiwi_audio: '🎧 صوت مباشر (تجريبي)',
+    kiwi_audio: 'صوت مباشر (تجريبي)',
     kiwi_connecting: 'جاري الاتصال بالجهاز…',
     kiwi_live: 'يستقبل ✔',
     kiwi_failed: 'تعذر الاتصال الصوتي بالجهاز — يمكن فتح صفحة الجهاز الأصلية عند الحاجة',
@@ -330,13 +330,13 @@ var STR_SDR = {
     free_only: 'Has a free slot',
     snr_min: 'SNR ≥',
     https_only: 'Playable in-app',
-    sdr_hint: '🎧 Listen to permitted KiwiSDR receivers directly in Radio Atlas. HTTP receivers need a deployed WebSocket relay; each receiver shows its available connection type.',
+    sdr_hint: 'Listen to permitted KiwiSDR receivers directly in Radio Atlas. HTTP receivers need a deployed WebSocket relay; each receiver shows its available connection type.',
     no_band: 'Unspecified',
     no_match: 'No matching results — try lighter filters.',
     results: '{n} results',
     more_rx: 'Show more — {n} receivers left',
     geo_fallback: 'Location unavailable — sorted by distance from Cairo',
-    listen_in_app: '🎧 Listen in app',
+    listen_in_app: 'Listen in app',
     open_ext: 'Open receiver ↗',
     wspr_title: 'Observed propagation — WSPR (last 2 hours)',
     wspr_hint: 'WSPR spots received per band directly measure how open each band is — the longest heard paths show the clearest open routes right now.',
@@ -376,7 +376,7 @@ var STR_SDR = {
     kiwi_prop_high: 'High frequency: favors day',
     kiwi_prop_mid: 'Transitional band: may work day and night',
     kiwi_prop_est: 'An estimate from your local clock and the sun position — no substitute for a real signal measurement.',
-    kiwi_audio: '🎧 Direct audio (beta)',
+    kiwi_audio: 'Direct audio (beta)',
     kiwi_connecting: 'Connecting to the receiver…',
     kiwi_live: 'Receiving ✔',
     kiwi_failed: 'Could not connect to receiver audio — the original receiver page remains available',
@@ -624,9 +624,9 @@ function cardRx(r) {
   var users = r.users + '/' + (r.maxUsers || '?');
   var chips = '';
   if (r.band) chips += '<span class="chip">' + esc(r.band) + '</span>';
-  if (r.loc) chips += '<span class="chip">📍 ' + esc(r.loc) + '</span>';
-  if (r.gps) chips += '<span class="chip gps">📡 GPS</span>';
-  if (r.dist != null) chips += '<span class="chip">🧭 ' + fmtNum(r.dist) + ' km</span>';
+  if (r.loc) chips += '<span class="chip">' + esc(r.loc) + '</span>';
+  if (r.gps) chips += '<span class="chip gps">GPS</span>';
+  if (r.dist != null) chips += '<span class="chip">' + fmtNum(r.dist) + ' km</span>';
   var action = receiverAction(r);
   if (nativeKiwiAllowed(r)) {
     action = '<button class="open kiwi-ws" type="button" data-url="' + esc(r.url) + '" data-name="' + esc(r.name) + '">' + esc(t('kiwi_audio')) + '</button>' + action;
@@ -635,8 +635,8 @@ function cardRx(r) {
     '<div class="card-head"><span class="dot ' + (r.online ? 'on' : 'off') + '"></span>' +
     '<h3>' + esc(r.name) + '</h3><span class="chip receiver-provider">' + esc(receiverProfile(r.type,r.url).label) + '</span></div>' +
     (chips ? '<div class="chips">' + chips + '</div>' : '') +
-    '<div class="meta"><span>👥 ' + users + '</span><span class="snr">📶 SNR ' + snr + '</span></div>' +
-    (r.antenna ? '<div class="meta antenna" title="' + esc(r.antenna) + '">🛰 ' + esc(r.antenna) + '</div>' : '') +
+    '<div class="meta"><span>' + users + '</span><span class="snr">SNR ' + snr + '</span></div>' +
+    (r.antenna ? '<div class="meta antenna" title="' + esc(r.antenna) + '">' + esc(r.antenna) + '</div>' : '') +
     action +
     '</article>';
 }
@@ -670,12 +670,12 @@ function renderWspr() {
   panel.hidden = false;
   var bands = state.wspr.bands || [];
   $('wspr-bands').innerHTML = bands.slice(0, 12).map(function (b) {
-    return '<span class="chip wspr-band"><b>' + esc(wsprBandLabel(b.band)) + '</b> ' + esc(fmtNum(b.c)) + ' 📶 · ↑ ' + esc(fmtNum(b.max_km)) + ' km</span>';
+    return '<span class="chip wspr-band"><b>' + esc(wsprBandLabel(b.band)) + '</b> ' + esc(fmtNum(b.c)) + ' · ↑ ' + esc(fmtNum(b.max_km)) + ' km</span>';
   }).join('');
   var top = state.wspr.top || [];
   $('wspr-top').innerHTML = top.map(function (s) {
     var path = esc(s.tx) + (s.tx_loc ? ' (' + esc(s.tx_loc) + ')' : '') + ' → ' + esc(s.rx) + (s.rx_loc ? ' (' + esc(s.rx_loc) + ')' : '');
-    return '<div class="eibi-row"><span>📡 ' + path + '</span><span class="snr">' + esc(fmtNum(s.km)) + ' km · ' + esc(wsprBandLabel(s.band)) + '</span></div>';
+    return '<div class="eibi-row"><span>' + path + '</span><span class="snr">' + esc(fmtNum(s.km)) + ' km · ' + esc(wsprBandLabel(s.band)) + '</span></div>';
   }).join('');
   if (state.wspr.updated) $('wspr-updated').textContent = t('updated_at') + ': ' + fmtDate(state.wspr.updated);
 }
@@ -698,7 +698,7 @@ function webSdrCard(r) {
   if (nativeOpenWebRxAllowed(r)) action = '<button class="open owrx-native" type="button" data-url="' + esc(r.url) + '" data-name="' + esc(r.name) + '">' + esc(t('direct_start')) + '</button>' + action;
   return '<article class="card">' +
     '<div class="card-head"><h3>' + esc(r.name) + '</h3></div>' +
-    (r.loc ? '<div class="chips"><span class="chip">📍 ' + esc(r.loc) + '</span></div>' : '') +
+    (r.loc ? '<div class="chips"><span class="chip">' + esc(r.loc) + '</span></div>' : '') +
     action +
     '</article>';
 }
@@ -809,8 +809,8 @@ function renderSpace() {
   var vals = '';
   var kpVal = Number(state.space.kp);
   var f107Val = Number(state.space.f107);
-  if (state.space.kp != null && isFinite(kpVal)) vals += '<span class="chip">🧲 Kp ' + kpVal + '</span>';
-  if (state.space.f107 != null && isFinite(f107Val)) vals += '<span class="chip">☀️ F10.7 ' + f107Val + ' sfu</span>';
+  if (state.space.kp != null && isFinite(kpVal)) vals += '<span class="chip">Kp ' + kpVal + '</span>';
+  if (state.space.f107 != null && isFinite(f107Val)) vals += '<span class="chip">F10.7 ' + f107Val + ' sfu</span>';
   $('space-values').innerHTML = vals;
   var kp = state.space.kp;
   var cond = kp == null ? '' : (kp < 4 ? t('cond_good') : (kp < 6 ? t('cond_unstable') : t('cond_storm')));
@@ -2279,7 +2279,7 @@ function openKiwiAudio(url, name, options) {
   kiwiLastArrivalMs = 0;
   kiwiHideFallback();
   kiwiAutoFallbackArmed = true;
-  $('kiwi-modal-name').textContent = '🎧 ' + (name || '');
+  $('kiwi-modal-name').textContent = '' + (name || '');
   $('kiwi-modal').hidden = false;
   kiwiUpdateControls();
   kiwiRenderReceiverChoices();

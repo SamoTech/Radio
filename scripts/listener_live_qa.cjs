@@ -13,10 +13,10 @@ async function listen(page, url, name) {
   for (let second = 0; second < 32; second++) {
     await wait(1000);
     const now = await page.evaluate(() => { const a = document.querySelector('#audio');
-      return { time: a.currentTime, paused: a.paused, status: document.querySelector('#player-status').textContent,
+      return { time: a.currentTime, paused: a.paused, dead: document.querySelector('#player-status').classList.contains('dead'),
         source: state.playbackSources[state.playbackIndex] || '' }; });
     if (!now.paused && now.time > 1.5) return { status: 'PASS', seconds: second + 1, source: now.source };
-    if (now.status.startsWith('✖')) return { status: 'FAIL', seconds: second + 1 };
+    if (now.dead) return { status: 'FAIL', seconds: second + 1 };
   }
   return { status: 'FAIL', seconds: 32 };
 }
