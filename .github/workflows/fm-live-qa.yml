@@ -2,6 +2,11 @@ name: Radio Atlas live FM playback QA
 
 on:
   workflow_dispatch:
+    inputs:
+      egypt_only:
+        description: Only compare Egyptian medium wave with the official web stream
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,7 +18,7 @@ concurrency:
 jobs:
   live-fm:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -27,10 +32,14 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.62.1
           npx playwright install --with-deps chromium
       - name: Measure playback and fallback on the deployed site
+        if: ${{ !inputs.egypt_only }}
         run: node scripts/fm_live_qa.cjs
       - name: Listen as a visitor, official Egyptian stations and easy SDR
-        if: always()
+        if: ${{ !cancelled() && !inputs.egypt_only }}
         run: node scripts/listener_live_qa.cjs
+      - name: Compare Egyptian medium wave with the official web stream
+        if: ${{ !cancelled() && inputs.egypt_only }}
+        run: node scripts/egypt_mw_probe.cjs
       - name: Upload per-station evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -39,4 +48,5 @@ jobs:
           path: |
             artifacts/fm-live-qa/
             artifacts/listener-live-qa/
+            artifacts/egypt-mw-probe/
           if-no-files-found: warn
