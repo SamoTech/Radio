@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T05:52:44+00:00",
+ "updated": "2026-12-16T17:02:52+00:00",
  "source": "SatNOGS network (https://network.satnogs.org/)",
- "count": 308,
+ "count": 306,
  "stations": [
   {
    "id": 3944,
@@ -284,6 +284,16 @@
    "https": false
   },
   {
+   "id": 4961,
+   "name": "Berowra Groundstation",
+   "loc": "QF56ni · UHF",
+   "lat": -33.62827,
+   "lng": 151.143912,
+   "alt": 210,
+   "url": "https://network.satnogs.org/stations/4961/",
+   "https": false
+  },
+  {
    "id": 4856,
    "name": "biGS",
    "loc": "PM95rn · VHF / UHF",
@@ -291,16 +301,6 @@
    "lng": 139.433,
    "alt": 100,
    "url": "https://network.satnogs.org/stations/4856/",
-   "https": false
-  },
-  {
-   "id": 3618,
-   "name": "BinarX_VK6MEG",
-   "loc": "OF77vw · UHF",
-   "lat": -32.06996,
-   "lng": 115.7977,
-   "alt": 7,
-   "url": "https://network.satnogs.org/stations/3618/",
    "https": false
   },
   {
@@ -604,16 +604,6 @@
    "https": false
   },
   {
-   "id": 2379,
-   "name": "Dtec Station",
-   "loc": "LL75qc · UHF",
-   "lat": 25.12,
-   "lng": 55.377,
-   "alt": 25,
-   "url": "https://network.satnogs.org/stations/2379/",
-   "https": false
-  },
-  {
    "id": 4702,
    "name": "DUS-NORD-UHF",
    "loc": "JO31jg · UHF",
@@ -661,6 +651,26 @@
    "lng": 2.080809,
    "alt": 210,
    "url": "https://network.satnogs.org/stations/4526/",
+   "https": false
+  },
+  {
+   "id": 2459,
+   "name": "EA3GKP Taucho-Tenerife",
+   "loc": "IL18pd · UHF",
+   "lat": 28.152591,
+   "lng": -16.728621,
+   "alt": 915,
+   "url": "https://network.satnogs.org/stations/2459/",
+   "https": false
+  },
+  {
+   "id": 4600,
+   "name": "EA4RKU",
+   "loc": "IN80hm · VHF",
+   "lat": 40.513,
+   "lng": -3.35,
+   "alt": 628,
+   "url": "https://network.satnogs.org/stations/4600/",
    "https": false
   },
   {
@@ -914,16 +924,6 @@
    "https": false
   },
   {
-   "id": 5381,
-   "name": "HaLong-UHF-Station",
-   "loc": "OL30nw · UHF",
-   "lat": 20.949,
-   "lng": 107.1,
-   "alt": 15,
-   "url": "https://network.satnogs.org/stations/5381/",
-   "https": false
-  },
-  {
    "id": 1231,
    "name": "Hanoi satellite station",
    "loc": "OL21va · UHF",
@@ -971,6 +971,16 @@
    "lng": 6.636,
    "alt": 625,
    "url": "https://network.satnogs.org/stations/1868/",
+   "https": false
+  },
+  {
+   "id": 3412,
+   "name": "HB9MFL-S-Band",
+   "loc": "JN37tf · S",
+   "lat": 47.212456,
+   "lng": 7.621808,
+   "alt": 5,
+   "url": "https://network.satnogs.org/stations/3412/",
    "https": false
   },
   {
@@ -1044,13 +1054,13 @@
    "https": false
   },
   {
-   "id": 939,
-   "name": "IU3IOK",
-   "loc": "JN65co · VHF",
-   "lat": 45.605,
-   "lng": 12.243,
-   "alt": 15,
-   "url": "https://network.satnogs.org/stations/939/",
+   "id": 5150,
+   "name": "IU4VXO",
+   "loc": "JN64af · UHF",
+   "lat": 44.2355,
+   "lng": 12.0366,
+   "alt": 35,
+   "url": "https://network.satnogs.org/stations/5150/",
    "https": false
   },
   {
@@ -1291,6 +1301,16 @@
    "lng": -158.035,
    "alt": 145,
    "url": "https://network.satnogs.org/stations/4632/",
+   "https": false
+  },
+  {
+   "id": 3857,
+   "name": "KI5YNG CM4 WiMo UHF X-Quad",
+   "loc": "EM53qo · UHF",
+   "lat": 33.6037,
+   "lng": -88.6476,
+   "alt": 68,
+   "url": "https://network.satnogs.org/stations/3857/",
    "https": false
   },
   {
@@ -2144,16 +2164,6 @@
    "https": false
   },
   {
-   "id": 1864,
-   "name": "SA2KNG Omni UHF/VHF",
-   "loc": "KP03cu · UHF",
-   "lat": 63.854,
-   "lng": 20.208,
-   "alt": 35,
-   "url": "https://network.satnogs.org/stations/1864/",
-   "https": false
-  },
-  {
    "id": 4613,
    "name": "Saratoga, CA Ground Station",
    "loc": "CM87xg · VHF / UHF",
@@ -2201,16 +2211,6 @@
    "lng": 4.667,
    "alt": 30,
    "url": "https://network.satnogs.org/stations/4604/",
-   "https": false
-  },
-  {
-   "id": 4842,
-   "name": "SENA Metalmechanic Center Ground Station",
-   "loc": "FJ24wo · VHF / UHF",
-   "lat": 4.596,
-   "lng": -74.111,
-   "alt": 2600,
-   "url": "https://network.satnogs.org/stations/4842/",
    "https": false
   },
   {
@@ -2524,16 +2524,6 @@
    "https": false
   },
   {
-   "id": 438,
-   "name": "Timisoara - VHF QHA",
-   "loc": "KN05or · VHF",
-   "lat": 45.7469,
-   "lng": 21.2125,
-   "alt": 80,
-   "url": "https://network.satnogs.org/stations/438/",
-   "https": false
-  },
-  {
    "id": 5271,
    "name": "TJ's Ground Station",
    "loc": "FM18hx · VHF",
@@ -2811,16 +2801,6 @@
    "lng": 18.16,
    "alt": 270,
    "url": "https://network.satnogs.org/stations/5289/",
-   "https": false
-  },
-  {
-   "id": 5325,
-   "name": "VU2AQJ_UHF",
-   "loc": "NL05uk · UHF",
-   "lat": 25.451842,
-   "lng": 81.736256,
-   "alt": 98,
-   "url": "https://network.satnogs.org/stations/5325/",
    "https": false
   },
   {

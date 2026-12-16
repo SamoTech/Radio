@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:52:44+00:00",
+ "updated": "2026-12-16T17:02:52+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -287,7 +287,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -407,7 +407,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -527,7 +527,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -921,22 +921,6 @@
    "lon": 148.60907337265698
   },
   {
-   "name": "🟢Server:1 Germany NRW Essen Dortmund Münster🟢",
-   "url": "http://dnx833.ramoip.de:8011/",
-   "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
-   "https": false,
-   "lat": 51.6508837803019,
-   "lon": 6.96945406834765
-  },
-  {
-   "name": "🟢Server:1 Germany NRW Essen Dortmund Münster 🟢 ➡️100Hz - 2GHz⬅️",
-   "url": "http://dnx833.ramoip.de:8013/",
-   "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
-   "https": false,
-   "lat": 51.6508837803019,
-   "lon": 6.96945406834765
-  },
-  {
    "name": "DD5JFK tech demo",
    "url": "http://sdr2.justjakob.de/",
    "loc": "",
@@ -1049,14 +1033,6 @@
    "lon": 5.07129
   },
   {
-   "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
-   "url": "http://5.154.110.148:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 41.5448,
-   "lon": 1.653
-  },
-  {
    "name": "HomPit Radio",
    "url": "http://sdr.flaretechnologies.com.au/",
    "loc": "",
@@ -1079,14 +1055,6 @@
    "https": false,
    "lat": 51.666167,
    "lon": 10.343333
-  },
-  {
-   "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
-   "url": "http://5.154.110.148:8073/#freq=145550000,mod=nfm,sql=-748073",
-   "loc": "",
-   "https": false,
-   "lat": 41.5448,
-   "lon": 1.653
   },
   {
    "name": "dc5dm (2m/70cm)",
@@ -1281,12 +1249,12 @@
    "lon": 9.448133
   },
   {
-   "name": "[EA8EE-34RC088]",
-   "url": "http://ea8ee.ddns.net:8073/",
+   "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
+   "url": "http://14482babelsberg.dnshome.de/",
    "loc": "",
    "https": false,
-   "lat": 27.76307141772238,
-   "lon": -15.60191184930471
+   "lat": 52.3891166184068,
+   "lon": 13.093711234217
   },
   {
    "name": "22dx.ru",
@@ -1583,14 +1551,6 @@
    "https": false,
    "lat": 40.3471627406447,
    "lon": -4.097792144136084
-  },
-  {
-   "name": "Raveheart",
-   "url": "http://raveheart.goip.de:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 51.8321456273679,
-   "lon": 8.14521542309524
   },
   {
    "name": "13RF029",
@@ -2081,6 +2041,14 @@
    "lon": -122.43365147910762
   },
   {
+   "name": "SDRplay (Antenna: Long Wire and 1:9 Balun)",
+   "url": "http://sdrtoyb.ddns.net:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 60.5680861,
+   "lon": 9.1027427
+  },
+  {
    "name": "ni5f-2",
    "url": "http://72.170.239.252:8082/",
    "loc": "",
@@ -2111,6 +2079,14 @@
    "https": false,
    "lat": -34.1644967531552,
    "lon": -70.9623617747133
+  },
+  {
+   "name": "🔴 📡 SDR Madrid, España ✨ LaRadioCB 🌠",
+   "url": "http://laradiocb.mypsx.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 40.3475646023863,
+   "lon": -3.70078215349397
   },
   {
    "name": "FARAON - Bielsko-Biała - PMR, 70cm, 2m, DAB+",
@@ -2401,14 +2377,6 @@
    "lon": 8.6301670614654
   },
   {
-   "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
-   "url": "http://ea3er.sytes.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 41.5448,
-   "lon": 1.653
-  },
-  {
    "name": "Uruguay Link Op: cx4ae",
    "url": "http://179.27.116.246:8073/",
    "loc": "",
@@ -2649,14 +2617,6 @@
    "lon": 14.409
   },
   {
-   "name": "SP2KDS",
-   "url": "http://websdr.sp2kds.pl/websdr/",
-   "loc": "",
-   "https": false,
-   "lat": 54.3491784239476,
-   "lon": 18.705335384432143
-  },
-  {
    "name": "SP2EGA",
    "url": "http://usprawnienia.ddns.net:8073/",
    "loc": "",
@@ -2687,6 +2647,14 @@
    "https": true,
    "lat": 53.7395098759501,
    "lon": 20.5079901026012
+  },
+  {
+   "name": "Серпуховский WEB SDR",
+   "url": "https://sdr-serpuhov.ru/",
+   "loc": "",
+   "https": true,
+   "lat": 54.917727384972494,
+   "lon": 37.427252188946035
   },
   {
    "name": "XE3JAC",
@@ -2825,6 +2793,14 @@
    "lon": 21.74211604483649
   },
   {
+   "name": "2E0DGP WEBSDR",
+   "url": "http://sdr.ladar.club:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 53.65548338507698,
+   "lon": -2.631403032915911
+  },
+  {
    "name": "M0LHI",
    "url": "https://radio.nkpa.co.uk/",
    "loc": "",
@@ -2897,6 +2873,14 @@
    "lon": -8.745791633826308
   },
   {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://sdrsevilla.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
+  },
+  {
    "name": "IK2GWH",
    "url": "http://rrc1258-2621952.freeddns.it:8073/",
    "loc": "",
@@ -2919,6 +2903,14 @@
    "https": true,
    "lat": 51.566371,
    "lon": 0.301702
+  },
+  {
+   "name": "YT1GS",
+   "url": "https://sdr.voxgalactica.com/",
+   "loc": "",
+   "https": true,
+   "lat": 43.3209,
+   "lon": 21.8954
   },
   {
    "name": "Waldbeere | HF/VHF/UHF WebSDR",
@@ -3049,20 +3041,20 @@
    "lon": -47.103712381925774
   },
   {
+   "name": "M0KVH",
+   "url": "http://m0kvh.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.92374,
+   "lon": -1.195084
+  },
+  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
    "https": false,
    "lat": 47.37094,
    "lon": 8.94146
-  },
-  {
-   "name": "HASENBERG AG 700M SWITZERLAND (HB9HEH)",
-   "url": "https://hasenberg01.openwebrx.ch/",
-   "loc": "",
-   "https": true,
-   "lat": 47.37836,
-   "lon": 8.36445
   },
   {
    "name": "ON4LFE",
@@ -3175,6 +3167,14 @@
    "https": false,
    "lat": 46.9,
    "lon": 7.24
+  },
+  {
+   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
+   "url": "http://ea1ios.serveftp.com/",
+   "loc": "",
+   "https": false,
+   "lat": 43.53716641562759,
+   "lon": -5.648042322826474
   },
   {
    "name": "Web_Sdr_Manlay",
@@ -3431,14 +3431,6 @@
    "https": false,
    "lat": 43.65827919243559,
    "lon": 7.159584455857848
-  },
-  {
-   "name": "OA4EJG",
-   "url": "http://sdr.oa4ejg.net/",
-   "loc": "",
-   "https": false,
-   "lat": -12.1567957247932,
-   "lon": -76.971245289264
   },
   {
    "name": "<font color=white>Matrix Rijswijk Zuid-Holland</font>",
@@ -3721,6 +3713,14 @@
    "lon": 13.6703080233291
   },
   {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://hispalis-sdr.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
+  },
+  {
    "name": "BHRAMI OpenWebRX NEO",
    "url": "https://bhrami.win/",
    "loc": "",
@@ -3807,6 +3807,14 @@
    "https": true,
    "lat": 45.82102027289927,
    "lon": 9.494846254722983
+  },
+  {
+   "name": "🇩🇪 Jack’s S D R 🇩🇪 NRW Gelsenkirchen/Essen  | ⚡️ 160m-70cm AFU, CB, Freenet, PMR ⚡️",
+   "url": "https://jacksdr.ddns.net:8073/",
+   "loc": "",
+   "https": true,
+   "lat": 51.484251496254416,
+   "lon": 7.081885499209634
   },
   {
    "name": "VK5HW-OWx",
@@ -4017,20 +4025,12 @@
    "lon": -96.7592941
   },
   {
-   "name": "XV4HT/BN",
-   "url": "https://bn-rx.bluecylabs.com/",
+   "name": "HB9GZS",
+   "url": "http://openwebrxplus.ddns.net:8073/",
    "loc": "",
-   "https": true,
-   "lat": 21.0008471,
-   "lon": 106.2047978
-  },
-  {
-   "name": "XV4HT",
-   "url": "https://hn-rx.bluecylabs.com/",
-   "loc": "",
-   "https": true,
-   "lat": 20.980158,
-   "lon": 105.7545071
+   "https": false,
+   "lat": 45.85576095707822,
+   "lon": 8.960330724716199
   }
  ]
 }
