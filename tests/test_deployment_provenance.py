@@ -305,6 +305,7 @@ class DeploymentProvenanceTests(unittest.TestCase):
 
 class ProductionInventoryCoverageTests(unittest.TestCase):
     def test_real_repository_inventory_covers_omitted_runtime_assets(self):
+        MODULE.prepare_listener_catalog(ROOT)
         paths = set(MODULE.production_inventory(ROOT))
         required = {"js/analytics.js", "js/modules/owrx-adpcm.mjs", "js/modules/kiwi-waterfall.mjs",
                     "js/modules/map.mjs", "js/modules/regions.mjs", "data/stations.json",
