@@ -6,7 +6,7 @@ var STR_MOBILE={
 function renderMobileHomePreview(home){
   var wrap=$('mobile-home-preview'),row=$('mobile-home-preview-row');
   if(!wrap||!row)return;
-  if(state.fm.length&&document.body&&document.body.classList)document.body.classList.remove('preview-wait');
+  if(state.fm&&state.fm.length&&typeof document!=='undefined'&&document.body&&document.body.classList)document.body.classList.remove('preview-wait');
   if(!home){wrap.hidden=true;row.innerHTML='';return;}
   var candidates=[],seen={};
   function add(s){
