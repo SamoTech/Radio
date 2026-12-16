@@ -310,11 +310,31 @@ export class KiwiWaterfallSession {
     this.emit('onRow', decoded.bins, {seq: decoded.seq, start: decoded.start, zoom: decoded.zoom, wfCal: this.wfCal});
   }
 
+  // Receivers pair this socket with the audio one: closing it ends the audio
+  // about two seconds later (measured 2026-12-16). So an open socket that
+  // fails is parked, alive but ignored, until the player closes.
   fail(code, detail) {
     if (!this.active) return;
-    this.close(false);
+    if (this.socket && this.socket.readyState === 1) this.park();
+    else this.close(false);
     this.setState('failed', code);
     this.emit('onError', code, detail);
+  }
+
+  park() {
+    const socket = this.socket;
+    this.active = false;
+    ++this.serial;
+    clearTimeout(this.firstRowTimer);
+    clearInterval(this.keepaliveTimer);
+    clearInterval(this.watchdogTimer);
+    this.firstRowTimer = this.watchdogTimer = null;
+    socket.onopen = socket.onmessage = socket.onerror = null;
+    socket.onclose = () => { if (this.socket === socket) this.close(false); };
+    this.keepaliveTimer = setInterval(() => {
+      if (socket.readyState !== 1) return;
+      try { socket.send('SET keepalive'); } catch {}
+    }, this.options.keepaliveMs || WF_KEEPALIVE_MS);
   }
 
   close(notify = true) {

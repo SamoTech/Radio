@@ -304,3 +304,34 @@ test('closing Kiwi audio closes the waterfall, clears the canvas and hides it', 
   assert.equal(h.elements['kiwi-waterfall-wrap'].hidden, true, 'canvas must hide on close');
   assert.equal(h.elements['kiwi-waterfall-status'].textContent, '', 'status must clear on close');
 });
+
+test('original KiwiSDR firmware keeps its audio: no waterfall lease is requested', () => {
+  const h = wfSession('http://receiver.example/');
+  h.session.openKiwiAudio('http://receiver.example/', 'Receiver');
+  const sock = h.sockets[0];
+  sock.onopen();
+  for (const data of ['MSG rx_chans=8 firmware_sel=5', 'MSG badp=0', 'MSG audio_rate=12000']) sock.onmessage({ data });
+  assert.ok(sock.sent.includes('SET compression=0'), 'audio setup must still run');
+  assert.equal(sock.sent.includes('SET wf_lease'), false);
+  assert.equal(h.elements['kiwi-waterfall-status'].textContent, EXPECTED_TEXT.ar.kiwi_wf_unavailable);
+});
+
+test('a failed waterfall socket is parked, because closing it ends the audio', async () => {
+  const { KiwiWaterfallSession } = await import('../js/modules/kiwi-waterfall.mjs');
+  const sockets = [];
+  class Socket { constructor() { this.readyState = 0; this.sent = []; this.closes = 0; sockets.push(this); } send(x) { this.sent.push(x); } close() { this.closes++; this.readyState = 3; } }
+  const errors = [];
+  const session = new KiwiWaterfallSession({ bridgeUrl: 'https://bridge.example', receiver: 'http://receiver.example:8073/', leaseToken: TOKEN,
+    WebSocketClass: Socket, keepaliveMs: 10, onError: code => errors.push(code) });
+  assert.equal(session.connect(), true);
+  const socket = sockets[0];
+  socket.readyState = 1; socket.onopen();
+  session.fail('timeout', 'No waterfall row');
+  assert.deepEqual(errors, ['timeout']);
+  assert.equal(socket.closes, 0);
+  socket.sent.length = 0;
+  await new Promise(resolve => setTimeout(resolve, 40));
+  assert.ok(socket.sent.length && socket.sent.every(x => x === 'SET keepalive'));
+  session.close();
+  assert.equal(socket.closes, 1, 'closing the player closes it');
+});
