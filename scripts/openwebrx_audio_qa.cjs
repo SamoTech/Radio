@@ -61,7 +61,9 @@ async function startFm(page){await page.evaluate(url=>{
    if(this instanceof GainNode&&destination instanceof MediaStreamAudioDestinationNode){const a=this.context.createAnalyser();a.fftSize=2048;connect.call(this,a);window.__owrxAnalyser=a;}
    return connect.call(this,destination,...args);
   };});
-  page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
+  // These checks cover the advanced SDR view; easy mode is the listener default.
+    await context.addInitScript(()=>{try{localStorage.setItem('ra-sdr-mode','pro');}catch{}});
+    page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
   await page.route('**/googletagmanager.com/**',r=>r.abort());await page.route('**/abacus.jasoncameron.dev/**',r=>r.abort());
   await page.route(FM,r=>r.fulfill({contentType:'audio/wav',headers:{'Access-Control-Allow-Origin':'*'},body:wav()}));
   if(!LIVE){

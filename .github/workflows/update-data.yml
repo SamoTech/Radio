@@ -108,6 +108,19 @@ jobs:
         with:
           persist-credentials: false
           ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          package-manager-cache: false
+          node-version: "22"
+      # The published site keeps its last good release when a test fails. The live
+      # bridge test needs a third-party network and stays in Validate only.
+      - name: Test the exact source before publishing it
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test $(ls tests/*.test.cjs | grep -v kiwi-bridge-live)
       - name: Stage validated public runtime assets
         run: python3 scripts/stage_production.py --output "$RUNNER_TEMP/radio-atlas-public"
       - name: Stamp actual checked-out source and asset digests

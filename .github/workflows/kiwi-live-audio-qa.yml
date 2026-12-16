@@ -57,6 +57,7 @@ jobs:
           KIWI_QA_OFFLINE_RECEIVER: 'http://cyp.twrmon.net:8073/'
           KIWI_QA_OFFLINE: ${{ (inputs.deep_check || inputs.recovery_only) && '1' || '0' }}
         run: |
+          python scripts/catalog_shape.py
           python -m http.server 8000 --bind 127.0.0.1 > /tmp/radio-atlas-kiwi-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT

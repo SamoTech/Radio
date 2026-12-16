@@ -44,7 +44,9 @@ async function shot(page,name) {
   const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   const context=await browser.newContext({viewport:{width:390,height:844},locale:'ar-EG',
     serviceWorkers:'allow',acceptDownloads:false});
-  const page=await context.newPage();
+  // These checks cover the advanced SDR view; easy mode is the listener default.
+    await context.addInitScript(()=>{try{localStorage.setItem('ra-sdr-mode','pro');}catch{}});
+    const page=await context.newPage();
   page.on('pageerror',e=>results.errors.push('PAGE: '+e.message));
   await page.route('**/googletagmanager.com/**',r=>r.abort());
   await page.route(TEST_URL,route=>route.fulfill({status:200,contentType:'audio/wav',
@@ -52,8 +54,12 @@ async function shot(page,name) {
   try {
     const response=await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:30000});
     check('Local app shell HTTP 200',response && response.status()===200, String(response&&response.status()));
-    await page.waitForFunction(()=>window.state&&state.fm&&state.fm.length>1000,{timeout:90000});
+    await page.waitForFunction(()=>window.state&&state.fm&&state.fm.length>100,{timeout:90000});
     await page.locator('#grid-fm .station-card').first().waitFor({timeout:30000});
+    check('First visit never downloads the full catalog',await page.evaluate(()=>
+      !performance.getEntriesByType('resource').some(r=>r.name.endsWith('/data/stations.json'))));
+    check('Home opens with the country official stations',
+      await page.locator('#grid-fm .station-group').first().textContent().then(x=>x.includes('الرسمية')));
     await shot(page,'01-mobile-home-ar');
     check('Arabic RTL',await page.locator('html').getAttribute('dir')==='rtl');
     const headerOverlap=await page.evaluate(()=>{
@@ -92,8 +98,9 @@ async function shot(page,name) {
     // the full catalog and for its subsequent stream-check render to finish.
     // Otherwise either normal startup update may remove/re-render our card
     // between locating it and the real user click.
-    await page.waitForFunction(expectedCount=>window.state&&state.fm
-      &&state.fm.length===expectedCount&&state.streamChecks
+    await page.evaluate(()=>ensureFullCatalog());
+    await page.waitForFunction(expectedCount=>window.state&&state.fmFull
+      &&state.fm.length>=expectedCount&&state.streamChecks
       &&Object.keys(state.streamChecks).length>0,CATALOG_COUNT,{timeout:90000});
     results.catalogReady=await page.evaluate(()=>({
       stations:state.fm.length,streamChecks:Object.keys(state.streamChecks).length

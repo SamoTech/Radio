@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# Derived at deploy time by scripts/catalog_shape.py
+data/by_country/
+data/countries_index.json
+data/stations_start.json

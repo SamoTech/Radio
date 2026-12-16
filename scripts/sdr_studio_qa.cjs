@@ -120,6 +120,8 @@ async function waitForNative(page) {
         return connect.call(this,destination,...args);
       };
     });
+    // These checks cover the advanced SDR view; easy mode is the listener default.
+    await context.addInitScript(()=>{try{localStorage.setItem('ra-sdr-mode','pro');}catch{}});
     page=await context.newPage();
     page.on('pageerror',error=>report.errors.push(error.message));
     page.on('console',message=>{if(/frame-ancestors|X-Frame-Options|Refused to (?:frame|display)/i.test(message.text()))report.policyDenials.push(message.text());});

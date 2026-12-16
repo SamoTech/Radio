@@ -111,10 +111,10 @@ function extractPackLiteral(src, varName) {
 function packKeys() {
   const defined = { ar: new Set(), en: new Set() };
   const files = ['js/app.js', 'js/modules/map.mjs', 'js/modules/mobile.mjs',
-    'js/modules/player.mjs', 'js/modules/regions.mjs', 'js/modules/sdr.mjs', 'js/modules/tools.mjs'];
+    'js/modules/player.mjs', 'js/modules/regions.mjs', 'js/modules/sdr.mjs', 'js/modules/sdr-easy.mjs', 'js/modules/tools.mjs'];
   for (const file of files) {
     const src = fs.readFileSync(file, 'utf8');
-    const varName = file === 'js/app.js' ? 'STR' : 'STR_' + file.split('/').pop().replace('.mjs', '').toUpperCase();
+    const varName = file === 'js/app.js' ? 'STR' : file.endsWith('sdr-easy.mjs') ? 'STR_EASY' : 'STR_' + file.split('/').pop().replace('.mjs', '').toUpperCase();
     const pack = vm.runInContext('(' + extractPackLiteral(src, varName) + ')', sandbox);
     for (const lang of ['ar', 'en']) {
       if (pack[lang]) for (const key of Object.keys(pack[lang])) defined[lang].add(key);
@@ -127,7 +127,7 @@ test('i18n: every t() key and data-i18n key in the repo resolves (ar or en pack)
   const used = new Map();
   const jsFiles = ['js/app.js', 'js/modules/map.mjs', 'js/modules/mobile.mjs',
     'js/modules/openwebrx-native.mjs', 'js/modules/player.mjs', 'js/modules/regions.mjs',
-    'js/modules/sdr-adapters.mjs', 'js/modules/sdr-waterfall.mjs', 'js/modules/sdr.mjs',
+    'js/modules/sdr-adapters.mjs', 'js/modules/sdr-easy.mjs', 'js/modules/sdr-waterfall.mjs', 'js/modules/sdr.mjs',
     'js/modules/tools.mjs'];
   for (const file of jsFiles) {
     const src = fs.readFileSync(file, 'utf8');

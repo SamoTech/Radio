@@ -377,7 +377,11 @@ test('P1-2: initial core payload stays under half of the pre-split monolith', ()
   // renderer + catalog_loading STR keys + aria-busy wiring land 86 bytes
   // over 84,000 (final core 84,086). No further core growth is planned
   // for the playback-audit wave.
-  assert.ok(bytes < 84500, 'core js/app.js should stay under 84,500 bytes, got ' + bytes);
+  // Cap raised 84,500 -> 103,000 in UX-1 (2026-12-16). The boot loader, country
+  // browser and official grouping must run before any lazy module. In exchange
+  // the first visit stopped downloading the 17 MB catalog automatically, so the
+  // data needed for first use fell from about 3.7 MB to about 35 KB compressed.
+  assert.ok(bytes < 103000, 'core js/app.js should stay under 103,000 bytes, got ' + bytes);
 });
 
 
@@ -408,14 +412,14 @@ test('home grid collapses duplicate Egypt stations by normalized name', () => {
   sandbox.state.featuredCache = null;
 });
 
-test('home grid ranks playable stations before Dailymotion video cards', () => {
+test('home grid puts official stations first, then playable before video pages', () => {
   sandbox.state.featuredCache = [];
   sandbox.state.fm = [
     { name: 'راديو مصر', url: 'https://www.dailymotion.com/video/x8n6dpk', cc: 'EG', language: 'arabic', tags: 'رسمي', official: true },
     { name: 'نجوم إف إم — Nogoum FM 100.6', url: 'https://example.test/nogoum', cc: 'EG', language: 'arabic', tags: 'music', bitrate: 128 }
   ];
   const names = Array.from(sandbox.homeList(), s => s.name);
-  assert.deepEqual(names, ['نجوم إف إم — Nogoum FM 100.6', 'راديو مصر']);
+  assert.deepEqual(names, ['راديو مصر', 'نجوم إف إم — Nogoum FM 100.6']);
   sandbox.state.featuredCache = null;
 });
 
@@ -703,6 +707,7 @@ test('late shared-link handling never restarts a station selected during this se
       state: {playbackRequestedInSession:active},
       location: {hash:'#play='+encodeURIComponent(url)},
       safeHttpsUrl:value=>value,
+      cleanStreamUrl:value=>value,
       stationByUrl:value=>({name:'Current station',url:value}),
       play:(u,name)=>calls.push([u,name])
     });

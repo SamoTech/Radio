@@ -1,0 +1,1942 @@
+[
+ {
+  "cc": "EG",
+  "broadcaster": "الهيئة الوطنية للإعلام (ماسبيرو)",
+  "website": "https://www.maspero.eg/",
+  "hosts": [],
+  "names": [
+   "^(el[- ]?)?bernameg al[- ]?aam",
+   "^البرنامج العام",
+   "^(إذاعة|اذاعة) (القر[آا]ن الكريم من القاهر[ةه]|صوت العرب|الشرق الأوسط|الشباب والرياضة|القاهرة الكبرى|الأغاني|البرنامج الثقافي)",
+   "^القر[آا]ن الكريم من القاهر[ةه]$"
+  ]
+ },
+ {
+  "cc": "SA",
+  "broadcaster": "هيئة الإذاعة والتلفزيون",
+  "website": "https://www.sba.sa/",
+  "hosts": [
+   "sba.sa"
+  ],
+  "names": [
+   "^(إذاعة|اذاعة) (الرياض|جدة|نداء الإسلام|القر[آا]ن الكريم( من (مكة|السعودية|المملكة).*)?)$",
+   "^saudi quran",
+   "^إذاعة القرآن الكريم \\(مكة",
+   "^sba (riyadh|jeddah|radio)",
+   "^saudia radio",
+   "^(riyadh|jeddah|saudi) radio"
+  ]
+ },
+ {
+  "cc": "MA",
+  "broadcaster": "SNRT",
+  "website": "https://snrtlive.ma/",
+  "hosts": [
+   "snrt.ma"
+  ],
+  "names": [
+   "محمد السادس",
+   "chaine inter",
+   "(al[- ]?)?idaa al[- ]?watania",
+   "^snrt",
+   "الإذاعة الوطنية",
+   "الإذاعة الأمازيغية",
+   "^radio (agadir|casablanca|fes|laayoune|marrakech|tanger|oujda|meknes|tetouan|dakhla|al hoceima)\\b"
+  ]
+ },
+ {
+  "cc": "DZ",
+  "broadcaster": "Radio Algérienne",
+  "website": "https://radioalgerie.dz/",
+  "hosts": [
+   "tda.dz",
+   "radioalgerie.dz"
+  ],
+  "names": []
+ },
+ {
+  "cc": "TN",
+  "broadcaster": "الإذاعة التونسية",
+  "website": "https://www.radiotunisienne.tn/",
+  "hosts": [
+   "radiotunisienne.tn"
+  ],
+  "names": [
+   "^(radio )?(nationale tunisienne|tunis chaine internationale|rtci)\\b",
+   "^radio (tunisie|monastir|gafsa|kef)\\b",
+   "^(الإذاعة|الاذاعة) (الوطنية|الثقافية) ?(التونسية)?",
+   "^إذاعة (تطاوين|قفصة|المنستير|صفاقس|الكاف|الشباب)",
+   "^radio (tataouine|gafsa|monastir|sfax|le kef|jeunes)\\b",
+   "^rtt "
+  ]
+ },
+ {
+  "cc": "LY",
+  "broadcaster": "الإذاعة الليبية",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(إذاعة|راديو) ليبيا (الوطنية|الرسمية)"
+  ]
+ },
+ {
+  "cc": "SD",
+  "broadcaster": "الهيئة العامة للإذاعة والتلفزيون",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "omdurman",
+   "أم ?درمان",
+   "امدرمان"
+  ]
+ },
+ {
+  "cc": "JO",
+  "broadcaster": "مؤسسة الإذاعة والتلفزيون الأردنية",
+  "website": "https://www.jrtv.jo/",
+  "hosts": [
+   "jrtv.jo",
+   "jrtv.gov.jo"
+  ],
+  "names": [
+   "الإذاعة الأردنية",
+   "^(radio jordan|jordan radio|jrtv)",
+   "^(إذاعة|اذاعة) القر[آا]ن الكريم الأردنية"
+  ]
+ },
+ {
+  "cc": "LB",
+  "broadcaster": "إذاعة لبنان",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(إذاعة لبنان|radio liban( 96.*)?$|lebanon radio$)"
+  ]
+ },
+ {
+  "cc": "SY",
+  "broadcaster": "الهيئة العامة للإذاعة والتلفزيون",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(إذاعة دمشق|radio damascus|damascus radio|صوت الشباب|إذاعة سورية|sawt al shabab)"
+  ]
+ },
+ {
+  "cc": "IQ",
+  "broadcaster": "شبكة الإعلام العراقي",
+  "website": "https://www.imn.iq/",
+  "hosts": [
+   "imn.iq"
+  ],
+  "names": [
+   "^(جمهورية العراق|republic of iraq|radio iraqi|iraqi media|إذاعة (العراقية|الفرقان))"
+  ]
+ },
+ {
+  "cc": "PS",
+  "broadcaster": "الهيئة العامة للإذاعة والتلفزيون الفلسطينية",
+  "website": "https://www.pbc.ps/",
+  "hosts": [
+   "pbc.ps"
+  ],
+  "names": [
+   "صوت فلسطين",
+   "voice of palestine"
+  ]
+ },
+ {
+  "cc": "QA",
+  "broadcaster": "المؤسسة القطرية للإعلام",
+  "website": "https://www.qmc.qa/",
+  "hosts": [],
+  "names": [
+   "^(إذاعة|اذاعة) قطر",
+   "^(qatar radio|qbs|qmc)",
+   "القر[آا]ن الكريم.*قطر",
+   "^(إذاعة )?صوت الخليج",
+   "^urdu radio",
+   "^oryx fm",
+   "sout al khaleej"
+  ]
+ },
+ {
+  "cc": "KW",
+  "broadcaster": "وزارة الإعلام الكويتية",
+  "website": "https://www.media.gov.kw/",
+  "hosts": [
+   "media.gov.kw"
+  ],
+  "names": [
+   "^(إذاعة|اذاعة) (الكويت|دولة الكويت)",
+   "^radio kuwait",
+   "^kuwait.*(quran|program|radio)",
+   "القر[آا]ن الكريم.*الكويت"
+  ]
+ },
+ {
+  "cc": "BH",
+  "broadcaster": "هيئة شؤون الإعلام",
+  "website": "https://www.bna.bh/",
+  "hosts": [],
+  "names": [
+   "^(إذاعة|اذاعة|راديو) البحرين",
+   "^radio bahrain",
+   "^bahrain (fm|radio|quran)"
+  ]
+ },
+ {
+  "cc": "OM",
+  "broadcaster": "وزارة الإعلام العمانية",
+  "website": "https://omaninfo.om/",
+  "hosts": [],
+  "names": [
+   "^(إذاعة|اذاعة) (سلطنة )?عُ?مان",
+   "^90\\.4 fm",
+   "^(sultanate of )?oman (radio|fm|quran|general|english)",
+   "سلطنة عمان",
+   "^(إذاعة )?القر[آا]ن الكريم.*عمان"
+  ]
+ },
+ {
+  "cc": "YE",
+  "broadcaster": "المؤسسة العامة للإذاعة والتلفزيون",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(إذاعة|اذاعة) (صنعاء|عدن|الجمهورية)",
+   "راديو صنعاء",
+   "القر[آا]ن الكريم \\(صنعاء\\)"
+  ]
+ },
+ {
+  "cc": "AE",
+  "broadcaster": "هيئات الإعلام الحكومية (أبوظبي / دبي / الشارقة)",
+  "website": "",
+  "hosts": [
+   "admn.ae",
+   "dmi.ae",
+   "sba.net.ae"
+  ],
+  "names": [
+   "^(إذاعة|اذاعة) (أبوظبي|ابوظبي|نور دبي|دبي|الشارقة|القر[آا]ن الكريم من أبوظبي|إمارات)",
+   "^(noor dubai|emarat fm|abu dhabi (radio|classic|quran)|sharjah (radio|quran)|dubai eye|pulse 95)"
+  ]
+ },
+ {
+  "cc": "MR",
+  "broadcaster": "إذاعة موريتانيا",
+  "website": "https://www.radiomauritanie.mr/",
+  "hosts": [
+   "radiomauritanie.mr"
+  ],
+  "names": [
+   "^(إذاعة|اذاعة) موريتانيا",
+   "^radio mauritanie"
+  ]
+ },
+ {
+  "cc": "SO",
+  "broadcaster": "Radio Muqdisho",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "muqdisho|mogadisho|mugdisho"
+  ]
+ },
+ {
+  "cc": "DJ",
+  "broadcaster": "RTD",
+  "website": "https://www.rtd.dj/",
+  "hosts": [
+   "rtd.dj"
+  ],
+  "names": [
+   "^rtd\\b",
+   "radio djibouti",
+   "جيبوتي"
+  ]
+ },
+ {
+  "cc": "KM",
+  "broadcaster": "ORTC",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^ortc\\b",
+   "radio comores"
+  ]
+ },
+ {
+  "cc": "GB",
+  "broadcaster": "BBC",
+  "website": "https://www.bbc.co.uk/sounds",
+  "hosts": [
+   "bbcmedia.co.uk"
+  ],
+  "names": [
+   "^bbc (radio|world|asian|coventry|essex|london|local|hereford|cwr|lancashire|newcastle|tees|sussex|surrey)"
+  ]
+ },
+ {
+  "cc": "IE",
+  "broadcaster": "RTÉ",
+  "website": "https://www.rte.ie/radio/",
+  "hosts": [
+   "rte.ie"
+  ],
+  "names": [
+   "^rt[eé] "
+  ]
+ },
+ {
+  "cc": "FR",
+  "broadcaster": "Radio France / France Médias Monde",
+  "website": "https://www.radiofrance.fr/",
+  "hosts": [
+   "radiofrance.fr",
+   "francebleu.fr"
+  ],
+  "names": [
+   "^(rfi\\b|monte carlo doualiya|france (inter|info|culture|musique|bleu)\\b|franceinfo|fip\\b|mouv')"
+  ]
+ },
+ {
+  "cc": "DE",
+  "broadcaster": "ARD / Deutschlandradio / DW",
+  "website": "https://www.ardaudiothek.de/",
+  "hosts": [
+   "dlf.de",
+   "dradio.de",
+   "swr.de",
+   "dw.com",
+   "br.de",
+   "wdr.de",
+   "ndr.de",
+   "mdr.de",
+   "hr.de",
+   "rbb-online.de",
+   "radiobremen.de",
+   "sr-online.de"
+  ],
+  "names": [
+   "^(deutschlandfunk|dw\\b|ndr ?\\d?|wdr ?\\d|swr ?\\d|mdr |hr ?[1-4]\\b|hr-?info|hr-inforadio|bayern ?[1-3]\\b|br[- ]?(klassik|24|schlager|heimat)|rbb ?(24|888|88|kultur)|radio ?eins\\b|antenne brandenburg|bremen (eins|zwei|vier|next)|sr ?[1-3]\\b|1 ?live\\b|cosmo\\b|funkhaus europa|n-joy\\b|you ?fm\\b|dasding|unserding|puls\\b|fritz\\b)"
+  ]
+ },
+ {
+  "cc": "AT",
+  "broadcaster": "ORF",
+  "website": "https://sound.orf.at/",
+  "hosts": [
+   "orf.at"
+  ],
+  "names": [
+   "^(orf |ö1\\b|oe1\\b|hitradio ö3|ö3\\b|fm4\\b|radio (wien|niederösterreich|oberösterreich|salzburg|steiermark|tirol|vorarlberg|kärnten|burgenland)\\b)"
+  ]
+ },
+ {
+  "cc": "CH",
+  "broadcaster": "SRG SSR",
+  "website": "https://www.srgssr.ch/",
+  "hosts": [
+   "srg-ssr.ch",
+   "srgssr.ch"
+  ],
+  "names": [
+   "^(srf \\d|rts |rsi rete|radio swiss (jazz|pop|classic))"
+  ]
+ },
+ {
+  "cc": "BE",
+  "broadcaster": "VRT / RTBF",
+  "website": "https://www.vrt.be/",
+  "hosts": [
+   "vrtcdn.be",
+   "vrt.be",
+   "rtbf.be"
+  ],
+  "names": [
+   "^(vrt |rtbf|la premi[eè]re|vivacit[eé]|musiq'?3|classic 21|tipik|radio [12]\\b|klara\\b|studio brussel|mnm\\b)"
+  ]
+ },
+ {
+  "cc": "NL",
+  "broadcaster": "NPO",
+  "website": "https://www.nporadio.nl/",
+  "hosts": [
+   "omroep.nl"
+  ],
+  "names": [
+   "^npo "
+  ]
+ },
+ {
+  "cc": "LU",
+  "broadcaster": "radio 100,7",
+  "website": "https://www.100komma7.lu/",
+  "hosts": [
+   "100komma7.lu"
+  ],
+  "names": [
+   "100[.,]7"
+  ]
+ },
+ {
+  "cc": "IT",
+  "broadcaster": "Rai",
+  "website": "https://www.raiplaysound.it/",
+  "hosts": [
+   "rai.it"
+  ],
+  "names": [
+   "^rai[ -]?(radio|isoradio|gr|südtirol|radio\\d)",
+   "^isoradio"
+  ]
+ },
+ {
+  "cc": "ES",
+  "broadcaster": "RTVE",
+  "website": "https://www.rtve.es/radio/",
+  "hosts": [
+   "rtve.es"
+  ],
+  "names": [
+   "^(rne\\b|radio nacional|radio cl[aá]sica\\b|radio exterior|radio 5 (todo|rne)|radio 3 rne|r[aà]dio 4 rne)"
+  ]
+ },
+ {
+  "cc": "PT",
+  "broadcaster": "RTP",
+  "website": "https://www.rtp.pt/play/direto",
+  "hosts": [
+   "rtp.pt"
+  ],
+  "names": [
+   "^(antena [123]\\b|rdp |rtp )"
+  ]
+ },
+ {
+  "cc": "GR",
+  "broadcaster": "ERT",
+  "website": "https://www.ertecho.gr/",
+  "hosts": [
+   "ert.gr"
+  ],
+  "names": [
+   "^(ert |ερτ)"
+  ]
+ },
+ {
+  "cc": "CY",
+  "broadcaster": "ΡΙΚ / CyBC",
+  "website": "https://www.rik.cy/",
+  "hosts": [
+   "rik.cy",
+   "cybc.com.cy"
+  ],
+  "names": [
+   "^(cybc|rik ?\\d|ρικ|ραδιο ?κυπρος|τρίτο πρόγραμμα ρικ)"
+  ]
+ },
+ {
+  "cc": "MT",
+  "broadcaster": "PBS Malta",
+  "website": "https://radjumalta.mt/",
+  "hosts": [
+   "pbs.com.mt"
+  ],
+  "names": [
+   "^(radju malta|magic malta)"
+  ]
+ },
+ {
+  "cc": "VA",
+  "broadcaster": "Radio Vaticana",
+  "website": "https://www.vaticannews.va/",
+  "hosts": [
+   "vatican.va",
+   "radiovaticana.va",
+   "vaticannews.va"
+  ],
+  "names": [
+   "^(radio vatican|vatican (news|radio))"
+  ]
+ },
+ {
+  "cc": "SM",
+  "broadcaster": "San Marino RTV",
+  "website": "https://www.sanmarinortv.sm/",
+  "hosts": [
+   "sanmarinortv.sm"
+  ],
+  "names": [
+   "san marino"
+  ]
+ },
+ {
+  "cc": "AD",
+  "broadcaster": "RTVA",
+  "website": "https://www.andorradifusio.ad/",
+  "hosts": [
+   "andorradifusio.ad"
+  ],
+  "names": [
+   "^(rna|r[aà]dio nacional d'andorra|andorra m[uú]sica)"
+  ]
+ },
+ {
+  "cc": "SE",
+  "broadcaster": "Sveriges Radio",
+  "website": "https://www.sverigesradio.se/",
+  "hosts": [
+   "sr.se"
+  ],
+  "names": [
+   "^(sveriges radio|sr p[1-6]|p4 )"
+  ]
+ },
+ {
+  "cc": "NO",
+  "broadcaster": "NRK",
+  "website": "https://radio.nrk.no/",
+  "hosts": [
+   "nrk.no"
+  ],
+  "names": [
+   "^nrk "
+  ]
+ },
+ {
+  "cc": "DK",
+  "broadcaster": "DR",
+  "website": "https://www.dr.dk/lyd",
+  "hosts": [
+   "dr.dk"
+  ],
+  "names": [
+   "^dr (p\\d|nyheder|langb)"
+  ]
+ },
+ {
+  "cc": "FI",
+  "broadcaster": "Yle",
+  "website": "https://areena.yle.fi/podcastit",
+  "hosts": [
+   "yle.fi"
+  ],
+  "names": [
+   "^yle "
+  ]
+ },
+ {
+  "cc": "IS",
+  "broadcaster": "RÚV",
+  "website": "https://www.ruv.is/",
+  "hosts": [
+   "ruv.is"
+  ],
+  "names": [
+   "^(r[uú]v|rás [123])"
+  ]
+ },
+ {
+  "cc": "FO",
+  "broadcaster": "Kringvarp Føroya",
+  "website": "https://kvf.fo/",
+  "hosts": [
+   "kringvarp.fo",
+   "kvf.fo"
+  ],
+  "names": []
+ },
+ {
+  "cc": "GL",
+  "broadcaster": "KNR",
+  "website": "https://knr.gl/",
+  "hosts": [
+   "knr.gl"
+  ],
+  "names": [
+   "^knr|kalaallit nunaata"
+  ]
+ },
+ {
+  "cc": "EE",
+  "broadcaster": "ERR",
+  "website": "https://err.ee/",
+  "hosts": [
+   "err.ee"
+  ],
+  "names": []
+ },
+ {
+  "cc": "LV",
+  "broadcaster": "Latvijas Radio",
+  "website": "https://latvijasradio.lsm.lv/",
+  "hosts": [
+   "latvijasradio.lv"
+  ],
+  "names": [
+   "^latvijas radio"
+  ]
+ },
+ {
+  "cc": "LT",
+  "broadcaster": "LRT",
+  "website": "https://www.lrt.lt/radioteka",
+  "hosts": [
+   "lrt.lt"
+  ],
+  "names": [
+   "^lrt "
+  ]
+ },
+ {
+  "cc": "PL",
+  "broadcaster": "Polskie Radio",
+  "website": "https://www.polskieradio.pl/",
+  "hosts": [
+   "polskieradio.pl"
+  ],
+  "names": [
+   "^(polskie radio|pr (jedynka|dw[oó]jka|tr[oó]jka))"
+  ]
+ },
+ {
+  "cc": "CZ",
+  "broadcaster": "Český rozhlas",
+  "website": "https://www.rozhlas.cz/",
+  "hosts": [
+   "rozhlas.cz",
+   "rozhlas.stream"
+  ],
+  "names": [
+   "^(č?c?esk[yý] rozhlas|čro |cro )"
+  ]
+ },
+ {
+  "cc": "SK",
+  "broadcaster": "STVR (RTVS)",
+  "website": "https://www.rtvs.sk/radio",
+  "hosts": [
+   "rtvs.sk",
+   "stvr.sk"
+  ],
+  "names": [
+   "^(rtvs|stvr|r[aá]dio (slovensko|regina|devin|dev[ií]n|_?fm|patria|junior|litera|klasika)\\b|slovensk[yý] rozhlas)"
+  ]
+ },
+ {
+  "cc": "HU",
+  "broadcaster": "Magyar Rádió (MTVA)",
+  "website": "https://mediaklikk.hu/",
+  "hosts": [],
+  "names": [
+   "^(mr ?\\d|kossuth|pet[oő]fi r|bart[oó]k r|dank[oó] r|nemzetis[eé]gi)"
+  ]
+ },
+ {
+  "cc": "RO",
+  "broadcaster": "Radio România",
+  "website": "https://www.srr.ro/",
+  "hosts": [
+   "srr.ro"
+  ],
+  "names": [
+   "^radio rom[aâ]nia\\b"
+  ]
+ },
+ {
+  "cc": "MD",
+  "broadcaster": "Teleradio-Moldova",
+  "website": "https://trm.md/",
+  "hosts": [
+   "trm.md"
+  ],
+  "names": [
+   "^radio moldova"
+  ]
+ },
+ {
+  "cc": "BG",
+  "broadcaster": "БНР",
+  "website": "https://bnr.bg/",
+  "hosts": [
+   "bnr.bg"
+  ],
+  "names": [
+   "^(бнр|bnr )",
+   "^(радио|radio) (софия|варна|бургас|пловдив|благоевград|кърджали|видин|стара загора|шумен)\\b",
+   "хоризонт|христо ботев"
+  ]
+ },
+ {
+  "cc": "UA",
+  "broadcaster": "Суспільне / Українське радіо",
+  "website": "https://suspilne.media/",
+  "hosts": [
+   "suspilne.media",
+   "nrcu.gov.ua"
+  ],
+  "names": [
+   "^(українське радіо|ukrainian radio|ur-?1|радіо (промінь|культура)\\b|radio (promin|kultura)\\b|армія fm)"
+  ]
+ },
+ {
+  "cc": "BY",
+  "broadcaster": "Белтелерадиокомпания",
+  "website": "https://www.tvr.by/",
+  "hosts": [
+   "tvr.by"
+  ],
+  "names": [
+   "^рад[иі]?[оыё]+ (ст[ао]л[иiі]ца|брест|гродно|могил[её]в|витебск|гомель)",
+   "^(первый национальный|радио (сталіца|сталица|беларусь)|канал культура|radio belarus|першы нацыянальны)"
+  ]
+ },
+ {
+  "cc": "RU",
+  "broadcaster": "ВГТРК",
+  "website": "https://smotrim.ru/",
+  "hosts": [
+   "vgtrk.cdnvideo.ru",
+   "icecast.vgtrk.cdnvideo.ru"
+  ],
+  "names": [
+   "^(радио россии|вести fm|вести фм|маяк$|радио маяк|радио культура|vesti fm|radio mayak|radio rossii)"
+  ]
+ },
+ {
+  "cc": "RS",
+  "broadcaster": "RTS",
+  "website": "https://www.rts.rs/radio.html",
+  "hosts": [
+   "rts.rs"
+  ],
+  "names": [
+   "^(радио београд|radio beograd [123])",
+   "^(рtс|rts)\\b"
+  ]
+ },
+ {
+  "cc": "HR",
+  "broadcaster": "HRT",
+  "website": "https://radio.hrt.hr/",
+  "hosts": [
+   "hrt.hr"
+  ],
+  "names": [
+   "^(hrt\\b|hr ?[123]\\b|hrvatski radio [123]?\\b)"
+  ]
+ },
+ {
+  "cc": "SI",
+  "broadcaster": "RTV Slovenija",
+  "website": "https://www.rtvslo.si/radio",
+  "hosts": [
+   "rtvslo.si"
+  ],
+  "names": [
+   "^(rtv slo|val 202|radio prvi|prvi program|program ars|radio slovenia international|ars\\b|radio (koper|capodistria|maribor)\\b)"
+  ]
+ },
+ {
+  "cc": "BA",
+  "broadcaster": "BHRT / RTRS / RTV FBiH",
+  "website": "https://bhrt.ba/",
+  "hosts": [
+   "bhrt.ba",
+   "rtrs.tv",
+   "federalna.ba"
+  ],
+  "names": [
+   "^(bh ?radio ?1|radio (federacije|republike srpske)|federalni radio|rtrs)"
+  ]
+ },
+ {
+  "cc": "ME",
+  "broadcaster": "RTCG",
+  "website": "https://rtcg.me/",
+  "hosts": [
+   "rtcg.me"
+  ],
+  "names": [
+   "^(radio crne gore|radio 98|rtcg|radio montenegro)"
+  ]
+ },
+ {
+  "cc": "MK",
+  "broadcaster": "МРТ",
+  "website": "https://mrt.com.mk/",
+  "hosts": [
+   "mrt.com.mk"
+  ],
+  "names": [
+   "^(македонско радио|makedonsko radio|мрт)"
+  ]
+ },
+ {
+  "cc": "AL",
+  "broadcaster": "RTSH",
+  "website": "https://www.rtsh.al/",
+  "hosts": [
+   "rtsh.al",
+   "rtsh.dev"
+  ],
+  "names": [
+   "^(rtsh|radio tirana)"
+  ]
+ },
+ {
+  "cc": "XK",
+  "broadcaster": "RTK",
+  "website": "https://www.rtklive.com/",
+  "hosts": [
+   "rtklive.com"
+  ],
+  "names": [
+   "^(radio kosova [12]|rtk|radio blue sky)"
+  ]
+ },
+ {
+  "cc": "TR",
+  "broadcaster": "TRT",
+  "website": "https://www.trtdinle.com/",
+  "hosts": [
+   "trt.com.tr",
+   "trt.net.tr"
+  ],
+  "names": [
+   "^trt "
+  ]
+ },
+ {
+  "cc": "US",
+  "broadcaster": "NPR / VOA / public radio",
+  "website": "https://www.npr.org/",
+  "hosts": [
+   "npr.org"
+  ],
+  "names": [
+   "^(npr\\b|voa\\b|voice of america|wnyc\\b|wbur\\b|kqed\\b|kcrw\\b|wbez\\b|whyy\\b|wamu\\b|kexp\\b|wgbh|gbh\\b|kuow\\b|minnesota public radio|mpr news|opb\\b|kpcc\\b|laist|colorado public radio|wqxr\\b|wxpn\\b|wfmt\\b|kut\\b|kutx\\b|texas public radio|georgia public|vermont public|maine public|iowa public radio|wisconsin public radio|wosu\\b|wunc\\b|kpbs\\b|klcc\\b|kjzz\\b)"
+  ]
+ },
+ {
+  "cc": "CA",
+  "broadcaster": "CBC / Radio-Canada",
+  "website": "https://www.cbc.ca/listen",
+  "hosts": [
+   "radio-canada.ca",
+   "cbc.ca"
+  ],
+  "names": [
+   "^(cbc\\b|ici (premi[eè]re|musique|radio)|radio-canada)"
+  ]
+ },
+ {
+  "cc": "MX",
+  "broadcaster": "IMER / Radio Educación / Radio UNAM",
+  "website": "https://www.imer.mx/",
+  "hosts": [
+   "imer.mx",
+   "imer.gob.mx",
+   "radioeducacion.edu.mx",
+   "unam.mx"
+  ],
+  "names": [
+   "^(imer\\b|radio educaci[oó]n|radio unam|reactor 105|horizonte 107|la b grande)"
+  ]
+ },
+ {
+  "cc": "AR",
+  "broadcaster": "Radio Nacional",
+  "website": "https://www.radionacional.com.ar/",
+  "hosts": [
+   "radionacional.com.ar"
+  ],
+  "names": [
+   "^(radio )?nacional (am|fm|rock|cl[aá]sica|folkl[oó]rica|buenos aires|argentina)|^radio nacional\\b|^lra ?\\d"
+  ]
+ },
+ {
+  "cc": "BR",
+  "broadcaster": "EBC",
+  "website": "https://radios.ebc.com.br/",
+  "hosts": [
+   "ebc.com.br"
+  ],
+  "names": [
+   "^(r[aá]dio )?(nacional (fm|am|da amaz[oô]nia|de bras[ií]lia|do alto|rio)|mec\\b|r[aá]dio c[aâ]mara( 96.*)?$|senado fm|r[aá]dio senado|cultura fm 103)"
+  ]
+ },
+ {
+  "cc": "CL",
+  "broadcaster": "Radio Universidad de Chile",
+  "website": "https://radio.uchile.cl/",
+  "hosts": [
+   "uchile.cl"
+  ],
+  "names": [
+   "^radio (universidad de chile|usach)"
+  ]
+ },
+ {
+  "cc": "CO",
+  "broadcaster": "RTVC",
+  "website": "https://www.radionacional.co/",
+  "hosts": [
+   "rtvc.gov.co",
+   "radionacional.co",
+   "radionica.rocks"
+  ],
+  "names": [
+   "^(radio nacional de colombia|radi[oó]nica\\b|radio nacional)"
+  ]
+ },
+ {
+  "cc": "PE",
+  "broadcaster": "Radio Nacional del Perú (IRTP)",
+  "website": "https://www.radionacional.gob.pe/",
+  "hosts": [
+   "radionacional.gob.pe",
+   "radionacional.com.pe"
+  ],
+  "names": [
+   "^(radio nacional)"
+  ]
+ },
+ {
+  "cc": "UY",
+  "broadcaster": "SODRE / RNU",
+  "website": "https://mediospublicos.uy/",
+  "hosts": [
+   "mediospublicos.uy"
+  ],
+  "names": [
+   "^(radio uruguay|emisora del sur|babel fm|radio cultura uruguay|radio sodre|cl[aá]sica 650)"
+  ]
+ },
+ {
+  "cc": "PY",
+  "broadcaster": "Radio Nacional del Paraguay",
+  "website": "https://www.radionacional.gov.py/",
+  "hosts": [
+   "radionacional.gov.py"
+  ],
+  "names": [
+   "^radio nacional"
+  ]
+ },
+ {
+  "cc": "BO",
+  "broadcaster": "Bolivia TV / Radio Illimani",
+  "website": "https://www.patrianueva.bo/",
+  "hosts": [],
+  "names": [
+   "^(radio illimani|red patria nueva|patria nueva)"
+  ]
+ },
+ {
+  "cc": "EC",
+  "broadcaster": "Medios Públicos",
+  "website": "https://www.radiopublica.ec/",
+  "hosts": [
+   "radiopublica.ec"
+  ],
+  "names": [
+   "^(radio p[uú]blica|p[uú]blica fm|pichincha universal)"
+  ]
+ },
+ {
+  "cc": "VE",
+  "broadcaster": "RNV",
+  "website": "http://rnv.gob.ve/",
+  "hosts": [
+   "rnv.gob.ve"
+  ],
+  "names": [
+   "^(rnv\\b|radio nacional de venezuela|yvke|alba ciudad)"
+  ]
+ },
+ {
+  "cc": "CU",
+  "broadcaster": "ICRT",
+  "website": "https://www.radiocubana.cu/",
+  "hosts": [
+   "icrt.cu",
+   "rrebelde.cu"
+  ],
+  "names": [
+   "^(radio (rebelde|reloj|progreso|habana cuba|enciclopedia|taino|ta[ií]no|musical nacional|cadena habana)|cmbf|cmhw)"
+  ]
+ },
+ {
+  "cc": "DO",
+  "broadcaster": "CERTV",
+  "website": "https://certv.gob.do/",
+  "hosts": [
+   "certv.gob.do"
+  ],
+  "names": [
+   "^(quisqueya fm|radio santo domingo|certv|dominicana fm)"
+  ]
+ },
+ {
+  "cc": "CR",
+  "broadcaster": "SINART",
+  "website": "https://costaricaradio.cr/",
+  "hosts": [
+   "sinart.go.cr",
+   "costaricaradio.cr"
+  ],
+  "names": [
+   "^(radio nacional|costa rica radio|radio (universidad|870))"
+  ]
+ },
+ {
+  "cc": "PA",
+  "broadcaster": "SERTV",
+  "website": "https://sertv.gob.pa/",
+  "hosts": [
+   "sertv.gob.pa"
+  ],
+  "names": [
+   "^(radio nacional|nacional fm|crisol fm)"
+  ]
+ },
+ {
+  "cc": "NI",
+  "broadcaster": "Radio Nicaragua",
+  "website": "https://radionicaragua.com.ni/",
+  "hosts": [
+   "radionicaragua.com.ni"
+  ],
+  "names": [
+   "^(radio nicaragua|nueva radio ya)"
+  ]
+ },
+ {
+  "cc": "HN",
+  "broadcaster": "Radio Nacional de Honduras",
+  "website": "https://rnh.hn/",
+  "hosts": [
+   "rnh.hn"
+  ],
+  "names": [
+   "^(radio nacional|rnh)$"
+  ]
+ },
+ {
+  "cc": "SV",
+  "broadcaster": "Radio Nacional de El Salvador",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^radio nacional"
+  ]
+ },
+ {
+  "cc": "GT",
+  "broadcaster": "TGW",
+  "website": "https://radiotgw.gob.gt/",
+  "hosts": [
+   "radiotgw.gob.gt"
+  ],
+  "names": [
+   "tgw"
+  ]
+ },
+ {
+  "cc": "JM",
+  "broadcaster": "Radio Jamaica (RJR)",
+  "website": "https://radiojamaicanewsonline.com/",
+  "hosts": [],
+  "names": [
+   "^(rjr\\b|radio jamaica)"
+  ]
+ },
+ {
+  "cc": "TT",
+  "broadcaster": "TTT",
+  "website": "https://www.ttt.live/",
+  "hosts": [],
+  "names": [
+   "^(sky 99|talk city|91\\.1 ttt|next 99)"
+  ]
+ },
+ {
+  "cc": "BB",
+  "broadcaster": "CBC Barbados",
+  "website": "https://www.cbc.bb/",
+  "hosts": [
+   "cbc.bb"
+  ],
+  "names": [
+   "^(cbc|98\\.1 the one|94\\.7|100\\.7 quality|quality 100)"
+  ]
+ },
+ {
+  "cc": "BS",
+  "broadcaster": "ZNS",
+  "website": "https://znsbahamas.com/",
+  "hosts": [
+   "znsbahamas.com"
+  ],
+  "names": [
+   "^zns"
+  ]
+ },
+ {
+  "cc": "GY",
+  "broadcaster": "NCN",
+  "website": "https://ncnguyana.com/",
+  "hosts": [],
+  "names": [
+   "^(ncn|voice of guyana)"
+  ]
+ },
+ {
+  "cc": "SR",
+  "broadcaster": "SRS",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^((radio )?srs\\b|stichting radio)"
+  ]
+ },
+ {
+  "cc": "HT",
+  "broadcaster": "RNH",
+  "website": "https://www.rtnh.ht/",
+  "hosts": [],
+  "names": [
+   "^(radio nationale|rnh|rtnh)\\b"
+  ]
+ },
+ {
+  "cc": "JP",
+  "broadcaster": "NHK",
+  "website": "https://www.nhk.or.jp/radio/",
+  "hosts": [
+   "nhkworld.jp",
+   "nhk.jp",
+   "nhk.or.jp"
+  ],
+  "names": [
+   "^(nhk)"
+  ]
+ },
+ {
+  "cc": "KR",
+  "broadcaster": "KBS / EBS",
+  "website": "https://www.kbs.co.kr/",
+  "hosts": [
+   "kbs.co.kr",
+   "ebs.co.kr"
+  ],
+  "names": [
+   "^(kbs|ebs|tbs (e)?fm)"
+  ]
+ },
+ {
+  "cc": "KP",
+  "broadcaster": "조선중앙방송",
+  "website": "",
+  "hosts": [
+   "koryocdn.org"
+  ],
+  "names": [
+   "^(korean central|kcbs|voice of korea|pyongyang)"
+  ]
+ },
+ {
+  "cc": "CN",
+  "broadcaster": "中央广播电视总台 CNR / CRI",
+  "website": "https://www.cnr.cn/",
+  "hosts": [
+   "cnr.cn",
+   "cri.cn"
+  ],
+  "names": [
+   "^(cnr|cri\\b|中国之声|经济之声|音乐之声|中央人民广播)"
+  ]
+ },
+ {
+  "cc": "TW",
+  "broadcaster": "中央廣播電臺 / 教育電台",
+  "website": "https://www.rti.org.tw/",
+  "hosts": [
+   "rti.org.tw",
+   "ner.gov.tw"
+  ],
+  "names": [
+   "^(rti\\b|中央廣播|教育廣播|國立教育|漢聲|警察廣播|radio taiwan international)"
+  ]
+ },
+ {
+  "cc": "HK",
+  "broadcaster": "RTHK",
+  "website": "https://www.rthk.hk/radio",
+  "hosts": [
+   "rthk.hk",
+   "rthkaod3-vh.akamaihd.net"
+  ],
+  "names": [
+   "^(rthk|香港電台|香港电台)"
+  ]
+ },
+ {
+  "cc": "MO",
+  "broadcaster": "TDM",
+  "website": "https://www.tdm.com.mo/",
+  "hosts": [
+   "tdm.com.mo"
+  ],
+  "names": [
+   "^(tdm|r[aá]dio macau|ou mun)"
+  ]
+ },
+ {
+  "cc": "MN",
+  "broadcaster": "МҮОНРТ",
+  "website": "https://www.mnb.mn/",
+  "hosts": [
+   "mnb.mn"
+  ],
+  "names": [
+   "^(mnb|монголын радио|p3)"
+  ]
+ },
+ {
+  "cc": "IN",
+  "broadcaster": "Prasar Bharati — All India Radio",
+  "website": "https://newsonair.gov.in/",
+  "hosts": [
+   "airhlspush.pc.cdn.bitgravity.com",
+   "newsonair.gov.in"
+  ],
+  "names": [
+   "^(air |all india radio|akashvani|vividh bharati|fm (gold|rainbow))"
+  ]
+ },
+ {
+  "cc": "PK",
+  "broadcaster": "Radio Pakistan (PBC)",
+  "website": "https://www.radio.gov.pk/",
+  "hosts": [
+   "radio.gov.pk"
+  ],
+  "names": [
+   "^radio pakistan"
+  ]
+ },
+ {
+  "cc": "BD",
+  "broadcaster": "Bangladesh Betar",
+  "website": "http://www.betar.gov.bd/",
+  "hosts": [
+   "betar.gov.bd"
+  ],
+  "names": [
+   "betar\\b"
+  ]
+ },
+ {
+  "cc": "LK",
+  "broadcaster": "SLBC",
+  "website": "https://www.slbc.lk/",
+  "hosts": [
+   "slbc.lk"
+  ],
+  "names": [
+   "^(slbc|city fm|radio sri lanka|sinhala national|sinhala commercial|thendral|tamil national|vidula)"
+  ]
+ },
+ {
+  "cc": "NP",
+  "broadcaster": "Radio Nepal",
+  "website": "https://radionepal.gov.np/",
+  "hosts": [
+   "radionepal.gov.np"
+  ],
+  "names": [
+   "^radio nepal"
+  ]
+ },
+ {
+  "cc": "BT",
+  "broadcaster": "BBS",
+  "website": "http://www.bbs.bt/",
+  "hosts": [
+   "bbs.bt"
+  ],
+  "names": []
+ },
+ {
+  "cc": "MV",
+  "broadcaster": "PSM",
+  "website": "https://psmnews.mv/",
+  "hosts": [
+   "psm.mv"
+  ],
+  "names": []
+ },
+ {
+  "cc": "AF",
+  "broadcaster": "RTA",
+  "website": "https://rta.af/",
+  "hosts": [
+   "rta.af"
+  ],
+  "names": [
+   "^(radio (television )?afghanistan|rta\\b|radio kabul)"
+  ]
+ },
+ {
+  "cc": "IR",
+  "broadcaster": "صدا و سیما",
+  "website": "https://radio.iranseda.ir/",
+  "hosts": [
+   "iranseda.ir",
+   "irib.ir",
+   "iranradio.ir"
+  ],
+  "names": [
+   "^(radio iran$|رادیو (ایران|پیام|جوان|معارف|فرهنگ|قرآن|ورزش))"
+  ]
+ },
+ {
+  "cc": "ID",
+  "broadcaster": "RRI",
+  "website": "https://rri.co.id/",
+  "hosts": [
+   "rri.co.id"
+  ],
+  "names": [
+   "^(rri\\b|pro ?[1234] rri|voice of indonesia)"
+  ]
+ },
+ {
+  "cc": "MY",
+  "broadcaster": "RTM",
+  "website": "https://rtmklik.rtm.gov.my/",
+  "hosts": [
+   "rtm.gov.my"
+  ],
+  "names": [
+   "^(rtm\\b|nasional fm|nasional klasik|ai fm|minnal fm|traxx fm|asyik fm|radio klasik|klasik nasional|(perlis|kedah|mutiara|perak|selangor|negeri|melaka|johor|pahang|terengganu|kelantan|sarawak|sabah|labuan|kl|langkawi|bintulu|sibu|miri) ?fm\\b)"
+  ]
+ },
+ {
+  "cc": "SG",
+  "broadcaster": "Mediacorp",
+  "website": "https://www.mediacorp.sg/",
+  "hosts": [
+   "mediacorp.sg"
+  ],
+  "names": [
+   "^(cna ?938|class 95|gold 90|symphony 924|987 ?fm|yes 933|love 97|capital 95|warna 94|ria 89|oli 96|mediacorp)"
+  ]
+ },
+ {
+  "cc": "BN",
+  "broadcaster": "RTB",
+  "website": "https://www.rtb.gov.bn/",
+  "hosts": [
+   "rtb.gov.bn"
+  ],
+  "names": [
+   "^(pelangi|nasional fm|pilihan|harmoni|nur islam|rtb)"
+  ]
+ },
+ {
+  "cc": "TH",
+  "broadcaster": "NBT / MCOT / Thai PBS",
+  "website": "https://radio.prd.go.th/",
+  "hosts": [
+   "prd.go.th",
+   "mcot.net",
+   "thaipbs.or.th",
+   "thaipbsradio.com"
+  ],
+  "names": [
+   "^(nbt radio|mcot|thai ?pbs (radio|podcast)|วิทยุไทยพีบีเอส|radio thailand|สวท)"
+  ]
+ },
+ {
+  "cc": "VN",
+  "broadcaster": "VOV",
+  "website": "https://vov.vn/",
+  "hosts": [
+   "vov.vn",
+   "vovmedia.vn"
+  ],
+  "names": [
+   "^vov"
+  ]
+ },
+ {
+  "cc": "PH",
+  "broadcaster": "PBS — Radyo Pilipinas",
+  "website": "https://pbs.gov.ph/",
+  "hosts": [
+   "pbs.gov.ph"
+  ],
+  "names": [
+   "^(radyo pilipinas|republika fm|dzrb|fm1 104|fm2 87)"
+  ]
+ },
+ {
+  "cc": "LA",
+  "broadcaster": "LNR",
+  "website": "https://lnr.org.la/",
+  "hosts": [
+   "lnr.org.la"
+  ],
+  "names": []
+ },
+ {
+  "cc": "KH",
+  "broadcaster": "RNK",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(national radio|rnk|wmc)"
+  ]
+ },
+ {
+  "cc": "MM",
+  "broadcaster": "MRTV",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(mrtv|myanmar (athan|radio)|thazin)"
+  ]
+ },
+ {
+  "cc": "KZ",
+  "broadcaster": "Қазақ радиосы",
+  "website": "https://qazradio.fm/",
+  "hosts": [
+   "kaztrk.kz",
+   "qazradio.fm"
+  ],
+  "names": [
+   "^(қазақ радиосы|казахское радио|qazaq radio|шалқар|шалкар|astana radio|classic radio kz)"
+  ]
+ },
+ {
+  "cc": "UZ",
+  "broadcaster": "O'zbekiston MTRK",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(o.?zbekiston|yoshlar|mahalla|узбекистон)"
+  ]
+ },
+ {
+  "cc": "KG",
+  "broadcaster": "КТРК",
+  "website": "https://www.ktrk.kg/",
+  "hosts": [
+   "utrk.kg",
+   "ktrk.kg"
+  ],
+  "names": [
+   "^(биринчи радио|birinchi radio|кыргыз радио|кыргыз обону|мин кыял|достук)"
+  ]
+ },
+ {
+  "cc": "AZ",
+  "broadcaster": "AzTV / İTV",
+  "website": "https://itv.az/",
+  "hosts": [
+   "itv.az",
+   "aztv.az"
+  ],
+  "names": [
+   "^(azərbaycan radiosu|azerbaycan radiosu|ictimai radio|respublika radio)"
+  ]
+ },
+ {
+  "cc": "AM",
+  "broadcaster": "Հանրային ռադիո",
+  "website": "https://hy.armradio.am/",
+  "hosts": [
+   "armradio.am"
+  ],
+  "names": [
+   "^(public radio|armenian public|հանրային|radio van$|armradio)"
+  ]
+ },
+ {
+  "cc": "GE",
+  "broadcaster": "GPB",
+  "website": "https://1tv.ge/",
+  "hosts": [
+   "gpb.ge",
+   "1tv.ge"
+  ],
+  "names": [
+   "(radio adjara)",
+   "^(georgian public|radio 1 georgia|საზოგადოებრივი|პირველი რადიო|gpb)"
+  ]
+ },
+ {
+  "cc": "ZA",
+  "broadcaster": "SABC",
+  "website": "https://www.sabc.co.za/",
+  "hosts": [
+   "sabc.co.za"
+  ],
+  "names": [
+   "^(sabc\\b|sa ?fm\\b|rsg\\b|5 ?fm\\b|metro ?fm\\b|good hope fm|ukhozi|umhlobo|lesedi|motsweding|thobela|ikwekwezi|ligwalagwala|munghana|phalaphala|lotus fm|radio 2000|tru fm|trufm)"
+  ]
+ },
+ {
+  "cc": "NG",
+  "broadcaster": "FRCN / Voice of Nigeria",
+  "website": "https://radionigeria.gov.ng/",
+  "hosts": [
+   "radionigeria.gov.ng",
+   "von.gov.ng"
+  ],
+  "names": [
+   "^(radio nigeria|voice of nigeria|frcn|capital fm 92)"
+  ]
+ },
+ {
+  "cc": "GH",
+  "broadcaster": "GBC",
+  "website": "https://www.gbcghanaonline.com/",
+  "hosts": [
+   "gbcghanaonline.com"
+  ],
+  "names": [
+   "^(gbc\\b|uniiq|unique fm|obonu|garden city radio|radio central|radio savannah|volta star)"
+  ]
+ },
+ {
+  "cc": "KE",
+  "broadcaster": "KBC",
+  "website": "https://www.kbc.co.ke/",
+  "hosts": [
+   "kbc.co.ke"
+  ],
+  "names": [
+   "^(kbc|coro fm|radio taifa|pwani fm|minto fm|kitwek|mayienga|ingo fm)"
+  ]
+ },
+ {
+  "cc": "TZ",
+  "broadcaster": "TBC",
+  "website": "https://www.tbc.go.tz/",
+  "hosts": [
+   "tbc.go.tz"
+  ],
+  "names": [
+   "^tbc"
+  ]
+ },
+ {
+  "cc": "UG",
+  "broadcaster": "UBC",
+  "website": "https://ubc.go.ug/",
+  "hosts": [
+   "ubc.go.ug"
+  ],
+  "names": [
+   "^ubc\\b"
+  ]
+ },
+ {
+  "cc": "RW",
+  "broadcaster": "RBA",
+  "website": "https://rba.co.rw/",
+  "hosts": [
+   "rba.co.rw"
+  ],
+  "names": [
+   "^(radio rwanda|magic fm|rc )"
+  ]
+ },
+ {
+  "cc": "BI",
+  "broadcaster": "RTNB",
+  "website": "https://www.rtnb.bi/",
+  "hosts": [
+   "rtnb.bi"
+  ],
+  "names": [
+   "^(rtnb|radio nationale)"
+  ]
+ },
+ {
+  "cc": "ET",
+  "broadcaster": "EBC / Fana",
+  "website": "https://www.ebc.et/",
+  "hosts": [
+   "ebc.et"
+  ],
+  "names": [
+   "^(ebc|ethiopia(n)? (national )?radio|fana)"
+  ]
+ },
+ {
+  "cc": "ER",
+  "broadcaster": "Dimtsi Hafash",
+  "website": "https://shabait.com/",
+  "hosts": [],
+  "names": [
+   "(dimtsi|hafash|ድምጺ ሓፋሽ)"
+  ]
+ },
+ {
+  "cc": "MG",
+  "broadcaster": "RNM",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(radio nasionaly|radio nationale|rnm)"
+  ]
+ },
+ {
+  "cc": "MU",
+  "broadcaster": "MBC",
+  "website": "https://mbcradio.tv/",
+  "hosts": [
+   "mbconline.xyz",
+   "mbcplay.tv"
+  ],
+  "names": [
+   "^(mbc|kool fm|taal fm|best fm|radio maurice|music fm)"
+  ]
+ },
+ {
+  "cc": "SC",
+  "broadcaster": "SBC",
+  "website": "https://www.sbc.sc/",
+  "hosts": [
+   "sbc.sc"
+  ],
+  "names": [
+   "^(sbc|radyo sesel|paradise fm)"
+  ]
+ },
+ {
+  "cc": "MW",
+  "broadcaster": "MBC Malawi",
+  "website": "https://mbc.mw/",
+  "hosts": [
+   "mbc.mw"
+  ],
+  "names": [
+   "^mbc"
+  ]
+ },
+ {
+  "cc": "ZM",
+  "broadcaster": "ZNBC",
+  "website": "https://www.znbc.co.zm/",
+  "hosts": [
+   "znbc.co.zm"
+  ],
+  "names": [
+   "^(znbc|radio (1|2|4) znbc)"
+  ]
+ },
+ {
+  "cc": "ZW",
+  "broadcaster": "ZBC",
+  "website": "https://www.zbc.co.zw/",
+  "hosts": [
+   "zbc.co.zw"
+  ],
+  "names": [
+   "^(zbc|radio zimbabwe|national fm|power ?fm|classic 263|khulumani)"
+  ]
+ },
+ {
+  "cc": "BW",
+  "broadcaster": "Radio Botswana",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(radio botswana|rb ?[12])"
+  ]
+ },
+ {
+  "cc": "NA",
+  "broadcaster": "NBC Namibia",
+  "website": "https://nbc.na/",
+  "hosts": [
+   "nbc.na"
+  ],
+  "names": [
+   "^(nbc|national fm)"
+  ]
+ },
+ {
+  "cc": "AO",
+  "broadcaster": "RNA",
+  "website": "https://rna.ao/",
+  "hosts": [
+   "rna.ao"
+  ],
+  "names": [
+   "^(rna\\b|r[aá]dio nacional|r[aá]dio (luanda|5|n.?gola|fm est[eé]reo)\\b|r[aá]dio cinco)"
+  ]
+ },
+ {
+  "cc": "MZ",
+  "broadcaster": "Rádio Moçambique",
+  "website": "https://www.rm.co.mz/",
+  "hosts": [
+   "rm.co.mz"
+  ],
+  "names": [
+   "^(r[aá]dio mo[cç]ambique|rm |antena nacional)"
+  ]
+ },
+ {
+  "cc": "CV",
+  "broadcaster": "RTC",
+  "website": "https://www.rtc.cv/",
+  "hosts": [
+   "rtc.cv"
+  ],
+  "names": [
+   "^(rcv|r[aá]dio de cabo verde|r[aá]dio nacional)"
+  ]
+ },
+ {
+  "cc": "SN",
+  "broadcaster": "RTS Sénégal",
+  "website": "https://www.rts.sn/",
+  "hosts": [
+   "rts.sn"
+  ],
+  "names": [
+   "^(rts\\b|radio s[eé]n[eé]gal|rsi\\b|dakar fm)"
+  ]
+ },
+ {
+  "cc": "CI",
+  "broadcaster": "RTI",
+  "website": "https://www.rti.ci/",
+  "hosts": [
+   "rti.ci"
+  ],
+  "names": [
+   "^(rti\\b|radio c[oô]te d.?ivoire|fr[eé]quence 2)"
+  ]
+ },
+ {
+  "cc": "ML",
+  "broadcaster": "ORTM",
+  "website": "https://www.ortm.ml/",
+  "hosts": [
+   "ortm.ml"
+  ],
+  "names": [
+   "^(ortm|radio mali$|cha[iî]ne 2)"
+  ]
+ },
+ {
+  "cc": "BF",
+  "broadcaster": "RTB",
+  "website": "https://www.rtb.bf/",
+  "hosts": [
+   "rtb.bf"
+  ],
+  "names": [
+   "^(rtb|radio burkina)"
+  ]
+ },
+ {
+  "cc": "NE",
+  "broadcaster": "ORTN",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(ortn|la voix du sahel)"
+  ]
+ },
+ {
+  "cc": "TG",
+  "broadcaster": "Radio Lomé",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^radio lom[eé]"
+  ]
+ },
+ {
+  "cc": "BJ",
+  "broadcaster": "ORTB",
+  "website": "https://www.ortb.bj/",
+  "hosts": [
+   "ortb.bj"
+  ],
+  "names": [
+   "^(ortb|radio b[eé]nin|atlantic fm)"
+  ]
+ },
+ {
+  "cc": "GN",
+  "broadcaster": "RTG",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(rtg|radio guin[eé]e|radio nationale)"
+  ]
+ },
+ {
+  "cc": "CM",
+  "broadcaster": "CRTV",
+  "website": "https://www.crtv.cm/",
+  "hosts": [
+   "crtv.cm"
+  ],
+  "names": [
+   "^(crtv|fm 94|poste national)"
+  ]
+ },
+ {
+  "cc": "TD",
+  "broadcaster": "ONRTV",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(onrtv|onama|radio tchad|radiodiffusion)"
+  ]
+ },
+ {
+  "cc": "GA",
+  "broadcaster": "Radio Gabon",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^radio gabon"
+  ]
+ },
+ {
+  "cc": "CG",
+  "broadcaster": "Radio Congo",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^radio congo"
+  ]
+ },
+ {
+  "cc": "CD",
+  "broadcaster": "RTNC",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^rtnc"
+  ]
+ },
+ {
+  "cc": "LR",
+  "broadcaster": "LBS / ELBC",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(elbc|lbs)"
+  ]
+ },
+ {
+  "cc": "SL",
+  "broadcaster": "SLBC",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^slbc"
+  ]
+ },
+ {
+  "cc": "GM",
+  "broadcaster": "GRTS",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(grts|radio gambia)"
+  ]
+ },
+ {
+  "cc": "LS",
+  "broadcaster": "Radio Lesotho",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(radio lesotho|ultimate)"
+  ]
+ },
+ {
+  "cc": "SZ",
+  "broadcaster": "EBIS",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(ebis|sbis)"
+  ]
+ },
+ {
+  "cc": "SS",
+  "broadcaster": "SSBC",
+  "website": "",
+  "hosts": [],
+  "names": [
+   "^(ssbc|south sudan (radio|broadcast)|radio miraya)"
+  ]
+ },
+ {
+  "cc": "AU",
+  "broadcaster": "ABC / SBS",
+  "website": "https://www.abc.net.au/listen",
+  "hosts": [
+   "abc-cdn.net.au",
+   "abc.net.au",
+   "sbs.com.au"
+  ],
+  "names": [
+   "^(abc (radio|news|local|classic|jazz|country|sport|triple|kids)|triple j|double j|sbs )"
+  ]
+ },
+ {
+  "cc": "NZ",
+  "broadcaster": "RNZ",
+  "website": "https://www.rnz.co.nz/",
+  "hosts": [
+   "radionz.co.nz",
+   "rnz.co.nz"
+  ],
+  "names": [
+   "^(rnz|radio new zealand)"
+  ]
+ },
+ {
+  "cc": "FJ",
+  "broadcaster": "FBC",
+  "website": "https://www.fbcnews.com.fj/",
+  "hosts": [
+   "fbc.com.fj"
+  ],
+  "names": [
+   "^(bula fm|mirchi fm|gold fm|2day fm|radio fiji)"
+  ]
+ },
+ {
+  "cc": "PG",
+  "broadcaster": "NBC PNG",
+  "website": "https://www.nbc.com.pg/",
+  "hosts": [
+   "nbc.com.pg"
+  ],
+  "names": [
+   "^(nbc|tribe)"
+  ]
+ }
+]

@@ -25,7 +25,7 @@ REQUIRED_FILES = (
     'privacy.html', 'dmca.html', 'sw.js', 'manifest.webmanifest', 'robots.txt',
     'sitemap.xml', 'css/styles.css', 'js/app.js', 'js/analytics.js',
     'js/modules/mobile.mjs', 'js/modules/map.mjs', 'js/modules/player.mjs',
-    'js/modules/regions.mjs', 'js/modules/sdr.mjs', 'js/modules/sdr-adapters.mjs',
+    'js/modules/regions.mjs', 'js/modules/sdr.mjs', 'js/modules/sdr-easy.mjs', 'js/modules/sdr-adapters.mjs',
     'js/modules/openwebrx-native.mjs', 'js/modules/owrx-adpcm.mjs',
     'js/modules/sdr-waterfall.mjs', 'js/modules/kiwi-waterfall.mjs',
     'js/modules/tools.mjs', 'icons/icon.svg', 'icons/icon-192.png',
@@ -39,7 +39,10 @@ REQUIRED_FILES = (
     # is outside infrastructure remediation. No wildcard over data/ is allowed.
     'data/stream_quality.json', 'data/discovered_streams.json', 'data/error_report.json',
 )
-OPTIONAL_FILES = ('ads.txt', 'app-ads.txt', 'CNAME', '.nojekyll', '404.html')
+# Built by catalog_shape.py before staging. Optional here, yet required in practice:
+# js/app.js names them, and validate_references() rejects a missing reference.
+OPTIONAL_FILES = ('data/countries_index.json', 'data/stations_start.json', 'ads.txt', 'app-ads.txt', 'CNAME', '.nojekyll', '404.html')
+COUNTRY_SHARDS = 'data/by_country'
 SEO_DIRECTORIES = ('countries', 'genres', 'languages')
 SECRET_RE = re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|'
                        rb'\bgh[pousr]_[A-Za-z0-9]{36,}\b|'
@@ -174,15 +177,19 @@ def production_inventory(root: Path) -> list[str]:
     for name in OPTIONAL_FILES:
         if (root / name).exists() or (root / name).is_symlink():
             names.add(name)
-    for directory in SEO_DIRECTORIES + ('data/stations_delta',):
+    for directory in SEO_DIRECTORIES + ('data/stations_delta', COUNTRY_SHARDS):
         path = root / directory
+        if directory == COUNTRY_SHARDS and not path.exists() and not path.is_symlink():
+            continue
         if path.is_symlink() or not path.is_dir():
             raise ValueError('Missing or unsafe production directory: ' + directory)
         accepted = []
         for candidate in path.iterdir():
             if candidate.is_symlink():
                 raise ValueError('Symlinks are forbidden in production: ' + candidate.relative_to(root).as_posix())
-            pattern = r'[a-z0-9-]+\.html' if directory in SEO_DIRECTORIES else r'[1-9][0-9]*\.json'
+            pattern = (r'[a-z0-9-]+\.html' if directory in SEO_DIRECTORIES
+                       else r'(?:[a-z]{2}|religion)\.json' if directory == COUNTRY_SHARDS
+                       else r'[1-9][0-9]*\.json')
             if re.fullmatch(pattern, candidate.name):
                 accepted.append(candidate.relative_to(root).as_posix())
         if not accepted:
@@ -195,6 +202,14 @@ def production_inventory(root: Path) -> list[str]:
             raise ValueError('Credential-like content rejected in production file: ' + name)
     validate_references(root, names)
     return sorted(names)
+
+
+def prepare_listener_catalog(root: Path) -> None:
+    """Build the derived per-country files when root is a source checkout."""
+    if (Path(root) / 'scripts/catalog_shape.py').is_file():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from catalog_shape import build_listener_catalog
+        build_listener_catalog(Path(root) / 'data')
 
 
 def stage(root: Path, output: Path) -> dict:
@@ -234,6 +249,7 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        prepare_listener_catalog(args.root)
         print(json.dumps(stage(args.root, args.output), indent=2))
         return 0
     except (OSError, ValueError, KeyError, SyntaxError, ET.ParseError) as exc:

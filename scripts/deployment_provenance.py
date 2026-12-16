@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 # Also works when tests load this module through importlib rather than as a CLI.
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stage_production import production_inventory
+from stage_production import prepare_listener_catalog, production_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://samotech.github.io/Radio/"
@@ -231,6 +231,7 @@ def main(argv=None):
     try:
         if not 1 <= args.attempts <= 20 or not 0 <= args.delay <= 60 or not 0 < args.deadline <= 540:
             raise ValueError("require attempts 1..20, delay 0..60, deadline >0..540")
+        prepare_listener_catalog(args.root)
         expected = release_metadata(args.root, args.commit)
         if args.mode == "stamp":
             (args.root / STAMP).write_text(

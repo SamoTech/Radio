@@ -12,6 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 SAMPLE_BYTES = 2048
@@ -235,8 +236,11 @@ def stream_inventory(stations):
     return primary, alternates
 
 
-def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN):
-    """Reserve checks for curated streams, retries and distinct HTTPS mounts."""
+def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN, priority=None):
+    """Reserve checks for curated streams, retries and distinct HTTPS mounts.
+
+    ``priority`` marks rows that take up to 60% of the run, oldest check first.
+    """
     primary, alternates = stream_inventory(stations)
     urls = list(primary.values())
     today = datetime.fromisoformat(now_iso[:10]).date()
@@ -261,6 +265,12 @@ def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN):
             chosen.append(row)
             taken.add(row["url"])
             sampled_hosts[host(row)] += 1
+
+    if priority is not None:
+        favoured = [row for row in urls if priority(row) and due(row)]
+        favoured.sort(key=lambda row: previous.get(row["url"], {}).get("last_checked", ""))
+        for row in favoured[:limit * 3 // 5]:
+            add(row)
 
     for row in urls[:132]:
         if len(chosen) >= limit // 3:
@@ -306,7 +316,7 @@ def select_incremental(stations, previous, now_iso, limit=CHECKS_PER_RUN):
 
 
 def update_quality_report(stations, path, now_iso, limit=CHECKS_PER_RUN,
-                          probe=probe_stream):
+                          probe=probe_stream, workers=1, priority=None):
     """Observational rolling report: never mutates/drops a station catalog."""
     try:
         old = json.loads(path.read_text(encoding="utf-8")).get("results", {})
@@ -314,14 +324,19 @@ def update_quality_report(stations, path, now_iso, limit=CHECKS_PER_RUN,
             old = {}
     except (OSError, ValueError):
         old = {}
-    picked = select_incremental(stations, old, now_iso, limit)
+    picked = select_incremental(stations, old, now_iso, limit, priority)
     results = dict(old)
-    for row in picked:
-        results[row["url"]] = probe(
+
+    def examine(row):
+        return probe(
             row["url"], old.get(row["url"]), bool(row.get("official")
                      or "رسمي" in str(row.get("tags", ""))),
             now_iso=now_iso,
         )
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for row, outcome in zip(picked, pool.map(examine, picked)):
+            results[row["url"]] = outcome
     primary, alternates = stream_inventory(stations)
     results = {url: value for url, value in results.items()
                if url in primary or url in alternates}

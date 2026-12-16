@@ -14,6 +14,12 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
+def setUpModule():
+    # A fresh checkout has no derived per-country files; deployment builds them
+    # through this same function before staging.
+    MODULE.prepare_listener_catalog(ROOT)
+
+
 def make_fixture(root):
     for name in MODULE.REQUIRED_FILES:
         file = root / name

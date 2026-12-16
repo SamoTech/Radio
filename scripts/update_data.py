@@ -87,6 +87,9 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog_shape import is_official, shape_catalog  # noqa: E402
+
 KIWI_MIRROR_URL = "https://cdn.aethersdr.com/kiwi.json"
 KIWI_LEGACY_URLS = ["http://rx.kiwisdr.com/json/", "https://rx.kiwisdr.com/json/"]
 # P2-6 / R-03: the third KiwiSDR mirror is the archived snapshot published
@@ -549,7 +552,8 @@ def _cp_station_li(station, check=None):
         ' <span class="avail avail-' + kind + '" title="' + _cp_escape(label)
         + '">' + mark + "</span>"
     )
-    line = '<li><span class="nm">' + _cp_escape(name) + "</span>"
+    badge = '🏛 ' if is_official(station) else ""
+    line = '<li><span class="nm">' + badge + _cp_escape(name) + "</span>"
     if meta:
         line += '<span class="mt">' + _cp_escape(meta) + "</span>"
     return line + avail + play + "</li>"
@@ -671,7 +675,8 @@ def generate_country_pages(snapshot_path, out_root=None):
             + " محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي"
             " — تصفح أشهر إذاعات " + name_ar + " على راديو أطلس."
         )
-        shown = group[:COUNTRY_PAGE_STATIONS]
+        # Official stations lead each country page; the sort keeps catalog order.
+        shown = sorted(group, key=lambda s: not is_official(s))[:COUNTRY_PAGE_STATIONS]
         items = "\n".join(_cp_station_li(s, checks.get(station_url_key(s.get("url")))) for s in shown)
         more = ""
         if count > len(shown):
@@ -2399,6 +2404,8 @@ def run_stream_checks(stations):
             continue
         if "easybroadcast.io" in url or s.get("tokenType") == "easy_b":
             continue
+        if "dailymotion.com" in url:
+            continue  # a video page answering 200 says nothing about audio
         if url in seen:
             continue
         seen.add(url)
@@ -3224,12 +3231,21 @@ def publish_station_catalog(payload, previous_rows, now_iso):
     write_json(DATA_DIR / "stations.json", normalized)
 
 
+DAILY_AUDIO_CHECKS = 3000
+
+
+def listener_priority(station):
+    """Official stations and Arab countries are re-tested before the rest."""
+    return is_official(station) or str(station.get("cc") or "").upper() in ARAB_CC
+
+
 def write_quality_report(stations, now_iso):
     """Optional observational health checks; failures never block the catalog."""
     try:
         from stream_quality import update_quality_report
         report = update_quality_report(
-            stations, DATA_DIR / "stream_quality.json", now_iso
+            stations, DATA_DIR / "stream_quality.json", now_iso,
+            limit=DAILY_AUDIO_CHECKS, workers=32, priority=listener_priority,
         )
         print(
             "evidence-based stream quality: "
@@ -3455,6 +3471,7 @@ def main():
                 if key and key not in seen_urls:
                     seen_urls.add(key)
                     stations.append(station)
+            stations = shape_catalog(stations)
             guard_catalog_snapshot(stations, previous_rows)
             print(
                 f"stations: {len(stations)} total "
@@ -3475,7 +3492,8 @@ def main():
             )
             ok = True
             write_stream_checks(
-                officials + arabic + arab_extra + stations[:CHECK_HEAD_MAX],
+                officials + arabic + arab_extra + stations[:CHECK_HEAD_MAX]
+                + [s for s in stations if is_official(s)],
                 now_iso,
             )
             write_quality_report(stations, now_iso)
@@ -3497,6 +3515,8 @@ def main():
                 )
                 merged = merge_curated_into_snapshot(curated, DATA_DIR / "stations.json")
                 if merged:
+                    merged["stations"] = shape_catalog(merged["stations"])
+                    merged["count"] = len(merged["stations"])
                     previous_rows = read_catalog_rows(DATA_DIR / "stations.json")
                     publish_station_catalog(merged, previous_rows, now_iso)
                     print(f"stations: merged curated data into existing snapshot ({merged['count']})")
