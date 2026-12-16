@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T09:59:04+00:00",
+ "updated": "2026-12-16T05:52:44+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -471,6 +471,22 @@
    "lon": -81.2045
   },
   {
+   "name": "WebSDR by LZ7AA based on NooElec nano on upper UHF bands",
+   "url": "http://websdr.info:8902/",
+   "loc": "",
+   "https": false,
+   "lat": 42.7311,
+   "lon": 23.4622
+  },
+  {
+   "name": "WebSDR by LZ7AA based on Redpitaya on the 6 major bands",
+   "url": "http://websdr.info:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 42.6477,
+   "lon": 23.3788
+  },
+  {
    "name": "Websdr by SV0XBS in Athens GREECE with RTL receiver.",
    "url": "http://sv0xbs.ddns.net:8901/",
    "loc": "",
@@ -865,14 +881,6 @@
    "lon": 1.8563661040087576
   },
   {
-   "name": "SDR VHF & UHF CORBERA DE LLOBREGAT Asociación Radio Club EA3SPAIN",
-   "url": "http://ed3ybk.ddns.net:8073/",
-   "loc": "Asociación Radio Club EA3SPAIN Group SDR",
-   "https": false,
-   "lat": 41.550306588481085,
-   "lon": 1.8563661040087576
-  },
-  {
    "name": "SDR VHF & UHF HOSTALETS DE PIEROLA Asociación Radio Club EA3SPAIN",
    "url": "http://ea3rkevhf.sytes.net:8073/",
    "loc": "Asociación Radio Club EA3SPAIN Group SDR",
@@ -1161,14 +1169,6 @@
    "lon": -46.7072826
   },
   {
-   "name": "KJ7ABK - Las Vegas Radio 📻",
-   "url": "https://websdr.kj7abk.com/",
-   "loc": "",
-   "https": true,
-   "lat": 36.035169543538125,
-   "lon": -115.1451676116747
-  },
-  {
    "name": "VHF/UHF/QO-100 SDR with DMR, MM3NDH, Central Scotland, UK",
    "url": "https://websdr2.scotlandchat.co.uk/",
    "loc": "",
@@ -1191,6 +1191,22 @@
    "https": true,
    "lat": 37.74637607603466,
    "lon": -25.573291800131866
+  },
+  {
+   "name": "sdr.oe3xsa.at",
+   "url": "http://sdr.packetradio.at:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 48.43387221650046,
+   "lon": 15.471611606348281
+  },
+  {
+   "name": "sdr.oe3xsa.at",
+   "url": "http://sdr.oe3xsa.at:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 48.43387221650046,
+   "lon": 15.471611606348281
   },
   {
    "name": "HB9FBS",
@@ -1271,14 +1287,6 @@
    "https": false,
    "lat": 27.76307141772238,
    "lon": -15.60191184930471
-  },
-  {
-   "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
-   "url": "http://14482babelsberg.dnshome.de/",
-   "loc": "",
-   "https": false,
-   "lat": 52.3891166184068,
-   "lon": 13.093711234217
   },
   {
    "name": "22dx.ru",
@@ -1761,6 +1769,14 @@
    "lon": 2.01652286801746
   },
   {
+   "name": "OpenWEBRx Burgas",
+   "url": "https://openwebrx.vhelectronics.com/",
+   "loc": "",
+   "https": true,
+   "lat": 42.45,
+   "lon": 27.42
+  },
+  {
    "name": "ES2ICE",
    "url": "http://websdr.dmr.ee/",
    "loc": "",
@@ -1799,6 +1815,14 @@
    "https": false,
    "lat": 14.42388,
    "lon": 120.940819
+  },
+  {
+   "name": "vk4018swl",
+   "url": "http://loganswl.hopto.org:8070/",
+   "loc": "",
+   "https": false,
+   "lat": -27.542159453719336,
+   "lon": 153.07358732805767
   },
   {
    "name": "OpenWebRX+SDR * Bremen-Blumenthal * LF>MF>HF>VHF>UHF>etc. * 13RF1005  DB3GW",
@@ -2057,14 +2081,6 @@
    "lon": -122.43365147910762
   },
   {
-   "name": "SDRplay (Antenna: Long Wire and 1:9 Balun)",
-   "url": "http://sdrtoyb.ddns.net:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 60.5680861,
-   "lon": 9.1027427
-  },
-  {
    "name": "ni5f-2",
    "url": "http://72.170.239.252:8082/",
    "loc": "",
@@ -2095,14 +2111,6 @@
    "https": false,
    "lat": -34.1644967531552,
    "lon": -70.9623617747133
-  },
-  {
-   "name": "🔴 📡 SDR Madrid, España ✨ LaRadioCB 🌠",
-   "url": "http://laradiocb.mypsx.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 40.3475646023863,
-   "lon": -3.70078215349397
   },
   {
    "name": "FARAON - Bielsko-Biała - PMR, 70cm, 2m, DAB+",
@@ -2231,14 +2239,6 @@
    "https": false,
    "lat": 48.29316369161562,
    "lon": 6.600642364312255
-  },
-  {
-   "name": "<font color=#000000>Welcome to DB0NMB in Naumburg/Saale, Germany</font> <font color=#FF0000>!!! Please disconnect when n",
-   "url": "https://openwebrx.db0nmb.de/",
-   "loc": "",
-   "https": true,
-   "lat": 51.131656,
-   "lon": 11.837259
   },
   {
    "name": "HB3YLK - CB,SW,Freenet,VHF,PMR,UHF and a few Testsettings",
@@ -2537,6 +2537,14 @@
    "lon": -49.18306927126089
   },
   {
+   "name": "PU5JST - PU5CLA - PU5CPA  criticas sugestões jorsan142@gmail.com",
+   "url": "http://jorgecasa.mycrestron.com:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -26.921125653361592,
+   "lon": -49.10214877789212
+  },
+  {
    "name": "🟢 Cercedilla SDR – LaRadioCB.es",
    "url": "http://laradiocb.ddns.me:8073/",
    "loc": "",
@@ -2599,6 +2607,14 @@
    "https": false,
    "lat": -33.459316478086,
    "lon": -70.6524158781223
+  },
+  {
+   "name": "DN9SGE",
+   "url": "http://feargewinnt.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 52.049024158818995,
+   "lon": 8.357316579418113
   },
   {
    "name": "M0YRK 50-1090 MHz",
@@ -2671,14 +2687,6 @@
    "https": true,
    "lat": 53.7395098759501,
    "lon": 20.5079901026012
-  },
-  {
-   "name": "Серпуховский WEB SDR",
-   "url": "https://sdr-serpuhov.ru/",
-   "loc": "",
-   "https": true,
-   "lat": 54.917727384972494,
-   "lon": 37.427252188946035
   },
   {
    "name": "XE3JAC",
@@ -2815,14 +2823,6 @@
    "https": false,
    "lat": 38.22941639662544,
    "lon": 21.74211604483649
-  },
-  {
-   "name": "2E0DGP WEBSDR",
-   "url": "http://sdr.ladar.club:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.65548338507698,
-   "lon": -2.631403032915911
   },
   {
    "name": "M0LHI",
@@ -3049,14 +3049,6 @@
    "lon": -47.103712381925774
   },
   {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
-  },
-  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -3185,14 +3177,6 @@
    "lon": 7.24
   },
   {
-   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
-   "url": "http://ea1ios.serveftp.com/",
-   "loc": "",
-   "https": false,
-   "lat": 43.53716641562759,
-   "lon": -5.648042322826474
-  },
-  {
    "name": "Web_Sdr_Manlay",
    "url": "http://sdrmanlay.ddns.net:8073/",
    "loc": "",
@@ -3311,6 +3295,14 @@
    "https": false,
    "lat": 47.544279255973954,
    "lon": 7.9519401465365585
+  },
+  {
+   "name": "Receiver",
+   "url": "https://sdr.surrealservers.net/",
+   "loc": "",
+   "https": true,
+   "lat": 37.39837482690734,
+   "lon": -79.18129126969339
   },
   {
    "name": "S59EKL",
@@ -3553,14 +3545,6 @@
    "lon": 106.7999462087614
   },
   {
-   "name": "Los Gallinas",
-   "url": "http://losgallinas.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 17.96778314089192,
-   "lon": -66.93224034342178
-  },
-  {
    "name": "Vietanh's Full Band SDR",
    "url": "https://sdr.maytinhvietanh.id.vn/",
    "loc": "",
@@ -3575,6 +3559,14 @@
    "https": true,
    "lat": -6.221513,
    "lon": 106.79709
+  },
+  {
+   "name": "Assisi Italy IW0RQJ iw0rqj@gmail.com",
+   "url": "http://82.165.1.21:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 43.0377,
+   "lon": 12.6253
   },
   {
    "name": "N2UGS FN02 Buffalo, NY USA HF/VHF/UHF",
@@ -3607,6 +3599,14 @@
    "https": false,
    "lat": 43.221067407100875,
    "lon": -8.405435558622296
+  },
+  {
+   "name": "Waves from Hiroshima BC:0-30,HAM:50,BC:76-96MHz,AIR:118-138,HAM:144,HAM:430,HAM:1200,ADS-B:1090(MHz)",
+   "url": "http://hirolin.duckdns.org:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 34.36100142386948,
+   "lon": 132.34933686085543
   },
   {
    "name": "[R2BQA]",
@@ -3687,6 +3687,14 @@
    "https": true,
    "lat": 52.5258331127553,
    "lon": 9.72564336846846
+  },
+  {
+   "name": "SDR C4FM-MALLORCA",
+   "url": "http://eb6acd.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 39.600289,
+   "lon": 2.613902
   },
   {
    "name": "SV3DVO  Center City Patras",
@@ -3785,20 +3793,20 @@
    "lon": 45.99059302695231
   },
   {
+   "name": "SDR1 | 2m/70cm | Berlin - JO62QM | DB0BLX ( owrx+ / Rpi4 )",
+   "url": "http://hamnetberlin.duckdns.org:4038/",
+   "loc": "",
+   "https": false,
+   "lat": 52.51018236343697,
+   "lon": 13.394247410031038
+  },
+  {
    "name": "Max Mountain's station VHF - UHF - DAB",
    "url": "https://maxmountainstation.ddns.net/",
    "loc": "",
    "https": true,
    "lat": 45.82102027289927,
    "lon": 9.494846254722983
-  },
-  {
-   "name": "🇩🇪 Jack’s S D R 🇩🇪 NRW Gelsenkirchen/Essen  | ⚡️ 160m-70cm AFU, CB, Freenet, PMR ⚡️",
-   "url": "https://jacksdr.ddns.net:8073/",
-   "loc": "",
-   "https": true,
-   "lat": 51.484251496254416,
-   "lon": 7.081885499209634
   },
   {
    "name": "VK5HW-OWx",
@@ -4009,12 +4017,20 @@
    "lon": -96.7592941
   },
   {
-   "name": "HB9GZS",
-   "url": "http://openwebrxplus.ddns.net:8073/",
+   "name": "XV4HT/BN",
+   "url": "https://bn-rx.bluecylabs.com/",
    "loc": "",
-   "https": false,
-   "lat": 45.85576095707822,
-   "lon": 8.960330724716199
+   "https": true,
+   "lat": 21.0008471,
+   "lon": 106.2047978
+  },
+  {
+   "name": "XV4HT",
+   "url": "https://hn-rx.bluecylabs.com/",
+   "loc": "",
+   "https": true,
+   "lat": 20.980158,
+   "lon": 105.7545071
   }
  ]
 }
