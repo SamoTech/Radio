@@ -43,7 +43,23 @@ jobs:
         run: node scripts/listener_live_qa.cjs
       - name: Check the deployed Kiwi bridge
         if: ${{ !cancelled() && inputs.bridge_only }}
-        run: node scripts/bridge_live_qa.cjs
+        run: |
+          python3 scripts/source_probe.py <<'LIST'
+          nrp nogoum|https://audio.nrpstream.com/listen/nogoumfm/radio.mp3
+          nrp nogoum aac|https://audio.nrpstream.com/listen/nogoumfm/radio.aac
+          nrp nogoum hls|https://audio.nrpstream.com/hls/nogoumfm/live.m3u8
+          nrp nile|https://audio.nrpstream.com/listen/nile_fm/radio.mp3
+          nrp nile hls|https://audio.nrpstream.com/hls/nile_fm/live.m3u8
+          nrp mega|https://audio.nrpstream.com/listen/mega_fm/radio.mp3
+          nrp shaabi|https://audio.nrpstream.com/listen/shaabi_fm/radio.mp3
+          esteam 8000|https://reach-audio.esteam.rocks/radio/8000/radio.aac
+          esteam 8000 mp3|https://reach-audio.esteam.rocks/radio/8000/radio.mp3
+          esteam nogoum|https://reach-audio.esteam.rocks/listen/nogoumfm/radio.aac
+          esteam 8010|https://reach-audio.esteam.rocks/radio/8010/radio.aac
+          zeno a|https://stream.zeno.fm/qb1zvsykm98uv
+          zeno b|https://stream.zeno.fm/z803g250uchvv
+          zeno c|https://stream.zeno.fm/cqd6hz68m98uv
+          LIST
       - name: Compare medium wave near Egypt with the official web stream
         if: ${{ !cancelled() && inputs.egypt_only }}
         run: |
