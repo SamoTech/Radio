@@ -565,8 +565,8 @@ function esc(s) {
   });
 }
 
-function fetchJSON(url) {
-  return fetch(url, { cache: 'no-cache' }).then(function (r) {
+function fetchJSON(url, cache) {
+  return fetch(url, { cache: cache || 'no-cache' }).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   });
@@ -1041,6 +1041,12 @@ function renderFM() {
     if (!back.hidden) $('country-head-name').textContent = countryLabel(state.fmFilters.country);
   }
   $('count-fm').textContent = t('stations').replace('{n}', fmtNum(list.length));
+  if (!state.fm.length && !state.catalogFailed) {
+    // Nothing has arrived yet: "no matching stations" would be untrue here.
+    $('count-fm').textContent = '';
+    renderSkeleton();
+    return;
+  }
   if (!list.length) {
     grid.innerHTML = '<div class="empty">' + esc(t('no_match_fm')) + '</div>';
     return;
@@ -1183,6 +1189,7 @@ function renderSkeleton() {
 
 function renderCatalog(rows) {
   state.fm = rows;
+  document.body.classList.remove('catalog-wait');
   state.featuredCache = null;
   buildFMFacets();
   renderFM();
@@ -1364,7 +1371,7 @@ function renderCountryBrowser(home) {
 }
 
 function bootCatalog() {
-  return Promise.all([fetchJSON('data/stations_start.json'), fetchJSON('data/countries_index.json')]).then(function (data) {
+  return Promise.all([fetchJSON('data/stations_start.json', 'default'), fetchJSON('data/countries_index.json', 'default')]).then(function (data) {
     state.countries = data[1].countries.filter(function (row) { return row.cc !== 'IL'; });
     var rows = catalogStations(data[0].stations);
     rememberStatuses(rows);
@@ -1398,6 +1405,8 @@ function legacyLoadStations() {
       }
       return finishStations(data.stations);
     }
+    state.catalogFailed = !state.fm.length;
+    document.body.classList.remove('catalog-wait');
     renderFM();
     initTrending();
     initResume();

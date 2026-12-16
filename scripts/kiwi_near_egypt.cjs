@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const { bestMatch } = require('./egypt_mw_probe.cjs');
 const REFERENCE = 'https://stream.radiojar.com/8s5u5tpdtwzuv', RATE = 20, MAX_KM = Number(process.env.MAX_KM || 2050);
+const CAPTURE = Number(process.env.CAPTURE_MS || 45000), ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const DIALS = [819, 774, 711, 621, 558, 1008, 855];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const km = g => { const r = Math.PI / 180, h = Math.sin((g[0] - 30.04) * r / 2) ** 2 + Math.cos(30.04 * r) * Math.cos(g[0] * r) * Math.sin((g[1] - 31.24) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
@@ -46,7 +47,7 @@ function listen(url) {
       dbm.push((bytes[8] << 8 | bytes[9]) / 10 - 127);
       if (capture && !(bytes[3] & 0x10)) { const view = new DataView(bytes.buffer, bytes.byteOffset + 10), little = !!(bytes[3] & 0x80); for (let i = 0; i + 1 < view.byteLength; i += 2) pcm.push(view.getInt16(i, little)); }
       if (row.open) return; row.open = true; clearTimeout(open);
-      await wait(2000); capture = true; dbm = []; await wait(45000); capture = false;
+      await wait(2000); capture = true; dbm = []; await wait(CAPTURE); capture = false;
       const mid = () => Math.round(dbm.sort((a, b) => a - b)[dbm.length >> 1]); row.dbm = { 864: mid() };
       for (const khz of DIALS) { tune(khz); await wait(1500); dbm = []; await wait(2500); row.dbm[khz] = dbm.length ? mid() : null; }
       finish('done');
@@ -55,8 +56,8 @@ function listen(url) {
 }
 async function main() {
   const rows = JSON.parse(fs.readFileSync('data/kiwisdr.json', 'utf8')).receivers.filter(r => Array.isArray(r.gps) && km(r.gps) <= MAX_KM).map(r => ({ url: r.url.replace(/(\.proxy\.kiwisdr\.com)\/?$/, '$1:8073'), name: r.name.slice(0, 60), km: km(r.gps) })).sort((a, b) => a.km - b.km);
-  for (const row of rows) {
-    const official = reference(125), heard = await listen(row.url), pattern = levels(Int16Array.from(heard.pcm), heard.rate);
+  for (const row of rows.filter(r => !ONLY.length || ONLY.some(part => r.url.includes(part)))) {
+    const official = reference(CAPTURE / 1000 + 80), heard = await listen(row.url), pattern = levels(Int16Array.from(heard.pcm), heard.rate);
     const out = { ...row, open: !!heard.open, end: heard.end, notes: heard.messages, dbm: heard.dbm };
     if (heard.open && pattern.length > 400) out.quran = bestMatch(pattern, await official, RATE);
     console.log('NEAR ' + JSON.stringify(out)); await wait(3000);

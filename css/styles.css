@@ -874,3 +874,10 @@ footer{border-top-color:rgba(217,164,65,.18)}
 .easy-signal[data-level="1"] i:first-child{background:var(--bad)}
 .kiwi-simple>:is(.kiwi-explainer,.kiwi-receiver-nav,.kiwi-controls,.kiwi-presets,.kiwi-eibi,.kiwi-prop,.kiwi-recent,.kiwi-memories,.kiwi-advanced,.kiwi-scan,.kiwi-connection-row,.kiwi-footer,figure,#kiwi-waterfall-status),.kiwi-simple #kiwi-fullscreen{display:none}
 @media(max-width:720px){.easy-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.easy-card{padding:13px}}
+
+/* Room for sections that arrive with the catalog, so nothing jumps under a tap. */
+.catalog-wait #home-grid-title[hidden]{display:flex !important}
+.catalog-wait #home-country{min-width:180px}
+@media (max-width:720px){.catalog-wait #mobile-home-preview[hidden]{display:block !important;min-height:457px;margin-block-end:14px}}
+@media (min-width:721px){.catalog-wait #country-browser[hidden]{display:block !important;min-height:351px}}
+@media (min-width:1100px){.catalog-wait #country-browser[hidden]{min-height:253px}}

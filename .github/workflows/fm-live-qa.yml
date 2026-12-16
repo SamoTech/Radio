@@ -46,7 +46,7 @@ jobs:
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/site.log 2>&1 &
           sleep 2
           which ffmpeg || sudo apt-get install -y -q ffmpeg > /dev/null
-          node scripts/kiwi_near_egypt.cjs
+          CAPTURE_MS=120000 MAX_KM=2400 ONLY=82.85.225.234,cyp.twrmon,sv8rv,hz1lr,93.43.217.147,sergiocorda,iz6byy node scripts/kiwi_near_egypt.cjs
       - name: Upload per-station evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
