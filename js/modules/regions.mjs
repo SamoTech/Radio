@@ -8,7 +8,7 @@
 
 var STR_REGIONS = {
   ar: {
-    fav_hint: 'جميع المحطات المفضلة لديك في مكان واحد. يمكنك إدارة المفضلة من أي محطة عبر زر القلب ❤️.',
+    fav_hint: 'جميع المحطات المفضلة لديك في مكان واحد. يمكنك إدارة المفضلة من أي محطة عبر زر القلب.',
     eg_hint: 'كل إذاعات مصر من الكتالوج في مكان واحد — الاستماع مباشر من الموقع، والمحطات الرسمية والمنتقاة في الأول.',
     eg_source: 'إذاعات مصر الرسمية ↗',
     ar_hint: 'كل الإذاعات العربية من الكتالوج مجمعة حسب الدولة — الاستماع مباشر من الموقع، والمحطات الرسمية في الأول.',
@@ -17,7 +17,7 @@ var STR_REGIONS = {
     rel_hint: 'كل المحطات الدينية من الكتالوج في مكان واحد — قرآن وبرامج دينية، والمحطات الرسمية في الأول.'
   },
   en: {
-    fav_hint: 'All your favorite stations in one place. Manage favorites from any station using the heart button ❤️.',
+    fav_hint: 'All your favorite stations in one place. Manage favorites from any station using the heart button.',
     eg_hint: 'Every Egyptian station from the catalog in one place — plays in-app, official and curated stations first.',
     eg_source: 'Official Egyptian radio ↗',
     ar_hint: 'All Arabic radio from the catalog grouped by country — plays in-app, official stations first.',

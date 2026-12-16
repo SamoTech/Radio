@@ -195,7 +195,7 @@ var CHIP_TAGS = {
 var STR = {
   ar: {
     station_filters: 'فلاتر المحطات',
-    group_official: '🏛 الإذاعات الرسمية',
+    group_official: 'الإذاعات الرسمية',
     group_other: 'باقي الإذاعات',
     home_country_aria: 'اختر بلدك',
     countries_title: 'الإذاعات حسب الدولة',
@@ -203,23 +203,24 @@ var STR = {
     countries_less: 'الدول العربية بس',
     country_back: 'كل الدول',
     full_loading: 'بنجهّز الكتالوج الكامل للبحث…',
-    listen_try: '▶ جرّب هنا',
-    chip_audio: '✔ الصوت متأكد',
-    chip_external: '↗ يفتح في موقعه',
+    listen_try: 'جرّب هنا',
+    chip_audio: 'الصوت متأكد',
+    chip_external: 'يفتح في موقعه',
     locale: 'ar-EG',
     dateLocale: 'ar',
     dir: 'rtl',
-    app_title: '📻 راديو أطلس',
-    tagline: 'دليل بحث ذكي لأجهزة الاستقبال ومحطات البث المتاحة أونلاين',
+    app_title: 'راديو أطلس',
+    dial_aria: 'مؤشر الدول: حرّك لاختيار دولة', dial_official: '{n} رسمية', dial_play: 'شغّل {name}', more_aria: 'خيارات المحطة', close: 'إغلاق',
+    tagline: 'لفّ المؤشر على أي بلد واسمع إذاعاته، أو اسمع الهوا نفسه من أجهزة راديو حقيقية.',
     stat_total: 'جهاز استقبال',
     stat_online: 'أونلاين الآن',
     stat_listeners: 'مستمع حاليًا',
     stat_updated: 'آخر تحديث',
-    tab_fm: '📻 محطات البث',
-    tab_fav: '⭐ المفضلة',
-    tab_rel: '🕋 ديني',
-    tab_ar: '🌍 عربي',
-    tab_eg: '🇪🇬 مصر',
+    tab_fm: 'محطات البث',
+    tab_fav: 'المفضلة',
+    tab_rel: 'ديني',
+    tab_ar: 'عربي',
+    tab_eg: 'مصر',
     tab_sdr: 'أجهزة الاستقبال SDR',
     featured_title: 'الأشهر عالميًا وعربيًا',
     home_grid_title: 'إذاعات بلدك',
@@ -245,55 +246,55 @@ var STR = {
     search_country_ph:'ابحث عن دولة…',
     search_language_ph:'ابحث عن لغة…',
     search_tag_ph:'ابحث عن فئة…',
-    all_countries: '🌍 كل الدول',
-    all_languages: '🗣 كل اللغات',
-    all_tags: '🏷 كل الفئات',
+    all_countries: 'كل الدول',
+    all_languages: 'كل اللغات',
+    all_tags: 'كل الفئات',
     live_search: 'بحث مباشر',
     clear_filters: 'مسح الفلاتر',
     install_aria: 'ثبّت التطبيق على جهازك',
-    install_done: '✅ تم تثبيت التطبيق',
+    install_done: 'تم تثبيت التطبيق',
     install_ios_hint: 'على الآيفون: زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية» لتثبيت التطبيق',
-    hero_play: '▶ شغّل آخر محطة',
+    hero_play: 'شغّل آخر محطة',
     hero_play_aria: 'تشغيل آخر محطة استمعت إليها',
     alive_only: 'شغالة بس',
     saver_aria: 'وضع توفير البيانات — بث بجودة أخف',
-    saver_on: '✅ توفير البيانات شغال — البث بأقل جودة',
-    saver_off: '🔋 توفير البيانات متوقف',
+    saver_on: 'توفير البيانات شغال — البث بأقل جودة',
+    saver_off: 'توفير البيانات متوقف',
     title_playing: '{n} ▶ | راديو أطلس',
     quick_bar_aria: 'الأشهر — تشغيل سريع من أي صفحة',
     fm_hint: 'الإذاعات الرسمية لكل دولة في الأول، وباقي إذاعاتها بعدها. اختار دولة أو ابحث في الكتالوج الكامل.',
-    chip_all: '✨ الكل',
-    chip_fav: '⭐ المفضلة',
-    chip_arabic: '🎙 عربي',
-    chip_news: '📰 أخبار',
-    chip_quran: '🕌 قرآن',
-    chip_sports: '⚽ رياضة',
-    chip_music: '🎵 موسيقى',
+    chip_all: 'الكل',
+    chip_fav: 'المفضلة',
+    chip_arabic: 'عربي',
+    chip_news: 'أخبار',
+    chip_quran: 'قرآن',
+    chip_sports: 'رياضة',
+    chip_music: 'موسيقى',
     searching_live: 'جاري البحث المباشر من المصدر…',
     live_failed: 'البحث المباشر فشل — استخدم الفلترة المحلية الفورية.',
     more_btn: 'عرض المزيد — باقي {n} محطة',
-    listen: '▶ استمع',
-    tab_map: '🗺️ الخريطة',
-    trending_title: '🔥 الأكثر سماعاً',
+    listen: 'استمع',
+    tab_map: 'الخريطة',
+    trending_title: 'الأكثر سماعاً',
     resume: 'آخر محطة — دوس تشغيل للاستكمال',
     visitors: 'إجمالي الزيارات',
     you_from: 'أنت تزور من',
     stream_ok: 'استجاب للبث في فحص التحديث الأخير',
     stream_dead: 'لم يستجب في فحص التحديث الأخير — ممكن يشتغل من متصفحك',
-    chip_alive: '✔ السيرفر بيرد',
-    chip_dead: '✖ لا يستجيب',
+    chip_alive: 'السيرفر بيرد',
+    chip_dead: 'لا يستجيب',
     stream_maybe: 'سيرفرنا مأقدرنش يوصله (بلوك جغرافي أو قيود شبكة) — لكن ممكن يشتغل عندك عادي، جرّبها',
-    chip_maybe: '؟ جرّبها',
+    chip_maybe: 'جرّبها',
     toast_tap_play:'اضغط تشغيل من مشغل الصوت لبدء البث.',
     open_official_site:'الموقع الرسمي ↗',
-    fav_on: 'أضفتها للمفضلة ⭐',
+    fav_on: 'أضفتها للمفضلة',
     fav_off: 'شيلتها من المفضلة',
     share_aria: 'مشاركة رابط المحطة',
     random_aria: 'تشغيل محطة عشوائية من نتائج البحث الحالية',
     theme_aria: 'الوضع الداكن/الفاتح',
     fav_aria: 'أضف/أزل من المفضلة',
     doc_title: 'راديو أطلس — بث مباشر وأجهزة استقبال',
-    random_station: '🎲 محطة عشوائية',
+    random_station: 'محطة عشوائية',
     report_aria: 'بلّغ عن محطة مش شغالة',
     history_title: 'سجل الاستماع',
     history_aria: 'تشغيل من سجل الاستماع',
@@ -309,7 +310,7 @@ var STR = {
     module_load_failed: 'تعذّر تحميل المشغّل — تحقّق من الاتصال وحاول تاني.'
   },
   en: {
-    group_official: '🏛 Official stations',
+    group_official: 'Official stations',
     group_other: 'More stations',
     home_country_aria: 'Choose your country',
     countries_title: 'Stations by country',
@@ -317,24 +318,25 @@ var STR = {
     countries_less: 'Arab countries only',
     country_back: 'All countries',
     full_loading: 'Preparing the full catalog for search…',
-    listen_try: '▶ Try here',
-    chip_audio: '✔ audio confirmed',
-    chip_external: '↗ opens on its site',
+    listen_try: 'Try here',
+    chip_audio: 'audio confirmed',
+    chip_external: 'opens on its site',
     station_filters: 'Station filters',
     locale: 'en-US',
     dateLocale: 'en',
     dir: 'ltr',
-    app_title: '📻 Radio Atlas',
-    tagline: 'Smart search directory for online receivers and broadcast stations',
+    app_title: 'Radio Atlas',
+    dial_aria: 'Country dial: move to choose a country', dial_official: '{n} official', dial_play: 'Play {name}', more_aria: 'Station options', close: 'Close',
+    tagline: 'Turn the dial to any country, or listen to the air itself on real receivers.',
     stat_total: 'Receivers',
     stat_online: 'Online now',
     stat_listeners: 'Current listeners',
     stat_updated: 'Updated',
-    tab_fm: '📻 Broadcast stations',
-    tab_fav: '⭐ Favorites',
-    tab_rel: '🕋 Religious',
-    tab_ar: '🌍 Arabic',
-    tab_eg: '🇪🇬 Egypt',
+    tab_fm: 'Broadcast stations',
+    tab_fav: 'Favorites',
+    tab_rel: 'Religious',
+    tab_ar: 'Arabic',
+    tab_eg: 'Egypt',
     tab_sdr: 'SDR Receivers',
     featured_title: 'Most popular worldwide & Arabic',
     home_grid_title: 'Stations in your country',
@@ -360,55 +362,55 @@ var STR = {
     search_country_ph:'Search countries…',
     search_language_ph:'Search languages…',
     search_tag_ph:'Search categories…',
-    all_countries: '🌍 All countries',
-    all_languages: '🗣 All languages',
-    all_tags: '🏷 All genres',
+    all_countries: 'All countries',
+    all_languages: 'All languages',
+    all_tags: 'All genres',
     live_search: 'Live search',
     clear_filters: 'Clear filters',
     install_aria: 'Install the app on your device',
-    install_done: '✅ App installed',
+    install_done: 'App installed',
     install_ios_hint: 'On iPhone: tap Share ⬆️ then "Add to Home Screen" to install the app',
-    hero_play: '▶ Play last station',
+    hero_play: 'Play last station',
     hero_play_aria: 'Play the last station you listened to',
     alive_only: 'Working only',
     saver_aria: 'Data saver mode — lighter stream quality',
-    saver_on: '✅ Data saver on — streaming at the lowest quality',
-    saver_off: '🔋 Data saver off',
+    saver_on: 'Data saver on — streaming at the lowest quality',
+    saver_off: 'Data saver off',
     title_playing: '{n} ▶ | Radio Atlas',
     quick_bar_aria: 'Most famous — quick play from any tab',
     fm_hint: 'Each country lists its official stations first, then the rest. Pick a country or search the full catalog.',
-    chip_all: '✨ All',
-    chip_fav: '⭐ Favorites',
-    chip_arabic: '🎙 Arabic',
-    chip_news: '📰 News',
-    chip_quran: '🕌 Quran',
-    chip_sports: '⚽ Sports',
-    chip_music: '🎵 Music',
+    chip_all: 'All',
+    chip_fav: 'Favorites',
+    chip_arabic: 'Arabic',
+    chip_news: 'News',
+    chip_quran: 'Quran',
+    chip_sports: 'Sports',
+    chip_music: 'Music',
     searching_live: 'Live search in progress…',
     live_failed: 'Live search failed — use the instant local filtering.',
     more_btn: 'Show more — {n} stations left',
-    listen: '▶ Listen',
-    tab_map: '🗺️ Map',
-    trending_title: '🔥 Trending now',
+    listen: 'Listen',
+    tab_map: 'Map',
+    trending_title: 'Trending now',
     resume: 'Last station — press play to resume',
     visitors: 'Total page views',
     you_from: 'You are visiting from',
     stream_ok: 'Responded in the latest refresh probe',
     stream_dead: 'Did not respond in the latest refresh probe — may still play in your browser',
-    chip_alive: '✔ server answers',
-    chip_dead: '✖ no reply',
+    chip_alive: 'server answers',
+    chip_dead: 'no reply',
     stream_maybe: 'Our probe could not reach it (geo or network block) — it may still play fine for you, give it a try',
-    chip_maybe: '? Try it',
+    chip_maybe: 'Try it',
     toast_tap_play:'Press Play in the audio controls to start the stream.',
     open_official_site:'Official website ↗',
-    fav_on: 'Added to favorites ⭐',
+    fav_on: 'Added to favorites',
     fav_off: 'Removed from favorites',
     share_aria: 'Share station link',
     random_aria: 'Play a random station from the current results',
     theme_aria: 'Toggle dark/light theme',
     fav_aria: 'Add/remove station from favorites',
     doc_title: 'Radio Atlas — live radio & receivers',
-    random_station: '🎲 Random station',
+    random_station: 'Random station',
     report_aria: 'Report a broken station',
     history_title: 'Recently played',
     history_aria: 'Play from history',
@@ -669,7 +671,7 @@ function rebuildDynamic() {
   renderHistory();
   renderMap();
   if (state.currentName && !$('player').hidden) {
-    $('player-name').textContent = '▶ ' + state.currentName;
+    $('player-name').textContent = state.currentName;
   }
   updateDocTitle();
 }
@@ -687,9 +689,9 @@ function setTheme(th) {
   state.theme = th;
   try { localStorage.setItem('ra-theme', th); } catch (e) {}
   document.documentElement.setAttribute('data-theme', th);
-  $('theme-btn').textContent = th === 'dark' ? '☀️' : '🌙';
+  $('theme-btn').innerHTML = ic(th === 'dark' ? 'sun' : 'moon');
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', th === 'dark' ? '#0f0e13' : '#f7f2e9');
+  if (meta) meta.setAttribute('content', '#062e36');
 }
 
 /* ================= toast ================= */
@@ -852,9 +854,15 @@ function normalizeFm(s, language, tags) {
   };
 }
 
+/* Stations without a logo show their first letter, skipping "radio" and "the". */
+function stationInitial(s){
+  var words=String(s&&s.name||'').replace(/^(?:\s*(?:إذاعة|اذاعة|راديو|radio|the)\s+)+/i,'').replace(/^ال(?=\S{2})/,'');
+  var hit=words.match(/[A-Za-z0-9\u0621-\u064A]/);
+  return hit?hit[0].toUpperCase():'R';
+}
 function stationArtwork(s,kind){
   var src=safeHttpsUrl(s&&s.favicon);
-  return '<span class="station-art station-art-'+(kind==='player'?'player':'card')+'" aria-hidden="true"><span class="station-art-fallback">📻</span>'+(src?'<img class="station-art-image" src="'+esc(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</span>';
+  return '<span class="station-art station-art-'+(kind==='player'?'player':'card')+'" aria-hidden="true"><span class="station-art-fallback">'+esc(stationInitial(s))+'</span>'+(src?'<img class="station-art-image" src="'+esc(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</span>';
 }
 var STATION_STATUS = {
   a:{alive:true,audio:true}, r:{alive:true}, m:{alive:false,maybe_alive:true}, d:{alive:false}, x:{alive:false,external:true}
@@ -862,6 +870,20 @@ var STATION_STATUS = {
 function rememberStatuses(rows) {
   rows.forEach(function (s) { if (STATION_STATUS[s.st]) state.streamChecks[s.url] = STATION_STATUS[s.st]; });
 }
+/* Line icons, so the interface looks the same on every phone. */
+var ICONS = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+  saver:'<path d="M5 8h11a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2ZM21 11v2M7 11v2"/>',
+  heart:'<path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20Z"/>',
+  share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+  report:'<path d="M6 21V4h11l-2 4 2 4H6"/>',
+  more:'<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="3"/>',
+  timer:'<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13M10 3h4"/>',
+  play:'<path d="M7 5v14l12-7Z"/>', pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+  sound:'<path d="M4 10v4h4l5 4V6L8 10ZM17 9a4 4 0 0 1 0 6"/>', mute:'<path d="M4 10v4h4l5 4V6L8 10ZM17 10l4 4M21 10l-4 4"/>'
+};
+function ic(name) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>'; }
 function cardFm(s){
   var url=esc(s.url),name=esc(s.name),fav=!!state.favs[s.url],lang=state.lang==='ar';
   var playing=state.isAudioPlaying&&state.playbackStation&&state.playbackStation.url===s.url;
@@ -870,23 +892,26 @@ function cardFm(s){
   if(s.language)details.push(esc(s.language.split(', ').slice(0,2).map(languageLabel).join('، ')));
   if(s.tags)details.push(esc(String(s.tags).split(',')[0]));
   var check=state.streamChecks&&state.streamChecks[s.url],chips='';
-  if(isOfficialStation(s))chips+='<span class="chip official">🏛 '+(lang?'رسمي':'Official')+'</span>';
+  if(isOfficialStation(s))chips+='<span class="chip official">'+(lang?'رسمي':'Official')+'</span>';
   if(check){
     var status=check.alive?'ok':check.maybe_alive||check.external?'maybe':'dead';
     var key=check.external?'chip_external':check.audio?'chip_audio':check.alive?'chip_alive':check.maybe_alive?'chip_maybe':'chip_dead';
     chips+='<span class="chip '+status+'">'+esc(t(key))+'</span>';
   }
-  var stream=safeHttpUrl(s.url),action=stream&&/^https:/i.test(stream)
-    ?'<button class="open play station-play" type="button" data-url="'+esc(stream)+'" data-name="'+name+'">'+esc(t('listen'))+'</button>'
-    :stream?(httpsTwin(stream)?'<button class="open play station-play" type="button" data-url="'+esc(httpsTwin(stream))+'" data-name="'+name+'">'+esc(t('listen_try'))+'</button>':'')+'<a class="open http-warning" href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">HTTP — '+(lang?'فتح خارجي فقط':'open externally only')+'</a>'
-    :'<span class="meta">'+(lang?'رابط البث غير صالح':'Invalid stream URL')+'</span>';
-  var button=function(cls,label,attr,icon){return '<button class="'+cls+'" type="button" aria-label="'+esc(t(label))+'" '+attr+'="'+url+'" data-name="'+name+'">'+icon+'</button>';};
-  var heart='<button class="fav'+(fav?' active':'')+'" type="button" aria-pressed="'+fav+'" aria-label="'+esc(t('fav_aria'))+'" data-fav-url="'+url+'" data-name="'+name+'">'+(fav?'❤️':'🤍')+'</button>';
+  var stream=safeHttpUrl(s.url),twin=stream&&!/^https:/i.test(stream)&&httpsTwin(stream),outside='';
+  var listen=function(u,key){return '<button class="open play station-play" type="button" data-url="'+esc(u)+'" data-name="'+name+'">'+esc(t(key))+'</button>';};
+  var httpLink=stream?'<a class="open http-warning" href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">HTTP — '+(lang?'فتح خارجي فقط':'open externally only')+'</a>':'';
+  var action=!stream?'<span class="meta">'+(lang?'رابط البث غير صالح':'Invalid stream URL')+'</span>'
+    :/^https:/i.test(stream)?listen(stream,'listen'):twin?listen(twin,'listen_try'):httpLink;
+  if(twin)outside=httpLink;
+  var button=function(cls,label,attr,icon){return '<button class="'+cls+'" type="button" aria-label="'+esc(t(label))+'" '+attr+'="'+url+'" data-name="'+name+'">'+ic(icon)+'</button>';};
+  var heart='<button class="fav'+(fav?' active':'')+'" type="button" aria-pressed="'+fav+'" aria-label="'+esc(t('fav_aria'))+'" data-fav-url="'+url+'" data-name="'+name+'">'+ic('heart')+'</button>';
   var website=safeHttpUrl(s.website),link=website?'<a class="station-website official-link" href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">'+esc(t('open_official_site'))+'</a>':'';
-  return '<article class="card station-card'+(playing?' is-playing':'')+'" data-station-url="'+url+'"'+(s.broadcaster?' title="'+esc(s.broadcaster)+'"':'')+'><div class="station-card-top">'
-    +stationArtwork(s,'card')+'<div class="station-card-title"><h3>'+name+'</h3><div class="station-card-details">'+details.join(' · ')+'</div></div>'+heart+'</div>'
-    +(chips?'<div class="chips station-card-chips">'+chips+'</div>':'')+'<div class="station-card-actions">'+action
-    +button('share','share_aria','data-share-url','🔗')+button('report','report_aria','data-report-url','🚩')+'</div>'+link+'</article>';
+  return '<article class="card station-card'+(playing?' is-playing':'')+'" data-station-url="'+url+'"'+(s.broadcaster?' title="'+esc(s.broadcaster)+'"':'')+'><div class="station-card-title">'
+    +stationArtwork(s,'card')+'<h3>'+name+'</h3><div class="station-card-details">'+details.join(' · ')+'</div>'
+    +(chips?'<div class="station-card-status">'+chips+'</div>':'')+'</div><div class="station-card-actions">'+heart+action
+    +'<button class="more-btn" type="button" aria-expanded="false" aria-label="'+esc(t('more_aria'))+'">'+ic('more')+'</button></div>'
+    +'<div class="station-tools">'+button('share','share_aria','data-share-url','share')+button('report','report_aria','data-report-url','report')+outside+link+'</div></article>';
 }
 
 function filterFM() {
@@ -1033,7 +1058,7 @@ function renderFM() {
   var list = fmAliveSort(fmAliveFiltered(home ? homeList() : currentFMList()));
   state.playerQueue = list.filter(function (s) { return !!safeHttpsUrl(s.url); });
   var homeTitle = $('home-grid-title');
-  if (homeTitle) homeTitle.hidden = !home;
+  if (homeTitle) { homeTitle.hidden = !home; if (home) renderDial(); }
   renderCountryBrowser(home);
   var back = $('country-head');
   if (back) {
@@ -1354,6 +1379,100 @@ function renderHomeCountrySelect() {
   }).join('');
   sel.value = state.homeCountry;
 }
+/* The dial: Arab countries in map order (east on the right), then the world by
+   number of stations. Stopping the needle on a country tunes to it. */
+var DIAL_CC = ['OM','AE','QA','BH','KW','SA','YE','IQ','SY','JO','LB','PS','EG','SD','DJ','SO','KM','LY','TN','DZ','MA','MR'];
+var DIAL_SHORT = { ar: { AE: 'الإمارات', SA: 'السعودية', PS: 'فلسطين', US: 'أمريكا', GB: 'بريطانيا', CF: 'أفريقيا الوسطى' }, en: { AE: 'UAE', SA: 'Saudi Arabia', PS: 'Palestine', US: 'USA', GB: 'UK' } };
+var dialQuietUntil = 0, dialTimer = null;
+function dialName(cc) { return (DIAL_SHORT[state.lang] || {})[cc] || regionName(cc, cc); }
+function dialStations() { return homeList().filter(function (s) { return !!safeHttpsUrl(s.url) && !isDmEmbed(s.url); }); }
+function renderDial() {
+  var scale = $('dial-scale');
+  if (!scale || !scale.setAttribute) return;
+  var key = state.lang + state.countries.length;
+  if (scale.getAttribute('data-key') !== key) {
+    scale.setAttribute('data-key', key);
+    var known = {};
+    state.countries.forEach(function (r) { known[r.cc] = r; });
+    var arab = DIAL_CC.filter(function (cc) { return known[cc]; });
+    if (state.lang === 'en') arab.reverse();
+    var world = state.countries.filter(function (r) { return DIAL_CC.indexOf(r.cc) === -1; }).sort(function (a, b) { return b.n - a.n; }).map(function (r) { return r.cc; });
+    scale.innerHTML = arab.concat(world).map(function (cc) {
+      return '<button class="dial-stop" type="button" tabindex="-1" data-dial="' + cc + '"><span>' + esc(dialName(cc)) + '</span></button>';
+    }).join('');
+  }
+  var row = state.countries.filter(function (r) { return r.cc === state.homeCountry; })[0];
+  $('dial-name').textContent = dialName(state.homeCountry);
+  $('dial-count').textContent = row ? (row.o ? t('dial_official').replace('{n}', fmtNum(row.o)) + (state.lang === 'ar' ? '، ' : ', ') : '') + t('stations').replace('{n}', fmtNum(row.n)) : '';
+  var first = dialStations()[0], play = $('dial-play');
+  play.hidden = !first;
+  if (first) {
+    play.innerHTML = '<span>' + esc(t('dial_play').replace('{name}', first.name.split(' — ')[0])) + '</span>';
+    play.setAttribute('data-url', first.url);
+    play.setAttribute('data-name', first.name);
+  }
+  if ($('home-country').value !== state.homeCountry) $('home-country').value = state.homeCountry;
+  centerDial(false);
+}
+function centerDial(smooth) {
+  var scale = $('dial-scale'), stop = scale.querySelector('[data-dial="' + state.homeCountry + '"]');
+  var old = scale.querySelector('[aria-current]');
+  if (old && old !== stop) old.removeAttribute('aria-current');
+  if (!stop) return;
+  stop.setAttribute('aria-current', 'true');
+  var a = stop.getBoundingClientRect(), b = scale.getBoundingClientRect(), off = a.left + a.width / 2 - b.left - b.width / 2;
+  if (!b.width || Math.abs(off) < 1) return;
+  dialQuietUntil = Date.now() + (smooth ? 900 : 250);
+  scale.scrollBy({ left: off, behavior: smooth && !window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'auto' });
+}
+function tuneDial(cc) {
+  if (!cc || cc === state.homeCountry) { centerDial(true); return; }
+  setHomeCountry(cc);
+}
+function initDial() {
+  var scale = $('dial-scale'), drag = null, moved = false;
+  if (!scale || !scale.addEventListener) return;
+  scale.addEventListener('scroll', function () {
+    clearTimeout(dialTimer);
+    dialTimer = setTimeout(function () {
+      if (drag || Date.now() < dialQuietUntil || !scale.offsetWidth) return;
+      var box = scale.getBoundingClientRect(), mid = box.left + box.width / 2, best = null, gap = Infinity;
+      scale.querySelectorAll('[data-dial]').forEach(function (el) {
+        var r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < gap) { gap = d; best = el; }
+      });
+      if (best) tuneDial(best.getAttribute('data-dial'));
+    }, 180);
+  }, { passive: true });
+  scale.addEventListener('click', function (e) {
+    var stop = e.target.closest && e.target.closest('[data-dial]');
+    if (stop && !moved) { state.homeCountry === stop.getAttribute('data-dial') ? centerDial(true) : tuneDial(stop.getAttribute('data-dial')); }
+  });
+  scale.addEventListener('keydown', function (e) {
+    var step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    if (document.documentElement.dir === 'rtl') step = -step;
+    var now = scale.querySelector('[aria-current]'), next = now && (step > 0 ? now.nextElementSibling : now.previousElementSibling);
+    if (next) tuneDial(next.getAttribute('data-dial'));
+  });
+  // A mouse has no swipe, so it can hold the scale and pull it.
+  scale.addEventListener('pointerdown', function (e) { moved = false; if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX }; });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x) > 3) { moved = true; scale.classList.add('dragging'); }
+    if (!moved) return;
+    scale.scrollLeft -= e.clientX - drag.x;
+    drag.x = e.clientX;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!drag) return;
+    drag = null;
+    scale.classList.remove('dragging');
+    if (moved) { dialQuietUntil = 0; scale.dispatchEvent(new Event('scroll')); }
+  });
+  window.addEventListener('resize', function () { if (!$('home-grid-title').hidden) centerDial(false); });
+}
 /* Country tiles: Arab countries first, the rest behind one button. */
 function renderCountryBrowser(home) {
   var box = $('country-browser'), f = state.fmFilters;
@@ -1368,7 +1487,7 @@ function renderCountryBrowser(home) {
   var arab = ARAB_CC.map(function (cc) { return rows.filter(function (r) { return r.cc === cc; })[0]; }).filter(Boolean);
   var tiles = (state.countriesOpen ? arab.concat(rows.filter(function (r) { return ARAB_CC.indexOf(r.cc) === -1; })) : arab.slice(0, 12)).map(function (r) {
     return '<button class="country-tile" type="button" data-country="' + r.cc + '"><span class="country-flag" aria-hidden="true">' + flagOf(r.cc) + '</span><strong>' + esc(r.name) + '</strong><small>'
-      + (r.o ? '🏛 ' + fmtNum(r.o) + ' · ' : '') + esc(t('stations').replace('{n}', fmtNum(r.n))) + '</small></button>';
+      + (r.o ? esc(t('dial_official').replace('{n}', fmtNum(r.o))) + (state.lang === 'ar' ? '، ' : ', ') : '') + esc(t('stations').replace('{n}', fmtNum(r.n))) + '</small></button>';
   }).join('');
   $('country-tiles').innerHTML = tiles;
   $('country-more').textContent = state.countriesOpen ? t('countries_less') : t('countries_all').replace('{n}', fmtNum(rows.length));
@@ -1625,7 +1744,7 @@ function renderHistory() {
   if (!state.history.length) { row.hidden = true; row.innerHTML = ''; return; }
   var chips = '';
   state.history.slice(0, 10).forEach(function (h) {
-    chips += '<button class="chip history-chip" type="button" data-history-url="' + esc(h.url) + '" data-history-name="' + esc(h.name) + '" aria-label="' + esc(t('history_aria')) + '">▶ ' + esc(h.name || h.url) + '</button>';
+    chips += '<button class="chip history-chip" type="button" data-history-url="' + esc(h.url) + '" data-history-name="' + esc(h.name) + '" aria-label="' + esc(t('history_aria')) + '">' + esc(h.name || h.url) + '</button>';
   });
   row.innerHTML = '<span class="history-label">' + esc(t('history_title')) + '</span>' + chips;
   row.hidden = false;
@@ -1725,7 +1844,7 @@ function initResume() {
     if (!official.hidden) official.href = state.playbackStation.website;
   }
   $('player').hidden = false;
-  $('player-name').textContent = '⏸ ' + state.currentName + ' — ' + t('resume');
+  $('player-name').textContent = state.currentName + ' — ' + t('resume');
   if (isHlsUrl(last.url) && (state.playbackStation.tokenEndpoint || !a.canPlayType('application/vnd.apple.mpegurl'))) {
     loadHlsLib(function (loaded) {
       if (generation !== state.playbackGeneration || !loaded || !attachHls(last.url, generation, state.playbackStation)) return;
@@ -1739,6 +1858,12 @@ function initResume() {
 
 function initPlayers() {
   document.addEventListener('click', function (e) {
+    var more = e.target.closest && e.target.closest('.more-btn');
+    if (more) {
+      var open = more.closest('.station-card').classList.toggle('show-tools');
+      more.setAttribute('aria-expanded', String(open));
+      return;
+    }
     var el = e.target;
     if (!el || !el.closest) return;
     var shBtn = el.closest('button.share');
@@ -2130,7 +2255,7 @@ function renderSaverBtn() {
   var btn = $('saver-btn');
   if (!btn) return;
   btn.classList.toggle('active', isDataSaver());
-  btn.textContent = isDataSaver() ? '🪫' : '🔋';
+  btn.innerHTML = ic('saver');
 }
 function initSaverButton() {
   var btn = $('saver-btn');
@@ -2175,7 +2300,7 @@ function renderQuickBar() {
   if (quickBarRenderedFor !== state.featuredCache) {
     var html = '';
     for (var i = 0; i < list.length; i++) {
-      html += '<button class="qb-chip" type="button" data-qbu="' + esc(list[i].url) + '" data-qbn="' + esc(list[i].name || '') + '" title="' + esc(list[i].name || '') + '">▶ ' + esc(list[i].name || '') + '</button>';
+      html += '<button class="qb-chip" type="button" data-qbu="' + esc(list[i].url) + '" data-qbn="' + esc(list[i].name || '') + '" title="' + esc(list[i].name || '') + '">' + esc(list[i].name || '') + '</button>';
     }
     row.innerHTML = html;
     quickBarRenderedFor = state.featuredCache;
@@ -2185,6 +2310,7 @@ function renderQuickBar() {
 
 function initUI() {
   renderSkeleton();
+  if ($('dial-name')) $('dial-name').textContent = dialName(state.homeCountry);
   document.addEventListener('error',function(e){var el=e.target;if(el&&el.classList&&el.classList.contains('station-art-image'))el.remove();},true);
   ['home','explore','fav','sdr'].forEach(function(item){var b=$('mobile-nav-'+item);if(b)b.addEventListener('click',function(){switchPrimaryNav(item);});});
   syncPrimaryNav();
@@ -2224,6 +2350,7 @@ function initUI() {
     if(e.key==='Escape' && this.value){this.value='';state.fmFilters.q='';fmClientRender();}
   });
   $('home-country').addEventListener('change', function () { setHomeCountry(this.value); });
+  initDial();
   $('country-tiles').addEventListener('click', function (e) {
     var tile = e.target.closest && e.target.closest('[data-country]');
     if (!tile) return;

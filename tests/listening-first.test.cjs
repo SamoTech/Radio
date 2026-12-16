@@ -141,7 +141,7 @@ function player() {
     requestAnimationFrame: () => 1, cancelAnimationFrame() {}, localStorage: { getItem: () => null, setItem() {} },
     navigator: { onLine: true }, document: { addEventListener() {}, querySelectorAll: () => [] },
     $: id => id === 'audio' ? audio : (nodes[id] = nodes[id] || Object.assign(element(), { hidden: /modal/.test(id) })),
-    t: key => key, esc: x => x, toast() {}, applyI18n() {}, raMergeStr() {}, isHlsUrl: () => false, flagOf: () => '', regionName: () => '',
+    t: key => key, esc: x => x, ic: x => x, toast() {}, applyI18n() {}, raMergeStr() {}, isHlsUrl: () => false, flagOf: () => '', regionName: () => '',
     updateDocTitle() {}, renderQuickBar() {}, stationArtwork: () => '', visitorCounterRequest: async () => {}, coarsePlaybackError: () => 'x', isDataSaver: () => false,
     state: { playbackSources: ['https://a.test/', 'https://b.test/'], playbackIndex: 0, playbackGeneration: 1, playbackStation: { url: 'https://a.test/', fallbacks: [] }, favs: {}, fm: [], playerVolume: 100 }
   };

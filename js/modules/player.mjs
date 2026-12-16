@@ -18,8 +18,8 @@ var STR_PLAYER = {
     player_status_reconnecting: '↻ الصوت وقف، بنرجّعه…',
     player_status_trying: 'جرّبنا مصدر بديل… ({i}/{n})',
     player_status_live: '● يبث الآن',
-    player_status_paused: '⏸ متوقف مؤقتًا',
-    player_status_dead: '✖ المحطة غير متاحة',
+    player_status_paused: 'متوقف مؤقتًا',
+    player_status_dead: 'المحطة غير متاحة',
     vol_aria: 'مستوى الصوت',
     mute_aria: 'كتم الصوت',
     close_aria: 'إغلاق المشغل',
@@ -28,22 +28,22 @@ var STR_PLAYER = {
     next_aria: 'المحطة التالية',
     alt_title: 'محطات شغالة تشبهها:',
     dm_notice_title: 'بث إذاعات ماسبيرو',
-    dm_notice_body: 'قناة ماسبيرو الرسمية على Dailymotion بتسمح بتشغيل بث الإذاعات من موقعها بس، فمش بنقدر نشغّلها داخل التطبيق. افتحها على Dailymotion في نافذة جديدة وهتبث معاك فورًا 🎧',
-    dm_am: '📡 جرّب تسمعها هنا من راديو AM',
+    dm_notice_body: 'قناة ماسبيرو الرسمية على Dailymotion بتسمح بتشغيل بث الإذاعات من موقعها بس، فمش بنقدر نشغّلها داخل التطبيق. افتحها على Dailymotion في نافذة جديدة وهتبث معاك فورًا',
+    dm_am: 'جرّب تسمعها هنا من راديو AM',
     dm_notice_btn: 'افتح البث على Dailymotion ↗',
     sleep_aria: 'مؤقت النوم',
-    sleep_set: '⏱ البث هيقف بعد {n} دقيقة',
-    sleep_done: '⏱ خلص المؤقت — اتوقف البث',
-    sleep_clear: '⏱ اتلغى مؤقت النوم',
+    sleep_set: 'البث هيقف بعد {n} دقيقة',
+    sleep_done: 'خلص المؤقت — اتوقف البث',
+    sleep_clear: 'اتلغى مؤقت النوم',
     alarm_aria: 'منبه الراديو',
-    alarm_title: '⏰ منبه الراديو',
+    alarm_title: 'منبه الراديو',
     alarm_hint: 'المنبه يشغّل آخر محطة استمعت لها — الصفحة لازم تفضل مفتوحة.',
     alarm_station: 'المحطة: {name}',
-    alarm_save: '✓ ضبط المنبه',
-    alarm_clear: '✕ إلغاء المنبه',
-    alarm_set: '⏰ المنبه اتحط على {time} — {name}',
-    alarm_cleared: '⏰ اتلغى المنبه',
-    alarm_fired: '⏰ دقّ المنبه — شغّلنا {name}',
+    alarm_save: 'ضبط المنبه',
+    alarm_clear: 'إلغاء المنبه',
+    alarm_set: 'المنبه اتحط على {time} — {name}',
+    alarm_cleared: 'اتلغى المنبه',
+    alarm_fired: 'دقّ المنبه — شغّلنا {name}',
     alarm_no_station: 'شغّل أي محطة الأول عشان المنبه يعرف يشغّلها.'
   },
   en: {
@@ -57,8 +57,8 @@ var STR_PLAYER = {
     player_status_reconnecting: '↻ Audio dropped, reconnecting…',
     player_status_trying: 'Trying another source… ({i}/{n})',
     player_status_live: '● On air',
-    player_status_paused: '⏸ Paused',
-    player_status_dead: '✖ Station unavailable',
+    player_status_paused: 'Paused',
+    player_status_dead: 'Station unavailable',
     vol_aria: 'Volume level',
     mute_aria: 'Mute',
     close_aria: 'Close the player',
@@ -67,22 +67,22 @@ var STR_PLAYER = {
     next_aria: 'Next station',
     alt_title: 'Working stations like it:',
     dm_notice_title: 'Maspero radios broadcast',
-    dm_notice_body: 'Maspero\\u2019s official Dailymotion channel only allows playback on its own website, so the stream cannot run inside the app. Open it on Dailymotion in a new tab and it will play right away 🎧',
-    dm_am: '📡 Try it here on AM radio',
+    dm_notice_body: 'Maspero\\u2019s official Dailymotion channel only allows playback on its own website, so the stream cannot run inside the app. Open it on Dailymotion in a new tab and it will play right away',
+    dm_am: 'Try it here on AM radio',
     dm_notice_btn: 'Open stream on Dailymotion ↗',
     sleep_aria: 'Sleep timer',
-    sleep_set: '⏱ Playback stops in {n} min',
-    sleep_done: '⏱ Timer finished — playback stopped',
-    sleep_clear: '⏱ Sleep timer cleared',
+    sleep_set: 'Playback stops in {n} min',
+    sleep_done: 'Timer finished — playback stopped',
+    sleep_clear: 'Sleep timer cleared',
     alarm_aria: 'Radio alarm',
-    alarm_title: '⏰ Radio alarm',
+    alarm_title: 'Radio alarm',
     alarm_hint: 'The alarm plays your last station — keep this page open.',
     alarm_station: 'Station: {name}',
-    alarm_save: '✓ Set alarm',
-    alarm_clear: '✕ Clear alarm',
-    alarm_set: '⏰ Alarm set for {time} — {name}',
-    alarm_cleared: '⏰ Alarm cleared',
-    alarm_fired: '⏰ Alarm rang — playing {name}',
+    alarm_save: 'Set alarm',
+    alarm_clear: 'Clear alarm',
+    alarm_set: 'Alarm set for {time} — {name}',
+    alarm_cleared: 'Alarm cleared',
+    alarm_fired: 'Alarm rang — playing {name}',
     alarm_no_station: 'Play any station first so the alarm has one to play.'
   }
 };
@@ -367,7 +367,7 @@ function applyVolume() {
   var a = $('audio');
   try { a.muted = state.playerMuted; a.volume = state.playerVolume / 100; } catch (e) {}
   var btn = $('vol-mute');
-  if (btn) btn.textContent = (state.playerMuted || state.playerVolume === 0) ? '🔇' : (state.playerVolume < 40 ? '🔈' : '🔊');
+  if (btn) btn.innerHTML = ic(state.playerMuted || state.playerVolume === 0 ? 'mute' : 'sound');
 }
 
 function saveVolume() {
@@ -420,7 +420,7 @@ function renderPlayerMeta() {
   if (s.cc) bits.push((flagOf(s.cc) || '') + ' ' + esc(regionName(s.cc, s.cc)));
   if (s.bitrate) bits.push(String(s.bitrate) + ' kbps');
   if (s.codec) bits.push(esc(String(s.codec).toUpperCase()));
-  if (s.official) bits.push('🏛');
+  if (s.official) bits.push(state.lang === 'ar' ? 'رسمي' : 'Official');
   if (!bits.length) { el.hidden = true; el.textContent = ''; return; }
   el.textContent = bits.join(' · ');
   el.hidden = false;
@@ -445,7 +445,7 @@ function syncPlayerFavorite() {
   if(!btn)return;
   var s=state.playbackStation||{};
   var isFav=!!(s.url&&state.favs[s.url]);
-  btn.textContent=isFav?'♥':'♡';
+  btn.innerHTML=ic('heart');
   btn.setAttribute('aria-pressed',String(isFav));
   btn.disabled=!s.url;
 }
@@ -478,15 +478,15 @@ function dmNoticeHtml(link) {
   return '<!DOCTYPE html><html dir="rtl" lang="'
     + (state.lang === 'en' ? 'en' : 'ar')
     + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    + '<style>body{margin:0;font-family:Segoe UI,Tahoma,system-ui,sans-serif;background:#0f0e13;color:#f4f1e8;'
+    + '<style>body{margin:0;font-family:Alexandria,Segoe UI,Tahoma,system-ui,sans-serif;background:#0b4450;color:#f3e9c9;'
     + 'display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}'
-    + '.box{max-width:430px;padding:26px 18px}h2{margin:0 0 12px;font-size:1.15rem;color:#d4af37;font-weight:700}'
-    + 'p{margin:0 0 20px;line-height:1.9;color:#c9c2b2;font-size:.95rem}'
-    + 'a.btn{display:inline-block;background:#d4af37;color:#1a1405;border-radius:10px;padding:12px 26px;'
+    + '.box{max-width:430px;padding:26px 18px}h2{margin:0 0 12px;font-size:1.3rem;font-weight:700}'
+    + 'p{margin:0 0 20px;line-height:1.9;color:#c9dcd6;font-size:.95rem}'
+    + 'a.btn{display:inline-block;background:#f3e9c9;color:#062e36;border-radius:10px;padding:12px 26px;'
     + 'text-decoration:none;font-weight:700;font-size:1rem}</style></head><body><div class="box">'
-    + '<h2>📻 ' + esc(t('dm_notice_title')) + '</h2>'
+    + '<h2>' + esc(t('dm_notice_title')) + '</h2>'
     + '<p>' + esc(t('dm_notice_body')) + '</p>'
-    + '<a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">▶ ' + esc(t('dm_notice_btn')) + '</a>'
+    + '<a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(t('dm_notice_btn')) + '</a>'
     + '</div></body></html>';
 }
 
@@ -514,7 +514,7 @@ function openDmNotice(url, name) {
     RA_MODULES.sdr.closeSDR();
     playEgyptMediumWave(dial);
   };
-  $('sdr-modal-name').textContent = '📻 ' + (name || '');
+  $('sdr-modal-name').textContent = name || '';
   $('sdr-open-ext').href = link;
   previousSDRFocus = document.activeElement;
   $('sdr-frame').hidden = false;
@@ -566,7 +566,7 @@ function play(url, name) {
   var altBox = $('player-alt');
   if (altBox) { altBox.hidden = true; altBox.innerHTML = ''; }
   $('player').hidden = false;
-  $('player-name').textContent = '▶ ' + state.currentName;
+  $('player-name').textContent = state.currentName;
   renderPlayerMeta();
   renderExpandedPlayerIdentity();
   setPlayerStatus('connecting');
@@ -594,11 +594,11 @@ var sleepTick = null;
 function renderSleepBtn() {
   var btn = $('sleep-btn');
   if (!btn) return;
-  if (!sleepEndsAt) { btn.textContent = '⏱'; btn.classList.remove('active'); return; }
+  if (!sleepEndsAt) { btn.innerHTML = ic('timer'); btn.classList.remove('active'); return; }
   var left = Math.max(0, sleepEndsAt - Date.now());
   var m = Math.floor(left / 60000);
   var s = Math.floor((left % 60000) / 1000);
-  btn.textContent = '⏱ ' + m + ':' + (s < 10 ? '0' : '') + s;
+  btn.textContent = m + ':' + (s < 10 ? '0' : '') + s;
   btn.classList.add('active');
 }
 
@@ -718,8 +718,8 @@ function visFrame() {
   }
   ctx.clearRect(0, 0, w, h);
   var grad = ctx.createLinearGradient(0, h, 0, 0);
-  grad.addColorStop(0, 'rgba(212,175,55,.35)');
-  grad.addColorStop(1, '#d4af37');
+  grad.addColorStop(0, 'rgba(243,233,201,.35)');
+  grad.addColorStop(1, '#f3e9c9');
   ctx.fillStyle = grad;
   var bw = w / visBars.length;
   for (var b = 0; b < visBars.length; b++) {
@@ -825,7 +825,7 @@ function renderPlayerAlternatives() {
   if (!alts.length) { box.hidden = true; box.innerHTML = ''; return; }
   var html = '<span class="alt-label">' + esc(t('alt_title')) + '</span>';
   for (var i = 0; i < alts.length; i++) {
-    html += '<button class="chip alt-chip" type="button" data-alt-url="' + esc(alts[i].url) + '" data-alt-name="' + esc(alts[i].name || '') + '">▶ ' + esc(alts[i].name || '') + '</button>';
+    html += '<button class="chip alt-chip" type="button" data-alt-url="' + esc(alts[i].url) + '" data-alt-name="' + esc(alts[i].name || '') + '">' + esc(alts[i].name || '') + '</button>';
   }
   box.innerHTML = html;
   box.hidden = false;
@@ -847,7 +847,7 @@ export function boot() {
   var controls = $('player-controls');
   function syncToggle() {
     var key = audio.paused ? 'player_play_aria' : 'player_pause_aria';
-    toggle.textContent = audio.paused ? '▶' : '❚❚';
+    toggle.innerHTML = ic(audio.paused ? 'play' : 'pause');
     toggle.setAttribute('data-i18n-aria', key);
     toggle.setAttribute('aria-label', t(key));
   }

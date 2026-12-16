@@ -15,8 +15,8 @@ var STR_MAP = {
     map_layer_owrx: 'OpenWebRX',
     map_layer_satnogs: 'SatNOGS',
     map_layer_gray: 'الخط الرمادي',
-    map_layer_aircraft: '✈️ الطائرات',
-    map_layer_visitors: '🌍 الزوار',
+    map_layer_aircraft: 'الطائرات',
+    map_layer_visitors: 'الزوار',
     visitors_dot: '{n} زائر',
     visitor_lead_title: 'أكثر البلاد زيارةً',
     map_count: '{n} جهاز على الخريطة'
@@ -29,8 +29,8 @@ var STR_MAP = {
     map_layer_owrx: 'OpenWebRX',
     map_layer_satnogs: 'SatNOGS',
     map_layer_gray: 'Grayline',
-    map_layer_aircraft: '✈️ Aircraft',
-    map_layer_visitors: '🌍 Visitors',
+    map_layer_aircraft: 'Aircraft',
+    map_layer_visitors: 'Visitors',
     visitors_dot: '{n} visitors',
     visitor_lead_title: 'Top visiting countries',
     map_count: '{n} receivers on the map'
@@ -69,6 +69,17 @@ function mapTopoLand(topo) {
       });
     });
     if (pts.length < 3) return '';
+    // A coast that crosses the date line is drawn whole, once at each edge.
+    var turn = 0, wraps = false;
+    pts = pts.map(function (p, i) {
+      var jump = i ? p[0] - pts[i - 1][0] : 0;
+      if (Math.abs(jump) > 180 && Math.abs(p[1]) < 89) { turn += jump > 0 ? -360 : 360; wraps = true; }
+      return [p[0] + turn, p[1]];
+    });
+    return ringLine(pts, 0) + (wraps ? ringLine(pts, 360) + ringLine(pts, -360) : '');
+  }
+  function ringLine(points, shift) {
+    var pts = points.map(function (p) { return [p[0] + shift, p[1]]; });
     var d = 'M' + pts[0][0].toFixed(2) + ' ' + pts[0][1].toFixed(2);
     for (var i = 1; i < pts.length; i++) d += 'L' + pts[i][0].toFixed(2) + ' ' + pts[i][1].toFixed(2);
     return d + 'Z';
@@ -151,7 +162,7 @@ function fetchAircraft() {
   var nowMs = Date.now();
   if (nowMs - lastAircraftFetch < 55000) return;
   lastAircraftFetch = nowMs;
-  var g = state.geo || CAIRO;
+  var g = state.geo || { lat: 30.0444, lon: 31.2357 };
   var i = 0;
   function attempt() {
     if (i >= AIRCRAFT_APIS.length) return;
@@ -187,7 +198,7 @@ function renderMap() {
   var land = mapTopoLand(state.landMap);
   var svg = '<svg id="map-svg" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(t('map_title')) + '">';
   svg += '<rect class="map-sea" x="0" y="0" width="720" height="360"></rect>';
-  if (land) svg += '<path class="map-land" d="' + land + '"></path>';
+  if (land) svg += '<path class="map-land" transform="matrix(2 0 0 -2 360 180)" d="' + land + '"></path>';
   if (state.grayline) {
     var g = mapNightPath();
     svg += '<path class="map-night" d="' + g.night + '"></path>';
