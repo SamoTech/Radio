@@ -311,9 +311,8 @@ export class KiwiWaterfallSession {
   }
 
   // Receivers pair this socket with the audio one: closing it ends the audio
-  // about two seconds later. Receivers with more listeners than waterfalls
-  // never send a row, so an open socket is parked, alive but ignored, until
-  // the listener closes the player.
+  // about two seconds later (measured 2026-12-16). So an open socket that
+  // fails is parked, alive but ignored, until the player closes.
   fail(code, detail) {
     if (!this.active) return;
     if (this.socket && this.socket.readyState === 1) this.park();

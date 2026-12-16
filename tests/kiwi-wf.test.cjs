@@ -22,6 +22,10 @@ function rowBuffer({length = 1040, tag = [0x57, 0x2f, 0x46], seq = 0, fill = 150
   bytes.fill(fill, 16);
   return buffer;
 }
+// A failed session keeps its socket alive on purpose, so tests end it.
+const opened = [];
+test.afterEach(() => { for (const session of opened.splice(0)) session.close(false); });
+
 function harness(options = {}) {
   const sockets = [];
   const events = {states: [], rows: [], errors: []};
@@ -37,6 +41,7 @@ function harness(options = {}) {
     onRow: (bins, meta) => events.rows.push({bins, meta}),
     onError: (code, detail) => events.errors.push({code, detail}),
     ...options});
+  opened.push(session);
   const socket = () => sockets.at(-1);
   const open = () => { session.connect(); socket().onopen(); };
   const message = data => socket().onmessage({data});
@@ -183,6 +188,8 @@ test('session sends keepalive on schedule and fails when the first row never arr
   assert.ok(h.socket().sent.includes('SET keepalive'), 'keepalive is sent while open');
   assert.equal(h.events.errors[0].code, 'timeout');
   assert.equal(h.session.state, 'failed');
+  assert.equal(h.socket().closeCount, 0, 'closing the waterfall would end the audio');
+  h.session.close();
   assert.equal(h.socket().closeCount, 1);
 });
 
@@ -196,6 +203,7 @@ test('session fails on a 20 s row gap without retrying', async () => {
   assert.equal(h.events.errors[0].code, 'row_timeout');
   assert.equal(h.session.state, 'failed');
   assert.equal(h.sockets.length, 1, 'no replacement socket is opened');
+  h.session.close();
 });
 
 test('MSG parsing covers wf_cal, zoom/start echo, dB limits, setup, and denial', () => {

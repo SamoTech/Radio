@@ -2267,7 +2267,7 @@ function openKiwiAudio(url, name, options) {
   closeKiwiAudio();
   var session = kiwiSession;
   var sampleRate = 12000;
-  var authenticated = false, haveRate = false, gotSamples = false, failed = false;
+  var waterfallSafe = true, authenticated = false, haveRate = false, gotSamples = false, failed = false;
   kiwiCurrentReceiver = {url:url,name:name || url};
   kiwiStats = {frames:0, samples:0, nonZeroSamples:0, sampleRate:0, signalDbm:null, underruns:0};
   kiwiLastFrame = Date.now();
@@ -2365,6 +2365,10 @@ function openKiwiAudio(url, name, options) {
       if (/(?:^|\s)(?:badp=[1-9][0-9]*|too_busy(?:=|\s|$)|down=|fault(?:=|\s|$)|no_channels(?:=|\s|$))/i.test(msg)) { fail(false,'denied'); return; }
       var leaseMatch = /^MSG wf_lease=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.exec(msg);
       if (leaseMatch) kiwiStartWaterfall(leaseMatch[1], socketUrl);
+      // Original KiwiSDR firmware announces firmware_sel. It wants maxdb and
+      // mindb in one command, which the bridge does not relay yet; a
+      // half-configured waterfall makes it end the audio after ~50 s.
+      if (/(?:^|\s)firmware_sel=/.test(msg)) waterfallSafe = false;
       if (/(?:^|\s)badp=0(?:\s|$)/.test(msg)) authenticated = true;
       var rate = /(?:^|\s)audio_rate=([0-9.]+)/.exec(msg);
       if (rate && Number(rate[1]) > 1000 && Number(rate[1]) < 96000) {
@@ -2383,7 +2387,8 @@ function openKiwiAudio(url, name, options) {
         kiwiUpdateControls();
         ws.send(latestTune);
         ws.send('SET keepalive');
-        if (!kiwiWfLeaseRequested && kiwiWfIsRelayed(socketUrl)) {
+        if (!waterfallSafe) kiwiWfSetStatus('kiwi_wf_unavailable');
+        else if (!kiwiWfLeaseRequested && kiwiWfIsRelayed(socketUrl)) {
           kiwiWfLeaseRequested = true;
           ws.send('SET wf_lease');
         }
