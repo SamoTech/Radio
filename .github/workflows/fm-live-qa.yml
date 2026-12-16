@@ -43,15 +43,7 @@ jobs:
         run: node scripts/listener_live_qa.cjs
       - name: Check the deployed Kiwi bridge
         if: ${{ !cancelled() && inputs.bridge_only }}
-        env:
-          RADIO_QA_BASE: http://127.0.0.1:8000/
-          SKIP_SEATS: 1
-        run: |
-          python3 scripts/catalog_shape.py
-          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/site.log 2>&1 &
-          sleep 2
-          node scripts/bridge_live_qa.cjs || true
-          node scripts/kiwi_wf_direct.cjs
+        run: node scripts/bridge_live_qa.cjs
       - name: Compare medium wave near Egypt with the official web stream
         if: ${{ !cancelled() && inputs.egypt_only }}
         run: |

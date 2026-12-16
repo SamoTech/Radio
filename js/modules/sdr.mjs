@@ -1651,8 +1651,7 @@ function kiwiWfReset() {
 }
 // Start the waterfall from the lease token the bridge delivered over SND.
 // Any WF failure only shows a note; audio is never touched by this path.
-// The deployed bridge has no /kiwi/wf route yet (owner-only deploy), so
-// until then the session fails fast and the note stays honest.
+// The /kiwi/wf route is deployed since 2026-12-16.
 function kiwiStartWaterfall(token, socketUrl) {
   if (kiwiWfSession || !token) return;
   if (!kiwiCurrentReceiver || !kiwiWfIsRelayed(socketUrl)) {
@@ -2365,9 +2364,10 @@ function openKiwiAudio(url, name, options) {
       if (/(?:^|\s)(?:badp=[1-9][0-9]*|too_busy(?:=|\s|$)|down=|fault(?:=|\s|$)|no_channels(?:=|\s|$))/i.test(msg)) { fail(false,'denied'); return; }
       var leaseMatch = /^MSG wf_lease=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.exec(msg);
       if (leaseMatch) kiwiStartWaterfall(leaseMatch[1], socketUrl);
-      // Original KiwiSDR firmware announces firmware_sel. It wants maxdb and
-      // mindb in one command, which the bridge does not relay yet; a
-      // half-configured waterfall makes it end the audio after ~50 s.
+      // Original KiwiSDR firmware announces firmware_sel. It never
+      // answers our waterfall setup with rows, then ends the audio too after
+      // ~50 s. Likely cause, not yet proven: it wants maxdb and mindb in one
+      // command, which the bridge does not relay.
       if (/(?:^|\s)firmware_sel=/.test(msg)) waterfallSafe = false;
       if (/(?:^|\s)badp=0(?:\s|$)/.test(msg)) authenticated = true;
       var rate = /(?:^|\s)audio_rate=([0-9.]+)/.exec(msg);
