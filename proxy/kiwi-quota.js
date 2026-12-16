@@ -12,6 +12,9 @@ import { DurableObject } from 'cloudflare:workers';
 
 const WINDOW_MS = 60_000;
 const LEASE_MS = 30 * 60_000;
+// A listener who leaves while connecting cancels the Worker before it can
+// release. Until confirm() the seat is only held for this long.
+const LEASE_PENDING_MS = 45_000;
 const IP_ATTEMPTS = 24;
 const RECEIVER_ATTEMPTS = 12;
 const IP_SESSIONS = 2;
@@ -111,9 +114,23 @@ export class KiwiQuota extends DurableObject {
       const token = crypto.randomUUID();
       this.sql.exec(
         'INSERT INTO leases (token, ip, receiver, expires, snd_ts, wf_claimed) VALUES (?, ?, ?, ?, ?, 0)',
-        token, ip, receiver, now + LEASE_MS, sessionTs
+        token, ip, receiver, now + LEASE_PENDING_MS, sessionTs
       );
       return {status:'ok', token};
+    });
+  }
+
+  // Called once both sockets are open: the seat now lasts a full session.
+  confirm(token) {
+    if (typeof token !== 'string' ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token))
+      return false;
+    const now = Date.now();
+    return this.ctx.storage.transactionSync(() => {
+      this.prune(now);
+      if (!this.sql.exec('SELECT token FROM leases WHERE token = ?', token).toArray()[0]) return false;
+      this.sql.exec('UPDATE leases SET expires = ? WHERE token = ?', now + LEASE_MS, token);
+      return true;
     });
   }
 

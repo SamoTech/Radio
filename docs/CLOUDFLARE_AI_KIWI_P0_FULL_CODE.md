@@ -55,6 +55,9 @@ import { DurableObject } from 'cloudflare:workers';
  */
 const QUOTA_WINDOW_MS = 60_000;
 const LEASE_MS = 30 * 60_000;
+// A listener who leaves while connecting cancels the Worker before it can
+// release. Until confirm() the seat is only held for this long.
+const LEASE_PENDING_MS = 45_000;
 const IP_ATTEMPTS = 24;
 const RECEIVER_ATTEMPTS = 12;
 const IP_SESSIONS = 2;
@@ -154,9 +157,23 @@ export class KiwiQuota extends DurableObject {
       const token = crypto.randomUUID();
       this.sql.exec(
         'INSERT INTO leases (token, ip, receiver, expires, snd_ts, wf_claimed) VALUES (?, ?, ?, ?, ?, 0)',
-        token, ip, receiver, now + LEASE_MS, sessionTs
+        token, ip, receiver, now + LEASE_PENDING_MS, sessionTs
       );
       return {status:'ok', token};
+    });
+  }
+
+  // Called once both sockets are open: the seat now lasts a full session.
+  confirm(token) {
+    if (typeof token !== 'string' ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token))
+      return false;
+    const now = Date.now();
+    return this.ctx.storage.transactionSync(() => {
+      this.prune(now);
+      if (!this.sql.exec('SELECT token FROM leases WHERE token = ?', token).toArray()[0]) return false;
+      this.sql.exec('UPDATE leases SET expires = ? WHERE token = ?', now + LEASE_MS, token);
+      return true;
     });
   }
 
@@ -300,9 +317,10 @@ function sndAllowedMessage(text) {
 }
 
 const DNS_ENDPOINT = 'https://cloudflare-dns.com/dns-query';
-const ipSessions = new Map();
-const receiverSessions = new Map();
-let activeSessions = 0;
+// A visitor who leaves mid-connect cancels this Worker before release() runs,
+// so a seat that never opened expires on its own instead of leaking.
+const PENDING_MS = 45 * 1000;
+const sessions = new Set();
 const CONNECT_TIMEOUT_MS = 9000;
 const SWEEP_MS = 5 * 60 * 1000;
 const counters = new Map();
@@ -480,23 +498,20 @@ async function validateReceiverDns(receiver) {
 // Reservations include DNS and upgrade handshakes, so concurrent attempts
 // cannot all pass a counter before the first asynchronous fetch completes.
 function reserveSession(ip, receiver) {
-  const ipCount = ipSessions.get(ip) || 0;
-  const receiverCount = receiverSessions.get(receiver) || 0;
-  if (activeSessions >= MAX_SESSIONS || ipCount >= MAX_IP_SESSIONS ||
+  const now = Date.now();
+  let ipCount = 0, receiverCount = 0;
+  for (const seat of sessions) {
+    if (seat.expires <= now) { sessions.delete(seat); continue; }
+    if (seat.ip === ip) ipCount++;
+    if (seat.receiver === receiver) receiverCount++;
+  }
+  if (sessions.size >= MAX_SESSIONS || ipCount >= MAX_IP_SESSIONS ||
       receiverCount >= MAX_RECEIVER_SESSIONS) return null;
-  activeSessions++;
-  ipSessions.set(ip, ipCount + 1);
-  receiverSessions.set(receiver, receiverCount + 1);
-  let released = false;
-  return function release() {
-    if (released) return;
-    released = true;
-    activeSessions--;
-    for (const [map, key] of [[ipSessions, ip], [receiverSessions, receiver]]) {
-      const count = (map.get(key) || 1) - 1;
-      if (count) map.set(key, count); else map.delete(key);
-    }
-  };
+  const seat = { ip, receiver, expires: now + PENDING_MS };
+  sessions.add(seat);
+  function release() { sessions.delete(seat); }
+  release.opened = () => { seat.expires = Date.now() + SESSION_MS; };
+  return release;
 }
 
 function messageBytes(data) {
@@ -794,6 +809,12 @@ export default {
     upstream.addEventListener('close', () => finish(1000,'Receiver closed'));
     server.addEventListener('error', () => finish(1011,'Client error'));
     upstream.addEventListener('error', () => finish(1011,'Receiver error'));
+    // Listeners are attached first, so no receiver message is lost meanwhile.
+    release.opened();
+    const confirmed = quota.confirm(lease.token).then(
+      ok => { if (ok !== true) finish(1013,'Session expired'); },
+      () => finish(1013,'Admission control unavailable'));
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(confirmed);
     return new Response(null, {status:101,webSocket:client});
   }
 };

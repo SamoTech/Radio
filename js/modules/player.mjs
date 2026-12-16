@@ -29,6 +29,7 @@ var STR_PLAYER = {
     alt_title: 'محطات شغالة تشبهها:',
     dm_notice_title: 'بث إذاعات ماسبيرو',
     dm_notice_body: 'قناة ماسبيرو الرسمية على Dailymotion بتسمح بتشغيل بث الإذاعات من موقعها بس، فمش بنقدر نشغّلها داخل التطبيق. افتحها على Dailymotion في نافذة جديدة وهتبث معاك فورًا 🎧',
+    dm_am: '📡 جرّب تسمعها هنا من راديو AM',
     dm_notice_btn: 'افتح البث على Dailymotion ↗',
     sleep_aria: 'مؤقت النوم',
     sleep_set: '⏱ البث هيقف بعد {n} دقيقة',
@@ -67,6 +68,7 @@ var STR_PLAYER = {
     alt_title: 'Working stations like it:',
     dm_notice_title: 'Maspero radios broadcast',
     dm_notice_body: 'Maspero\\u2019s official Dailymotion channel only allows playback on its own website, so the stream cannot run inside the app. Open it on Dailymotion in a new tab and it will play right away 🎧',
+    dm_am: '📡 Try it here on AM radio',
     dm_notice_btn: 'Open stream on Dailymotion ↗',
     sleep_aria: 'Sleep timer',
     sleep_set: '⏱ Playback stops in {n} min',
@@ -465,6 +467,10 @@ function dmVideoUrl(url) {
   return m ? 'https://www.dailymotion.com/video/' + m[1] : String(url || '');
 }
 
+function playEgyptMediumWave(index) {
+  loadModule('sdr-easy').then(function (easy) { easy.playEgypt(index); }).catch(moduleLoadFailed);
+}
+
 function dmNoticeHtml(link) {
   var esc = function (s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -484,6 +490,12 @@ function dmNoticeHtml(link) {
     + '</div></body></html>';
 }
 
+/* Maspero pages with another legitimate way to hear them inside the app:
+   the Quran station's own web stream, or its Cairo medium wave channel. */
+var DM_AUDIO = { x84wyku: 'https://stream.radiojar.com/8s5u5tpdtwzuv' };
+var DM_MEDIUM_WAVE = { x8n6dt3: 1, x8n6drt: 2, x8n6dzo: 3 }; // index in the easy "egypt" list
+function dmVideoId(url) { return dmVideoUrl(url).split('/').pop(); }
+
 function openDmNotice(url, name) {
   var link = dmVideoUrl(safeHttpsUrl(url));
   if (!/^https:\/\//.test(link)) { toast(t('toast_broken')); return; }
@@ -495,6 +507,13 @@ function openDmNotice(url, name) {
   RA_MODULES.sdr.closeSDR();
   RA_MODULES.sdr.closeKiwiAudio();
   ['sdr-toolbar','sdr-provider','sdr-status','sdr-frame-fallback','sdr-fullscreen'].forEach(function (id) { if ($(id)) $(id).hidden = true; });
+  var dial = DM_MEDIUM_WAVE[dmVideoId(link)];
+  $('dm-am').hidden = !dial;
+  $('dm-am').onclick = function () {
+    RA_MODULES.sdr.warmAudio();
+    RA_MODULES.sdr.closeSDR();
+    playEgyptMediumWave(dial);
+  };
   $('sdr-modal-name').textContent = '📻 ' + (name || '');
   $('sdr-open-ext').href = link;
   previousSDRFocus = document.activeElement;
@@ -510,6 +529,7 @@ function play(url, name) {
   if (!url) { toast(t('toast_broken')); return; }
   if (typeof RA_MODULES !== 'undefined' && RA_MODULES.sdr && typeof RA_MODULES.sdr.stopReceivers === 'function') RA_MODULES.sdr.stopReceivers();
   state.playbackRequestedInSession = true;
+  if (isDmEmbed(url) && DM_AUDIO[dmVideoId(url)]) url = DM_AUDIO[dmVideoId(url)];
   if (isDmEmbed(url)) {
     openDmNotice(url, name);
     pushHistory(url, name);

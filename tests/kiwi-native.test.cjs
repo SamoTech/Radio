@@ -571,3 +571,23 @@ test('native Kiwi catalog binding rejects unlisted or modified URLs without disr
   assert.equal(h.sockets.length,1,'an empty catalog must fail closed');
 });
 
+
+test('a receiver dropped while still connecting is opened and then closed, never cut', () => {
+  const drain = () => vm.runInContext('kiwiDraining', ctx);
+  const timer = ctx.setTimeout;
+  ctx.setTimeout = () => 0;
+  try {
+    const connecting = { readyState: 0, closes: 0, close() { this.closes++; } };
+    ctx.kiwiDropSocket(connecting);
+    assert.equal(connecting.closes, 0, 'an aborted handshake leaks the bridge seat');
+    assert.equal(drain(), 1);
+    connecting.onopen();
+    assert.equal(connecting.closes, 1);
+    connecting.onclose(); connecting.onerror();
+    assert.equal(drain(), 0);
+    const open = { readyState: 1, closes: 0, close() { this.closes++; } };
+    ctx.kiwiDropSocket(open);
+    assert.equal(open.closes, 1);
+    assert.equal(drain(), 0);
+  } finally { ctx.setTimeout = timer; }
+});

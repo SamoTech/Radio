@@ -202,6 +202,35 @@ test('easy mode picks a receiver that covers the frequency, has a seat and is ne
   assert.equal(easyRank(rows, 864, area, () => false, ['near'])[0].url, 'far');
 });
 
+test('a named Cairo station never opens on a receiver that hears something else', () => {
+  const { easyRank, easyActivity } = easy();
+  const row = (url, gps) => ({ url, gpsCoords: gps, users: 0, maxUsers: 4, snr: 20, bandRange: [0, 30000] });
+  const egypt = easyActivity('egypt', 12);
+  const rows = [row('cyprus', [34.76, 32.53]), row('hungary', [47.75, 18.7]), row('unknown', null)];
+  assert.deepEqual(Array.from(easyRank(rows, 864, egypt.area, () => false, [], egypt.reach), r => r.url), ['cyprus']);
+  assert.equal(easyRank(rows, 864, egypt.area, () => false, ['cyprus'], egypt.reach).length, 0);
+  const sdrSource = fs.readFileSync('js/modules/sdr.mjs', 'utf8');
+  assert.match(sdrSource, /if \(preferred === false\) return null;/);
+  assert.deepEqual(Array.from(egypt.items, x => x.f), [864, 819, 774, 711], 'player.mjs refers to these by index');
+});
+
+test('Maspero cards play the official web stream or offer medium wave, and never a Dailymotion manifest', () => {
+  const player = fs.readFileSync('js/modules/player.mjs', 'utf8');
+  const scope = vm.createContext({ String });
+  vm.runInContext(player.match(/function dmVideoUrl[\s\S]*?\n}/)[0] + player.match(/var DM_AUDIO[\s\S]*?function dmVideoId.*/)[0], scope);
+  assert.equal(vm.runInContext("DM_AUDIO[dmVideoId('https://www.dailymotion.com/video/x84wyku')]", scope), 'https://stream.radiojar.com/8s5u5tpdtwzuv');
+  assert.equal(vm.runInContext("DM_MEDIUM_WAVE[dmVideoId('https://www.dailymotion.com/video/x8n6dt3')]", scope), 1);
+  assert.equal(vm.runInContext("DM_MEDIUM_WAVE[dmVideoId('https://www.dailymotion.com/video/x8n6dpk')]", scope), undefined);
+  assert.doesNotMatch(player, /dmcdn|player\/metadata/);
+});
+
+test('an empty catalog that is still loading never says there are no matching stations', () => {
+  const app = fs.readFileSync('js/app.js', 'utf8');
+  assert.match(app, /if \(!state\.fm\.length && !state\.catalogFailed\) \{[\s\S]{0,220}renderSkeleton\(\)/);
+  const html = fs.readFileSync('index.html', 'utf8');
+  for (const file of ['stations_start', 'countries_index']) assert.ok(html.includes('rel="preload" href="data/' + file + '.json" as="fetch" crossorigin'));
+});
+
 test('every easy activity is tunable and ham follows day and night', () => {
   const { easyActivity } = easy();
   for (const id of ['egypt', 'mw', 'ham', 'air', 'time']) for (const hour of [2, 12]) {

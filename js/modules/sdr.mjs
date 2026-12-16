@@ -1011,6 +1011,7 @@ function sdrStartFrame() {
 function openSDR(url, name, type) {
   var row = resolveCatalogReceiver(url,type,receiverRows());
   if (!row) { toast(t('sdr_invalid'));return; }
+  if ($('dm-am')) $('dm-am').hidden = true;
   closeKiwiAudio();
   closeOpenWebRx();
   var fm = $('audio');if (fm && typeof fm.pause === 'function') fm.pause();
@@ -2048,6 +2049,7 @@ var kiwiFallbackTarget = null;
 var kiwiPreferredFallback = null; // easy mode knows which area hears the signal
 function kiwiFallbackReceiver(failedUrl) {
   var preferred = kiwiPreferredFallback && kiwiPreferredFallback(failedUrl);
+  if (preferred === false) return null; // only a nearby receiver hears this station
   if (preferred) return preferred;
   var rows = kiwiHealthyChoices().filter(function (r) {
     return !(kiwiCurrentReceiver && kiwiSameReceiver(r.url, kiwiCurrentReceiver.url)) && !kiwiSameReceiver(r.url, failedUrl);
@@ -2152,6 +2154,21 @@ function kiwiStepTune(direction) {
 function stopFmSleepTimer() {
   if (typeof RA_MODULES !== 'undefined' && RA_MODULES.player && typeof RA_MODULES.player.stopSleepTimer === 'function') RA_MODULES.player.stopSleepTimer(true);
 }
+/* Cutting a socket that is still connecting leaves its seat reserved on the
+   bridge for up to 30 minutes, and two such seats lock the listener out of
+   every receiver. Let it open, then close it properly. */
+var kiwiDraining = 0;
+var KIWI_DRAIN_MAX = 2; // same as the bridge limit per listener
+function kiwiDropSocket(ws) {
+  if (ws.readyState !== 0) { try { ws.close(); } catch (e) {} return; }
+  var done = false;
+  function finish() { if (done) return; done = true;kiwiDraining--; }
+  kiwiDraining++;
+  ws.onmessage = null;
+  ws.onopen = function () { try { ws.close(); } catch (e) {} };
+  ws.onerror = ws.onclose = finish;
+  setTimeout(finish,30000);
+}
 function closeKiwiAudio() {
   stopFmSleepTimer();
   kiwiWfReset();
@@ -2163,7 +2180,7 @@ function closeKiwiAudio() {
   if (kiwiKeepAlive) { clearInterval(kiwiKeepAlive); kiwiKeepAlive = null; }
   if (kiwiWatchdog) { clearInterval(kiwiWatchdog); kiwiWatchdog = null; }
   if (kiwiRetryTimer) { clearTimeout(kiwiRetryTimer); kiwiRetryTimer = null; }
-  if (kiwiWs) { try { kiwiWs.close(); } catch (e) {} kiwiWs = null; }
+  if (kiwiWs) { kiwiDropSocket(kiwiWs); kiwiWs = null; }
   var audio = $('kiwi-audio');
   if (audio) { try { audio.pause(); audio.srcObject = null; } catch (e) {} }
   if (kiwiAudioCtx && kiwiAudioCtx !== sdrAudioCtx) { try { kiwiAudioCtx.close(); } catch (e) {} }
@@ -2283,7 +2300,7 @@ function openKiwiAudio(url, name, options) {
     kiwiReady = false;
     if (kiwiKeepAlive) { clearInterval(kiwiKeepAlive); kiwiKeepAlive = null; }
     if (kiwiWatchdog) { clearInterval(kiwiWatchdog); kiwiWatchdog = null; }
-    if (kiwiWs) { try { kiwiWs.close(); } catch (e) {} kiwiWs = null; }
+    if (kiwiWs) { kiwiDropSocket(kiwiWs); kiwiWs = null; }
     if (kiwiAudioCtx && kiwiAudioCtx !== sdrAudioCtx) { kiwiAudioCtx.close().catch(function () {}); }
     if (kiwiAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
     kiwiAudioCtx = null;
@@ -2310,6 +2327,14 @@ function openKiwiAudio(url, name, options) {
     }
   }
   if (!window.WebSocket) { fail(false); return; }
+  if (kiwiDraining >= KIWI_DRAIN_MAX) {
+    // Wait for a seat instead of collecting refusals across receivers.
+    sdrWarmAudioContext();
+    kiwiRetryTimer = setTimeout(function () {
+      if (session === kiwiSession) openKiwiAudio(url,name,{retry:true});
+    },400);
+    return;
+  }
   var warmed = sdrWarmAudioContext();
   if (!warmed) { fail(false); return; }
   try {

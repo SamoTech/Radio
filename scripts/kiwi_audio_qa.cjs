@@ -265,7 +265,11 @@ async function checkMobileLayout(page,language) {
     });
     const catalog=JSON.parse(fs.readFileSync('data/kiwisdr.json','utf8')).receivers;
     if(!live){
-      const fixtureReceivers=recordedReceiverChoices(catalog,recording.receiver);
+      // A receiver that is offline today leaves the directory; recorded runs
+      // contact nobody, so they fall back to its saved catalog row.
+      const saved=JSON.parse(fs.readFileSync('tests/fixtures/kiwi-catalog-rows.json','utf8')).receivers;
+      const listed=new Set(catalog.map(row=>new URL(row.url).origin));
+      const fixtureReceivers=recordedReceiverChoices(catalog.concat(saved.filter(row=>!listed.has(new URL(row.url).origin))),recording.receiver);
       await page.route('**/data/kiwisdr.json',route=>route.fulfill({status:200,contentType:'application/json',
         body:JSON.stringify({updated:recording.recorded,receivers:fixtureReceivers})}));
     }

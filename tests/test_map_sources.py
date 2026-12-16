@@ -17,6 +17,12 @@ class GpsValueTests(unittest.TestCase):
         self.assertIs(MODULE.gps_value(True), False)
         self.assertIs(MODULE.gps_value(None), False)
 
+    def test_kiwi_proxy_listings_get_the_port_that_answers(self):
+        self.assertEqual(MODULE.kiwi_url("http://22715.proxy.kiwisdr.com"), "http://22715.proxy.kiwisdr.com:8073")
+        self.assertEqual(MODULE.kiwi_url("http://22715.proxy.kiwisdr.com/"), "http://22715.proxy.kiwisdr.com:8073")
+        for same in ("http://22715.proxy.kiwisdr.com:8073", "http://kiwi.example.org", "https://a.proxy.kiwisdr.com", ""):
+            self.assertEqual(MODULE.kiwi_url(same), same)
+
     def test_from_mirror_keeps_gps_coordinates(self):
         receivers, fetched_at = MODULE.from_mirror(
             {
