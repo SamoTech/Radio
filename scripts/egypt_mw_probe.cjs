@@ -45,7 +45,7 @@ async function recordReference(seconds) {
 function tapSpeakers() {
   const connect = AudioNode.prototype.connect; window.__level = [];
   AudioNode.prototype.connect = function (target, ...rest) {
-    if (target instanceof AudioDestinationNode && !this.__tap) {
+    if ((target instanceof AudioDestinationNode || target instanceof MediaStreamAudioDestinationNode) && !this.__tap) {
       const context = this.context, tap = context.createAnalyser(); tap.fftSize = 2048; this.__tap = tap;
       connect.call(this, tap);
       const data = new Float32Array(2048);
