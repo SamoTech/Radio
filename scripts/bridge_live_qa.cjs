@@ -32,35 +32,41 @@ async function main() {
   await page.locator('#mobile-nav-sdr, [data-tab="sdr"]').first().evaluate(b => b.click());
   await page.waitForFunction(() => window.RA_MODULES?.sdr && state.receivers.length > 100, null, { timeout: 30000 });
   const known = /ha2na|hg5acz|f4kiy|iz6byy|770net/, order = [...rows.filter(r => known.test(r.url)), ...rows.filter(r => !known.test(r.url) && !/proxy\.kiwisdr/.test(r.url)).sort((a, b) => (b.snr || 0) - (a.snr || 0))].slice(0, 12);
-  const look = () => page.evaluate(() => { const d = RA_MODULES.sdr.kiwiDiagnostics(); return { receiver: d.receiver, frames: d.frames, samples: d.nonZeroSamples, failure: d.failureCode, close: d.closeCode, note: document.querySelector('[id^="kiwi-wf"][id*="status"], #kiwi-wf-note')?.textContent || '' }; });
-  for (const target of order) {
-    sockets.length = 0;
-    await page.evaluate(x => { RA_MODULES.sdr.warmAudio(); RA_MODULES.sdr.openKiwiAudio(x.url, x.name); }, target);
-    let first; for (let i = 0; i < 12 && !(first?.frames > 10); i++) { await wait(1000); first = await look(); }
-    const same = first.receiver.replace(/\/$/, '') === target.url.replace(/\/$/, '');
-    if (!same || !(first.frames > 10)) { await page.evaluate(() => RA_MODULES.sdr.closeKiwiAudio()); report.audio.push({ url: target.url, opened: false, failure: first.failure }); await wait(6000); continue; }
-    const marks = [first]; for (let i = 0; i < 4; i++) { await wait(20000); marks.push(await look()); }
-    await page.screenshot({ path: 'artifacts/listener-live-qa-bridge.png' });
-    report.audio.push({ url: target.url, opened: true, frames: marks.map(m => m.frames), samples: marks.at(-1).samples, close: marks.at(-1).close, note: marks.at(-1).note, sockets: sockets.map(s => ({ ...s })) });
-    await page.evaluate(() => RA_MODULES.sdr.closeKiwiAudio()); await wait(4000);
-    report.audio.at(-1).closedAfter = sockets.every(s => !s.open); break;
+  // Who closed, when and why: each receiver with and without the waterfall.
+  const codes = [];
+  await page.exposeFunction('raClosed', (url, code, reason, seconds) => { codes.push({ kind: url.includes('/kiwi/wf') ? 'wf' : 'snd', code, reason, seconds }); });
+  await page.evaluate(() => { const Real = window.WebSocket; window.__noWf = false;
+    window.WebSocket = class extends Real { constructor(url, p) { super(url, p); const t = Date.now(); this.addEventListener('close', e => window.raClosed(String(url), e.code, e.reason, Math.round((Date.now() - t) / 1000))); }
+      send(x) { if (window.__noWf && x === 'SET wf_lease') return; super.send(x); } }; });
+  const listenOnce = async (target, noWf) => {
+    sockets.length = 0; codes.length = 0;
+    await page.evaluate(({ x, noWf }) => { window.__noWf = noWf; RA_MODULES.sdr.warmAudio(); RA_MODULES.sdr.openKiwiAudio(x.url, x.name); }, { x: target, noWf });
+    const row = { url: target.url, waterfall: !noWf, frames: 0 }; const mine = () => sockets.filter(s => s.url.includes(encodeURIComponent(target.url)));
+    for (let s = 0; s < 75; s++) { await wait(1000); const snd = mine().find(x => x.url.includes('/kiwi/ws')); if (s > 11 && !(snd?.frames > 10)) break; if (snd && !snd.open) break; }
+    row.snd = mine().filter(x => x.url.includes('/kiwi/ws')).map(x => [x.frames, x.open]); row.wf = mine().filter(x => x.url.includes('/kiwi/wf')).map(x => [x.frames, x.open]);
+    row.status = await page.locator('#kiwi-waterfall-status').textContent(); row.closedByPeer = codes.slice(); row.held75s = !!row.snd[0]?.[1] && row.snd[0][0] > 1000;
+    await page.evaluate(() => RA_MODULES.sdr.closeKiwiAudio()); await wait(9000); return row;
+  };
+  const pick = rx => rows.find(r => rx.test(r.url));
+  for (const [rx, noWf] of [[/ha2na/, false], [/ha2na/, true], [/ha2na/, false], [/il38\.ddns/, false], [/n4ldr/, false], [/ha2na/, true]]) {
+    const target = pick(rx); if (!target) continue;
+    const row = await listenOnce(target, noWf); report.audio.push({ ...row, opened: row.snd[0]?.[0] > 10 }); console.log('BRIDGE_AUDIO ' + JSON.stringify(row));
   }
-  await browser.close(); console.log('BRIDGE_AUDIO ' + JSON.stringify(report.audio));
+  await browser.close();
   await wait(62000); // fresh rate window
   // A receiver that hangs while connecting makes "left mid-connect" certain.
   const tried = []; let slow;
-  for (const r of rows.filter(r => !known.test(r.url)).slice(-60).filter((_, i) => i % 5 === 0)) { const k = await knock(r.url); tried.push([r.url, k.status, k.ms]); if (k.status === 502 && k.ms > 6000) { slow = r; break; } }
+  for (const r of rows.filter(r => !/proxy\.kiwisdr/.test(r.url) && !/ha2na|il38|n4ldr/.test(r.url)).sort((a, b) => /f4kiy|hg5acz/.test(b.url) - /f4kiy|hg5acz/.test(a.url)).slice(0, 18)) { const k = await knock(r.url); tried.push([r.url, k.status, k.ms]); if (k.status === 502 && k.ms > 4000) { slow = r; break; } }
   report.slow = slow?.url || null; console.log('BRIDGE_SLOW ' + JSON.stringify(tried));
   if (slow) {
     await wait(62000);
     const steps = [];
     for (let i = 0; i < 2; i++) steps.push(await knock(slow.url, 2500));
-    const ready = order.find(r => known.test(r.url)) || order[0];
+    const ready = pick(/n4ldr/) || pick(/il38\.ddns/) || order[0];
     const left = Date.now();
     for (const at of [1000, 20000, 50000, 60000]) { await wait(Math.max(0, left + at - Date.now())); const k = await knock(ready.url); steps.push({ after: at / 1000, ...k }); }
     report.seats = steps; console.log('BRIDGE_SEATS ' + JSON.stringify(steps));
   }
-  const ok = report.audio.find(a => a.opened);
-  if (!ok || !(ok.frames.at(-1) > ok.frames.at(-2))) process.exitCode = 1;
+  if (!report.audio.some(a => a.held75s)) process.exitCode = 1;
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
