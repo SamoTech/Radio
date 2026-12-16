@@ -1011,6 +1011,7 @@ function sdrStartFrame() {
 function openSDR(url, name, type) {
   var row = resolveCatalogReceiver(url,type,receiverRows());
   if (!row) { toast(t('sdr_invalid'));return; }
+  if ($('dm-am')) $('dm-am').hidden = true;
   closeKiwiAudio();
   closeOpenWebRx();
   var fm = $('audio');if (fm && typeof fm.pause === 'function') fm.pause();
@@ -2048,6 +2049,7 @@ var kiwiFallbackTarget = null;
 var kiwiPreferredFallback = null; // easy mode knows which area hears the signal
 function kiwiFallbackReceiver(failedUrl) {
   var preferred = kiwiPreferredFallback && kiwiPreferredFallback(failedUrl);
+  if (preferred === false) return null; // only a nearby receiver hears this station
   if (preferred) return preferred;
   var rows = kiwiHealthyChoices().filter(function (r) {
     return !(kiwiCurrentReceiver && kiwiSameReceiver(r.url, kiwiCurrentReceiver.url)) && !kiwiSameReceiver(r.url, failedUrl);

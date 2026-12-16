@@ -1187,9 +1187,13 @@ function renderSkeleton() {
   grid.setAttribute('aria-busy', 'true');
 }
 
+function catalogArrived() {
+  var b = document.body;
+  if (b && b.classList) b.classList.remove('catalog-wait');
+}
 function renderCatalog(rows) {
   state.fm = rows;
-  document.body.classList.remove('catalog-wait');
+  catalogArrived();
   state.featuredCache = null;
   buildFMFacets();
   renderFM();
@@ -1406,7 +1410,7 @@ function legacyLoadStations() {
       return finishStations(data.stations);
     }
     state.catalogFailed = !state.fm.length;
-    document.body.classList.remove('catalog-wait');
+    catalogArrived();
     renderFM();
     initTrending();
     initResume();

@@ -2,12 +2,10 @@
 'use strict';
 /* Listener acceptance on the deployed site: official Egyptian stations, and the
  * easy SDR mode on real receivers. Signal figures are RF level only and never
- * identify a station. Read-only: one receiver at a time, closed after use. */
+ * identify a station; scripts/kiwi_near_egypt.cjs compares the audio itself. Read-only: one receiver at a time, closed after use. */
 const fs = require('node:fs');
 const BASE = process.env.RADIO_QA_BASE || 'https://samotech.github.io/Radio/';
 const OUTPUT = 'artifacts/listener-live-qa';
-// Egyptian channels, then empty 9 kHz neighbours for a noise reference.
-const DIALS = [864, 819, 774, 711, 621, 558, 831, 720];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function listen(page, url, name) {
@@ -42,7 +40,7 @@ async function sdr(page, id) {
 async function main() {
   const { chromium } = require('playwright');
   fs.mkdirSync(OUTPUT, { recursive: true });
-  const report = { run: new Date().toISOString(), site: BASE, stations: [], sdr: [], dials: [], errors: [] };
+  const report = { run: new Date().toISOString(), site: BASE, stations: [], sdr: [], errors: [] };
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   try {
     const context = await browser.newContext({ locale: 'ar-EG', timezoneId: 'Africa/Cairo', viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
@@ -70,15 +68,6 @@ async function main() {
       const row = await sdr(page, id);
       report.sdr.push(row);console.log('SDR ' + JSON.stringify(row));
       await page.screenshot({ path: OUTPUT + '/sdr-' + id + '.png' });
-      if (id === 'egypt' && row.status === 'PASS') for (const khz of DIALS) {
-        const levels = [];
-        await page.evaluate(f => RA_MODULES.sdr.tuneKiwi(f, 'am', '9'), khz);
-        await wait(2500);
-        for (let i = 0; i < 16; i++) { await wait(250); levels.push(await page.evaluate(() => RA_MODULES.sdr.kiwiDiagnostics().signalDbm)); }
-        levels.sort((a, b) => a - b);
-        report.dials.push({ khz, medianDbm: levels[8], min: levels[0], max: levels[15] });
-        console.log('DIAL ' + JSON.stringify(report.dials.at(-1)));
-      }
       await page.evaluate(() => document.querySelector('#kiwi-modal-close').click());
       await wait(3000);
     }

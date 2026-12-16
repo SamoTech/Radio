@@ -1536,6 +1536,13 @@ def gps_value(v):
     return False
 
 
+def kiwi_url(value):
+    """KiwiSDR's own proxy redirects port 80 to 8073, and a WebSocket cannot
+    follow a redirect, so a listing without the port could never play."""
+    url = str(value or "")
+    return re.sub(r"^(http://[a-z0-9-]+\.proxy\.kiwisdr\.com)/?$", r"\1:8073", url, flags=re.I)
+
+
 def from_mirror(data):
     """Map AetherSDR mirror schema 1 entries to our snapshot shape."""
     receivers = []
@@ -1558,7 +1565,7 @@ def from_mirror(data):
         receivers.append(
             {
                 "name": r.get("name", ""),
-                "url": r.get("url", ""),
+                "url": kiwi_url(r.get("url")),
                 "online": not bool(r.get("offline")),
                 "users": r.get("users") if isinstance(r.get("users"), int) else 0,
                 "max_users": r.get("users_max") if isinstance(r.get("users_max"), int) else 0,
@@ -1578,7 +1585,7 @@ def from_legacy(rows):
         [
             {
                 "name": r.get("name", ""),
-                "url": r.get("url", ""),
+                "url": kiwi_url(r.get("url")),
                 "online": bool(r.get("online")),
                 "users": r.get("users", 0),
                 "max_users": r.get("max_users", 0),
@@ -1621,7 +1628,7 @@ def fetch_kiwi():
         try:
             data = fetch_json(url, attempts=1, timeout=20)
             if isinstance(data, dict) and isinstance(data.get("receivers"), list):
-                receivers = [r for r in data["receivers"] if isinstance(r, dict)]
+                receivers = [{**r, "url": kiwi_url(r.get("url"))} for r in data["receivers"] if isinstance(r, dict)]
                 if receivers:
                     archived_at = data.get("origin_fetched_at") or data.get("updated")
                     print(

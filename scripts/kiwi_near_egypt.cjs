@@ -5,12 +5,28 @@
  * One listener seat at a time, well spaced, closed after use. */
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
-const { bestMatch } = require('./egypt_mw_probe.cjs');
 const REFERENCE = 'https://stream.radiojar.com/8s5u5tpdtwzuv', RATE = 20, MAX_KM = Number(process.env.MAX_KM || 2050);
 const CAPTURE = Number(process.env.CAPTURE_MS || 45000), ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const DIALS = [819, 774, 711, 621, 558, 1008, 855];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const km = g => { const r = Math.PI / 180, h = Math.sin((g[0] - 30.04) * r / 2) ** 2 + Math.cos(30.04 * r) * Math.cos(g[0] * r) * Math.sin((g[1] - 31.24) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
+
+/* Best normalised correlation of `part` inside `whole`, plus the runner-up
+ * away from that delay, so a chance match is visible as a small margin. */
+function bestMatch(part, whole, rate) {
+  const scores = [], n = part.length;
+  const mean = part.reduce((a, b) => a + b, 0) / n, p = part.map(v => v - mean), pp = Math.sqrt(p.reduce((a, b) => a + b * b, 0));
+  for (let lag = 0; lag + n <= whole.length; lag++) {
+    let sum = 0; for (let i = 0; i < n; i++) sum += whole[lag + i];
+    const m = sum / n; let xy = 0, yy = 0;
+    for (let i = 0; i < n; i++) { const y = whole[lag + i] - m; xy += p[i] * y; yy += y * y; }
+    scores.push(pp && yy ? xy / (pp * Math.sqrt(yy)) : 0);
+  }
+  if (!scores.length) return null;
+  let at = 0; scores.forEach((s, i) => { if (s > scores[at]) at = i; });
+  let next = -1; scores.forEach((s, i) => { if (Math.abs(i - at) > rate * 2 && s > next) next = s; });
+  return { score: +scores[at].toFixed(3), runnerUp: +next.toFixed(3), delaySeconds: at / rate };
+}
 
 async function reference(seconds) {
   const control = new AbortController(), chunks = []; setTimeout(() => control.abort(), seconds * 1000);
@@ -55,7 +71,7 @@ function listen(url) {
   });
 }
 async function main() {
-  const rows = JSON.parse(fs.readFileSync('data/kiwisdr.json', 'utf8')).receivers.filter(r => Array.isArray(r.gps) && km(r.gps) <= MAX_KM).map(r => ({ url: r.url.replace(/(\.proxy\.kiwisdr\.com)\/?$/, '$1:8073'), name: r.name.slice(0, 60), km: km(r.gps) })).sort((a, b) => a.km - b.km);
+  const rows = JSON.parse(fs.readFileSync('data/kiwisdr.json', 'utf8')).receivers.filter(r => Array.isArray(r.gps) && km(r.gps) <= MAX_KM).map(r => ({ url: r.url, name: r.name.slice(0, 60), km: km(r.gps) })).sort((a, b) => a.km - b.km);
   for (const row of rows.filter(r => !ONLY.length || ONLY.some(part => r.url.includes(part)))) {
     const official = reference(CAPTURE / 1000 + 80), heard = await listen(row.url), pattern = levels(Int16Array.from(heard.pcm), heard.rate);
     const out = { ...row, open: !!heard.open, end: heard.end, notes: heard.messages, dbm: heard.dbm };
@@ -63,4 +79,5 @@ async function main() {
     console.log('NEAR ' + JSON.stringify(out)); await wait(3000);
   }
 }
-main().then(() => process.exit(0));
+module.exports = { bestMatch };
+if (require.main === module) main().then(() => process.exit(0));

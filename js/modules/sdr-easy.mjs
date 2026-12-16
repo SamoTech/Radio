@@ -19,6 +19,7 @@ var STR_EASY = {
     easy_now: 'على الهواء الآن', easy_now_hint: 'من جدول EIBI. الجدول بيقول إنها بتبث، والسماع بيعتمد على الوقت والمسافة.',
     easy_now_empty: 'مفيش محطات عربي أو إنجليزي في الجدول دلوقتي.', easy_until: 'لحد {t}', easy_listen: '▶ اسمع',
     easy_loading: 'بنجهّز قائمة الأجهزة…', easy_none: 'مفيش جهاز متاح للتردد ده دلوقتي. جرّب اختيار تاني.',
+    easy_none_near: 'الجهاز القريب من مصر مشغول أو مقفول دلوقتي، والأجهزة البعيدة بتلقط محطات تانية. جرّب بعد شوية.',
     easy_prev: 'اللي قبلها', easy_next: 'اللي بعدها', easy_better: 'جرّب جهاز تاني', easy_more: 'تحكم متقدم', easy_less: 'عرض بسيط',
     easy_from: 'الجهاز: {name}', easy_wait: 'بنوصّل بالجهاز…', easy_strong: 'إشارة قوية', easy_medium: 'إشارة متوسطة', easy_weak: 'إشارة ضعيفة، جرّب جهاز تاني',
     easy_resume: '▶ كمّل آخر جهاز سمعته'
@@ -36,6 +37,7 @@ var STR_EASY = {
     easy_now: 'On air now', easy_now_hint: 'From the EIBI schedule. Scheduled means on air; hearing it depends on time and distance.',
     easy_now_empty: 'No Arabic or English stations on the schedule right now.', easy_until: 'until {t}', easy_listen: '▶ Listen',
     easy_loading: 'Preparing the receiver list…', easy_none: 'No receiver covers this frequency right now. Try another choice.',
+    easy_none_near: 'The receiver near Egypt is busy or off right now, and distant ones pick up other stations. Try again later.',
     easy_prev: 'Previous', easy_next: 'Next', easy_better: 'Try another receiver', easy_more: 'Advanced controls', easy_less: 'Simple view',
     easy_from: 'Receiver: {name}', easy_wait: 'Connecting to the receiver…', easy_strong: 'Strong signal', easy_medium: 'Fair signal', easy_weak: 'Weak signal, try another receiver',
     easy_resume: '▶ Continue with your last receiver'
@@ -44,12 +46,15 @@ var STR_EASY = {
 
 /* Receiver areas: [latitude, longitude] of where the signal is best heard. */
 var AREA = { levant: [34.9, 33.2], ireland: [53, -8], usa: [39, -100], europe: [49, 9] };
+/* Measured 16 Dec 2026: receivers in Hungary, Sardinia and Qatar play other
+   stations on Cairo's channels, so a named station never opens that far away. */
+var EGYPT_REACH_KM = 800;
 var EASY_MODE_KEY = 'ra-sdr-mode';
 
 /* Activities hold a list so Previous/Next always means "another station". */
 function easyActivity(id, utcHour) {
   var day = utcHour >= 6 && utcHour < 17;
-  if (id === 'egypt') return { area: AREA.levant, step: '9', items: [
+  if (id === 'egypt') return { area: AREA.levant, reach: EGYPT_REACH_KM, step: '9', items: [
     { f: 864, m: 'am', ar: 'القرآن الكريم', en: 'Quran Radio' }, { f: 819, m: 'am', ar: 'البرنامج العام', en: 'General Programme' },
     { f: 774, m: 'am', ar: 'الشرق الأوسط', en: 'Middle East Radio' }, { f: 711, m: 'am', ar: 'الشباب والرياضة', en: 'Youth and Sport' }] };
   if (id === 'mw') return { area: AREA.levant, step: '9', items: [567, 603, 639, 702, 756, 846, 900, 963, 1089, 1233, 1377, 1467].map(function (f) {
@@ -70,10 +75,11 @@ function easyKm(a, b) {
 }
 /* Order receivers for one frequency: must cover it and have a free seat, then
    near the signal, quiet location, proven audio. Pure, so it can be tested. */
-function easyRank(rows, freq, area, proven, skip) {
+function easyRank(rows, freq, area, proven, skip, reach) {
   return rows.filter(function (r) {
     return skip.indexOf(r.url) === -1 && r.maxUsers > r.users &&
-      (!Array.isArray(r.bandRange) || (freq >= r.bandRange[0] && freq <= r.bandRange[1]));
+      (!Array.isArray(r.bandRange) || (freq >= r.bandRange[0] && freq <= r.bandRange[1])) &&
+      (!reach || (Array.isArray(r.gpsCoords) && easyKm(area, r.gpsCoords) <= reach));
   }).map(function (r) {
     var km = Array.isArray(r.gpsCoords) ? easyKm(area, r.gpsCoords) : 6000;
     return { row: r, cost: km / 400 - Math.min(50, Number(r.snr) || 0) / 10 - (proven(r.url) ? 6 : 0) - Math.min(3, r.maxUsers - r.users) / 3 };
@@ -131,8 +137,8 @@ function tune(fresh) {
     paint();
     return;
   }
-  var ranked = easyRank(sdr().kiwiChoices(), item.f, current.activity.area, sdr().kiwiProven, current.tried);
-  if (!ranked.length) { toast(t(state.receivers.length ? 'easy_none' : 'easy_loading')); return; }
+  var ranked = easyRank(sdr().kiwiChoices(), item.f, current.activity.area, sdr().kiwiProven, current.tried, current.activity.reach);
+  if (!ranked.length) { toast(t(!state.receivers.length ? 'easy_loading' : current.activity.reach ? 'easy_none_near' : 'easy_none')); return; }
   current.tried.push(ranked[0].url);
   current.keep = true;
   sdr().tuneKiwi(item.f, item.m, current.activity.step);
@@ -168,10 +174,21 @@ function paint() {
   var dbm = info.signalDbm, live = info.frames > 0 && typeof dbm === 'number';
   var level = !live ? 0 : dbm > -78 ? 3 : dbm > -98 ? 2 : 1;
   $('kiwi-easy-signal').setAttribute('data-level', String(level));
-  $('kiwi-easy-signal-text').textContent = live ? t(['', 'easy_weak', 'easy_medium', 'easy_strong'][level]) : $('kiwi-status').textContent || t('easy_wait');
+  $('kiwi-easy-signal-text').textContent = live ? t(['', 'easy_weak', 'easy_medium', 'easy_strong'][level]) : item && current.activity.reach && info.failureCode ? t('easy_none_near') : $('kiwi-status').textContent || t('easy_wait');
 }
 
-var API = { renderEasy: function () { renderSchedule(); paint(); }, startEasy: start };
+/* Called from a Maspero card, possibly before the receiver list has loaded. */
+function playEgypt(index) {
+  var tries = 0;
+  (function ready() {
+    if (state.receivers.length) { start(easyActivity('egypt',new Date().getUTCHours()),index); return; }
+    if (!tries) toast(t('easy_loading'));
+    if (++tries < 50) setTimeout(ready,200);
+    else toast(t('easy_none_near'));
+  })();
+}
+
+var API = { renderEasy: function () { renderSchedule(); paint(); }, startEasy: start, playEgypt: playEgypt };
 var booted = false;
 export function boot() {
   if (booted) return API;
@@ -206,7 +223,8 @@ export function boot() {
   sdr().preferFallback(function (failedUrl) {
     if (!current || !$('kiwi-modal').classList.contains('kiwi-simple')) return null;
     current.tried.push(failedUrl);
-    var row = easyRank(sdr().kiwiChoices(), Number($('kiwi-freq').value), current.activity.area, sdr().kiwiProven, current.tried)[0];
+    var row = easyRank(sdr().kiwiChoices(), Number($('kiwi-freq').value), current.activity.area, sdr().kiwiProven, current.tried, current.activity.reach)[0];
+    if (!row && current.activity.reach) { toast(t('easy_none_near')); return false; }
     return row || null;
   });
   setInterval(paint, 500);
