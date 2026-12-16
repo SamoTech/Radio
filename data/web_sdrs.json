@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:02:52+00:00",
+ "updated": "2026-12-16T23:57:42+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -583,14 +583,6 @@
    "lon": 10.4622
   },
   {
-   "name": "LU8FCJ Raspberry PI SDR receiver - Villa Cañás zona rural",
-   "url": "http://el22.dyndns-blog.com:8081/",
-   "loc": "",
-   "https": false,
-   "lat": -34.1023,
-   "lon": -61.3712
-  },
-  {
    "name": "Red Pitaya SDR",
    "url": "http://es4o.ee:8901/",
    "loc": "",
@@ -881,6 +873,14 @@
    "lon": 1.8563661040087576
   },
   {
+   "name": "SDR VHF & UHF CORBERA DE LLOBREGAT Asociación Radio Club EA3SPAIN",
+   "url": "http://ed3ybk.ddns.net:8073/",
+   "loc": "Asociación Radio Club EA3SPAIN Group SDR",
+   "https": false,
+   "lat": 41.550306588481085,
+   "lon": 1.8563661040087576
+  },
+  {
    "name": "SDR VHF & UHF HOSTALETS DE PIEROLA Asociación Radio Club EA3SPAIN",
    "url": "http://ea3rkevhf.sytes.net:8073/",
    "loc": "Asociación Radio Club EA3SPAIN Group SDR",
@@ -905,20 +905,20 @@
    "lon": 7.62
   },
   {
-   "name": "VK4DL/SDR1",
-   "url": "https://sdr.vk4dl.com/",
-   "loc": "VK4DL",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
+   "name": "🟢Server:1 Germany NRW Essen Dortmund Münster🟢➡️100kHz-1300MHz⬅️",
+   "url": "http://dnx833.ramoip.de:8011/",
+   "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
+   "https": false,
+   "lat": 51.6508837803019,
+   "lon": 6.96945406834765
   },
   {
-   "name": "VK4DL/SDR2",
-   "url": "https://sdr2.vk4dl.com/",
-   "loc": "VK4DL",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
+   "name": "🟢Server:2 Germany NRW Essen Dortmund Münster 🟢 ➡️11M / 3cm QO-100⬅️",
+   "url": "http://dnx833.ramoip.de:8013/",
+   "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
+   "https": false,
+   "lat": 51.6508837803019,
+   "lon": 6.96945406834765
   },
   {
    "name": "DD5JFK tech demo",
@@ -1033,6 +1033,14 @@
    "lon": 5.07129
   },
   {
+   "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
+   "url": "http://5.154.110.148:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 41.5448,
+   "lon": 1.653
+  },
+  {
    "name": "HomPit Radio",
    "url": "http://sdr.flaretechnologies.com.au/",
    "loc": "",
@@ -1055,6 +1063,14 @@
    "https": false,
    "lat": 51.666167,
    "lon": 10.343333
+  },
+  {
+   "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
+   "url": "http://5.154.110.148:8073/#freq=145550000,mod=nfm,sql=-748073",
+   "loc": "",
+   "https": false,
+   "lat": 41.5448,
+   "lon": 1.653
   },
   {
    "name": "dc5dm (2m/70cm)",
@@ -1553,20 +1569,20 @@
    "lon": -4.097792144136084
   },
   {
+   "name": "Raveheart",
+   "url": "http://raveheart.goip.de:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.8321456273679,
+   "lon": 8.14521542309524
+  },
+  {
    "name": "13RF029",
    "url": "http://hnswerkstatt.dyndns.org:8074/",
    "loc": "",
    "https": false,
    "lat": 51.8915655,
    "lon": 12.7626626
-  },
-  {
-   "name": "HB9HRL",
-   "url": "https://sdrwifi.gaialabs.ch/",
-   "loc": "",
-   "https": true,
-   "lat": 47.0390700080659,
-   "lon": 6.97286126193236
   },
   {
    "name": "DO3DO",
@@ -1905,6 +1921,14 @@
    "lon": 26.08125
   },
   {
+   "name": "HB9EUE",
+   "url": "http://websdr.hb9eue.radio:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 47.44275518003912,
+   "lon": 8.32907152225073
+  },
+  {
    "name": "OpenWebRX+ | RTL-SDR Fake V4 | Moscow | ZAO | https://t.me/sdrzao",
    "url": "http://95.165.144.131:8073/",
    "loc": "",
@@ -2015,6 +2039,14 @@
    "https": false,
    "lat": 49.426344581019,
    "lon": 11.1822242663052
+  },
+  {
+   "name": "VK4DL/SDR2",
+   "url": "https://sdr2.vk4dl.com/",
+   "loc": "",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
   },
   {
    "name": "PI1UTR WebSDR",
@@ -2377,6 +2409,14 @@
    "lon": 8.6301670614654
   },
   {
+   "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
+   "url": "http://ea3er.sytes.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 41.5448,
+   "lon": 1.653
+  },
+  {
    "name": "Uruguay Link Op: cx4ae",
    "url": "http://179.27.116.246:8073/",
    "loc": "",
@@ -2615,6 +2655,14 @@
    "https": true,
    "lat": 50.005,
    "lon": 14.409
+  },
+  {
+   "name": "SP2KDS",
+   "url": "http://websdr.sp2kds.pl/websdr/",
+   "loc": "",
+   "https": false,
+   "lat": 54.3491784239476,
+   "lon": 18.705335384432143
   },
   {
    "name": "SP2EGA",
@@ -2873,14 +2921,6 @@
    "lon": -8.745791633826308
   },
   {
-   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
-   "url": "http://sdrsevilla.hopto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 37.38336155470133,
-   "lon": -6.05557026752054
-  },
-  {
    "name": "IK2GWH",
    "url": "http://rrc1258-2621952.freeddns.it:8073/",
    "loc": "",
@@ -3039,14 +3079,6 @@
    "https": true,
    "lat": -22.90332931413584,
    "lon": -47.103712381925774
-  },
-  {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
   },
   {
    "name": "HB9AK Hoernli JN47LI",
@@ -3433,6 +3465,14 @@
    "lon": 7.159584455857848
   },
   {
+   "name": "OA4EJG",
+   "url": "http://sdr.oa4ejg.net/",
+   "loc": "",
+   "https": false,
+   "lat": -12.1567957247932,
+   "lon": -76.971245289264
+  },
+  {
    "name": "<font color=white>Matrix Rijswijk Zuid-Holland</font>",
    "url": "http://matrixrijswijk.fixip.org:8073/",
    "loc": "",
@@ -3535,6 +3575,14 @@
    "https": true,
    "lat": -6.598452716657602,
    "lon": 106.7999462087614
+  },
+  {
+   "name": "Los Gallinas",
+   "url": "http://losgallinas.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 17.96778314089192,
+   "lon": -66.93224034342178
   },
   {
    "name": "Vietanh's Full Band SDR",
@@ -3713,14 +3761,6 @@
    "lon": 13.6703080233291
   },
   {
-   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
-   "url": "http://hispalis-sdr.hopto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 37.38336155470133,
-   "lon": -6.05557026752054
-  },
-  {
    "name": "BHRAMI OpenWebRX NEO",
    "url": "https://bhrami.win/",
    "loc": "",
@@ -3775,14 +3815,6 @@
    "https": false,
    "lat": 42.748471127688326,
    "lon": 10.12352887691887
-  },
-  {
-   "name": "OK1ODC",
-   "url": "http://77.95.41.82:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.75480415002415,
-   "lon": 14.16845422699247
   },
   {
    "name": "websdr64",
@@ -3945,14 +3977,6 @@
    "lon": -7.45127503708746
   },
   {
-   "name": "<p style=\"color: black;\">DF4IAJ - Pforzheim SDR",
-   "url": "http://lighttux.spdns.eu:6166/",
-   "loc": "",
-   "https": false,
-   "lat": 48.8830498386239,
-   "lon": 8.73786169677969
-  },
-  {
    "name": "Nortex RX",
    "url": "https://openweb.kwolf.us/",
    "loc": "",
@@ -3999,38 +4023,6 @@
    "https": false,
    "lat": 32.86889580980265,
    "lon": -115.56912925800458
-  },
-  {
-   "name": "<span style=\"color: #ffffff; font-weight: bold; font-family: Arial, sans-serif;\">   PADDY </span>",
-   "url": "http://62.194.22.38:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 51.8109400393341,
-   "lon": 5.79721754322164
-  },
-  {
-   "name": "OK1OCB",
-   "url": "http://185.131.60.106:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 48.7384381,
-   "lon": 14.7242911
-  },
-  {
-   "name": "Zikerfy",
-   "url": "https://sdr.zikerfy.com/",
-   "loc": "",
-   "https": true,
-   "lat": 16.8078354,
-   "lon": -96.7592941
-  },
-  {
-   "name": "HB9GZS",
-   "url": "http://openwebrxplus.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 45.85576095707822,
-   "lon": 8.960330724716199
   }
  ]
 }
