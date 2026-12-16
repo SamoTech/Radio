@@ -100,6 +100,21 @@ test('fleet-wide 32-session cap remains even with distinct IPs and receivers', (
   h.db.close();
 });
 
+test('a pending seat is short and confirm extends it to a full session', () => {
+  const h = harness();
+  h.quota.reserve(ip(1),receiver(1));
+  const open = h.quota.reserve(ip(1),receiver(2));
+  assert.equal(h.quota.confirm(open.token), true);
+  assert.equal(h.quota.confirm('not-a-uuid'), false);
+  assert.equal(h.quota.reserve(ip(1),receiver(3)).status,'concurrency');
+  h.advance(46_000);
+  assert.equal(h.quota.reserve(ip(1),receiver(3)).status,'ok','the abandoned seat expired');
+  assert.equal(h.quota.reserve(ip(1),receiver(4)).status,'concurrency','the confirmed session is still held');
+  h.advance(30*60_000);
+  assert.equal(h.quota.confirm(open.token), false, 'an expired lease cannot come back');
+  h.db.close();
+});
+
 test('dead-isolate leases expire without requiring a release callback', () => {
   const h = harness();
   const s1 = h.quota.reserve(ip(1),receiver(1));

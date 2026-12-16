@@ -40,7 +40,7 @@ class Socket {
 }
 function harness(options = {}) {
   const calls = [], upstreams = [], pairs = [], timers = new Map(), waitUntil = [];
-  let reservations = 0, releases = 0;
+  let reservations = 0, releases = 0, confirms = 0;
   const leases = new Map();
   const quota = options.quota || {
     async checkIp() { return true; },
@@ -50,6 +50,7 @@ function harness(options = {}) {
       leases.set(token, {ip, receiver, snd_ts: sndTs, claimed: false});
       return {status:'ok', token};
     },
+    async confirm(token) { confirms++; return options.confirm === undefined ? leases.has(token) : options.confirm; },
     async release(token) { releases++; leases.delete(token); return true; },
     async claimWf(token, ip, receiver) {
       const lease = leases.get(token);
@@ -61,7 +62,9 @@ function harness(options = {}) {
     async wfAlive(token) { return leases.has(token); }
   };
   let timerId = 0;
-  const ctx = {URL, Set, Map, Number, Date, Headers, AbortSignal, AbortController, TextEncoder,
+  let skew = 0;
+  class Clock extends Date { static now() { return Date.now() + skew; } }
+  const ctx = {URL, Set, Map, Number, Date: Clock, Headers, AbortSignal, AbortController, TextEncoder,
     console: {log() {}, warn() {}},
     Response: class {
       constructor(body, init = {}) { Object.assign(this, init); this.body = body; this.status ||= 200; }
@@ -92,8 +95,8 @@ function harness(options = {}) {
   ctx.exported.fetch = req => ctx.fetchRaw(req, {KIWI_QUOTAS:{getByName:() => quota}});
   return {ctx, calls, upstreams, pairs, timers, waitUntil, quota,
     globalCounts: () => ({reservations, releases}),
-    sessions: () => vm.runInContext('activeSessions', ctx),
-    maps: () => vm.runInContext('[ipSessions.size, receiverSessions.size]', ctx)};
+    confirmed: () => confirms, advance: ms => { skew += ms; },
+    sessions: () => vm.runInContext('sessions.size', ctx)};
 }
 
 test('rejects private, local, metadata and malformed hostnames', () => {
@@ -182,7 +185,6 @@ test('DNS rejects private, mixed public/private, link-local and mapped IPv6 answ
     assert.equal((await h.ctx.exported.fetch(request())).status, 403, data);
     assert.equal(h.upstreams.length, 0, data);
     assert.equal(h.sessions(), 0, data);
-    assert.deepEqual(Array.from(h.maps()), [0, 0]);
   }
 });
 
@@ -214,7 +216,6 @@ test('upstream redirects, non-upgrades and connection errors release reservation
     const h = harness({upstream});
     assert.equal((await h.ctx.exported.fetch(request())).status, 502);
     assert.equal(h.sessions(), 0);
-    assert.deepEqual(Array.from(h.maps()), [0, 0]);
     assert.equal(h.timers.size, 0);
     const call = h.calls.find(x => /\/SND$/.test(x.url));
     assert.equal(call.init.redirect, 'manual');
@@ -234,7 +235,30 @@ test('IP, receiver and isolate concurrent reservations are bounded and released 
   assert.equal(h.ctx.reserveSession('overflow', 'overflow'), null, 'isolate limit');
   for (const release of releases) { release(); release(); }
   assert.equal(h.sessions(), 0);
-  assert.deepEqual(Array.from(h.maps()), [0, 0]);
+});
+
+test('a visitor who leaves mid-connect does not hold a seat for a whole session', async () => {
+  const h = harness();
+  h.ctx.reserveSession('one', 'receiver-one');
+  const opened = h.ctx.reserveSession('one', 'receiver-two');
+  opened.opened();
+  assert.equal(h.ctx.reserveSession('one', 'receiver-three'), null);
+  h.advance(46_000);
+  assert.ok(h.ctx.reserveSession('one', 'receiver-three'), 'the abandoned seat expired');
+  assert.equal(h.ctx.reserveSession('one', 'receiver-four'), null, 'the open session kept its seat');
+});
+
+test('an open session confirms its lease, and closes when the lease is gone', async () => {
+  const good = harness();
+  assert.equal((await good.ctx.exported.fetch(request())).status, 101);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(good.confirmed(), 1);
+  assert.equal(good.pairs[0][1].closed.length, 0);
+  const expired = harness({confirm: false});
+  await expired.ctx.exported.fetch(request());
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(expired.pairs[0][1].closed[0].code, 1013);
+  assert.equal(expired.sessions(), 0);
 });
 
 test('in-flight DNS attempts reserve slots before completion', async () => {
@@ -346,7 +370,6 @@ test('fleet-wide receiver quota refusal releases isolate-local reservations', as
   }});
   assert.equal((await h.ctx.exported.fetch(request())).status, 429);
   assert.equal(h.sessions(), 0);
-  assert.deepEqual(Array.from(h.maps()), [0, 0]);
   assert.equal(h.upstreams.length, 0);
 });
 

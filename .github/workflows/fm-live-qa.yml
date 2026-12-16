@@ -39,7 +39,13 @@ jobs:
         run: node scripts/listener_live_qa.cjs
       - name: Compare Egyptian medium wave with the official web stream
         if: ${{ !cancelled() && inputs.egypt_only }}
-        run: node scripts/egypt_mw_probe.cjs
+        env:
+          RADIO_QA_BASE: http://127.0.0.1:8000/
+        run: |
+          python3 scripts/catalog_shape.py
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/site.log 2>&1 &
+          sleep 2
+          node scripts/egypt_mw_probe.cjs
       - name: Upload per-station evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
