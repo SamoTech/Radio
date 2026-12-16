@@ -193,6 +193,7 @@ var STR_SDR = {
     kiwi_unavailable: 'الجهاز غير متاح أو غير مسموح بالتشغيل الخارجي حاليًا',
     kiwi_invalid: 'أدخل ترددًا بين 10 و30,000 kHz ووضع استقبال صالحًا',
     kiwi_no_receivers: 'لا توجد أجهزة متاحة',
+    rx_last_seen: 'آخر ظهور {t}',
     kiwi_cyprus: 'قبرص',
     kiwi_saved_hint: 'تُحفظ آخر إعدادات ناجحة على جهازك؛ التشغيل يبدأ بضغطك فقط',
     kiwi_memories: 'ذاكرة الترددات المحفوظة',
@@ -423,6 +424,7 @@ var STR_SDR = {
     kiwi_unavailable: 'Receiver unavailable or external audio not currently permitted',
     kiwi_invalid: 'Enter a frequency between 10 and 30,000 kHz and a valid mode',
     kiwi_no_receivers: 'No eligible receivers',
+    rx_last_seen: 'Last seen {t}',
     kiwi_cyprus: 'Cyprus',
     kiwi_saved_hint: 'Last successful settings stay on your device; playback starts only after your click',
     kiwi_memories: 'Saved frequency memories',
@@ -484,6 +486,8 @@ function normalizeRx(r) {
     url: url,
     https: /^https:/i.test(url),
     online: !!r.online,
+    // Missing from the directory now but listed recently: worth a try, not a promise.
+    lastSeen: r.online == null && Date.parse(r.last_seen) || 0,
     users: Number(r.users) || 0,
     maxUsers: Number(r.max_users) || 0,
     snr: r.snr == null ? null : Number(r.snr),
@@ -583,7 +587,7 @@ function applyFilters() {
   var f = state.filters;
   var q = f.q.trim().toLowerCase();
   var list = state.receivers.filter(function (r) {
-    if (f.onlineOnly && !r.online) return false;
+    if (f.onlineOnly && !r.online && !r.lastSeen) return false;
     if (f.httpsOnly && !r.https) return false;
     if (state.geo && r.gpsCoords) r.dist = havKm(state.geo, { lat: r.gpsCoords[0], lon: r.gpsCoords[1] }); else r.dist = null;
     if (f.band !== 'all' && (r.band || t('no_band')) !== f.band) return false;
@@ -603,6 +607,7 @@ function applyFilters() {
   });
   list.sort(function (a, b) {
     if (a.online !== b.online) return a.online ? -1 : 1;
+    if (!a.lastSeen !== !b.lastSeen) return a.lastSeen ? -1 : 1;
     if (f.sort === 'name') return a.name.localeCompare(b.name, state.lang);
     if (f.sort === 'near') {
       var da = a.dist == null ? Infinity : a.dist;
@@ -618,6 +623,9 @@ function applyFilters() {
   return list;
 }
 
+function lastSeenText(r) {
+  return t('rx_last_seen').replace('{t}', new Date(r.lastSeen).toLocaleString(state.lang === 'en' ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }));
+}
 function cardRx(r) {
   var cls = 'card' + (r.online ? '' : ' off');
   var snr = r.snr == null ? '—' : r.snr + ' dB';
@@ -627,6 +635,7 @@ function cardRx(r) {
   if (r.loc) chips += '<span class="chip">' + esc(r.loc) + '</span>';
   if (r.gps) chips += '<span class="chip gps">GPS</span>';
   if (r.dist != null) chips += '<span class="chip">' + fmtNum(r.dist) + ' km</span>';
+  if (r.lastSeen) chips += '<span class="chip maybe">' + esc(lastSeenText(r)) + '</span>';
   var action = receiverAction(r);
   if (nativeKiwiAllowed(r)) {
     action = '<button class="open kiwi-ws" type="button" data-url="' + esc(r.url) + '" data-name="' + esc(r.name) + '">' + esc(t('kiwi_audio')) + '</button>' + action;
@@ -1175,6 +1184,7 @@ function renderDirectReceivers() {
     var label = t(status === 'verified' ? 'direct_verified' : status === 'failed' ? 'direct_failed' : 'direct_candidate');
     return '<article class="card direct-card" data-native-status="' + status + '" data-receiver-url="' + esc(r.url) + '">' +
       '<div class="card-head"><span class="chip">' + esc(receiverProfile(r.type,r.url).label) + '</span><h3>' + esc(r.name || r.url) + '</h3></div>' +
+      (r.lastSeen ? '<p class="direct-session-state">' + esc(lastSeenText(r)) + '</p>' : '') +
       '<p class="direct-session-state">' + esc(label) + (result ? ' <time datetime="' + esc(result.at) + '">' + esc(new Date(result.at).toLocaleTimeString(state.lang)) + '</time>' : '') + '</p>' +
       (historical ? '<p class="direct-session-state" data-audio-history="verified">' + esc(t('direct_previous_test')) + ' · <time datetime="' + esc(historical.at) + '">' + esc(new Date(historical.at).toLocaleString(state.lang)) + '</time></p>' : '') +
       '<button class="open ' + (r.type === 'kiwi' ? 'kiwi-ws' : 'owrx-native') + '" type="button" data-url="' + esc(r.url) + '" data-name="' + esc(r.name) + '" data-type="' + r.type + '">' + esc(t('direct_start')) + '</button></article>';
@@ -2004,10 +2014,10 @@ function kiwiHeadroom(r) {
 function kiwiReceiverChoices() {
   var rows = typeof state !== 'undefined' && Array.isArray(state.receivers) ? state.receivers : [];
   return rows.filter(function (r) {
-    return r.online && r.extApi > 0 && r.maxUsers > r.users && !!kiwiSocketAddress(r.url);
+    return (r.online || r.lastSeen) && r.extApi > 0 && r.maxUsers > r.users && !!kiwiSocketAddress(r.url);
   }).slice().sort(function (a,b) {
     var ac = /cyprus/i.test(a.name + ' ' + a.loc), bc = /cyprus/i.test(b.name + ' ' + b.loc);
-    return Number(bc) - Number(ac) || kiwiHeadroom(b) - kiwiHeadroom(a) || String(a.name).localeCompare(String(b.name));
+    return Number(!!a.lastSeen) - Number(!!b.lastSeen) || Number(bc) - Number(ac) || kiwiHeadroom(b) - kiwiHeadroom(a) || String(a.name).localeCompare(String(b.name));
   });
 }
 /* Healthy choices: the dropdown keeps every candidate (a manual pick always
@@ -2034,7 +2044,7 @@ function kiwiRenderReceiverChoices() {
   ['kiwi-prev','kiwi-next'].forEach(function (id) { if ($(id)) $(id).disabled = rows.length < 2; });
 }
 function kiwiNavigateReceiver(direction) {
-  var rows = kiwiHealthyChoices();
+  var rows = kiwiHealthyChoices().filter(function (r) { return !r.lastSeen; });
   if (!rows.length) { kiwiSetStatus(t('kiwi_unavailable')); return; }
   var index = rows.findIndex(function (r) { return kiwiCurrentReceiver && kiwiSameReceiver(r.url,kiwiCurrentReceiver.url); });
   index = index < 0 ? (direction < 0 ? rows.length - 1 : 0) : (index + (direction < 0 ? -1 : 1) + rows.length) % rows.length;
@@ -2051,7 +2061,7 @@ function kiwiFallbackReceiver(failedUrl) {
   if (preferred === false) return null; // only a nearby receiver hears this station
   if (preferred) return preferred;
   var rows = kiwiHealthyChoices().filter(function (r) {
-    return !(kiwiCurrentReceiver && kiwiSameReceiver(r.url, kiwiCurrentReceiver.url)) && !kiwiSameReceiver(r.url, failedUrl);
+    return !r.lastSeen && !(kiwiCurrentReceiver && kiwiSameReceiver(r.url, kiwiCurrentReceiver.url)) && !kiwiSameReceiver(r.url, failedUrl);
   });
   if (!rows.length) return null;
   var freq = Number(kiwiControlValue('kiwi-freq', NaN));

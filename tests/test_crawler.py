@@ -793,6 +793,32 @@ class KiwiArchiveMirrorTests(unittest.TestCase):
         self.assertEqual(receivers[0]["name"], "Arch RX")
         self.assertEqual(fetched_at, archived_at)
 
+    def test_missing_receiver_stays_for_the_grace_period_only(self):
+        now = module.datetime(2026, 12, 16, 12, 0, tzinfo=module.timezone.utc)
+        row = lambda host, **k: {"name": host, "url": "http://%s:8073" % host, "online": True, "users": 3, "max_users": 4, **k}  # noqa: E731
+        previous = {"updated": "2026-12-16T06:00:00+00:00", "receivers": [
+            row("here.test"), row("gone.test"), row("off.test", online=False),
+            row("old.test", online=None, last_seen="2026-12-13T06:00:00+00:00")]}
+        out = {r["name"]: r for r in module.retain_receivers([row("here.test")], previous, now)}
+        self.assertTrue(out["here.test"]["online"])
+        self.assertNotIn("last_seen", out["here.test"])
+        self.assertIsNone(out["gone.test"]["online"])
+        self.assertEqual(out["gone.test"]["last_seen"], previous["updated"])
+        self.assertEqual(out["gone.test"]["users"], 0)
+        self.assertNotIn("off.test", out)
+        self.assertNotIn("old.test", out)
+
+    def test_cyprus_is_never_dropped_and_returns_as_online(self):
+        url = "http://cyp.twrmon.net:8073"
+        late = module.datetime(2027, 3, 1, tzinfo=module.timezone.utc)
+        kept = [r for r in module.retain_receivers([], {}, late) if r["url"] == url]
+        self.assertEqual(len(kept), 1)
+        self.assertIsNone(kept[0]["online"])
+        seen = [r for r in module.retain_receivers(kept, {"receivers": [dict(kept[0], last_seen="2027-02-01T00:00:00+00:00")]}, late) if r["url"] == url]
+        self.assertEqual([r["last_seen"] for r in seen], ["2027-02-01T00:00:00+00:00"])
+        back = module.retain_receivers([dict(kept[0], online=True, users=2)], {"receivers": kept}, late)
+        self.assertEqual([(r["online"], r["users"]) for r in back], [(True, 2)])
+
     def test_fetch_kiwi_survives_a_corrupt_archive_payload(self):
         def fake_fetch_json(url, params=None, attempts=3, timeout=90):
             if url in module.KIWI_ARCHIVE_URLS:

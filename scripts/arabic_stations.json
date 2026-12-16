@@ -200,6 +200,8 @@
   {
     "name": "نايل إف إم — Nile FM 104.2",
     "url": "https://audio.nrpstream.com/listen/nile_fm/radio.mp3",
+    "fallbacks": ["https://audio.nrpstream.com/hls/nile_fm/live.m3u8"],
+    "website": "https://www.nilefm.com/listen-live",
     "cc": "EG",
     "language": "english",
     "tags": "عربي,arabic,egypt,music",
@@ -209,6 +211,7 @@
   {
     "name": "نجوم إف إم — Nogoum FM 100.6",
     "url": "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3",
+    "website": "https://www.nogoumfm.net/live-radio-stream/",
     "cc": "EG",
     "language": "arabic",
     "tags": "عربي,arabic,egypt,music",

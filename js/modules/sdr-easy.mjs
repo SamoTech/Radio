@@ -82,7 +82,7 @@ function easyRank(rows, freq, area, proven, skip, reach) {
       (!reach || (Array.isArray(r.gpsCoords) && easyKm(area, r.gpsCoords) <= reach));
   }).map(function (r) {
     var km = Array.isArray(r.gpsCoords) ? easyKm(area, r.gpsCoords) : 6000;
-    return { row: r, cost: km / 400 - Math.min(50, Number(r.snr) || 0) / 10 - (proven(r.url) ? 6 : 0) - Math.min(3, r.maxUsers - r.users) / 3 };
+    return { row: r, cost: km / 400 + (r.lastSeen ? 20 : 0) - Math.min(50, Number(r.snr) || 0) / 10 - (proven(r.url) ? 6 : 0) - Math.min(3, r.maxUsers - r.users) / 3 };
   }).sort(function (a, b) { return a.cost - b.cost; }).map(function (x) { return x.row; });
 }
 /* Schedule rows read "country | station | language | target". */

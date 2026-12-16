@@ -1602,6 +1602,54 @@ def from_legacy(rows):
     )
 
 
+# A receiver that reboots or loses its line leaves the directory for minutes or
+# hours and then returns. Dropping it at once hides it for a whole refresh cycle
+# and makes the bridge refuse it, so a recently listed receiver stays with
+# ``online: null`` (unknown) and the time it was last listed.
+KIWI_GRACE_HOURS = 48
+# The only public receiver that hears Cairo's medium wave: never dropped.
+KIWI_PINNED = {
+    "http://cyp.twrmon.net:8073": {
+        "name": "0-30 MHz SDR | Cyprus", "url": "http://cyp.twrmon.net:8073",
+        "online": None, "users": 0, "max_users": 7, "snr": None,
+        "gps": [34.76, 32.53], "band": "0-30 MHz", "loc": "Cyprus",
+        "antenna": "Magnetic Loop Antenna", "ext_api": 6,
+        "last_seen": "2026-12-15T09:59:04+00:00",
+    },
+}
+
+
+def retain_receivers(receivers, previous, now):
+    """Add receivers that were listed recently but are missing right now."""
+    def key(row):
+        return str(row.get("url") or "").rstrip("/").lower()
+
+    out = [r for r in receivers if r.get("online") is not None]
+    listed = {key(r) for r in out}
+    known = dict(KIWI_PINNED)
+    rows = previous.get("receivers") if isinstance(previous, dict) else None
+    for row in rows if isinstance(rows, list) else []:
+        if isinstance(row, dict) and (row.get("online") or row.get("last_seen")):
+            known[key(row)] = dict(row, last_seen=row.get("last_seen") or previous.get("updated"))
+    for address, row in known.items():
+        if address in listed:
+            continue
+        try:
+            age = (now - datetime.fromisoformat(str(row["last_seen"]))).total_seconds() / 3600
+        except (TypeError, ValueError):
+            continue
+        if address in KIWI_PINNED or 0 <= age <= KIWI_GRACE_HOURS:
+            out.append(dict(row, online=None, users=0))
+    return out
+
+
+def load_kiwi_snapshot():
+    try:
+        return json.loads((DATA_DIR / "kiwisdr.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def fetch_kiwi():
     # 1) AetherSDR CDN mirror — primary (origin often down during server changes)
     try:
@@ -3281,6 +3329,7 @@ def main():
         src, receivers, fetched_at = fetch_kiwi()
         if src and receivers:
             archive_served = src in KIWI_ARCHIVE_URLS
+            receivers = retain_receivers(receivers, load_kiwi_snapshot(), now)
             write_json(
                 DATA_DIR / "kiwisdr.json",
                 {

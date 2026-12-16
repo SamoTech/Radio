@@ -53,6 +53,17 @@ class CatalogShapeTests(unittest.TestCase):
         self.assertFalse(official("Radio Romanian Dance", "RO"))
         self.assertFalse(official("Nile FM", "EG"))
 
+    def test_reviewed_links_and_names_apply_at_deploy(self):
+        nile = "https://audio.nrpstream.com/listen/nile_fm/radio.mp3"
+        rows = shape.shape_catalog([
+            {"name": "Nile", "url": nile, "cc": "EG"},
+            {"name": "Nogoum FM", "url": "https://stream-159.zeno.fm/qb1zvsykm98uv?zt=a.b", "cc": "EG"},
+            {"name": "Other", "url": "https://other.test/", "cc": "EG"}], registry={})
+        self.assertEqual(rows[0]["fallbacks"], ["https://audio.nrpstream.com/hls/nile_fm/live.m3u8"])
+        self.assertEqual(rows[0]["website"], "https://www.nilefm.com/listen-live")
+        self.assertEqual(rows[1]["name"], "Arab Mix FM")
+        self.assertEqual(rows[2], {"name": "Other", "url": "https://other.test/", "cc": "EG"})
+
     def test_fallbacks_stay_inside_one_official_station(self):
         rows = shape.shape_catalog([
             {"name": "NPO Radio 1", "url": "https://a.test/1", "cc": "NL"},

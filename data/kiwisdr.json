@@ -2,7 +2,7 @@
  "updated": "2026-12-16T05:52:44+00:00",
  "source": "https://cdn.aethersdr.com/kiwi.json",
  "origin_fetched_at": "2026-12-16T05:00:32.000Z",
- "count": 801,
+ "count": 802,
  "receivers": [
   {
    "name": "Antenna Shared Apex SAL 30 Array solution | Montmorillon 86500 FRANCE",
@@ -12816,6 +12816,23 @@
    "loc": "Collierville, TN",
    "antenna": "(1) Cross Country HF Active Loop V4 (2) W6LVP",
    "ext_api": 0
+  },
+  {
+   "name": "0-30 MHz SDR | Cyprus",
+   "url": "http://cyp.twrmon.net:8073",
+   "online": null,
+   "users": 0,
+   "max_users": 7,
+   "snr": null,
+   "gps": [
+    34.76,
+    32.53
+   ],
+   "band": "0-30 MHz",
+   "loc": "Cyprus",
+   "antenna": "Magnetic Loop Antenna",
+   "ext_api": 6,
+   "last_seen": "2026-12-15T09:59:04+00:00"
   }
  ]
 }
