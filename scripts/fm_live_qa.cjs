@@ -135,7 +135,10 @@ async function main() {
     await page.route('**/abacus.jasoncameron.dev/**', route => route.abort());
     const response = await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 });
     if (!response?.ok()) throw new Error('Radio Atlas did not return HTTP success');
-    await page.waitForFunction(() => window.state?.fm?.length > 2500, null, { timeout: 90000 });
+    await page.waitForFunction(() => window.state?.fm?.length > 100, null, { timeout: 90000 });
+    // Since v111 the first visit loads one country; this check needs every row.
+    await page.evaluate(() => ensureFullCatalog());
+    await page.waitForFunction(() => state.fmFull, null, { timeout: 90000 });
     await page.locator('#mobile-nav-explore').click({ timeout: 15000 });
     const rows = await page.evaluate(() => state.fm.map(({ name, url, cc, official, fallbacks }) =>
       ({ name, url, cc, official, fallbacks })));
