@@ -10,7 +10,7 @@ const BASE = process.env.RADIO_QA_BASE || 'https://samotech.github.io/Radio/';
 const REFERENCE = 'https://stream.radiojar.com/8s5u5tpdtwzuv';
 const OUTPUT = 'artifacts/egypt-mw-probe';
 const DIALS = [819, 774, 711, 621, 558, 831, 720];
-const RATE = 20, SDR_SECONDS = 45, REFERENCE_SECONDS = 130, MAX_KM = 1700;
+const RATE = 20, SDR_SECONDS = 45, REFERENCE_SECONDS = 130, MAX_KM = 2700, MAX_OPEN = 9;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /* Best normalised correlation of `part` inside `whole`, plus the runner-up
@@ -56,6 +56,21 @@ function tapSpeakers() {
   };
 }
 
+/* A browser hides why a socket was refused. Ask our own bridge directly, the
+ * way tests/kiwi-bridge-live does, and keep its status and reason. */
+function bridgeAnswer(receiver) {
+  return new Promise(resolve => {
+    const url = 'https://radio-atlas-kiwi-bridge.ossam-hashim.workers.dev/kiwi/ws?receiver=' + encodeURIComponent(receiver);
+    const request = require('node:https').request(url, { headers: { Origin: 'https://samotech.github.io', Connection: 'Upgrade', Upgrade: 'websocket',
+      'Sec-WebSocket-Version': '13', 'Sec-WebSocket-Key': Buffer.from('radio-atlas-probe').toString('base64').slice(0, 22) + '==' } });
+    const done = value => { request.destroy(); resolve(value); };
+    request.setTimeout(15000, () => done('timeout'));
+    request.on('upgrade', (response, socket) => { socket.destroy(); done('101 open'); });
+    request.on('response', response => { let body = ''; response.on('data', c => { body += c; }); response.on('end', () => done(response.statusCode + ' ' + (response.headers['x-radio-atlas-error'] || '') + ' ' + body.slice(0, 160))); });
+    request.on('error', error => resolve(error.message)); request.end();
+  });
+}
+
 async function main() {
   const { chromium } = require('playwright');
   fs.mkdirSync(OUTPUT, { recursive: true });
@@ -74,7 +89,8 @@ async function main() {
       return RA_MODULES.sdr.kiwiChoices().filter(x => Array.isArray(x.gpsCoords) && km(x.gpsCoords) < maxKm)
         .map(x => ({ url: x.url, name: x.name, km: Math.round(km(x.gpsCoords)) })).sort((a, b) => a.km - b.km);
     }, MAX_KM);
-    for (const target of near) {
+    for (const target of near.slice(0, 26)) {
+      if (report.receivers.filter(r => r.open).length >= MAX_OPEN) break;
       const row = { ...target }; report.receivers.push(row);
       await page.evaluate(x => { RA_MODULES.sdr.warmAudio(); RA_MODULES.sdr.tuneKiwi(864, 'am', '9'); RA_MODULES.sdr.openKiwiAudio(x.url, x.name); }, target);
       for (let i = 0; i < 25; i++) {
@@ -107,6 +123,7 @@ async function main() {
         row.heardSeconds = pattern.length / RATE; row.officialSeconds = official.length / RATE;
         row.quranMatch = bestMatch(pattern, official, RATE);
       }
+      if (!row.open) { await page.evaluate(() => RA_MODULES.sdr.closeKiwiAudio()); await wait(1500); row.bridge = await bridgeAnswer(target.url); }
       console.log('PROBE ' + JSON.stringify(row));
       await page.evaluate(() => RA_MODULES.sdr.closeKiwiAudio()); await wait(1500);
     }
