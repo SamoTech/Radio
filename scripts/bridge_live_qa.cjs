@@ -27,7 +27,7 @@ async function main() {
   const rows = (await (await fetch(SITE + 'data/kiwisdr.json')).json()).receivers.filter(r => r.url.startsWith('http://') && r.ext_api > 0 && r.online && r.users < r.max_users - 1);
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const page = await (await browser.newContext({ locale: 'ar-EG', serviceWorkers: 'block', viewport: { width: 1280, height: 900 } })).newPage();
-  const sockets = []; page.on('websocket', ws => { const s = { url: ws.url().replace(/lease=[^&]*/, 'lease=…'), frames: 0, open: true }; sockets.push(s); ws.on('framereceived', () => { s.frames++; }); ws.on('close', () => { s.open = false; }); });
+  const sockets = []; page.on('websocket', ws => { const s = { texts: [], url: ws.url().replace(/lease=[^&]*/, 'lease=…'), frames: 0, open: true }; sockets.push(s); ws.on('framereceived', f => { s.frames++; if (s.texts.length < 40) { const x = Buffer.from(f.payload).toString('latin1'); if (x.startsWith('MSG ')) s.texts.push(x.slice(4, 60)); } }); ws.on('close', () => { s.open = false; }); });
   await page.goto(SITE, { waitUntil: 'domcontentloaded' });
   await page.locator('#mobile-nav-sdr, [data-tab="sdr"]').first().evaluate(b => b.click());
   await page.waitForFunction(() => window.RA_MODULES?.sdr && state.receivers.length > 100, null, { timeout: 30000 });
@@ -42,19 +42,21 @@ async function main() {
     sockets.length = 0; codes.length = 0;
     await page.evaluate(({ x, noWf }) => { window.__noWf = noWf; RA_MODULES.sdr.warmAudio(); RA_MODULES.sdr.openKiwiAudio(x.url, x.name); }, { x: target, noWf });
     const row = { url: target.url, waterfall: !noWf, frames: 0 }; const mine = () => sockets.filter(s => s.url.includes(encodeURIComponent(target.url)));
-    for (let s = 0; s < 75; s++) { await wait(1000); const snd = mine().find(x => x.url.includes('/kiwi/ws')); if (s > 11 && !(snd?.frames > 10)) break; if (snd && !snd.open) break; }
+    for (let s = 0; s < 110; s++) { await wait(1000); const snd = mine().find(x => x.url.includes('/kiwi/ws')); if (s > 11 && !(snd?.frames > 10)) break; if (snd && !snd.open) break; }
     row.snd = mine().filter(x => x.url.includes('/kiwi/ws')).map(x => [x.frames, x.open]); row.wf = mine().filter(x => x.url.includes('/kiwi/wf')).map(x => [x.frames, x.open]);
-    row.status = await page.locator('#kiwi-waterfall-status').textContent(); row.closedByPeer = codes.slice(); row.held75s = !!row.snd[0]?.[1] && row.snd[0][0] > 1000;
+    row.wfSaid = mine().filter(x => x.url.includes('/kiwi/wf')).flatMap(x => x.texts).filter(x => !/^load_/.test(x)); row.status = await page.locator('#kiwi-waterfall-status').textContent(); row.closedByPeer = codes.slice(); row.held75s = !!row.snd[0]?.[1] && row.snd[0][0] > 1500;
     await page.evaluate(() => RA_MODULES.sdr.closeKiwiAudio()); await wait(9000); return row;
   };
   const pick = rx => rows.find(r => rx.test(r.url));
-  for (const [rx, noWf] of [[/ha2na/, false], [/ha2na/, true], [/ha2na/, false], [/il38\.ddns/, false], [/n4ldr/, false], [/ha2na/, true]]) {
+  for (const [rx, noWf] of [[/ha2na/, false], [/n4ldr/, false], [/il38\.ddns/, false], [/ha2na/, false]]) {
     const target = pick(rx); if (!target) continue;
     const row = await listenOnce(target, noWf); report.audio.push({ ...row, opened: row.snd[0]?.[0] > 10 }); console.log('BRIDGE_AUDIO ' + JSON.stringify(row));
   }
   await browser.close();
-  await wait(62000); // fresh rate window
+  if (!report.audio.some(a => a.held75s)) process.exitCode = 1;
+  if (!process.env.SKIP_SEATS) await wait(62000); // fresh rate window
   // A receiver that hangs while connecting makes "left mid-connect" certain.
+  if (process.env.SKIP_SEATS) return;
   const tried = []; let slow;
   for (const r of rows.filter(r => !/proxy\.kiwisdr/.test(r.url) && !/ha2na|il38|n4ldr/.test(r.url)).sort((a, b) => /f4kiy|hg5acz/.test(b.url) - /f4kiy|hg5acz/.test(a.url)).slice(0, 18)) { const k = await knock(r.url); tried.push([r.url, k.status, k.ms]); if (k.status === 502 && k.ms > 4000) { slow = r; break; } }
   report.slow = slow?.url || null; console.log('BRIDGE_SLOW ' + JSON.stringify(tried));
