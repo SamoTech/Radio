@@ -1,0 +1,37 @@
+{
+ "note": "Catalog rows saved 2026-12-15 for recorded tests only. The live directory drops a receiver while it is offline.",
+ "receivers": [
+  {
+   "name": "0-30 MHz SDR | Brettnach F57320",
+   "url": "http://f4kiy.ddns.net:8073",
+   "online": true,
+   "users": 8,
+   "max_users": 8,
+   "snr": 39,
+   "gps": [
+    49.255442,
+    6.557785
+   ],
+   "band": "0-30 MHz",
+   "loc": "Brettnach F57320",
+   "antenna": "vertical",
+   "ext_api": 4
+  },
+  {
+   "name": "0-30 MHz SDR | Cyprus",
+   "url": "http://cyp.twrmon.net:8073",
+   "online": true,
+   "users": 6,
+   "max_users": 7,
+   "snr": 15,
+   "gps": [
+    34.76,
+    32.53
+   ],
+   "band": "0-30 MHz",
+   "loc": "Cyprus",
+   "antenna": "Magnetic Loop Antenna",
+   "ext_api": 6
+  }
+ ]
+}
