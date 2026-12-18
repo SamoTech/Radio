@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:31:05+00:00",
+ "updated": "2026-12-18T21:52:23+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -93,6 +93,14 @@
    "https": false,
    "lat": -33.7273,
    "lon": -61.9545
+  },
+  {
+   "name": "Tres Arroyos receptor sdr",
+   "url": "http://lu3dj.ddns.net:8080/",
+   "loc": "",
+   "https": false,
+   "lat": -38.3523,
+   "lon": -60.2878
   },
   {
    "name": "AMSAT-UK VHF Goonhilly WebSDR",
@@ -279,7 +287,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -399,7 +407,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -487,6 +495,14 @@
    "lon": 23.7122
   },
   {
+   "name": "Websdr by SV1TKU  in Nikaia-Athens GREECE with RTL-RSP1 receiver.",
+   "url": "http://varadero1000.ddns.net:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 37.9757,
+   "lon": 23.6413
+  },
+  {
    "name": "WEBSDR CB0KRI Germany Kriebstein",
    "url": "http://cb0kri.selfhost.eu/",
    "loc": "",
@@ -511,7 +527,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -897,7 +913,23 @@
    "lon": 7.62
   },
   {
-   "name": "🟢Server:1 Germany NRW Essen Dortmund Münster🟢➡️100kHz-1300MHz⬅️ 🚧Achtung Antenne ab 64MHz-1300MHz ist 24H  nur Mobil Ant",
+   "name": "VK4DL/SDR1",
+   "url": "https://sdr.vk4dl.com/",
+   "loc": "VK4DL",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
+  },
+  {
+   "name": "VK4DL/SDR2",
+   "url": "https://sdr2.vk4dl.com/",
+   "loc": "VK4DL",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
+  },
+  {
+   "name": "🟢Server:1 Germany NRW Essen Dortmund Münster🟢➡️100kHz-1300MHz⬅️",
    "url": "http://dnx833.ramoip.de:8011/",
    "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
    "https": false,
@@ -1265,14 +1297,6 @@
    "lon": 9.448133
   },
   {
-   "name": "22dx.ru",
-   "url": "http://sdr.22dx.ru:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.305591097949566,
-   "lon": 83.62543249158075
-  },
-  {
    "name": "2m/70cm/23cm - Hochantenne - Dannenberg/Zernien - JO53kb",
    "url": "http://hgdyn.servebeer.com:51789/",
    "loc": "",
@@ -1473,6 +1497,14 @@
    "lon": 10.748903
   },
   {
+   "name": "LW6DSM",
+   "url": "http://lw6dsm.sytes.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -34.5903385739189,
+   "lon": -58.393383528043934
+  },
+  {
    "name": "M8YRT OWRX No.1",
    "url": "http://wr15.duckdns.org:8072/",
    "loc": "",
@@ -1511,6 +1543,14 @@
    "https": false,
    "lat": 45.5489014956811,
    "lon": 9.28270854876084
+  },
+  {
+   "name": "AL7BX",
+   "url": "http://han.kg7oow.com:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 37.64073204987842,
+   "lon": -113.37490514336243
   },
   {
    "name": "Folkestone Repeater Group Marine SDR",
@@ -1567,6 +1607,14 @@
    "https": false,
    "lat": 51.59189926986444,
    "lon": 7.57053339481355
+  },
+  {
+   "name": "WessexWX [M7WWX]",
+   "url": "http://weathergeek.synology.me:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.793594,
+   "lon": -2.076698
   },
   {
    "name": "SDRPaderborn",
@@ -1905,6 +1953,14 @@
    "lon": 37.5069108139164
   },
   {
+   "name": "IT9EWL - SICILIA - ITALIA",
+   "url": "http://it9ewl.ddns.net/",
+   "loc": "",
+   "https": false,
+   "lat": 38.208272786052106,
+   "lon": 15.227501793897988
+  },
+  {
    "name": "LU5DA",
    "url": "http://186.13.27.90:8073/",
    "loc": "",
@@ -1991,14 +2047,6 @@
    "https": false,
    "lat": 49.426344581019,
    "lon": 11.1822242663052
-  },
-  {
-   "name": "VK4DL/SDR2",
-   "url": "https://sdr2.vk4dl.com/",
-   "loc": "",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
   },
   {
    "name": "PI1UTR WebSDR",
@@ -2129,7 +2177,7 @@
    "lon": -54.1666262330619
   },
   {
-   "name": "CX3JU  SDR HF Y VHF RED URUGUAY LINK",
+   "name": "CX3JU  SDR HF RED URUGUAY LINK",
    "url": "http://sdrsalto.ddns.net:8073/",
    "loc": "",
    "https": false,
@@ -2313,14 +2361,6 @@
    "lon": 21.258847505785486
   },
   {
-   "name": "Thunder SDR, Pi4, Diamond D-130J, SDRPlay RSP1A",
-   "url": "http://thunder76.keenetic.pro:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 46.15094200422456,
-   "lon": 8.774320538233441
-  },
-  {
    "name": "K7KIB SDR West Valley, OR",
    "url": "http://k7kib.asuscomm.com:8073/",
    "loc": "",
@@ -2391,14 +2431,6 @@
    "https": false,
    "lat": -33.47157263046173,
    "lon": -55.145093860988034
-  },
-  {
-   "name": "14MD30 - CB + PMR + HAM + AIR",
-   "url": "http://86.227.213.137:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 43.8014,
-   "lon": 4.4612
   },
   {
    "name": "SP9IPZ Jaworzno",
@@ -2577,14 +2609,6 @@
    "lon": -70.6524158781223
   },
   {
-   "name": "DN9SGE",
-   "url": "http://feargewinnt.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.049024158818995,
-   "lon": 8.357316579418113
-  },
-  {
    "name": "M0YRK 50-1090 MHz",
    "url": "http://62.3.72.78:9001/",
    "loc": "",
@@ -2615,14 +2639,6 @@
    "https": true,
    "lat": 50.005,
    "lon": 14.409
-  },
-  {
-   "name": "SP2KDS",
-   "url": "http://websdr.sp2kds.pl/websdr/",
-   "loc": "",
-   "https": false,
-   "lat": 54.3491784239476,
-   "lon": 18.705335384432143
   },
   {
    "name": "SP2EGA",
@@ -2673,6 +2689,14 @@
    "lon": -98.26422124919387
   },
   {
+   "name": "16BDX043 (pascal)",
+   "url": "http://81.242.146.94:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.280753504071484,
+   "lon": 5.921694842140206
+  },
+  {
    "name": "EastMO R3DKT Receiver",
    "url": "https://sdr.vanish125.netcraze.pro/",
    "loc": "",
@@ -2687,6 +2711,14 @@
    "https": true,
    "lat": 44.488821632862596,
    "lon": 27.46728429273056
+  },
+  {
+   "name": "XplorePilots",
+   "url": "http://xplorepilots.duckdns.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 41.585439204302304,
+   "lon": -4.722918726927474
   },
   {
    "name": "SA7SVR",
@@ -2865,6 +2897,14 @@
    "lon": -8.745791633826308
   },
   {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://sdrsevilla.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
+  },
+  {
    "name": "IK2GWH",
    "url": "http://rrc1258-2621952.freeddns.it:8073/",
    "loc": "",
@@ -2969,6 +3009,14 @@
    "lon": 4.4777325
   },
   {
+   "name": "RADARC websdr 1",
+   "url": "https://sdr.radarc.org/",
+   "loc": "",
+   "https": true,
+   "lat": 51.44318833497072,
+   "lon": -0.7659959793090821
+  },
+  {
    "name": "Loft is for you... 电鸣",
    "url": "https://unevenly-settled-lungfish.cloudpub.ru/",
    "loc": "",
@@ -2977,7 +3025,7 @@
    "lon": 31.482650551226776
   },
   {
-   "name": "Raspberry Pi 4 | 3.5mtr: <span style=\"color: #FFFF00;\">MOXON antenne (2 el) op 10 meter! (meestal richting oost)</span>",
+   "name": "<span style=\"color: #FFFF00;\">De Tester</span> <span style=\"color: #FF0000;\">3.5mtr MOXON antenne 2 el op 10 meter meest",
    "url": "http://websdrkatwijk.testerdetest.nl/",
    "loc": "",
    "https": false,
@@ -3289,20 +3337,20 @@
    "lon": 12.60447
   },
   {
+   "name": "Receiver",
+   "url": "https://sdr.surrealservers.net/",
+   "loc": "",
+   "https": true,
+   "lat": 37.39837482690734,
+   "lon": -79.18129126969339
+  },
+  {
    "name": "S59EKL",
    "url": "https://sdr.s59ekl.si/",
    "loc": "",
    "https": true,
    "lat": 46.356830335200236,
    "lon": 15.120766413765745
-  },
-  {
-   "name": "Strato",
-   "url": "https://strato88.duckdns.org/",
-   "loc": "",
-   "https": true,
-   "lat": 38.906940373731594,
-   "lon": 1.4366563573399738
   },
   {
    "name": "YO9HZN_2",
@@ -3537,6 +3585,14 @@
    "lon": -66.93224034342178
   },
   {
+   "name": "Vietanh's Full Band SDR",
+   "url": "https://sdr.maytinhvietanh.id.vn/",
+   "loc": "",
+   "https": true,
+   "lat": 20.959719766727403,
+   "lon": 105.84418201729143
+  },
+  {
    "name": "Indonesia | VHF | UHF | Airband | FM Broadcast",
    "url": "https://openwebrx.dpdns.org/",
    "loc": "",
@@ -3689,20 +3745,20 @@
    "lon": 21.7415991658915
   },
   {
-   "name": "Thunder SDR2, Pi5, RTL-SDR V4L, Active loop K-180WLA",
-   "url": "http://thunder76.keenetic.pro:8075/",
-   "loc": "",
-   "https": false,
-   "lat": 46.14733188744403,
-   "lon": 8.780547154258626
-  },
-  {
    "name": "Henrys SDR",
    "url": "https://sdr.henry.lan64.de/",
    "loc": "",
    "https": true,
    "lat": 50.9450462296244,
    "lon": 13.6703080233291
+  },
+  {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://hispalis-sdr.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
   },
   {
    "name": "BHRAMI OpenWebRX NEO",
@@ -3793,14 +3849,6 @@
    "lon": 9.494846254722983
   },
   {
-   "name": "🇩🇪 Jack’s S D R 🇩🇪 NRW Gelsenkirchen/Essen  | ⚡️ 160m-70cm AFU, CB, Freenet, PMR ⚡️",
-   "url": "https://jacksdr.ddns.net:8073/",
-   "loc": "",
-   "https": true,
-   "lat": 51.484251496254416,
-   "lon": 7.081885499209634
-  },
-  {
    "name": "VK5HW-OWx",
    "url": "http://vk5hw.duckdns.org:8073/",
    "loc": "",
@@ -3839,6 +3887,14 @@
    "https": false,
    "lat": -33.33864750337512,
    "lon": -60.199265956549475
+  },
+  {
+   "name": "Spacepl",
+   "url": "https://sdr.hosted.top/",
+   "loc": "",
+   "https": true,
+   "lat": 43.340361448567165,
+   "lon": 25.00687087719175
   },
   {
    "name": "SV5DDT",
@@ -3975,46 +4031,6 @@
    "https": true,
    "lat": -8.13672526935597,
    "lon": -34.9138554837633
-  },
-  {
-   "name": "Imperial, CA SDR",
-   "url": "http://imperialsdr.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 32.86889580980265,
-   "lon": -115.56912925800458
-  },
-  {
-   "name": "<span style=\"color: #ffffff; font-weight: bold; font-family: Arial, sans-serif;\">   PADDY </span>",
-   "url": "http://62.194.22.38:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 51.8109400393341,
-   "lon": 5.79721754322164
-  },
-  {
-   "name": "OK1OCB",
-   "url": "http://185.131.60.106:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 48.7384381,
-   "lon": 14.7242911
-  },
-  {
-   "name": "Zikerfy",
-   "url": "https://sdr.zikerfy.com/",
-   "loc": "",
-   "https": true,
-   "lat": 16.8078354,
-   "lon": -96.7592941
-  },
-  {
-   "name": "HB9GZS",
-   "url": "http://openwebrxplus.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 45.85576095707822,
-   "lon": 8.960330724716199
   }
  ]
 }
