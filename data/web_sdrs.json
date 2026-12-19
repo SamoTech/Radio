@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:55:54+00:00",
+ "updated": "2026-12-19T21:10:42+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -913,22 +913,6 @@
    "lon": 7.62
   },
   {
-   "name": "VK4DL/SDR1",
-   "url": "https://sdr.vk4dl.com/",
-   "loc": "VK4DL",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
-  },
-  {
-   "name": "VK4DL/SDR2",
-   "url": "https://sdr2.vk4dl.com/",
-   "loc": "VK4DL",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
-  },
-  {
    "name": "🟢Server:1 Germany NRW Essen Dortmund Münster🟢➡️100kHz-1300MHz⬅️",
    "url": "http://dnx833.ramoip.de:8011/",
    "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
@@ -1281,14 +1265,6 @@
    "lon": 9.448133
   },
   {
-   "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
-   "url": "http://14482babelsberg.dnshome.de/",
-   "loc": "",
-   "https": false,
-   "lat": 52.3891166184068,
-   "lon": 13.093711234217
-  },
-  {
    "name": "22dx.ru",
    "url": "http://sdr.22dx.ru:8073/",
    "loc": "",
@@ -1625,14 +1601,6 @@
    "lon": 8.730788
   },
   {
-   "name": "EA8DJF",
-   "url": "http://ea8djfsdr.ddns.net:8090/",
-   "loc": "",
-   "https": false,
-   "lat": 28.335854,
-   "lon": -16.396304
-  },
-  {
    "name": "EA3KZ  sdr.astroradio.com",
    "url": "http://sdr.astroradio.com/",
    "loc": "",
@@ -1703,14 +1671,6 @@
    "https": true,
    "lat": -43.8118,
    "lon": 172.252
-  },
-  {
-   "name": "GB0SNB VHF-SHF SDR (6m-23cm)",
-   "url": "http://vhfsdr.gb0snb.com:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 51.67167205395181,
-   "lon": 0.25657398078398064
   },
   {
    "name": "OK2CMW",
@@ -2057,6 +2017,14 @@
    "lon": 11.1822242663052
   },
   {
+   "name": "VK4DL/SDR2",
+   "url": "https://sdr2.vk4dl.com/",
+   "loc": "",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
+  },
+  {
    "name": "PI1UTR WebSDR",
    "url": "http://websdr.pi1utr.hamnet.nl:8073/",
    "loc": "",
@@ -2223,14 +2191,6 @@
    "https": true,
    "lat": 41.656794293258,
    "lon": -0.878459675132175
-  },
-  {
-   "name": "Sandro, IU0REG",
-   "url": "http://romasdr.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 41.95486977410635,
-   "lon": 12.533969088217125
   },
   {
    "name": "F1SYH",
@@ -2993,14 +2953,6 @@
    "lon": 12.059182192465139
   },
   {
-   "name": "CHOCO 69 / OPENWEBRX+",
-   "url": "http://choco69.synology.me:8076/",
-   "loc": "",
-   "https": false,
-   "lat": 46.213353338738465,
-   "lon": 6.979224370377692
-  },
-  {
    "name": "DB0BBB",
    "url": "http://db0bbb.dnshome.de:8088/",
    "loc": "",
@@ -3487,14 +3439,6 @@
    "https": false,
    "lat": 53.15,
    "lon": 10.15
-  },
-  {
-   "name": "DF7PN",
-   "url": "http://hallmann.selfhost.eu:9999/",
-   "loc": "",
-   "https": false,
-   "lat": 49.88584777900732,
-   "lon": 8.074055116097462
   },
   {
    "name": "OH1CIN - OpenWebRX+",
@@ -4031,6 +3975,62 @@
    "https": false,
    "lat": 38.1437235963955,
    "lon": -7.45127503708746
+  },
+  {
+   "name": "<p style=\"color: black;\">DF4IAJ - Pforzheim SDR",
+   "url": "http://lighttux.spdns.eu:6166/",
+   "loc": "",
+   "https": false,
+   "lat": 48.8830498386239,
+   "lon": 8.73786169677969
+  },
+  {
+   "name": "Nortex RX",
+   "url": "https://openweb.kwolf.us/",
+   "loc": "",
+   "https": true,
+   "lat": 33.651711406052094,
+   "lon": -97.37675717638865
+  },
+  {
+   "name": "✅ EA7CL - MÁLAGA  🚩SDR EXPERIMENTAL🚩 (2023-24/7) -  🟣🟢🎯🟡🔴⚪🔵 MULTIUSUARIO  SIMULTÁNEO",
+   "url": "https://ea7cl-sdr.duckdns.org:8443/",
+   "loc": "",
+   "https": true,
+   "lat": 36.72807952690317,
+   "lon": -4.444014911909684
+  },
+  {
+   "name": "KL7KUY",
+   "url": "https://sdr.kl7kuy.org/",
+   "loc": "",
+   "https": true,
+   "lat": 40.38652289864313,
+   "lon": -111.81120631529461
+  },
+  {
+   "name": "IZ7QEB WebReceiver 0 - 30 MHz  ---  www.iz7qeb.it",
+   "url": "https://sdr.iz7qeb.keenetic.link/",
+   "loc": "",
+   "https": true,
+   "lat": 40.54685729807277,
+   "lon": 17.97090309310987
+  },
+  {
+   "name": "Liga de Amadores Brasileiros de Rádio Emissão - LABRE-PE",
+   "url": "https://sdr.labre-pe.org.br/",
+   "loc": "",
+   "https": true,
+   "lat": -8.13672526935597,
+   "lon": -34.9138554837633
+  },
+  {
+   "name": "Imperial, CA SDR",
+   "url": "http://imperialsdr.duckdns.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 32.86889580980265,
+   "lon": -115.56912925800458
   }
  ]
 }
