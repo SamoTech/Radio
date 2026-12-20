@@ -1,231 +1,225 @@
 {
- "updated": "2026-12-19T21:10:42+00:00",
+ "updated": "2026-12-20T04:47:53+00:00",
  "source": "wspr.live (db1.wspr.live ClickHouse)",
  "window_hours": 2,
  "bands": [
   {
    "band": 7,
-   "c": 160274,
-   "avg_km": 1321,
-   "max_km": 19821
-  },
-  {
-   "band": 14,
-   "c": 149657,
-   "avg_km": 2269,
-   "max_km": 19666
-  },
-  {
-   "band": 10,
-   "c": 66787,
-   "avg_km": 2228,
-   "max_km": 19821
+   "c": 180257,
+   "avg_km": 2063,
+   "max_km": 18757
   },
   {
    "band": 3,
-   "c": 50227,
-   "avg_km": 817,
-   "max_km": 19229
-  },
-  {
-   "band": 18,
-   "c": 33874,
-   "avg_km": 2833,
-   "max_km": 18638
-  },
-  {
-   "band": 21,
-   "c": 30597,
-   "avg_km": 2890,
-   "max_km": 16573
+   "c": 81619,
+   "avg_km": 1063,
+   "max_km": 17643
   },
   {
    "band": 0,
-   "c": 14224,
-   "avg_km": 782,
-   "max_km": 17124
+   "c": 38100,
+   "avg_km": 1022,
+   "max_km": 13598
+  },
+  {
+   "band": 10,
+   "c": 28067,
+   "avg_km": 3367,
+   "max_km": 18046
+  },
+  {
+   "band": 14,
+   "c": 16755,
+   "avg_km": 2483,
+   "max_km": 19927
   },
   {
    "band": 5,
-   "c": 10782,
-   "avg_km": 1213,
-   "max_km": 17381
+   "c": 12943,
+   "avg_km": 1790,
+   "max_km": 15857
   },
   {
    "band": 1,
-   "c": 9041,
-   "avg_km": 685,
-   "max_km": 5058
+   "c": 12634,
+   "avg_km": 793,
+   "max_km": 16249
   },
   {
-   "band": 28,
-   "c": 7455,
-   "avg_km": 3313,
-   "max_km": 18451
-  },
-  {
-   "band": 24,
-   "c": 6758,
-   "avg_km": 2800,
-   "max_km": 16122
+   "band": 21,
+   "c": 3222,
+   "avg_km": 1417,
+   "max_km": 16936
   },
   {
    "band": -1,
-   "c": 2520,
-   "avg_km": 2064,
-   "max_km": 9996
+   "c": 2921,
+   "avg_km": 2035,
+   "max_km": 17572
   },
   {
-   "band": 144,
-   "c": 633,
-   "avg_km": 534,
-   "max_km": 14375
+   "band": 28,
+   "c": 2847,
+   "avg_km": 932,
+   "max_km": 17076
+  },
+  {
+   "band": 18,
+   "c": 2382,
+   "avg_km": 1932,
+   "max_km": 19467
+  },
+  {
+   "band": 24,
+   "c": 1369,
+   "avg_km": 496,
+   "max_km": 8521
   },
   {
    "band": 50,
-   "c": 518,
-   "avg_km": 128,
-   "max_km": 13653
+   "c": 1247,
+   "avg_km": 615,
+   "max_km": 3513
   },
   {
-   "band": 13,
-   "c": 466,
-   "avg_km": 1284,
-   "max_km": 4034
+   "band": 144,
+   "c": 704,
+   "avg_km": 200,
+   "max_km": 822
   },
   {
    "band": 40,
-   "c": 115,
+   "c": 118,
+   "avg_km": 133,
+   "max_km": 15694
+  },
+  {
+   "band": 13,
+   "c": 12,
    "avg_km": 0,
    "max_km": 0
   },
   {
-   "band": 1296,
-   "c": 5,
-   "avg_km": 447,
-   "max_km": 467
-  },
-  {
-   "band": 12,
-   "c": 3,
-   "avg_km": 1032,
-   "max_km": 1085
-  },
-  {
    "band": 2301,
-   "c": 1,
+   "c": 9,
    "avg_km": 9,
    "max_km": 9
+  },
+  {
+   "band": 1296,
+   "c": 5,
+   "avg_km": 207,
+   "max_km": 467
   }
  ],
  "top": [
   {
-   "tx": "VK3CYD",
-   "tx_loc": "QF31",
-   "rx": "CU8/NU6F",
-   "rx_loc": "HM49kk",
-   "km": 19821,
+   "tx": "EB1HRW",
+   "tx_loc": "IN71pq",
+   "rx": "ZL2P",
+   "rx_loc": "RE79tb",
+   "km": 19927,
+   "band": 14,
+   "snr": -26
+  },
+  {
+   "tx": "056LOV",
+   "tx_loc": "HF03",
+   "rx": "JH3KTL",
+   "rx_loc": "PM74ow",
+   "km": 19467,
+   "band": 18,
+   "snr": -18
+  },
+  {
+   "tx": "056LOV",
+   "tx_loc": "HF03",
+   "rx": "JR5JEU",
+   "rx_loc": "PM63is",
+   "km": 19205,
+   "band": 18,
+   "snr": -20
+  },
+  {
+   "tx": "L25UAD",
+   "tx_loc": "BE60",
+   "rx": "OE3GBB",
+   "rx_loc": "JN87aq",
+   "km": 18757,
    "band": 7,
-   "snr": -22
+   "snr": -24
   },
   {
-   "tx": "VK3CYD",
-   "tx_loc": "QF31",
-   "rx": "CU8/NU6F",
-   "rx_loc": "HM49kk",
-   "km": 19821,
-   "band": 10,
-   "snr": -15
-  },
-  {
-   "tx": "VK7ZAB",
-   "tx_loc": "QE38on",
-   "rx": "CU8/NU6F",
-   "rx_loc": "HM49kk",
-   "km": 19752,
-   "band": 7,
-   "snr": -25
-  },
-  {
-   "tx": "106AAV",
-   "tx_loc": "MF31",
-   "rx": "KD7EFG-1",
-   "rx_loc": "DN31uo",
-   "km": 19666,
-   "band": 14,
-   "snr": -11
-  },
-  {
-   "tx": "106AAV",
-   "tx_loc": "MF31",
-   "rx": "KD7EFG",
-   "rx_loc": "DN31uo",
-   "km": 19666,
-   "band": 14,
-   "snr": -13
-  },
-  {
-   "tx": "VK3LU",
-   "tx_loc": "QF22rs",
-   "rx": "CU8/NU6F",
-   "rx_loc": "HM49kk",
-   "km": 19629,
-   "band": 10,
-   "snr": -14
-  },
-  {
-   "tx": "106AAV",
-   "tx_loc": "MF31",
-   "rx": "K6YQO",
-   "rx_loc": "DM14cr",
-   "km": 19417,
-   "band": 14,
-   "snr": -21
-  },
-  {
-   "tx": "106AAV",
-   "tx_loc": "MF31",
-   "rx": "N6CVO",
-   "rx_loc": "DM04vm",
-   "km": 19374,
+   "tx": "063SRP",
+   "tx_loc": "HE58",
+   "rx": "SDR_AZUMINO",
+   "rx_loc": "PM86wh",
+   "km": 18746,
    "band": 14,
    "snr": -20
   },
   {
-   "tx": "F4WCV",
-   "tx_loc": "JN13",
+   "tx": "VK4QW",
+   "tx_loc": "QG62ls",
+   "rx": "EA8/DF4UE-RP",
+   "rx_loc": "IL38bp",
+   "km": 18713,
+   "band": 14,
+   "snr": -22
+  },
+  {
+   "tx": "VK4QW",
+   "tx_loc": "QG62ls",
+   "rx": "EA8/DF4UE",
+   "rx_loc": "IL38bp",
+   "km": 18713,
+   "band": 14,
+   "snr": -21
+  },
+  {
+   "tx": "VK2JMA",
+   "tx_loc": "QF58",
+   "rx": "EA8/DF4UE",
+   "rx_loc": "IL38bp",
+   "km": 18523,
+   "band": 14,
+   "snr": -22
+  },
+  {
+   "tx": "VK2JMA",
+   "tx_loc": "QF58",
+   "rx": "EA8/DF4UE-RP",
+   "rx_loc": "IL38bp",
+   "km": 18523,
+   "band": 14,
+   "snr": -22
+  },
+  {
+   "tx": "IU0JJD",
+   "tx_loc": "JN61tp",
+   "rx": "ZL2P",
+   "rx_loc": "RE79tb",
+   "km": 18512,
+   "band": 14,
+   "snr": -20
+  },
+  {
+   "tx": "IU0JJD",
+   "tx_loc": "JN61tp",
    "rx": "ZL2J",
    "rx_loc": "RE79sb",
-   "km": 19342,
+   "km": 18505,
    "band": 14,
    "snr": -19
   },
   {
-   "tx": "106AAV",
-   "tx_loc": "MF31",
-   "rx": "K6VZK",
-   "rx_loc": "DM13nh",
-   "km": 19341,
-   "band": 14,
-   "snr": -16
-  },
-  {
-   "tx": "SQ9GOL",
-   "tx_loc": "FL57",
-   "rx": "VK6PVL",
-   "rx_loc": "OF88bc",
-   "km": 19315,
-   "band": 14,
-   "snr": -19
-  },
-  {
-   "tx": "F4WCV",
-   "tx_loc": "JN13",
-   "rx": "ZL2BKW",
-   "rx_loc": "RE79tr",
-   "km": 19311,
-   "band": 14,
-   "snr": -26
+   "tx": "IU0JJD",
+   "tx_loc": "JN61tp",
+   "rx": "ZL2BBR",
+   "rx_loc": "RE78rv",
+   "km": 18501,
+   "band": 7,
+   "snr": -28
   }
  ]
 }
