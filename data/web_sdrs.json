@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:12:45+00:00",
+ "updated": "2026-12-20T21:28:34+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -913,6 +913,14 @@
    "lon": 11.5311849117279
   },
   {
+   "name": "OpenWebRX Saltonet on Salto do Lontra",
+   "url": "http://sdr.saltonet.inf.br:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -25.849266,
+   "lon": -53.331645
+  },
+  {
    "name": "DK0OD - WebSDR",
    "url": "http://websdr.dk0od.de:8073/",
    "loc": "",
@@ -991,22 +999,6 @@
    "https": false,
    "lat": 52.41217360057601,
    "lon": 13.394617896395307
-  },
-  {
-   "name": "EA4FVQ MultiBand SDR (sdr4fun.es & sdr4fun.com) as part of SDR4FUN network",
-   "url": "http://tecnorama.homeip.net:8095/",
-   "loc": "",
-   "https": false,
-   "lat": 40.6131984296148,
-   "lon": -3.71103033159163
-  },
-  {
-   "name": "PI4UTR WebSDR",
-   "url": "http://sdr.pi4utr.nl:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.12262,
-   "lon": 5.07129
   },
   {
    "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
@@ -1287,6 +1279,14 @@
    "https": false,
    "lat": 52.11736723849368,
    "lon": -0.45002051405630406
+  },
+  {
+   "name": "KX4TH",
+   "url": "https://sdr.fomitchev.net/",
+   "loc": "",
+   "https": true,
+   "lat": 38.943781769843426,
+   "lon": -104.74556
   },
   {
    "name": "GOLEM WebSDR",
@@ -1655,6 +1655,14 @@
    "https": false,
    "lat": 49.730161,
    "lon": 18.297627
+  },
+  {
+   "name": "EB2EAS-SDR",
+   "url": "http://in91np.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 41.639559,
+   "lon": -0.903432
   },
   {
    "name": "YO2002SWL RTL-SDR 11m 10m band",
@@ -2377,14 +2385,6 @@
    "lon": -4.703346760422051
   },
   {
-   "name": "14MD30 - CB + PMR + HAM + AIR",
-   "url": "http://86.227.213.137:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 43.8014,
-   "lon": 4.4612
-  },
-  {
    "name": "SP9IPZ Jaworzno",
    "url": "https://sdr.sp9ipz.pl/",
    "loc": "",
@@ -2639,14 +2639,6 @@
    "https": false,
    "lat": 19.08069956130074,
    "lon": -98.26422124919387
-  },
-  {
-   "name": "16BDX043 (pascal)",
-   "url": "http://81.242.146.94:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.280753504071484,
-   "lon": 5.921694842140206
   },
   {
    "name": "EastMO R3DKT Receiver",
@@ -2993,14 +2985,6 @@
    "lon": 10.9251072796283
   },
   {
-   "name": "Strato",
-   "url": "http://strato88.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 38.906940373731594,
-   "lon": 1.4366563573399738
-  },
-  {
    "name": "EC5M- Manuel Rico en Ibi",
    "url": "https://ec5m.ddns.net/",
    "loc": "",
@@ -3095,6 +3079,14 @@
    "https": true,
    "lat": 50.406013930467914,
    "lon": 5.81356271883628
+  },
+  {
+   "name": "SDR São José do Rio Preto, SP, Brasil - PU2XZL -HF-CB-10m-VHF-2m",
+   "url": "http://sdrsjriopreto.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -20.7556479129044,
+   "lon": -49.3301090052156
   },
   {
    "name": "Experimental WebSDR by Z31ALN",
@@ -3295,14 +3287,6 @@
    "https": true,
    "lat": 46.356830335200236,
    "lon": 15.120766413765745
-  },
-  {
-   "name": "Strato",
-   "url": "https://strato88.duckdns.org/",
-   "loc": "",
-   "https": true,
-   "lat": 38.906940373731594,
-   "lon": 1.4366563573399738
   },
   {
    "name": "YO9HZN_2",
@@ -3793,6 +3777,14 @@
    "lon": 14.16845422699247
   },
   {
+   "name": "websdr64",
+   "url": "https://owrx.websdr64.ru/",
+   "loc": "",
+   "https": true,
+   "lat": 51.61128628148611,
+   "lon": 45.99059302695231
+  },
+  {
    "name": "SDR1 | 2m/70cm | Berlin - JO62QM | DB0BLX ( owrx+ / Rpi4 )",
    "url": "http://hamnetberlin.duckdns.org:4038/",
    "loc": "",
@@ -3841,20 +3833,20 @@
    "lon": 28.2094885462166
   },
   {
+   "name": "N8NJ - 200 kHz to 31 MHz - SDRPlay RSPdx & RTL-SDR V4 - Wellbrook ALA100LN 60 Foot Loop",
+   "url": "http://184.54.36.240:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 41.5932,
+   "lon": -83.4331
+  },
+  {
    "name": "IK6IOQ - RADIO FM e DAB Zona Pescara - ik6ioq@gmail.com",
    "url": "http://109.115.114.179/",
    "loc": "",
    "https": false,
    "lat": 42.43388474134617,
    "lon": 14.239575749210264
-  },
-  {
-   "name": "Spacepl",
-   "url": "https://sdr.hosted.top/",
-   "loc": "",
-   "https": true,
-   "lat": 43.340361448567165,
-   "lon": 25.00687087719175
   },
   {
    "name": "SV5DDT",
@@ -4007,6 +3999,14 @@
    "https": false,
    "lat": 48.7384381,
    "lon": 14.7242911
+  },
+  {
+   "name": "Zikerfy",
+   "url": "https://sdr.zikerfy.com/",
+   "loc": "",
+   "https": true,
+   "lat": 16.8078354,
+   "lon": -96.7592941
   }
  ]
 }
