@@ -40,6 +40,14 @@ class CountryPagesTests(unittest.TestCase):
             self.assertIn('<script defer src="../js/analytics.js"></script>', page)
             self.assertNotIn("googletagmanager.com", page)
             self.assertIn('property="og:image" content="' + MODULE.SITE_URL + 'icons/icon-512.png"', page)
+            # Twitter card mirrors the Open Graph set on generated pages.
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', page)
+            self.assertIn('<meta name="twitter:title" content="راديو مصر مباشر — 120 محطة إذاعة | راديو أطلس">', page)
+            self.assertIn('<meta name="twitter:image" content="' + MODULE.SITE_URL + 'icons/icon-512.png">', page)
+            self.assertIn('<meta name="twitter:image:alt" content="شعار راديو أطلس">', page)
+            # Crawlable cross-links between the country/genre/language hubs.
+            for href in ("../countries/", "../genres/", "../languages/", "../about.html#faq"):
+                self.assertIn('<a href="' + href + '">', page)
             schema = re.search(r'<script type="application/ld\+json">(.*?)</script>', page)
             collection = json.loads(schema.group(1))
             self.assertEqual(collection["@type"], "CollectionPage")
@@ -129,6 +137,12 @@ class SeoGenreLanguagePagesTests(unittest.TestCase):
             self.assertFalse((Path(tmp) / "languages" / "english.html").exists())
             self.assertTrue((Path(tmp) / "genres" / "index.html").exists())
             self.assertTrue((Path(tmp) / "languages" / "index.html").exists())
+            for hub_index in ("genres/index.html", "languages/index.html"):
+                hub_html = (Path(tmp) / hub_index).read_text(encoding="utf-8")
+                self.assertIn('<meta name="twitter:card" content="summary_large_image">', hub_html)
+                self.assertIn('<meta name="twitter:description"', hub_html)
+                for href in ("../countries/", "../genres/", "../languages/"):
+                    self.assertIn('<a href="' + href + '">', hub_html)
             sitemap = (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("genres/news.html", sitemap)
             self.assertIn("languages/arabic.html", sitemap)

@@ -374,6 +374,9 @@ _CP_STYLE = (
     ".countries a{display:block;background:var(--panel);border:1px solid var(--line);"
     "border-radius:10px;padding:10px 14px;text-decoration:none}"
     ".countries .cnt{color:var(--muted);font-size:.8rem}"
+    ".hubnav{max-width:860px;margin:0 auto;padding:14px 16px;"
+    "text-align:center;border-top:1px solid var(--line)}"
+    ".hubnav a{text-decoration:none;font-weight:600}"
     "footer{color:var(--muted);text-align:center;font-size:.8rem;"
     "padding:16px;border-top:1px solid var(--line)}"
 )
@@ -473,11 +476,32 @@ def _cp_head(title, description, canonical, lang="ar", alternates=None,
         '<meta property="og:image" content="' + SITE_URL + 'icons/icon-512.png">\n'
         '<meta property="og:image:alt" content="شعار راديو أطلس">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:title" content="' + _cp_escape(title) + '">\n'
+        '<meta name="twitter:description" content="' + _cp_escape(description) + '">\n'
+        '<meta name="twitter:image" content="' + SITE_URL + 'icons/icon-512.png">\n'
+        '<meta name="twitter:image:alt" content="شعار راديو أطلس">\n'
         '<script type="application/ld+json">' + _cp_jsonld(collection) + '</script>\n'
         + graph_script
         + '<link rel="icon" type="image/svg+xml" href="' + asset_prefix + 'icons/icon.svg">\n'
         "<style>" + _CP_STYLE + "</style>\n"
         "</head>\n<body>\n"
+    )
+
+
+def _cp_hub_nav():
+    """Crawlable cross-links between the country/genre/language hubs.
+
+    Generated pages live one folder below the root, so relative ../ links
+    resolve from every hub index and landing page alike.
+    """
+    return (
+        '<nav class="hubnav" aria-label="تصفح راديو أطلس">'
+        '<a href="../">📻 الرئيسية</a> · '
+        '<a href="../countries/">حسب الدولة</a> · '
+        '<a href="../genres/">حسب الفئة</a> · '
+        '<a href="../languages/">حسب اللغة</a> · '
+        '<a href="../about.html">من نحن</a> · '
+        '<a href="../about.html#faq">الأسئلة الشائعة</a></nav>'
     )
 
 
@@ -607,6 +631,7 @@ def _cp_index_page(ranked):
         + '<p class="tag">صفحات لكل دولة مع أشهر المحطات وروابط تشغيل مباشر داخل التطبيق.</p>'
         + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 افتح راديو أطلس</a></p></header>'
         + '<main><ul class="countries">\n' + "\n".join(items) + "\n</ul></main>"
+        + _cp_hub_nav()
         + '<footer>صفحات متولدة آليًا من كتالوج <a href="' + SITE_URL + '">راديو أطلس</a></footer>'
         + "</body>\n</html>\n"
     )
@@ -737,6 +762,7 @@ def generate_country_pages(snapshot_path, out_root=None):
             + '<main><ol class="stations">\n' + items + "\n</ol>" + more
             + legend + related_html
             + '<p class="upd">آخر تحديث للكتالوج: ' + _cp_escape(updated) + "</p></main>"
+            + _cp_hub_nav()
             + '<footer>صفحة متولدة آليًا من كتالوج <a href="' + SITE_URL
             + '">راديو أطلس</a></footer>'
             + "</body>\n</html>\n"
@@ -1125,6 +1151,7 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
                 + (('<ul class="rel">' + "".join(neighbors) + "</ul>") if neighbors else "")
                 + '<p class="upd">آخر تحديث للكتالوج: ' + _cp_escape(updated)
                 + "</p></main>"
+                + _cp_hub_nav()
                 + '<footer>صفحة متولدة آليًا من كتالوج <a href="' + SITE_URL
                 + '">راديو أطلس</a></footer>'
                 + "</body>\n</html>\n"
@@ -1194,6 +1221,7 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
             + '<p class="cta"><a class="btn" href="' + SITE_URL + '">📻 افتح راديو أطلس</a></p></header>'
             + '<main><ul class="countries">\n' + "\n".join(index_items)
             + '\n</ul></main>'
+            + _cp_hub_nav()
             + '<footer>صفحات متولدة آليًا من كتالوج <a href="' + SITE_URL
             + '">راديو أطلس</a></footer>'
             + "</body>\n</html>\n"
