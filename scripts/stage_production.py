@@ -23,7 +23,7 @@ BASE = 'https://samotech.github.io/Radio/'
 REQUIRED_FILES = (
     'index.html', 'offline.html', 'about.html', 'contact.html', 'terms.html',
     'privacy.html', 'dmca.html', 'sw.js', 'manifest.webmanifest', 'robots.txt',
-    'sitemap.xml', 'llms.txt', 'css/styles.css', 'fonts/alexandria-arabic.woff2',
+    'sitemap.xml', 'llms.txt', 'b700cbd843cb3110f1ebabff89e94833.txt', 'css/styles.css', 'fonts/alexandria-arabic.woff2',
     'fonts/alexandria-latin.woff2', 'fonts/OFL.txt', 'js/app.js', 'js/analytics.js',
     'js/modules/mobile.mjs', 'js/modules/map.mjs', 'js/modules/player.mjs',
     'js/modules/regions.mjs', 'js/modules/sdr.mjs', 'js/modules/sdr-easy.mjs', 'js/modules/sdr-adapters.mjs',
