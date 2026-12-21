@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:28:34+00:00",
+ "updated": "2026-12-21T05:20:48+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -85,6 +85,14 @@
    "https": false,
    "lat": -33.7273,
    "lon": -61.9545
+  },
+  {
+   "name": "Tres Arroyos receptor sdr",
+   "url": "http://lu3dj.ddns.net:8080/",
+   "loc": "",
+   "https": false,
+   "lat": -38.3523,
+   "lon": -60.2878
   },
   {
    "name": "AMSAT-UK VHF Goonhilly WebSDR",
@@ -231,20 +239,20 @@
    "lon": 2.12882
   },
   {
+   "name": "LU8FCJ Raspberry PI SDR receiver - Villa Cañás zona rural",
+   "url": "http://el22.dyndns-blog.com:8080/",
+   "loc": "",
+   "https": false,
+   "lat": -34.1023,
+   "lon": -61.6212
+  },
+  {
    "name": "WebSDR Maasbree Netherlands (Low): rural low noise level, 160m/80m/60m/40m/30m/20m/17m/15m band, CW segments included",
    "url": "http://sdr.websdrmaasbree.nl:8901/",
    "loc": "",
    "https": false,
    "lat": 51.3727,
    "lon": 6.04549
-  },
-  {
-   "name": "Receptor SDR Louveira - Louveira, SP - Brasil",
-   "url": "http://sdrlouvetel.com.br/",
-   "loc": "",
-   "https": false,
-   "lat": -23.2273,
-   "lon": -46.9545
   },
   {
    "name": "NA5B WebSDR in Washington DC area USA. VLF-MF-HF: MW-SW-CB Bands, 160-80-40-30-25-20-15-10m",
@@ -263,7 +271,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -383,7 +391,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -413,14 +421,6 @@
    "https": false,
    "lat": 43.7727,
    "lon": -70.4545
-  },
-  {
-   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
-   "url": "http://websdr.ns0.it:8902/",
-   "loc": "",
-   "https": false,
-   "lat": 40.8561,
-   "lon": 14.4622
   },
   {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
@@ -511,7 +511,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -565,6 +565,14 @@
    "https": false,
    "lat": 51.6061,
    "lon": 10.4622
+  },
+  {
+   "name": "LU8FCJ Raspberry PI SDR receiver - Villa Cañás zona rural",
+   "url": "http://el22.dyndns-blog.com:8081/",
+   "loc": "",
+   "https": false,
+   "lat": -34.1023,
+   "lon": -61.3712
   },
   {
    "name": "Red Pitaya SDR",
@@ -905,6 +913,22 @@
    "lon": 148.60907337265698
   },
   {
+   "name": "🟢Server:1 Germany NRW Essen Dortmund Münster🟢➡️100kHz-1300MHz⬅️",
+   "url": "http://dnx833.ramoip.de:8011/",
+   "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
+   "https": false,
+   "lat": 51.6508837803019,
+   "lon": 6.96945406834765
+  },
+  {
+   "name": "🟢Server:2 Germany NRW Essen Dortmund Münster 🟢 ➡️11M / 3cm QO-100⬅️",
+   "url": "http://dnx833.ramoip.de:8013/",
+   "loc": "🟢 ➡️📻German-Nordrhein-Westfalen-Essen⛴️ Dortmund ✈️Münster📟⬅️ 🟢 User & Downloadb",
+   "https": false,
+   "lat": 51.6508837803019,
+   "lon": 6.96945406834765
+  },
+  {
    "name": "DD5JFK tech demo",
    "url": "http://sdr2.justjakob.de/",
    "loc": "",
@@ -961,14 +985,6 @@
    "lon": -71.03333
   },
   {
-   "name": "SQ9NKX",
-   "url": "http://websdr.mateusz.pro/",
-   "loc": "",
-   "https": false,
-   "lat": 50.477450397341514,
-   "lon": 19.39835697464894
-  },
-  {
    "name": "S52MP",
    "url": "https://sdr.v4.si/",
    "loc": "",
@@ -999,6 +1015,14 @@
    "https": false,
    "lat": 52.41217360057601,
    "lon": 13.394617896395307
+  },
+  {
+   "name": "EA4FVQ MultiBand SDR (sdr4fun.es & sdr4fun.com) as part of SDR4FUN network",
+   "url": "http://tecnorama.homeip.net:8095/",
+   "loc": "",
+   "https": false,
+   "lat": 40.6131984296148,
+   "lon": -3.71103033159163
   },
   {
    "name": "Sdr Online España Barcelona, web radio rtl y escuche las bandas de HF UHF VHF QO100 Satélite Banda Maritma",
@@ -2057,14 +2081,6 @@
    "lon": -70.9623617747133
   },
   {
-   "name": "🔴 📡 SDR Madrid, España ✨ LaRadioCB 🌠",
-   "url": "http://laradiocb.mypsx.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 40.3475646023863,
-   "lon": -3.70078215349397
-  },
-  {
    "name": "FARAON - Bielsko-Biała - PMR, 70cm, 2m, DAB+",
    "url": "http://faraon.ath.cx:8073/",
    "loc": "",
@@ -2641,6 +2657,14 @@
    "lon": -98.26422124919387
   },
   {
+   "name": "16BDX043 (pascal)",
+   "url": "http://81.242.146.94:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.280753504071484,
+   "lon": 5.921694842140206
+  },
+  {
    "name": "EastMO R3DKT Receiver",
    "url": "https://sdr.vanish125.netcraze.pro/",
    "loc": "",
@@ -2759,14 +2783,6 @@
    "https": false,
    "lat": 38.22941639662544,
    "lon": 21.74211604483649
-  },
-  {
-   "name": "2E0DGP WEBSDR",
-   "url": "http://sdr.ladar.club:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.65548338507698,
-   "lon": -2.631403032915911
   },
   {
    "name": "M0LHI",
@@ -2985,6 +3001,14 @@
    "lon": 10.9251072796283
   },
   {
+   "name": "Strato",
+   "url": "http://strato88.duckdns.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 38.906940373731594,
+   "lon": 1.4366563573399738
+  },
+  {
    "name": "EC5M- Manuel Rico en Ibi",
    "url": "https://ec5m.ddns.net/",
    "loc": "",
@@ -2999,14 +3023,6 @@
    "https": true,
    "lat": -22.90332931413584,
    "lon": -47.103712381925774
-  },
-  {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
   },
   {
    "name": "HB9AK Hoernli JN47LI",
@@ -3137,12 +3153,12 @@
    "lon": 7.24
   },
   {
-   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
-   "url": "http://ea1ios.serveftp.com/",
+   "name": "RCC01 HF/VHF/UHF Danville, CA",
+   "url": "https://sdr01.ionic1k.net/",
    "loc": "",
-   "https": false,
-   "lat": 43.53716641562759,
-   "lon": -5.648042322826474
+   "https": true,
+   "lat": 37.8260434864678,
+   "lon": -122.00551673038895
   },
   {
    "name": "Web_Sdr_Manlay",
@@ -3289,6 +3305,14 @@
    "lon": 15.120766413765745
   },
   {
+   "name": "Strato",
+   "url": "https://strato88.duckdns.org/",
+   "loc": "",
+   "https": true,
+   "lat": 38.906940373731594,
+   "lon": 1.4366563573399738
+  },
+  {
    "name": "YO9HZN_2",
    "url": "http://yo9hzn.go.ro:8073/",
    "loc": "",
@@ -3327,6 +3351,14 @@
    "https": true,
    "lat": 50.95614,
    "lon": 5.93151
+  },
+  {
+   "name": "RCC01 HF/VHF/UHF Danville, CA",
+   "url": "http://sdr01.ionic1k.net/",
+   "loc": "",
+   "https": false,
+   "lat": 37.8260434864678,
+   "lon": -122.00551673038895
   },
   {
    "name": "Bernadia",
@@ -3545,7 +3577,7 @@
    "lon": -78.76595
   },
   {
-   "name": "ZT09 (40-20m)",
+   "name": "ZT09 (40-20m, 2m)",
    "url": "https://radio.considerablespec.com/",
    "loc": "",
    "https": true,
@@ -3673,28 +3705,12 @@
    "lon": 2.613902
   },
   {
-   "name": "🟢Server:2 Germany NRW Essen Dortmund Münster 🟢 ➡️11M / 3cm QO-100⬅️",
-   "url": "http://dnx833.ramoip.de:8013/",
-   "loc": "",
-   "https": false,
-   "lat": 51.6508837803019,
-   "lon": 6.96945406834765
-  },
-  {
    "name": "SV3DVO  Center City Patras",
    "url": "https://sv3dvo.ddns.net/",
    "loc": "",
    "https": true,
    "lat": 38.2421823663868,
    "lon": 21.7415991658915
-  },
-  {
-   "name": "Thunder SDR2, Pi5, RTL-SDR V4L, Active loop K-180WLA",
-   "url": "http://thunder76.keenetic.pro:8075/",
-   "loc": "",
-   "https": false,
-   "lat": 46.14733188744403,
-   "lon": 8.780547154258626
   },
   {
    "name": "Henrys SDR",
@@ -3999,14 +4015,6 @@
    "https": false,
    "lat": 48.7384381,
    "lon": 14.7242911
-  },
-  {
-   "name": "Zikerfy",
-   "url": "https://sdr.zikerfy.com/",
-   "loc": "",
-   "https": true,
-   "lat": 16.8078354,
-   "lon": -96.7592941
   }
  ]
 }
