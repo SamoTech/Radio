@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:56:45+00:00",
+ "updated": "2026-12-22T00:24:52+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -229,6 +229,14 @@
    "https": false,
    "lat": 41.3977,
    "lon": 2.12882
+  },
+  {
+   "name": "LU8FCJ Raspberry PI SDR receiver - Villa Cañás zona rural",
+   "url": "http://el22.dyndns-blog.com:8080/",
+   "loc": "",
+   "https": false,
+   "lat": -34.1023,
+   "lon": -61.6212
   },
   {
    "name": "WebSDR Maasbree Netherlands (Low): rural low noise level, 160m/80m/60m/40m/30m/20m/17m/15m band, CW segments included",
@@ -479,6 +487,14 @@
    "lon": 23.7122
   },
   {
+   "name": "Websdr by SV1NQZ in Aegaleo-Athens GREECE with RTL receiver.",
+   "url": "http://siros1.ddns.net:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 37.9927,
+   "lon": 23.6778
+  },
+  {
    "name": "Websdr by SV1TKU  in Nikaia-Athens GREECE with RTL-RSP1 receiver.",
    "url": "http://varadero1000.ddns.net:8901/",
    "loc": "",
@@ -565,6 +581,14 @@
    "https": false,
    "lat": 51.6061,
    "lon": 10.4622
+  },
+  {
+   "name": "LU8FCJ Raspberry PI SDR receiver - Villa Cañás zona rural",
+   "url": "http://el22.dyndns-blog.com:8081/",
+   "loc": "",
+   "https": false,
+   "lat": -34.1023,
+   "lon": -61.3712
   },
   {
    "name": "Red Pitaya SDR",
@@ -975,6 +999,14 @@
    "https": true,
    "lat": 46.45,
    "lon": -71.03333
+  },
+  {
+   "name": "SQ9NKX",
+   "url": "http://websdr.mateusz.pro/",
+   "loc": "",
+   "https": false,
+   "lat": 50.477450397341514,
+   "lon": 19.39835697464894
   },
   {
    "name": "S52MP",
@@ -1471,6 +1503,14 @@
    "https": false,
    "lat": 49.016763,
    "lon": 10.748903
+  },
+  {
+   "name": "LW6DSM",
+   "url": "http://lw6dsm.sytes.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -34.5903385739189,
+   "lon": -58.393383528043934
   },
   {
    "name": "M8YRT OWRX No.1",
@@ -2449,14 +2489,6 @@
    "lon": 7.672333699585585
   },
   {
-   "name": "BRFM",
-   "url": "https://radio2.nkpa.co.uk/",
-   "loc": "",
-   "https": true,
-   "lat": 51.423584079553876,
-   "lon": 0.8307115249043973
-  },
-  {
    "name": "Maritime Radio",
    "url": "http://maritime.nkpa.co.uk:8073/",
    "loc": "",
@@ -2679,14 +2711,6 @@
    "https": true,
    "lat": 55.70267067829901,
    "lon": 38.9587778063207
-  },
-  {
-   "name": "YO3BN 24 MHz - 1.766 GHz Continuous Coverage SDR Receiver",
-   "url": "https://rtlsdr.yo3bn.ro/",
-   "loc": "",
-   "https": true,
-   "lat": 44.488821632862596,
-   "lon": 27.46728429273056
   },
   {
    "name": "XplorePilots",
@@ -3041,14 +3065,6 @@
    "lon": -47.103712381925774
   },
   {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
-  },
-  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -3081,6 +3097,14 @@
    "lon": 8.07967
   },
   {
+   "name": "9A3ZI",
+   "url": "http://9a3zi.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 46.389854429313154,
+   "lon": 16.474081801898464
+  },
+  {
    "name": "Janez Ar, S52JA",
    "url": "https://sdr2.pmr.si/",
    "loc": "",
@@ -3111,6 +3135,14 @@
    "https": true,
    "lat": 50.406013930467914,
    "lon": 5.81356271883628
+  },
+  {
+   "name": "SDR São José do Rio Preto, SP, Brasil - PU2XZL -HF-CB-10m-VHF-2m",
+   "url": "http://sdrsjriopreto.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -20.7556479129044,
+   "lon": -49.3301090052156
   },
   {
    "name": "Experimental WebSDR by Z31ALN",
@@ -3191,6 +3223,14 @@
    "https": true,
    "lat": 10.136490599237018,
    "lon": 76.45735956235386
+  },
+  {
+   "name": "DG7LAN",
+   "url": "https://dg7lan.mooo.com:8443/",
+   "loc": "",
+   "https": true,
+   "lat": 53.680682383273094,
+   "lon": 9.620018651657691
   },
   {
    "name": "SWL",
@@ -3343,6 +3383,14 @@
    "https": false,
    "lat": 42.4768714735401,
    "lon": 14.1814866065979
+  },
+  {
+   "name": "OK1KUR",
+   "url": "https://sdr.radioklub.fel.cvut.cz/",
+   "loc": "",
+   "https": true,
+   "lat": 50.10292,
+   "lon": 14.39332
   },
   {
    "name": "WebSDR Merkelbeek",
@@ -3505,6 +3553,14 @@
    "lon": 6.55
   },
   {
+   "name": "Magnitogorsk SDR",
+   "url": "https://sdr.ssergeym.ru/",
+   "loc": "",
+   "https": true,
+   "lat": 53.38707308483301,
+   "lon": 58.978027343749986
+  },
+  {
    "name": "CE4NBE SDR Curico Antena dipolo 7Mhz",
    "url": "http://sdrcurico.ddns.net:8073/",
    "loc": "",
@@ -3617,6 +3673,14 @@
    "lon": 37.834891250634
   },
   {
+   "name": "I140201MB",
+   "url": "https://receiver.i140201mb.net/",
+   "loc": "",
+   "https": true,
+   "lat": 45.65109,
+   "lon": 9.204841
+  },
+  {
    "name": "VU2OHM",
    "url": "http://136.185.17.232:8073/",
    "loc": "",
@@ -3697,22 +3761,6 @@
    "lon": 21.7415991658915
   },
   {
-   "name": "Thunder SDR2, Pi5, RTL-SDR V4L, Active loop K-180WLA",
-   "url": "http://thunder76.keenetic.pro:8075/",
-   "loc": "",
-   "https": false,
-   "lat": 46.14733188744403,
-   "lon": 8.780547154258626
-  },
-  {
-   "name": "Henrys SDR",
-   "url": "https://sdr.henry.lan64.de/",
-   "loc": "",
-   "https": true,
-   "lat": 50.9450462296244,
-   "lon": 13.6703080233291
-  },
-  {
    "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
    "url": "http://hispalis-sdr.hopto.org:8073/",
    "loc": "",
@@ -3735,6 +3783,14 @@
    "https": true,
    "lat": -25.457244078267728,
    "lon": -49.07712530682808
+  },
+  {
+   "name": "VU3ZNG",
+   "url": "https://rx.siritech.net/",
+   "loc": "",
+   "https": true,
+   "lat": 12.2438083,
+   "lon": 75.4374209
   },
   {
    "name": "Farmington",
@@ -3975,38 +4031,6 @@
    "https": true,
    "lat": 40.54685729807277,
    "lon": 17.97090309310987
-  },
-  {
-   "name": "Liga de Amadores Brasileiros de Rádio Emissão - LABRE-PE",
-   "url": "https://sdr.labre-pe.org.br/",
-   "loc": "",
-   "https": true,
-   "lat": -8.13672526935597,
-   "lon": -34.9138554837633
-  },
-  {
-   "name": "Imperial, CA SDR",
-   "url": "http://imperialsdr.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 32.86889580980265,
-   "lon": -115.56912925800458
-  },
-  {
-   "name": "<span style=\"color: #ffffff; font-weight: bold; font-family: Arial, sans-serif;\">   PADDY </span>",
-   "url": "http://62.194.22.38:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 51.8109400393341,
-   "lon": 5.79721754322164
-  },
-  {
-   "name": "OK1OCB",
-   "url": "http://185.131.60.106:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 48.7384381,
-   "lon": 14.7242911
   }
  ]
 }
