@@ -25,13 +25,12 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     outputs:
       head: ${{ steps.generated.outputs.head }}
       parent: ${{ steps.generated.outputs.parent }}
-      pr: ${{ steps.generated.outputs.pr }}
     permissions:
       contents: write
-      pull-requests: write
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,8 +75,6 @@ jobs:
       - name: Commit data snapshot
         id: generated
         if: steps.mode.outputs.mode != 'none'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "radio-atlas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -108,42 +105,53 @@ jobs:
               [[ -z "$mode" || "$mode" == 100644 ]] || exit 7
             done < "$RUNNER_TEMP/generated-paths"
             git push origin "$head:refs/heads/$branch"
-            # A 502 can follow successful creation. Never repeat the POST.
-            if ! pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number); then
-              pr=''
-              for delay in 2 5 10; do
-                sleep "$delay"
-                if ! matches=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$base" -f head="$GITHUB_REPOSITORY_OWNER:$branch"); then
-                  continue
-                fi
-                pr=$(jq -r --arg h "$head" --arg p "$parent" --arg b "$base" --arg r "$GITHUB_REPOSITORY" --arg f "$branch" '
-                  [.[] | select(.head.sha==$h and .head.ref==$f and .base.sha==$p and .base.ref==$b and
-                    .head.repo.full_name==$r and .base.repo.full_name==$r and .state=="open" and .draft==false)]
-                  | if length==1 then .[0].number else empty end' <<<"$matches")
-                [[ "$pr" =~ ^[1-9][0-9]*$ ]] && break
-              done
-            fi
-            [[ "$pr" =~ ^[1-9][0-9]*$ ]] || { echo "No unique matching pull request"; exit 10; }
-            echo "Generated PR #$pr"
-            echo "pr=$pr" >> "$GITHUB_OUTPUT"
             echo "head=$head" >> "$GITHUB_OUTPUT"
             echo "parent=$parent" >> "$GITHUB_OUTPUT"
           fi
 
-  validate-generated:
+  open-pr:
     needs: update
-    if: needs.update.outputs.pr != ''
+    if: github.ref == 'refs/heads/main' && needs.update.outputs.head != ''
     runs-on: ubuntu-24.04
-    permissions:
-      actions: write
+    permissions: {}
+    outputs:
+      pr: ${{ steps.open.outputs.pr }}
     steps:
-      - name: Request the existing Radio Atlas checks on the generated branch
+      # Use a repository-scoped PR writer only here. Never check out or run repository code in this job.
+      - name: Open the validated branch for normal pull_request CI
+        id: open
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" -f ref="generated/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          GH_TOKEN: ${{ secrets.RADIO_PR_TOKEN }}
+          head: ${{ needs.update.outputs.head }}
+          parent: ${{ needs.update.outputs.parent }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GH_TOKEN" ]] || { echo 'Missing Radio PR credential'; exit 1; }
+          [[ "$head" =~ ^[0-9a-f]{40}$ && "$parent" =~ ^[0-9a-f]{40}$ ]] || exit 2
+          base=main
+          branch="generated/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # A 502 can follow successful creation. Never repeat the POST.
+          if ! pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number); then
+            pr=''
+            for delay in 2 5 10; do
+              sleep "$delay"
+              if ! matches=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$base" -f head="$GITHUB_REPOSITORY_OWNER:$branch"); then
+                continue
+              fi
+              pr=$(jq -r --arg h "$head" --arg p "$parent" --arg b "$base" --arg r "$GITHUB_REPOSITORY" --arg f "$branch" '
+                [.[] | select(.head.sha==$h and .head.ref==$f and .base.sha==$p and .base.ref==$b and
+                  .head.repo.full_name==$r and .base.repo.full_name==$r and .state=="open" and .draft==false)]
+                | if length==1 then .[0].number else empty end' <<<"$matches")
+              [[ "$pr" =~ ^[1-9][0-9]*$ ]] && break
+            done
+          fi
+          [[ "$pr" =~ ^[1-9][0-9]*$ ]] || { echo "No unique matching pull request"; exit 10; }
+          echo "Generated PR #$pr"
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
 
   merge-generated:
-    needs: [update, validate-generated]
+    needs: [update, open-pr]
+    if: needs.open-pr.outputs.pr != ''
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -157,7 +165,7 @@ jobs:
           base: main
           head: ${{ needs.update.outputs.head }}
           parent: ${{ needs.update.outputs.parent }}
-          pr: ${{ needs.update.outputs.pr }}
+          pr: ${{ needs.open-pr.outputs.pr }}
         run: |
           set -euo pipefail
           [[ "$pr" =~ ^[0-9]+$ && "$head" =~ ^[0-9a-f]{40}$ && "$parent" =~ ^[0-9a-f]{40}$ ]]
@@ -190,7 +198,7 @@ jobs:
     needs: [update, merge-generated]
     if: >-
       always() && !cancelled() && needs.update.result == 'success' &&
-      (needs.update.outputs.pr == '' || needs.merge-generated.result == 'success')
+      (needs.update.outputs.head == '' || needs.merge-generated.result == 'success')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
