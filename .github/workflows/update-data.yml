@@ -25,6 +25,10 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      head: ${{ steps.generated.outputs.head }}
+      parent: ${{ steps.generated.outputs.parent }}
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -69,6 +73,7 @@ jobs:
         if: steps.mode.outputs.mode != 'none'
         run: python scripts/update_data.py "${{ steps.mode.outputs.mode }}"
       - name: Commit data snapshot
+        id: generated
         if: steps.mode.outputs.mode != 'none'
         run: |
           git config user.name "radio-atlas-bot"
@@ -79,17 +84,121 @@ jobs:
             echo "No data changes."
           else
             git commit -m "chore(data): refresh ${{ steps.mode.outputs.mode }} snapshot $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
-            # The pipeline is serialized by the concurrency group, but a queued
-            # run can still commit on top of an older checkout while a newer data
-            # snapshot lands on main first. Rebase conflicts on data/ are resolved
-            # in favor of this run (the freshest crawl) - code files never conflict.
-            git pull --rebase -X theirs origin main
-            git push
+            set -euo pipefail
+            base=main
+            [[ "$base" == main || "$base" == develop ]] || exit 2
+            head=$(git rev-parse HEAD)
+            parent=$(git rev-parse HEAD^)
+            branch="generated/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            [[ "$(git rev-list --parents -n1 HEAD)" == "$head $parent" ]] || exit 3
+            remote=$(git ls-remote --exit-code origin "refs/heads/$base" | cut -f1)
+            [[ "$remote" == "$parent" ]] || { echo "Base advanced. Regenerate on the new head."; exit 4; }
+            git diff --name-only --no-renames -z "$parent" "$head" > "$RUNNER_TEMP/generated-paths"
+            [[ -s "$RUNNER_TEMP/generated-paths" ]] || exit 0
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                data/*|countries/*|genres/*|languages/*|sitemap.xml|robots.txt) ;;
+                *) echo "Unexpected generated file"; exit 5 ;;
+              esac
+              case "$file" in *.sh|*.py|*.yml|*.yaml|*.js|*.ts) exit 6 ;; esac
+              mode=$(git ls-tree "$head" -- "$file" | cut -d' ' -f1)
+              [[ -z "$mode" || "$mode" == 100644 ]] || exit 7
+            done < "$RUNNER_TEMP/generated-paths"
+            git push origin "$head:refs/heads/$branch"
+            echo "head=$head" >> "$GITHUB_OUTPUT"
+            echo "parent=$parent" >> "$GITHUB_OUTPUT"
           fi
+
+  open-pr:
+    needs: update
+    if: github.ref == 'refs/heads/main' && needs.update.outputs.head != ''
+    runs-on: ubuntu-24.04
+    permissions: {}
+    outputs:
+      pr: ${{ steps.open.outputs.pr }}
+    steps:
+      # Use a repository-scoped PR writer only here. Never check out or run repository code in this job.
+      - name: Open the validated branch for normal pull_request CI
+        id: open
+        env:
+          GH_TOKEN: ${{ secrets.RADIO_PR_TOKEN }}
+          head: ${{ needs.update.outputs.head }}
+          parent: ${{ needs.update.outputs.parent }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GH_TOKEN" ]] || { echo 'Missing Radio PR credential'; exit 1; }
+          [[ "$head" =~ ^[0-9a-f]{40}$ && "$parent" =~ ^[0-9a-f]{40}$ ]] || exit 2
+          base=main
+          branch="generated/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # A 502 can follow successful creation. Never repeat the POST.
+          if ! pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number); then
+            pr=''
+            for delay in 2 5 10; do
+              sleep "$delay"
+              if ! matches=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$base" -f head="$GITHUB_REPOSITORY_OWNER:$branch"); then
+                continue
+              fi
+              pr=$(jq -r --arg h "$head" --arg p "$parent" --arg b "$base" --arg r "$GITHUB_REPOSITORY" --arg f "$branch" '
+                [.[] | select(.head.sha==$h and .head.ref==$f and .base.sha==$p and .base.ref==$b and
+                  .head.repo.full_name==$r and .base.repo.full_name==$r and .state=="open" and .draft==false)]
+                | if length==1 then .[0].number else empty end' <<<"$matches")
+              [[ "$pr" =~ ^[1-9][0-9]*$ ]] && break
+            done
+          fi
+          [[ "$pr" =~ ^[1-9][0-9]*$ ]] || { echo "No unique matching pull request"; exit 10; }
+          echo "Generated PR #$pr"
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+
+  merge-generated:
+    needs: [update, open-pr]
+    if: needs.open-pr.outputs.pr != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+      statuses: read
+    steps:
+      - name: Require the validated snapshot and unchanged parent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          base: main
+          head: ${{ needs.update.outputs.head }}
+          parent: ${{ needs.update.outputs.parent }}
+          pr: ${{ needs.open-pr.outputs.pr }}
+        run: |
+          set -euo pipefail
+          [[ "$pr" =~ ^[0-9]+$ && "$head" =~ ^[0-9a-f]{40}$ && "$parent" =~ ^[0-9a-f]{40}$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          for delay in 5 10 15 20 30 40 $(printf "60 %.0s" {1..20}); do
+            sleep "$delay"
+            current=$(gh api "$repo/pulls/$pr")
+            jq -e --arg h "$head" --arg b "$base" --arg p "$parent" '
+              .head.sha==$h and .base.ref==$b and .base.sha==$p and
+              .head.repo.id==.base.repo.id and .state=="open" and .draft==false
+            ' <<<"$current" >/dev/null || exit 8
+            jq -e '.mergeable==true and .mergeable_state=="clean"' <<<"$current" >/dev/null || continue
+            gh api "$repo/commits/$head/check-runs?per_page=100" | jq -e --arg h "$head" '
+              .total_count>0 and .total_count==(.check_runs|length) and
+              any(.check_runs[]; .app.slug=="github-actions" and .name=="validate") and
+              all(.check_runs[]; .head_sha==$h and .status=="completed" and .conclusion=="success")
+            ' >/dev/null || continue
+            gh api "$repo/commits/$head/status?per_page=100" | jq -e --arg h "$head" '
+              .sha==$h and .total_count==(.statuses|length) and
+              (.total_count==0 or (.state=="success" and all(.statuses[]; .state=="success")))
+            ' >/dev/null || continue
+            gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=merge --jq .merged | grep -qx true
+            exit 0
+          done
+          echo "Checks incomplete. Leaving PR #$pr for review."
+          exit 9
 
   deploy:
     timeout-minutes: 20
-    needs: update
+    needs: [update, merge-generated]
+    if: >-
+      always() && !cancelled() && needs.update.result == 'success' &&
+      (needs.update.outputs.head == '' || needs.merge-generated.result == 'success')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -150,6 +259,7 @@ jobs:
             --state-file "$RUNNER_TEMP/pages-deployment-${{ github.run_id }}.json"
 
   verify:
+    if: always() && !cancelled() && needs.deploy.result == 'success'
     needs: deploy
     runs-on: ubuntu-24.04
     permissions:
