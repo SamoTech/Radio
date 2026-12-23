@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T08:52:48+00:00",
+ "updated": "2026-12-23T08:46:38+00:00",
  "source": "own website scraper (broadcaster portals + curated station sites)",
- "count": 7,
+ "count": 8,
  "sites": [
   {
    "site": "https://maspero.eg/stream/9",
@@ -208,8 +208,8 @@
    "streams": [
     "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web&quot;,&quot;title&quot;:&quot;Deutschlandfunk",
     "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web",
-    "https://ondemand-mp3.dradio.de/file/dradio/2026/12/21/wohnen_in_daenemark_was_hat_die_ghettopolitik_gebracht_drk_20261221_1830_bb12516f.mp3",
-    "https://download.deutschlandfunk.de/file/dradio/2026/12/21/wohnen_in_daenemark_was_hat_die_ghettopolitik_gebracht_drk_20261221_1830_bb12516f.mp3"
+    "https://ondemand-mp3.dradio.de/file/dradio/2026/12/23/rueckblick_auf_2026_wendepunkt_fuer_die_ukraine_dlf_20261223_1905_8e9cd17c.mp3",
+    "https://download.deutschlandfunk.de/file/dradio/2026/12/23/rueckblick_auf_2026_wendepunkt_fuer_die_ukraine_dlf_20261223_1905_8e9cd17c.mp3"
    ]
   },
   {
@@ -234,7 +234,9 @@
    "catalog": false,
    "fetch_strategy": "bot",
    "fetch_error": "",
-   "streams": []
+   "streams": [
+    "https://radioimages.npox.nl/RAD1/image/b5ffb479-f572-4a8c-87fa-92b17262b458/IMG_3685.HEIC"
+   ]
   },
   {
    "site": "https://www.nporadio2.nl/",
