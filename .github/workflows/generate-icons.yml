@@ -50,7 +50,6 @@ jobs:
             echo "No icon changes."
           else
             git commit -m "chore(icons): generate PNG app icons (192/512/maskable/apple-touch) from icon.svg"
-            git pull --rebase origin main
             set -euo pipefail
             base=main
             [[ "$base" == main || "$base" == develop ]] || exit 2
@@ -64,7 +63,7 @@ jobs:
             [[ -s "$RUNNER_TEMP/generated-paths" ]] || exit 0
             while IFS= read -r -d '' file; do
               case "$file" in
-                icons/icon-192.png|icons/icon-512.png|icons/icon-maskable-512.png|icons/apple-touch-icon.png) ;;
+                icons/icon-192.png|icons/icon-512.png|icons/icon-maskable-512.png|icons/icon-maskable-192.png|icons/apple-touch-icon.png) ;;
                 *) echo "Unexpected generated file"; exit 5 ;;
               esac
               case "$file" in *.sh|*.py|*.yml|*.yaml|*.js|*.ts) exit 6 ;; esac
@@ -72,8 +71,22 @@ jobs:
               [[ -z "$mode" || "$mode" == 100644 ]] || exit 7
             done < "$RUNNER_TEMP/generated-paths"
             git push origin "$head:refs/heads/$branch"
-            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number)
-            [[ "$pr" =~ ^[0-9]+$ ]]
+            # A 502 can follow successful creation. Never repeat the POST.
+            if ! pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number); then
+              pr=''
+              for delay in 2 5 10; do
+                sleep "$delay"
+                if ! matches=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$base" -f head="$GITHUB_REPOSITORY_OWNER:$branch"); then
+                  continue
+                fi
+                pr=$(jq -r --arg h "$head" --arg p "$parent" --arg b "$base" --arg r "$GITHUB_REPOSITORY" --arg f "$branch" '
+                  [.[] | select(.head.sha==$h and .head.ref==$f and .base.sha==$p and .base.ref==$b and
+                    .head.repo.full_name==$r and .base.repo.full_name==$r and .state=="open" and .draft==false)]
+                  | if length==1 then .[0].number else empty end' <<<"$matches")
+                [[ "$pr" =~ ^[1-9][0-9]*$ ]] && break
+              done
+            fi
+            [[ "$pr" =~ ^[1-9][0-9]*$ ]] || { echo "No unique matching pull request"; exit 10; }
             echo "Generated PR #$pr"
             echo "pr=$pr" >> "$GITHUB_OUTPUT"
             echo "head=$head" >> "$GITHUB_OUTPUT"
