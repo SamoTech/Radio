@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T22:50:02+00:00",
+ "updated": "2026-12-24T05:54:51+00:00",
  "source": "EiBi (eibispace.de)",
- "count": 1362,
+ "count": 1402,
  "rows": [
   {
    "f": 2054,
-   "s": "2150",
-   "e": "0030",
+   "s": "0340",
+   "e": "0610",
    "n": "ALS | NOJ Fax Kodiak | WNA"
   },
   {
@@ -14,12 +14,6 @@
    "s": "0000",
    "e": "2400",
    "n": "CAN | VAJ Prince Rupert Radio | E | WNA"
-  },
-  {
-   "f": 2056,
-   "s": "1000",
-   "e": "2300",
-   "n": "AUS | VMW Wiluna WA | E | AUS"
   },
   {
    "f": 2063,
@@ -50,12 +44,6 @@
    "s": "0000",
    "e": "2400",
    "n": "AUS | Shortwave Australia | E | AUS"
-  },
-  {
-   "f": 2500,
-   "s": "0730",
-   "e": "0100",
-   "n": "CHN | BPM Xian | -TS | CHN"
   },
   {
    "f": 2500,
@@ -92,12 +80,6 @@
    "s": "0000",
    "e": "2400",
    "n": "CAN | VFF Iqaluit Radio | E | NAm"
-  },
-  {
-   "f": 2514,
-   "s": "2235",
-   "e": "2315",
-   "n": "CAN | VFF Iqaluit Radio | E | ENA"
   },
   {
    "f": 2514,
@@ -167,12 +149,6 @@
   },
   {
    "f": 2582,
-   "s": "2235",
-   "e": "2315",
-   "n": "CAN | VFF Iqaluit Radio | E | ENA"
-  },
-  {
-   "f": 2582,
    "s": "0000",
    "e": "2400",
    "n": "CAN | VOJ Port aux Basques NL | E,F | ENA"
@@ -182,12 +158,6 @@
    "s": "0000",
    "e": "2400",
    "n": "I | Romaradio IAR | I | SEu"
-  },
-  {
-   "f": 2618,
-   "s": "2200",
-   "e": "0500",
-   "n": "G | GYA Northwood Meteo Fax | WEu"
   },
   {
    "f": 2624,
@@ -256,12 +226,6 @@
    "n": "HOL | PFC Navy Den Helder | E | Eu"
   },
   {
-   "f": 2761,
-   "s": "2233",
-   "e": "2258",
-   "n": "BEL | OSU Oostende Radio | E | WEu"
-  },
-  {
    "f": 2789,
    "s": "0000",
    "e": "2400",
@@ -290,24 +254,6 @@
    "s": "0000",
    "e": "2400",
    "n": "IRL | Shannon Aeradio J | E | NAO"
-  },
-  {
-   "f": 2869,
-   "s": "1100",
-   "e": "2300",
-   "n": "RUS | Novosibir Volmet x07,37 | R | CIS"
-  },
-  {
-   "f": 2869,
-   "s": "1400",
-   "e": "0200",
-   "n": "RUS | Samara Volmet x15,45 | R | CIS"
-  },
-  {
-   "f": 2869,
-   "s": "1500",
-   "e": "0300",
-   "n": "RUS | Syktyvkar Volmet x00,30 | R | CIS"
   },
   {
    "f": 2869,
@@ -382,12 +328,6 @@
    "n": "KOR | Seoul Muan HFDL (ID10) | -HF | FE"
   },
   {
-   "f": 2941,
-   "s": "1500",
-   "e": "0300",
-   "n": "RUS | Rostov Volmet x25,55 | R | CIS"
-  },
-  {
    "f": 2944,
    "s": "0000",
    "e": "2400",
@@ -413,18 +353,6 @@
   },
   {
    "f": 2965,
-   "s": "1305",
-   "e": "0240",
-   "n": "IND | Kolkata Volmet x05,x35 | E | SAs"
-  },
-  {
-   "f": 2965,
-   "s": "1325",
-   "e": "0300",
-   "n": "IND | Mumbai Volmet x25,x55 | E | SAs"
-  },
-  {
-   "f": 2965,
    "s": "0000",
    "e": "2400",
    "n": "IRL | Shannon Aeradio H | E | NAO"
@@ -434,6 +362,12 @@
    "s": "0000",
    "e": "2400",
    "n": "ARG | ResistenciaVolmetx20x50 | S | ARG"
+  },
+  {
+   "f": 2971,
+   "s": "0100",
+   "e": "0800",
+   "n": "IRL | Shannon Aeradio D | E | NAO"
   },
   {
    "f": 2986,
@@ -491,6 +425,12 @@
   },
   {
    "f": 3016,
+   "s": "0100",
+   "e": "0900",
+   "n": "IRL | Shannon Aeradio A | E | NAO"
+  },
+  {
+   "f": 3016,
    "s": "0000",
    "e": "2400",
    "n": "USA | New York Radio | E | NAO"
@@ -538,39 +478,9 @@
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
-   "f": 3310,
-   "s": "2030",
-   "e": "0204",
-   "n": "BOL | Radio Mosoj Chaski | S,Q | BOL"
-  },
-  {
-   "f": 3325,
-   "s": "2200",
-   "e": "2300",
-   "n": "INS | Voice of Indonesia | J | INS"
-  },
-  {
    "f": 3363,
    "s": "1410",
    "e": "0600",
-   "n": "RUS | The Squeaky Wheel | RUS"
-  },
-  {
-   "f": 3363,
-   "s": "1500",
-   "e": "0500",
-   "n": "RUS | The Squeaky Wheel | RUS"
-  },
-  {
-   "f": 3363,
-   "s": "1545",
-   "e": "0500",
-   "n": "RUS | The Squeaky Wheel | RUS"
-  },
-  {
-   "f": 3363,
-   "s": "1830",
-   "e": "0430",
    "n": "RUS | The Squeaky Wheel | RUS"
   },
   {
@@ -602,12 +512,6 @@
    "s": "0000",
    "e": "2400",
    "n": "IRL | Shannon Aeradio J | E | NAO"
-  },
-  {
-   "f": 3450,
-   "s": "1430",
-   "e": "0400",
-   "n": "RUS | Khanty-Mansiysk Volmet | E,R | RUS"
   },
   {
    "f": 3452,
@@ -694,6 +598,12 @@
    "n": "CAN | Gander Radio F | E | NAO"
   },
   {
+   "f": 3476,
+   "s": "0100",
+   "e": "0800",
+   "n": "IRL | Shannon Aeradio F | E | NAO"
+  },
+  {
    "f": 3488,
    "s": "0000",
    "e": "2400",
@@ -728,18 +638,6 @@
    "s": "0000",
    "e": "2400",
    "n": "ALS | Barrow HFDL (ID9) | -HF | NOc"
-  },
-  {
-   "f": 3560,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | S | FE"
-  },
-  {
-   "f": 3585,
-   "s": "1200",
-   "e": "2400",
-   "n": "KOR | HLL Seoul Meteo Fax | FE"
   },
   {
    "f": 3593,
@@ -796,36 +694,6 @@
    "n": "J | JMH Japan Meteo Fax | FE"
   },
   {
-   "f": 3756,
-   "s": "1400",
-   "e": "0530",
-   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
-  },
-  {
-   "f": 3756,
-   "s": "1600",
-   "e": "0430",
-   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
-  },
-  {
-   "f": 3756,
-   "s": "1630",
-   "e": "0430",
-   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
-  },
-  {
-   "f": 3756,
-   "s": "1730",
-   "e": "0300",
-   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
-  },
-  {
-   "f": 3855,
-   "s": "2035",
-   "e": "2300",
-   "n": "D | DWD Pinneberg Met Fax | Eu"
-  },
-  {
    "f": 3900,
    "s": "2130",
    "e": "0700",
@@ -844,28 +712,10 @@
    "n": "F | FUE French Navy USB/FSK | F | NAO"
   },
   {
-   "f": 3925,
-   "s": "2225",
-   "e": "2300",
-   "n": "J | Radio Nikkei 1 | J | FE"
-  },
-  {
    "f": 3942,
    "s": "0000",
    "e": "2400",
    "n": "F | FUO French Navy USB/FSK | F | Eu"
-  },
-  {
-   "f": 3955,
-   "s": "2100",
-   "e": "0459",
-   "n": "D | Channel 292 | D,E | Eu"
-  },
-  {
-   "f": 3955,
-   "s": "2200",
-   "e": "0459",
-   "n": "D | Channel 292 | D,E | Eu"
   },
   {
    "f": 3959,
@@ -880,33 +730,15 @@
    "n": "DNK | World Music Radio | E | Eu"
   },
   {
-   "f": 3975,
-   "s": "1600",
-   "e": "0100",
-   "n": "D | Shortwave Radio Gold | D,E | WEu"
-  },
-  {
-   "f": 3975,
-   "s": "2000",
-   "e": "2300",
-   "n": "D | Shortwave Radio Gold | D,E | WEu"
-  },
-  {
-   "f": 3975,
-   "s": "2200",
-   "e": "2400",
-   "n": "D | Shortwave Radio Gold | D,E | WEu"
-  },
-  {
    "f": 3990,
-   "s": "2215",
-   "e": "0120",
+   "s": "0350",
+   "e": "0650",
    "n": "CHN | PBS Gannan | TB | CHN"
   },
   {
    "f": 3995,
-   "s": "2200",
-   "e": "2400",
+   "s": "0500",
+   "e": "0700",
    "n": "EQA | HCJB Voice of Andes | D | CEu"
   },
   {
@@ -922,27 +754,15 @@
    "n": "USA | NSS US Navy | -TY | NAm"
   },
   {
+   "f": 4010,
+   "s": "0100",
+   "e": "1700",
+   "n": "KGZ | Birinchi Radio | KG | CAs"
+  },
+  {
    "f": 4108,
    "s": "1410",
    "e": "0600",
-   "n": "RUS | The Squeaky Wheel | RUS"
-  },
-  {
-   "f": 4108,
-   "s": "1500",
-   "e": "0500",
-   "n": "RUS | The Squeaky Wheel | RUS"
-  },
-  {
-   "f": 4108,
-   "s": "1545",
-   "e": "0500",
-   "n": "RUS | The Squeaky Wheel | RUS"
-  },
-  {
-   "f": 4108,
-   "s": "1830",
-   "e": "0430",
    "n": "RUS | The Squeaky Wheel | RUS"
   },
   {
@@ -956,6 +776,18 @@
    "s": "0000",
    "e": "2400",
    "n": "CAN | VFF Iqaluit Radio | E | NAm"
+  },
+  {
+   "f": 4149,
+   "s": "2300",
+   "e": "1000",
+   "n": "AUS | VMW Wiluna WA | E | AUS"
+  },
+  {
+   "f": 4170,
+   "s": "0230",
+   "e": "0655",
+   "n": "CHN | XSG Shanghai Radio Fax | M | FE"
   },
   {
    "f": 4177,
@@ -1006,12 +838,6 @@
    "n": "CHN | XSQ Guangzhou Radio | -TY | FE"
   },
   {
-   "f": 4228,
-   "s": "2200",
-   "e": "2355",
-   "n": "CHL | CBV Valparaiso Met Fax | SAm"
-  },
-  {
    "f": 4259,
    "s": "0000",
    "e": "2400",
@@ -1025,8 +851,8 @@
   },
   {
    "f": 4298,
-   "s": "2150",
-   "e": "0030",
+   "s": "0340",
+   "e": "0610",
    "n": "ALS | NOJ Fax Kodiak | WNA"
   },
   {
@@ -1139,8 +965,8 @@
   },
   {
    "f": 4610,
-   "s": "2200",
-   "e": "0500",
+   "s": "0500",
+   "e": "0600",
    "n": "G | GYA Northwood Meteo Fax | WEu"
   },
   {
@@ -1199,6 +1025,12 @@
   },
   {
    "f": 4675,
+   "s": "0100",
+   "e": "0800",
+   "n": "IRL | Shannon Aeradio D | E | NAO"
+  },
+  {
+   "f": 4675,
    "s": "0000",
    "e": "2400",
    "n": "ISL | Iceland Radio | E | NAO"
@@ -1234,52 +1066,28 @@
    "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
-   "f": 4752,
-   "s": "2200",
-   "e": "0133",
-   "n": "PRU | Radio Huanta 2000 | Q,S | PRU"
-  },
-  {
-   "f": 4755,
-   "s": "2200",
-   "e": "2300",
-   "n": "INS | Voice of Indonesia | J | INS"
-  },
-  {
-   "f": 4775,
-   "s": "2200",
-   "e": "2400",
-   "n": "PRU | Radio Tarma | S | PRU"
-  },
-  {
    "f": 4800,
    "s": "2023",
    "e": "0600",
    "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
-   "f": 4810,
-   "s": "2100",
-   "e": "0300",
-   "n": "PRU | Radio Logos | S,Q | PRU"
-  },
-  {
    "f": 4820,
-   "s": "2100",
-   "e": "0300",
+   "s": "0300",
+   "e": "0600",
    "n": "CHN | Xizang RTV | M | CHN"
-  },
-  {
-   "f": 4820,
-   "s": "2100",
-   "e": "0302",
-   "n": "PRU | Radio Senda Cristiana | S,Q | PRU"
   },
   {
    "f": 4835,
    "s": "0000",
    "e": "2400",
    "n": "AUS | Shortwave Australia | E | AUS"
+  },
+  {
+   "f": 4840,
+   "s": "0100",
+   "e": "1300",
+   "n": "USA | WWCR 3 Nashville, TN | E | NAm"
   },
   {
    "f": 4880,
@@ -1289,33 +1097,21 @@
   },
   {
    "f": 4905,
-   "s": "2050",
-   "e": "0200",
+   "s": "0200",
+   "e": "0700",
    "n": "CHN | Xizang RTV | TB | CHN"
   },
   {
    "f": 4920,
-   "s": "2050",
-   "e": "0200",
+   "s": "0200",
+   "e": "0700",
    "n": "CHN | Xizang RTV | TB | CHN"
-  },
-  {
-   "f": 4955,
-   "s": "2100",
-   "e": "0115",
-   "n": "PRU | R.Cultura Amauta, Huanta | S,Q | PRU"
   },
   {
    "f": 4985,
    "s": "0000",
    "e": "2400",
    "n": "USA | NSS US Navy | -TY | NAm"
-  },
-  {
-   "f": 4990,
-   "s": "2030",
-   "e": "0100",
-   "n": "CHN | PBS Hunan | M | FE"
   },
   {
    "f": 4996,
@@ -1354,10 +1150,10 @@
    "n": "RUS | RJD59 Russian Navy | -TY | EEu"
   },
   {
-   "f": 5035,
-   "s": "1000",
-   "e": "2345",
-   "n": "B | R.Educacao Rural, Coari | P | B"
+   "f": 5020,
+   "s": "0500",
+   "e": "1203",
+   "n": "SLM | Solomon Islands B.C. | E | SLM"
   },
   {
    "f": 5040,
@@ -1372,22 +1168,10 @@
    "n": "AUS | Bay Islands Radio | E | AUS"
   },
   {
-   "f": 5050,
-   "s": "2243",
-   "e": "0005",
-   "n": "CHN | Beibu Bay Radio | M | FE"
-  },
-  {
    "f": 5055,
    "s": "0000",
    "e": "2400",
    "n": "AUS | 4DX Radio | E | AUS"
-  },
-  {
-   "f": 5100,
-   "s": "2215",
-   "e": "2400",
-   "n": "AUS | VMC Charleville Met Fax | Oc"
   },
   {
    "f": 5153,
@@ -1454,6 +1238,48 @@
    "s": "0000",
    "e": "2400",
    "n": "PTR | NAU US Navy | -TY | NAm"
+  },
+  {
+   "f": 5361,
+   "s": "0430",
+   "e": "1830",
+   "n": "RUS | The Squeaky Wheel | RUS"
+  },
+  {
+   "f": 5361,
+   "s": "0500",
+   "e": "1545",
+   "n": "RUS | The Squeaky Wheel | RUS"
+  },
+  {
+   "f": 5361,
+   "s": "0500",
+   "e": "1500",
+   "n": "RUS | The Squeaky Wheel | RUS"
+  },
+  {
+   "f": 5448,
+   "s": "0300",
+   "e": "1730",
+   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
+  },
+  {
+   "f": 5448,
+   "s": "0430",
+   "e": "1600",
+   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
+  },
+  {
+   "f": 5448,
+   "s": "0430",
+   "e": "1630",
+   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
+  },
+  {
+   "f": 5448,
+   "s": "0530",
+   "e": "1400",
+   "n": "RUS | The Pip (Kaplya) Rostov | -TS | EEu"
   },
   {
    "f": 5450,
@@ -1738,6 +1564,12 @@
    "n": "ISL | Iceland Radio C | E | NAO"
   },
   {
+   "f": 5650,
+   "s": "0400",
+   "e": "1430",
+   "n": "RUS | Khanty-Mansiysk Volmet | E,R | RUS"
+  },
+  {
    "f": 5652,
    "s": "0000",
    "e": "2400",
@@ -1792,18 +1624,6 @@
    "n": "CAN | VFF Iqaluit Radio | E | NAm"
   },
   {
-   "f": 5825,
-   "s": "2200",
-   "e": "0100",
-   "n": "CHL | R.Triunfal Evangélica | S | CHL"
-  },
-  {
-   "f": 5830,
-   "s": "1300",
-   "e": "0500",
-   "n": "USA | Radio Farda | FS | IRN"
-  },
-  {
    "f": 5835,
    "s": "0000",
    "e": "2400",
@@ -1811,8 +1631,8 @@
   },
   {
    "f": 5850,
-   "s": "2230",
-   "e": "2300",
+   "s": "0100",
+   "e": "1300",
    "n": "USA | WRMI Radio Miami Int. | E | WNA"
   },
   {
@@ -1828,58 +1648,10 @@
    "n": "USA | Radio Farda | FS | IRN"
   },
   {
-   "f": 5870,
-   "s": "2100",
-   "e": "2400",
-   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
-  },
-  {
-   "f": 5870,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Voice of America | M | FE"
-  },
-  {
-   "f": 5880,
-   "s": "2100",
-   "e": "2400",
-   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
-  },
-  {
-   "f": 5880,
-   "s": "1500",
-   "e": "0400",
-   "n": "CLA | Iran International TV | FS | IRN"
-  },
-  {
-   "f": 5880,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Voice of America | M | FE"
-  },
-  {
-   "f": 5890,
-   "s": "1500",
-   "e": "0400",
-   "n": "CLA | Iran International TV | FS | IRN"
-  },
-  {
-   "f": 5895,
-   "s": "0559",
-   "e": "2305",
-   "n": "NOR | Radio Northern Star | NO | NEu"
-  },
-  {
    "f": 5900,
    "s": "0000",
    "e": "2400",
    "n": "B | Rádio Casa AM | P | B"
-  },
-  {
-   "f": 5900,
-   "s": "2005",
-   "e": "0500",
-   "n": "USA | Brother Stair | E | Eu"
   },
   {
    "f": 5910,
@@ -1888,10 +1660,10 @@
    "n": "CLM | Alcaravan Radio | E | SAm"
   },
   {
-   "f": 5925,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | CNR5 Cross-Strait Radio | M | TWN"
+   "f": 5920,
+   "s": "0130",
+   "e": "0800",
+   "n": "USA | WTWW Lebanon, TN | E | NAm"
   },
   {
    "f": 5930,
@@ -1901,14 +1673,20 @@
   },
   {
    "f": 5935,
-   "s": "2100",
-   "e": "0300",
+   "s": "0300",
+   "e": "0600",
    "n": "CHN | Xizang RTV | M | CHN"
   },
   {
    "f": 5935,
    "s": "2200",
    "e": "1200",
+   "n": "USA | WWCR 2 Nashville, TN | E | NAm"
+  },
+  {
+   "f": 5935,
+   "s": "2300",
+   "e": "1300",
    "n": "USA | WWCR 2 Nashville, TN | E | NAm"
   },
   {
@@ -1924,46 +1702,22 @@
    "n": "HOL | Radio Piepzender | NL | Eu"
   },
   {
-   "f": 5945,
-   "s": "2023",
-   "e": "2300",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 5945,
-   "s": "2023",
-   "e": "0100",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "f": 5960,
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | M | CHN"
   },
   {
    "f": 5970,
-   "s": "2215",
-   "e": "0100",
+   "s": "0350",
+   "e": "0650",
    "n": "CHN | PBS Gannan | TB | CHN"
-  },
-  {
-   "f": 5975,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | SAf"
   },
   {
    "f": 5980,
    "s": "0000",
    "e": "2400",
    "n": "PRU | RRI Cusco | S | PRU"
-  },
-  {
-   "f": 5985,
-   "s": "2025",
-   "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 5985,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | J | FE"
   },
   {
    "f": 5990,
@@ -1973,33 +1727,9 @@
   },
   {
    "f": 5995,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 5995,
-   "s": "1800",
-   "e": "0001",
+   "s": "0550",
+   "e": "0800",
    "n": "MLI | Radio Mali | BM | WAf"
-  },
-  {
-   "f": 6000,
-   "s": "2023",
-   "e": "2330",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 6000,
-   "s": "2023",
-   "e": "0100",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 6000,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 6010,
@@ -2009,20 +1739,14 @@
   },
   {
    "f": 6010,
-   "s": "2155",
-   "e": "2300",
-   "n": "CHN | China National Radio 11 | M | CHN"
-  },
-  {
-   "f": 6010,
    "s": "2200",
    "e": "1000",
    "n": "CLM | La Voz de tu Conciencia | S | CLM"
   },
   {
    "f": 6015,
-   "s": "1400",
-   "e": "2400",
+   "s": "0350",
+   "e": "1400",
    "n": "KOR | KBS Hanminjok | K | FE"
   },
   {
@@ -2033,14 +1757,14 @@
   },
   {
    "f": 6020,
-   "s": "2100",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | S | SEu"
+   "s": "0300",
+   "e": "0600",
+   "n": "ALG | Ifrikya FM | A | CAf"
   },
   {
    "f": 6025,
-   "s": "2050",
-   "e": "0200",
+   "s": "0200",
+   "e": "0700",
    "n": "CHN | Xizang RTV | TB | CHN"
   },
   {
@@ -2050,16 +1774,22 @@
    "n": "CHN | CNR1 DIGITAL | M | CHN"
   },
   {
-   "f": 6040,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 6030,
+   "s": "0253",
+   "e": "2015",
+   "n": "ETH | Radio Oromiya | OO | EAf"
+  },
+  {
+   "f": 6030,
+   "s": "0000",
+   "e": "1300",
+   "n": "USA | Radio Marti | S | CUB"
   },
   {
    "f": 6040,
-   "s": "2055",
-   "e": "0030",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "s": "0000",
+   "e": "0700",
+   "n": "ALG | Ifrikya FM | A | WAf"
   },
   {
    "f": 6040,
@@ -2069,33 +1799,21 @@
   },
   {
    "f": 6050,
-   "s": "2100",
-   "e": "0300",
+   "s": "0300",
+   "e": "0600",
    "n": "CHN | Xizang RTV | M | CHN"
   },
   {
-   "f": 6050,
-   "s": "2200",
-   "e": "2330",
-   "n": "EQA | HCJB Voice of Andes | Q | SAm"
-  },
-  {
    "f": 6055,
-   "s": "2225",
-   "e": "2300",
+   "s": "2345",
+   "e": "0750",
    "n": "J | Radio Nikkei 1 | J | FE"
   },
   {
    "f": 6060,
-   "s": "2155",
-   "e": "2300",
-   "n": "CHN | Sichuan Ethnic Radio | M | CHN"
-  },
-  {
-   "f": 6065,
-   "s": "2055",
-   "e": "2330",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "s": "0000",
+   "e": "0700",
+   "n": "USA | Radio Marti | S | CUB"
   },
   {
    "f": 6070,
@@ -2111,39 +1829,21 @@
   },
   {
    "f": 6075,
-   "s": "2200",
-   "e": "0030",
-   "n": "CHN | China National Radio 1 | M | FE"
-  },
-  {
-   "f": 6075,
-   "s": "2200",
-   "e": "2400",
-   "n": "TWN | Radio Taiwan Int. | M | CHN"
-  },
-  {
-   "f": 6080,
-   "s": "2023",
-   "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 6080,
-   "s": "2023",
-   "e": "0100",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 6080,
-   "s": "2150",
-   "e": "0230",
-   "n": "CHN | PBS Hulun Buir | MO | CHN"
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 11 | TB | CHN"
   },
   {
    "f": 6090,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "s": "0252",
+   "e": "2100",
+   "n": "ETH | Amhara State Radio | AH | EAf"
+  },
+  {
+   "f": 6090,
+   "s": "0500",
+   "e": "0600",
+   "n": "ROU | Radio Romania Int. | RO | SEu"
   },
   {
    "f": 6095,
@@ -2153,50 +1853,32 @@
   },
   {
    "f": 6100,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | SEA"
-  },
-  {
-   "f": 6100,
    "s": "1950",
    "e": "1800",
    "n": "KRE | KCBS Pyongyang | K | KRE"
   },
   {
-   "f": 6105,
-   "s": "2200",
-   "e": "0030",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 6105,
-   "s": "2200",
-   "e": "2400",
-   "n": "TWN | Radio Taiwan Int. | M | FE"
-  },
-  {
    "f": 6110,
-   "s": "2050",
-   "e": "0200",
-   "n": "CHN | Xizang RTV | TB | CHN"
+   "s": "0310",
+   "e": "2101",
+   "n": "ETH | Fana Broadcasting Corp. | AH | EAf"
   },
   {
-   "f": 6125,
-   "s": "2023",
-   "e": "2300",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "f": 6115,
+   "s": "0000",
+   "e": "0800",
+   "n": "J | Radio Nikkei 2 | J | FE"
   },
   {
-   "f": 6125,
-   "s": "2023",
+   "f": 6120,
+   "s": "0000",
    "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "n": "FIN | Radio Blacksmith Knoll | FI | NEu"
   },
   {
    "f": 6130,
-   "s": "2050",
-   "e": "0200",
+   "s": "0200",
+   "e": "0700",
    "n": "CHN | Xizang RTV | TB | CHN"
   },
   {
@@ -2206,10 +1888,10 @@
    "n": "HOL | Radio Europa | NL | WEu"
   },
   {
-   "f": 6140,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | SEA"
+   "f": 6135,
+   "s": "0529",
+   "e": "0600",
+   "n": "G | BBC | HA | WAf"
   },
   {
    "f": 6140,
@@ -2224,46 +1906,16 @@
    "n": "CHN | PBS Qinghai | M | CHN"
   },
   {
+   "f": 6145,
+   "s": "0500",
+   "e": "0600",
+   "n": "ROU | Radio Romania Int. | RO | SEu"
+  },
+  {
    "f": 6150,
    "s": "0000",
    "e": "2400",
    "n": "B | Rádio Saturno | P | B"
-  },
-  {
-   "f": 6160,
-   "s": "1600",
-   "e": "2400",
-   "n": "USA | WBCQ The Planet | E | NAm"
-  },
-  {
-   "f": 6165,
-   "s": "2155",
-   "e": "2400",
-   "n": "CHN | China National Radio 6 | AM | TWN"
-  },
-  {
-   "f": 6170,
-   "s": "1700",
-   "e": "0300",
-   "n": "USA | Radio Farda | FS | IRN"
-  },
-  {
-   "f": 6175,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | P | SEu"
-  },
-  {
-   "f": 6180,
-   "s": "2000",
-   "e": "2400",
-   "n": "B | Rádio Nacional Amazônia | P | B"
-  },
-  {
-   "f": 6180,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | SEA"
   },
   {
    "f": 6185,
@@ -2278,21 +1930,15 @@
    "n": "MEX | Radio Educación | S | CAm"
   },
   {
-   "f": 6190,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
    "f": 6195,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Radio Farda | FS | IRN"
+   "s": "0500",
+   "e": "0600",
+   "n": "TCD | Radio Ndarason Int. | KNU | WAf"
   },
   {
    "f": 6200,
-   "s": "2050",
-   "e": "0200",
+   "s": "0200",
+   "e": "0700",
    "n": "CHN | Xizang RTV | TB | CHN"
   },
   {
@@ -2315,20 +1961,14 @@
   },
   {
    "f": 6230,
-   "s": "1000",
-   "e": "2300",
-   "n": "AUS | VMW Wiluna WA | E | AUS"
-  },
-  {
-   "f": 6230,
    "s": "0000",
    "e": "2400",
    "n": "CHN | CNR1 Jammer/Firedrake | M | CHN"
   },
   {
    "f": 6230,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -2345,8 +1985,8 @@
   },
   {
    "f": 6280,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -2381,15 +2021,9 @@
   },
   {
    "f": 6340,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 6340,
-   "s": "1720",
-   "e": "2251",
-   "n": "USA | NMF Fax Boston MA | ENA"
   },
   {
    "f": 6370,
@@ -2399,8 +2033,8 @@
   },
   {
    "f": 6370,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -2675,6 +2309,12 @@
   },
   {
    "f": 6676,
+   "s": "0305",
+   "e": "1240",
+   "n": "IND | Kolkata Volmet x05,x35 | E | SAs"
+  },
+  {
+   "f": 6676,
    "s": "0000",
    "e": "2400",
    "n": "IND | Mumbai Volmet x25,x55 | E | SAs"
@@ -2729,15 +2369,15 @@
   },
   {
    "f": 6730,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 6765,
-   "s": "2100",
-   "e": "2300",
-   "n": "THA | Bangkok Meterolog.Radio | E,T | SEA"
+   "f": 6754,
+   "s": "0030",
+   "e": "1100",
+   "n": "CAN | Trenton Volmet | E | NAm"
   },
   {
    "f": 6831,
@@ -2753,14 +2393,14 @@
   },
   {
    "f": 6850,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 6865,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -2771,8 +2411,8 @@
   },
   {
    "f": 6900,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -2780,12 +2420,6 @@
    "s": "0000",
    "e": "2400",
    "n": "RUS | Stalingrad clock | -TS | EEu"
-  },
-  {
-   "f": 6925,
-   "s": "2000",
-   "e": "0100",
-   "n": "CHL | RCW Compañía Worldwide | S | CHL"
   },
   {
    "f": 6938,
@@ -2801,8 +2435,8 @@
   },
   {
    "f": 6970,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -2879,21 +2513,9 @@
   },
   {
    "f": 7210,
-   "s": "2245",
-   "e": "2300",
-   "n": "CHN | PBS Yunnan Minority Sce | -MX | CHN"
-  },
-  {
-   "f": 7210,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 7215,
-   "s": "2023",
-   "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 7215,
@@ -2902,10 +2524,16 @@
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
-   "f": 7225,
-   "s": "2155",
-   "e": "2300",
-   "n": "CHN | Sichuan Ethnic Radio | M | CHN"
+   "f": 7220,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 7220,
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | M | FE"
   },
   {
    "f": 7225,
@@ -2920,70 +2548,22 @@
    "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
-   "f": 7235,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | M | FE"
-  },
-  {
-   "f": 7240,
-   "s": "2100",
-   "e": "0300",
-   "n": "CHN | Xizang RTV | M | CHN"
-  },
-  {
-   "f": 7245,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 7245,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 7250,
-   "s": "2200",
-   "e": "2400",
-   "n": "CHN | China Radio Int. | S | SEu"
-  },
-  {
-   "f": 7255,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 7255,
-   "s": "2050",
-   "e": "0200",
-   "n": "CHN | Xizang RTV | TB | CHN"
+   "f": 7230,
+   "s": "0500",
+   "e": "1030",
+   "n": "CHN | Xinjiang RTV | MO | CHN"
   },
   {
    "f": 7260,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | P | SEu"
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | M | CHN"
   },
   {
    "f": 7260,
    "s": "2000",
    "e": "0658",
    "n": "VUT | Radio Vanuatu | BSL | VUT"
-  },
-  {
-   "f": 7265,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | ME"
-  },
-  {
-   "f": 7265,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 7265,
@@ -2999,15 +2579,15 @@
   },
   {
    "f": 7275,
-   "s": "2023",
-   "e": "2300",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "s": "0150",
+   "e": "0600",
+   "n": "CHN | China National Radio | M | CHN"
   },
   {
    "f": 7275,
-   "s": "2023",
-   "e": "0030",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | UI | CHN"
   },
   {
    "f": 7280,
@@ -3017,45 +2597,27 @@
   },
   {
    "f": 7280,
-   "s": "2200",
-   "e": "2300",
+   "s": "0000",
+   "e": "1700",
+   "n": "HOL | Radio Europa | NL | Eu"
+  },
+  {
+   "f": 7280,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 7290,
-   "s": "2023",
-   "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 7290,
-   "s": "2023",
-   "e": "0100",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 7290,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | K | FE"
-  },
-  {
-   "f": 7290,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | NAf"
-  },
-  {
-   "f": 7290,
-   "s": "2100",
-   "e": "2300",
-   "n": "INS | RRI Nabire | IN | INS"
+   "f": 7285,
+   "s": "0500",
+   "e": "0600",
+   "n": "G | BBC | E | CAf"
   },
   {
    "f": 7305,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | FE"
+   "s": "0529",
+   "e": "0600",
+   "n": "G | BBC | HA | WAf"
   },
   {
    "f": 7310,
@@ -3065,39 +2627,21 @@
   },
   {
    "f": 7310,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 7315,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 7330,
+   "s": "0530",
+   "e": "0600",
+   "n": "ROU | Radio Romania Int. | R | EEu"
   },
   {
-   "f": 7325,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | SEA"
-  },
-  {
-   "f": 7335,
-   "s": "2055",
-   "e": "0030",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 7345,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 7 Greater Bay Area | CA | CHN"
-  },
-  {
-   "f": 7350,
-   "s": "2155",
-   "e": "2300",
-   "n": "CHN | China National Radio 11 | M | CHN"
+   "f": 7340,
+   "s": "0350",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | KZ | CHN"
   },
   {
    "f": 7355,
@@ -3106,40 +2650,28 @@
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
-   "f": 7360,
-   "s": "2155",
-   "e": "2300",
-   "n": "CHN | China National Radio 11 | M | CHN"
+   "f": 7355,
+   "s": "0000",
+   "e": "1300",
+   "n": "USA | Radio Marti | S | CUB"
   },
   {
-   "f": 7360,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 7355,
+   "s": "0000",
+   "e": "1400",
+   "n": "USA | Radio Marti | S | CUB"
   },
   {
-   "f": 7370,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 7390,
+   "s": "0500",
+   "e": "0600",
+   "n": "F | Radio France Int. | F | CAf"
   },
   {
-   "f": 7370,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 7385,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | CNR5 Cross-Strait Radio | M | TWN"
-  },
-  {
-   "f": 7385,
-   "s": "2050",
-   "e": "0200",
-   "n": "CHN | Xizang RTV | TB | CHN"
+   "f": 7396,
+   "s": "0050",
+   "e": "0605",
+   "n": "THA | HSW64 Bangkok Meteo Fax | SEA"
   },
   {
    "f": 7400,
@@ -3178,16 +2710,22 @@
    "n": "CHN | PBS Nei Menggu | M | CHN"
   },
   {
-   "f": 7430,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | J | FE"
+   "f": 7433,
+   "s": "0000",
+   "e": "1200",
+   "n": "KOR | HLL Seoul Meteo Fax | FE"
   },
   {
-   "f": 7433,
-   "s": "1200",
-   "e": "2400",
-   "n": "KOR | HLL Seoul Meteo Fax | FE"
+   "f": 7435,
+   "s": "0000",
+   "e": "0600",
+   "n": "USA | Radio Marti | S | CUB"
+  },
+  {
+   "f": 7435,
+   "s": "0000",
+   "e": "0700",
+   "n": "USA | Radio Marti | S | CUB"
   },
   {
    "f": 7435,
@@ -3197,21 +2735,15 @@
   },
   {
    "f": 7440,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | M | SAf"
+   "s": "0530",
+   "e": "0600",
+   "n": "ROU | Radio Romania Int. | R | EEu"
   },
   {
    "f": 7445,
    "s": "0000",
    "e": "2400",
    "n": "HOL | SunDance Radio | NL | Eu"
-  },
-  {
-   "f": 7450,
-   "s": "2100",
-   "e": "0300",
-   "n": "CHN | Xizang RTV | M | CHN"
   },
   {
    "f": 7455,
@@ -3227,8 +2759,8 @@
   },
   {
    "f": 7460,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -3238,28 +2770,10 @@
    "n": "USA | Radio Farda | FS | IRN"
   },
   {
-   "f": 7480,
-   "s": "2100",
-   "e": "2400",
-   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
-  },
-  {
-   "f": 7480,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Voice of America | M | FE"
-  },
-  {
-   "f": 7490,
-   "s": "1700",
-   "e": "0500",
-   "n": "USA | WBCQ The Planet | E | NAm"
-  },
-  {
-   "f": 7500,
-   "s": "1500",
-   "e": "2300",
-   "n": "USA | Voice of America | K | FE"
+   "f": 7505,
+   "s": "0400",
+   "e": "0830",
+   "n": "USA | WRNO New Orleans | E | NAm"
   },
   {
    "f": 7508,
@@ -3293,51 +2807,21 @@
   },
   {
    "f": 7535,
-   "s": "2215",
-   "e": "2400",
+   "s": "0400",
+   "e": "0945",
    "n": "AUS | VMW Wiluna Met Fax | Oc"
   },
   {
-   "f": 7535,
-   "s": "2000",
-   "e": "0100",
-   "n": "CHL | RCW Compañía Worldwide | S | CHL"
-  },
-  {
-   "f": 7565,
-   "s": "1530",
-   "e": "0300",
-   "n": "USA | Voice of America | FS | IRN"
-  },
-  {
    "f": 7570,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | S | Eu"
-  },
-  {
-   "f": 7580,
-   "s": "2100",
-   "e": "2400",
-   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
-  },
-  {
-   "f": 7580,
-   "s": "2100",
-   "e": "2400",
-   "n": "KRE | Voice of Korea | J | J"
-  },
-  {
-   "f": 7580,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Voice of America | M | FE"
+   "s": "0100",
+   "e": "1200",
+   "n": "USA | WRMI Radio Miami Int. | E | WNA"
   },
   {
    "f": 7590,
-   "s": "2100",
-   "e": "2300",
-   "n": "USA | Voice of America | DR | AFG"
+   "s": "0230",
+   "e": "0830",
+   "n": "USA | Radio Farda | FS | IRN"
   },
   {
    "f": 7600,
@@ -3347,14 +2831,14 @@
   },
   {
    "f": 7600,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 7645,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -3371,8 +2855,8 @@
   },
   {
    "f": 7730,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -3383,9 +2867,15 @@
   },
   {
    "f": 7750,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 7780,
+   "s": "0300",
+   "e": "1200",
+   "n": "USA | WRMI Radio Miami Int. | E | WNA"
   },
   {
    "f": 7795,
@@ -3395,8 +2885,8 @@
   },
   {
    "f": 7810,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -3406,16 +2896,10 @@
    "n": "PTR | NAU US Navy | -TY | NAm"
   },
   {
-   "f": 7880,
-   "s": "2035",
-   "e": "2300",
-   "n": "D | DWD Pinneberg Met Fax | Eu"
-  },
-  {
    "f": 7906,
-   "s": "2250",
-   "e": "2300",
-   "n": "VTN | Hue Radio | VN | SEA"
+   "s": "0550",
+   "e": "0600",
+   "n": "VTN | Phan Tiet Radio | VN | SEA"
   },
   {
    "f": 8000,
@@ -3437,20 +2921,14 @@
   },
   {
    "f": 8040,
-   "s": "2200",
-   "e": "0500",
+   "s": "0500",
+   "e": "0600",
    "n": "G | GYA Northwood Meteo Fax | WEu"
   },
   {
-   "f": 8070,
-   "s": "1015",
-   "e": "2325",
-   "n": "BOL | La Paz Volmet x15 | S | BOL"
-  },
-  {
    "f": 8113,
-   "s": "1000",
-   "e": "2300",
+   "s": "2300",
+   "e": "1000",
    "n": "AUS | VMW Wiluna WA | E | AUS"
   },
   {
@@ -3476,6 +2954,12 @@
    "s": "0000",
    "e": "2400",
    "n": "CAN | VFF Iqaluit Radio | E | NAm"
+  },
+  {
+   "f": 8302,
+   "s": "0230",
+   "e": "0655",
+   "n": "CHN | XSG Shanghai Radio Fax | M | FE"
   },
   {
    "f": 8376,
@@ -3551,15 +3035,9 @@
   },
   {
    "f": 8459,
-   "s": "2150",
-   "e": "0030",
+   "s": "0340",
+   "e": "0610",
    "n": "ALS | NOJ Fax Kodiak | WNA"
-  },
-  {
-   "f": 8484,
-   "s": "0900",
-   "e": "2400",
-   "n": "KOR | HLG Seoul Radio | -CW | FE"
   },
   {
    "f": 8484,
@@ -3634,34 +3112,10 @@
    "n": "CHN | XSV Tianjin Radio | -TY | FE"
   },
   {
-   "f": 8636,
-   "s": "0900",
-   "e": "2400",
-   "n": "KOR | HLW Seoul Radio | -CW | FE"
-  },
-  {
-   "f": 8658,
-   "s": "2240",
-   "e": "2255",
-   "n": "J | JFX Kagoshima Fish.Fax | WOc"
-  },
-  {
-   "f": 8677,
-   "s": "2200",
-   "e": "2355",
-   "n": "CHL | CBV Valparaiso Met Fax | SAm"
-  },
-  {
    "f": 8728,
    "s": "0000",
    "e": "2400",
    "n": "USA | KLB Seattle, WA x15,x45 | E | WNA"
-  },
-  {
-   "f": 8743,
-   "s": "2100",
-   "e": "2300",
-   "n": "THA | Bangkok Meterolog.Radio | E,T | SEA"
   },
   {
    "f": 8746,
@@ -4096,10 +3550,10 @@
    "n": "USA | US Air Force Messages | E | NAm"
   },
   {
-   "f": 9110,
-   "s": "1720",
-   "e": "2251",
-   "n": "USA | NMF Fax Boston MA | ENA"
+   "f": 9090,
+   "s": "0500",
+   "e": "0600",
+   "n": "KOR | Arirang Radio | K | FE"
   },
   {
    "f": 9116,
@@ -4115,8 +3569,8 @@
   },
   {
    "f": 9120,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4127,14 +3581,14 @@
   },
   {
    "f": 9155,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 9165,
-   "s": "1200",
-   "e": "2400",
+   "s": "0000",
+   "e": "1200",
    "n": "KOR | HLL Seoul Meteo Fax | FE"
   },
   {
@@ -4145,20 +3599,20 @@
   },
   {
    "f": 9180,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 9200,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 9215,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4169,8 +3623,8 @@
   },
   {
    "f": 9230,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4181,15 +3635,9 @@
   },
   {
    "f": 9255,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 9265,
-   "s": "2000",
-   "e": "0500",
-   "n": "USA | WINB | E | NAm"
   },
   {
    "f": 9280,
@@ -4199,8 +3647,8 @@
   },
   {
    "f": 9280,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4211,9 +3659,27 @@
   },
   {
    "f": 9300,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 9320,
+   "s": "0000",
+   "e": "1700",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 9320,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 9320,
+   "s": "0500",
+   "e": "1530",
+   "n": "USA | Radio Farda | FS | IRN"
   },
   {
    "f": 9330,
@@ -4229,33 +3695,27 @@
   },
   {
    "f": 9340,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 9350,
-   "s": "2100",
-   "e": "2300",
-   "n": "USA | WWCR 2 Nashville, TN | E | NAm"
+   "f": 9345,
+   "s": "0500",
+   "e": "1600",
+   "n": "USA | Radio Farda | FS | IRN"
   },
   {
-   "f": 9380,
-   "s": "2100",
-   "e": "2400",
-   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+   "f": 9360,
+   "s": "0500",
+   "e": "1300",
+   "n": "USA | Radio Farda | FS | IRN"
   },
   {
    "f": 9380,
    "s": "0000",
    "e": "2400",
    "n": "HOL | SunDance Radio | NL | Eu"
-  },
-  {
-   "f": 9380,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Voice of America | M | FE"
   },
   {
    "f": 9385,
@@ -4270,58 +3730,34 @@
    "n": "USA | WRMI Radio Miami Int. | E | ENA"
   },
   {
-   "f": 9405,
-   "s": "2230",
-   "e": "0030",
-   "n": "HKG | FEBC Radio Liangyou 3 | M | FE"
+   "f": 9410,
+   "s": "0500",
+   "e": "0700",
+   "n": "G | BBC | E | WAf"
   },
   {
    "f": 9410,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | P | SAm"
-  },
-  {
-   "f": 9420,
-   "s": "2155",
-   "e": "2400",
-   "n": "CHN | China National Radio 6 | AM | TWN"
+   "s": "0529",
+   "e": "0700",
+   "n": "G | BBC | E | WAf"
   },
   {
    "f": 9445,
-   "s": "2200",
-   "e": "2300",
+   "s": "0500",
+   "e": "0600",
    "n": "KRE | Voice of Korea | M | FE"
   },
   {
-   "f": 9450,
-   "s": "2025",
-   "e": "0200",
-   "n": "CHN | China National Radio | M | CHN"
-  },
-  {
    "f": 9470,
-   "s": "2025",
-   "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 9475,
-   "s": "2000",
-   "e": "2400",
-   "n": "USA | WTWW Lebanon, TN | E | NAm"
-  },
-  {
-   "f": 9480,
-   "s": "2155",
-   "e": "2300",
-   "n": "CHN | China National Radio 11 | M | CHN"
+   "s": "0350",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | KZ | CHN"
   },
   {
    "f": 9490,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | E | FE"
+   "s": "0200",
+   "e": "0700",
+   "n": "CHN | Xizang RTV | TB | CHN"
   },
   {
    "f": 9500,
@@ -4330,16 +3766,10 @@
    "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
-   "f": 9500,
-   "s": "2200",
-   "e": "2300",
-   "n": "ROU | Radio Romania DIGITAL | S | SAm"
-  },
-  {
-   "f": 9515,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 9510,
+   "s": "0500",
+   "e": "1030",
+   "n": "CHN | Xinjiang RTV | MO | CHN"
   },
   {
    "f": 9520,
@@ -4348,46 +3778,88 @@
    "n": "CHN | PBS Nei Menggu | M | CHN"
   },
   {
-   "f": 9525,
-   "s": "2000",
-   "e": "0400",
-   "n": "CLA | Iran International TV | FS | IRN"
-  },
-  {
    "f": 9530,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 9565,
-   "s": "2200",
-   "e": "2300",
-   "n": "F | Radio France DIGITAL | F | WAf"
+   "f": 9540,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 9565,
-   "s": "2100",
-   "e": "2400",
-   "n": "USA | Radio Marti | S | CUB"
+   "f": 9560,
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | UI | CHN"
   },
   {
    "f": 9570,
-   "s": "2055",
-   "e": "0030",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 9570,
+   "s": "0300",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 9580,
+   "s": "0200",
+   "e": "0700",
+   "n": "CHN | Xizang RTV | TB | CHN"
+  },
+  {
+   "f": 9580,
+   "s": "0500",
+   "e": "0600",
+   "n": "KOR | KBS World Radio | E | FE"
+  },
+  {
+   "f": 9590,
+   "s": "0530",
+   "e": "0630",
+   "n": "MYA | Thazin Radio | POR | SEA"
+  },
+  {
+   "f": 9600,
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | M | CHN"
   },
   {
    "f": 9610,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | China National Radio 8 | MO | CHN"
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China National Radio 8 | M | CHN"
+  },
+  {
+   "f": 9620,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 9620,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 9630,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | China National Radio 8 | MO | CHN"
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 9630,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 9635,
@@ -4397,8 +3869,8 @@
   },
   {
    "f": 9635,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4408,22 +3880,22 @@
    "n": "VTN | Voice of Vietnam 1 | VN | Oc"
   },
   {
-   "f": 9640,
-   "s": "2100",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | S | SEu"
+   "f": 9645,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 9645,
+   "s": "2330",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 9650,
-   "s": "2100",
-   "e": "2400",
-   "n": "KRE | Voice of Korea | J | J"
-  },
-  {
-   "f": 9655,
-   "s": "2200",
-   "e": "0100",
-   "n": "CHN | CNR1 DIGITAL | M | CHN"
+   "s": "0400",
+   "e": "0700",
+   "n": "TUR | Voice of Turkey | TU | CEu"
   },
   {
    "f": 9665,
@@ -4432,28 +3904,28 @@
    "n": "B | Rádio Voz Missionária | P | B"
   },
   {
-   "f": 9665,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | CNR5 Cross-Strait Radio | M | TWN"
-  },
-  {
    "f": 9670,
    "s": "0000",
    "e": "2400",
    "n": "D | Channel 292 | D,E | Eu"
   },
   {
+   "f": 9675,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
    "f": 9685,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | P | SAm"
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR5 Cross-Strait Radio | M | TWN"
   },
   {
    "f": 9690,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | S | NAm"
+   "s": "0500",
+   "e": "0700",
+   "n": "INS | Voice of Indonesia | E | INS"
   },
   {
    "f": 9700,
@@ -4462,34 +3934,34 @@
    "n": "ALG | Ifrikya FM | A | WAf"
   },
   {
-   "f": 9710,
-   "s": "2023",
-   "e": "2330",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
    "f": 9720,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | S | SAm"
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 9730,
-   "s": "2155",
-   "e": "2400",
-   "n": "CHN | China National Radio 6 | AM | TWN"
+   "s": "0330",
+   "e": "0700",
+   "n": "CHN | Xizang RTV | TB | CHN"
   },
   {
    "f": 9730,
-   "s": "2200",
-   "e": "2300",
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | M | FE"
+  },
+  {
+   "f": 9730,
+   "s": "0130",
+   "e": "1145",
+   "n": "MYA | Myanma Radio | BR | SEA"
+  },
+  {
+   "f": 9730,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 9745,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 7 Greater Bay Area | CA | CHN"
   },
   {
    "f": 9750,
@@ -4498,34 +3970,16 @@
    "n": "CHN | PBS Nei Menggu | MO | CHN"
   },
   {
-   "f": 9755,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 9750,
+   "s": "0500",
+   "e": "0600",
+   "n": "F | Radio France Int. | F | CAf"
   },
   {
-   "f": 9755,
-   "s": "2055",
-   "e": "0200",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 9765,
-   "s": "2100",
-   "e": "2300",
-   "n": "MDG | MWV Palavra Alegre | P | SAm"
-  },
-  {
-   "f": 9775,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 9775,
-   "s": "2055",
-   "e": "0200",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 9770,
+   "s": "0500",
+   "e": "0650",
+   "n": "J | NHK Radio Japan | J | CAm"
   },
   {
    "f": 9780,
@@ -4534,16 +3988,10 @@
    "n": "CHN | PBS Qinghai | M | CHN"
   },
   {
-   "f": 9790,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | EO | SAm"
-  },
-  {
    "f": 9810,
-   "s": "2023",
-   "e": "2300",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 9818,
@@ -4552,40 +4000,16 @@
    "n": "B | Rádio 9 de Julho | P | SAm"
   },
   {
-   "f": 9820,
-   "s": "2243",
-   "e": "0005",
-   "n": "CHN | Beibu Bay Radio | M | FE"
-  },
-  {
-   "f": 9820,
-   "s": "2055",
-   "e": "2400",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
-  },
-  {
-   "f": 9830,
-   "s": "2023",
-   "e": "0100",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
    "f": 9830,
    "s": "0000",
    "e": "2400",
    "n": "USA | NSS US Navy | -TY | NAm"
   },
   {
-   "f": 9845,
-   "s": "2023",
-   "e": "2400",
-   "n": "CHN | China National Radio 1 | M | CHN"
-  },
-  {
-   "f": 9845,
-   "s": "2023",
-   "e": "0100",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "f": 9835,
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | M | CHN"
   },
   {
    "f": 9850,
@@ -4601,75 +4025,27 @@
   },
   {
    "f": 9850,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
-   "f": 9860,
-   "s": "2023",
-   "e": "2300",
-   "n": "CHN | China National Radio 1 | M | CHN"
+   "f": 9870,
+   "s": "0430",
+   "e": "0600",
+   "n": "IND | AIR Akashvani Ext.Sce | DR | AFG"
   },
   {
-   "f": 9860,
-   "s": "2200",
-   "e": "2300",
-   "n": "CHN | China Radio Int. | EO | SAm"
-  },
-  {
-   "f": 9875,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | M | FE"
-  },
-  {
-   "f": 9885,
-   "s": "2215",
-   "e": "2330",
-   "n": "EGY | Radio Cairo | P | SAm"
-  },
-  {
-   "f": 9900,
-   "s": "2200",
-   "e": "0030",
-   "n": "CHN | CNR1 Jammer/Firedrake | M | CHN"
-  },
-  {
-   "f": 9900,
-   "s": "2200",
-   "e": "2400",
-   "n": "TWN | Radio Taiwan Int. | M | FE"
+   "f": 9915,
+   "s": "0500",
+   "e": "0700",
+   "n": "G | BBC | E | CAf"
   },
   {
    "f": 9920,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 9930,
-   "s": "1300",
-   "e": "0130",
-   "n": "USA | WTWW Lebanon, TN | E | NAm"
-  },
-  {
-   "f": 9950,
-   "s": "1500",
-   "e": "2300",
-   "n": "USA | Voice of America | K | FE"
-  },
-  {
-   "f": 9955,
-   "s": "2200",
-   "e": "0300",
-   "n": "USA | WRMI Radio Miami Int. | E | LAm"
-  },
-  {
-   "f": 9960,
-   "s": "2000",
-   "e": "0158",
-   "n": "VUT | Radio Vanuatu | BSL | VUT"
   },
   {
    "f": 9970,
@@ -4685,9 +4061,15 @@
   },
   {
    "f": 9970,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 9982,
+   "s": "0519",
+   "e": "1600",
+   "n": "HWA | KVM70 Fax Honolulu | Oc"
   },
   {
    "f": 9985,
@@ -4697,8 +4079,8 @@
   },
   {
    "f": 9985,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4889,8 +4271,8 @@
   },
   {
    "f": 10160,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4901,14 +4283,14 @@
   },
   {
    "f": 10555,
-   "s": "2215",
-   "e": "2400",
+   "s": "0400",
+   "e": "0945",
    "n": "AUS | VMW Wiluna Met Fax | Oc"
   },
   {
    "f": 10819,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4925,8 +4307,8 @@
   },
   {
    "f": 10870,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4985,8 +4367,8 @@
   },
   {
    "f": 10920,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -4997,14 +4379,14 @@
   },
   {
    "f": 10940,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 10959,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5015,9 +4397,9 @@
   },
   {
    "f": 11030,
-   "s": "2215",
-   "e": "2400",
-   "n": "AUS | VMC Charleville Met Fax | Oc"
+   "s": "0500",
+   "e": "0600",
+   "n": "AUS | VMC Charleville Met Fax | Tas"
   },
   {
    "f": 11039,
@@ -5027,8 +4409,8 @@
   },
   {
    "f": 11090,
-   "s": "1719",
-   "e": "0400",
+   "s": "0519",
+   "e": "1600",
    "n": "HWA | KVM70 Fax Honolulu | Oc"
   },
   {
@@ -5039,8 +4421,8 @@
   },
   {
    "f": 11100,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5051,8 +4433,8 @@
   },
   {
    "f": 11120,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5063,8 +4445,8 @@
   },
   {
    "f": 11150,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5134,6 +4516,12 @@
    "n": "IND | Chennai Radio | E | SAs"
   },
   {
+   "f": 11297,
+   "s": "0300",
+   "e": "1500",
+   "n": "RUS | Rostov Volmet x25,55 | R | CIS"
+  },
+  {
    "f": 11300,
    "s": "0000",
    "e": "2400",
@@ -5141,8 +4529,8 @@
   },
   {
    "f": 11300,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5174,6 +4562,24 @@
    "s": "0000",
    "e": "2400",
    "n": "BOL | Santa Cruz HFDL (ID13) | -HF | SAm"
+  },
+  {
+   "f": 11318,
+   "s": "2300",
+   "e": "1100",
+   "n": "RUS | Novosibir Volmet x07,37 | R | CIS"
+  },
+  {
+   "f": 11318,
+   "s": "0200",
+   "e": "1400",
+   "n": "RUS | Samara Volmet x15,45 | R | CIS"
+  },
+  {
+   "f": 11318,
+   "s": "0300",
+   "e": "1500",
+   "n": "RUS | Syktyvkar Volmet x00,30 | R | CIS"
   },
   {
    "f": 11321,
@@ -5279,9 +4685,27 @@
   },
   {
    "f": 11387,
+   "s": "0305",
+   "e": "1240",
+   "n": "IND | Kolkata Volmet x05,x35 | E | SAs"
+  },
+  {
+   "f": 11387,
+   "s": "0325",
+   "e": "1300",
+   "n": "IND | Mumbai Volmet x25,x55 | E | SAs"
+  },
+  {
+   "f": 11387,
    "s": "2250",
    "e": "1225",
    "n": "SNG | SingaporeVolmet x20,x50 | E | SAs"
+  },
+  {
+   "f": 11387,
+   "s": "0010",
+   "e": "1045",
+   "n": "THA | Bangkok Volmet x10,x40 | E | SAs"
   },
   {
    "f": 11387,
@@ -5303,8 +4727,8 @@
   },
   {
    "f": 11410,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5315,8 +4739,8 @@
   },
   {
    "f": 11440,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5327,8 +4751,8 @@
   },
   {
    "f": 11460,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5339,8 +4763,8 @@
   },
   {
    "f": 11500,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5351,8 +4775,8 @@
   },
   {
    "f": 11520,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5363,15 +4787,21 @@
   },
   {
    "f": 11535,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 11550,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 11560,
+   "s": "0500",
+   "e": "1100",
+   "n": "USA | Voice of America | K | FE"
   },
   {
    "f": 11580,
@@ -5381,9 +4811,15 @@
   },
   {
    "f": 11580,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 11600,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 11600,
@@ -5393,15 +4829,27 @@
   },
   {
    "f": 11600,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 11610,
-   "s": "2200",
-   "e": "2300",
-   "n": "MDG | MWV Radio Feda | A | NAf"
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11610,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11620,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR5 Cross-Strait Radio | M | TWN"
   },
   {
    "f": 11625,
@@ -5411,31 +4859,37 @@
   },
   {
    "f": 11630,
-   "s": "2100",
-   "e": "2300",
-   "n": "J | NHK Radio Japan | J | SEA"
+   "s": "2355",
+   "e": "0600",
+   "n": "CHN | China National Radio 17 | KZ | CHN"
   },
   {
-   "f": 11635,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | M | FE"
+   "f": 11650,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | VN | SEA"
   },
   {
-   "f": 11640,
-   "s": "2200",
-   "e": "2300",
-   "n": "ROU | Radio Romania Int. | S | SAm"
+   "f": 11660,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
-   "f": 11645,
-   "s": "2200",
-   "e": "2400",
-   "n": "G | BBC | E | INS"
+   "f": 11660,
+   "s": "0500",
+   "e": "0700",
+   "n": "TUR | Voice of Turkey | TU | ME"
   },
   {
    "f": 11670,
    "s": "2230",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11670,
+   "s": "2330",
    "e": "0600",
    "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
@@ -5447,9 +4901,9 @@
   },
   {
    "f": 11685,
-   "s": "2055",
-   "e": "2300",
-   "n": "CHN | China National Radio 8 | MO | CHN"
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 11 | TB | CHN"
   },
   {
    "f": 11688,
@@ -5458,10 +4912,22 @@
    "n": "PTR | NAU US Navy | -TY | NAm"
   },
   {
-   "f": 11705,
-   "s": "2200",
-   "e": "2300",
-   "n": "USA | Adventist World Radio | M | FE"
+   "f": 11695,
+   "s": "0100",
+   "e": "0900",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 11695,
+   "s": "0000",
+   "e": "1100",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11700,
+   "s": "0500",
+   "e": "0600",
+   "n": "F | Radio France Int. | F | CAf"
   },
   {
    "f": 11715,
@@ -5471,9 +4937,15 @@
   },
   {
    "f": 11715,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 11720,
+   "s": "2330",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 11720,
@@ -5488,10 +4960,10 @@
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
-   "f": 11740,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | CNR 2 China Business R. | M | CHN"
+   "f": 11735,
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | S | LAm"
   },
   {
    "f": 11750,
@@ -5506,21 +4978,45 @@
    "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
+   "f": 11750,
+   "s": "0000",
+   "e": "1100",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
    "f": 11760,
-   "s": "2200",
-   "e": "2300",
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 11760,
+   "s": "0500",
+   "e": "0700",
    "n": "CUB | Radio Habana Cuba | S | Am"
   },
   {
+   "f": 11760,
+   "s": "0530",
+   "e": "0600",
+   "n": "F | Radio France Int. | SWA | EAf"
+  },
+  {
    "f": 11765,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
+   "f": 11770,
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | M | CHN"
+  },
+  {
    "f": 11774,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5530,16 +5026,34 @@
    "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
   },
   {
-   "f": 11810,
-   "s": "2055",
-   "e": "0100",
-   "n": "CHN | China National Radio 8 | MO | CHN"
+   "f": 11780,
+   "s": "0550",
+   "e": "0820",
+   "n": "IRN | IRIB Voice of I.R.Iran | DR | CAs"
+  },
+  {
+   "f": 11785,
+   "s": "0000",
+   "e": "1300",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11800,
+   "s": "0030",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11800,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 11810,
-   "s": "2200",
-   "e": "2300",
-   "n": "KOR | KBS World Radio | E | Eu"
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China National Radio 8 | M | CHN"
   },
   {
    "f": 11815,
@@ -5548,10 +5062,16 @@
    "n": "B | Rádio Brasil Central | P | B"
   },
   {
-   "f": 11825,
-   "s": "2200",
-   "e": "2350",
-   "n": "J | NHK Radio Japan | J | ME"
+   "f": 11815,
+   "s": "0400",
+   "e": "0600",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 11815,
+   "s": "0400",
+   "e": "0600",
+   "n": "TWN | Radio Taiwan Int. | M | FE"
   },
   {
    "f": 11840,
@@ -5560,51 +5080,81 @@
    "n": "HOL | Radio Piepzender | NL | Eu"
   },
   {
-   "f": 11860,
-   "s": "1200",
-   "e": "2400",
-   "n": "USA | Radio Marti | S | CUB"
-  },
-  {
-   "f": 11865,
-   "s": "2100",
-   "e": "2400",
-   "n": "KRE | Voice of Korea | J | J"
-  },
-  {
-   "f": 11880,
-   "s": "2200",
-   "e": "2300",
-   "n": "CUB | Radio Habana Cuba | S | CAm"
-  },
-  {
-   "f": 11925,
-   "s": "2023",
-   "e": "2330",
+   "f": 11850,
+   "s": "0000",
+   "e": "1000",
    "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
-   "f": 11930,
-   "s": "1300",
-   "e": "2400",
-   "n": "USA | Radio Marti | S | CUB"
+   "f": 11860,
+   "s": "0300",
+   "e": "0600",
+   "n": "CHN | Xizang RTV | M | CHN"
+  },
+  {
+   "f": 11870,
+   "s": "0540",
+   "e": "0600",
+   "n": "J | NHK Radio Japan | R | FE"
+  },
+  {
+   "f": 11880,
+   "s": "0500",
+   "e": "0600",
+   "n": "CUB | Radio Habana Cuba | E | CAm"
+  },
+  {
+   "f": 11885,
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | UI | CHN"
+  },
+  {
+   "f": 11885,
+   "s": "0000",
+   "e": "1200",
+   "n": "MLA | RTM Sabah V FM | MLA"
+  },
+  {
+   "f": 11895,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | SAs"
+  },
+  {
+   "f": 11905,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China National Radio 6 | HK | TWN"
+  },
+  {
+   "f": 11915,
+   "s": "0030",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11935,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR5 Cross-Strait Radio | M | TWN"
   },
   {
    "f": 11950,
-   "s": "2200",
-   "e": "2300",
-   "n": "CUB | Radio Habana Cuba | S | Car"
-  },
-  {
-   "f": 11955,
-   "s": "2200",
-   "e": "0100",
-   "n": "J | NHK Radio Japan | J | FE"
+   "s": "0300",
+   "e": "0600",
+   "n": "CHN | Xizang RTV | M | CHN"
   },
   {
    "f": 11970,
-   "s": "2200",
-   "e": "2300",
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 11970,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5615,8 +5165,8 @@
   },
   {
    "f": 11975,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5626,6 +5176,12 @@
    "n": "PTR | NAU US Navy | -TY | NAm"
   },
   {
+   "f": 11985,
+   "s": "0550",
+   "e": "0820",
+   "n": "IRN | IRIB Voice of I.R.Iran | DR | CAs"
+  },
+  {
    "f": 11990,
    "s": "2100",
    "e": "1700",
@@ -5633,21 +5189,9 @@
   },
   {
    "f": 11990,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 12010,
-   "s": "2155",
-   "e": "2400",
-   "n": "CHN | China National Radio 6 | AM | TWN"
-  },
-  {
-   "f": 12015,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | S | Eu"
   },
   {
    "f": 12015,
@@ -5656,10 +5200,16 @@
    "n": "USA | NSS US Navy | -TY | NAm"
   },
   {
-   "f": 12030,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | S | ME"
+   "f": 12045,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 12045,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 12050,
@@ -5669,15 +5219,33 @@
   },
   {
    "f": 12055,
+   "s": "2355",
+   "e": "0600",
+   "n": "CHN | China National Radio 17 | KZ | CHN"
+  },
+  {
+   "f": 12055,
    "s": "0000",
    "e": "2400",
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
-   "f": 12095,
-   "s": "2230",
-   "e": "2330",
-   "n": "PHL | FEBC Manila | HMW | SEA"
+   "f": 12070,
+   "s": "0530",
+   "e": "0630",
+   "n": "USA | VoA Radio Ashna | PS | AFG"
+  },
+  {
+   "f": 12080,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 12080,
+   "s": "0200",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 12100,
@@ -5686,10 +5254,22 @@
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
+   "f": 12110,
+   "s": "0500",
+   "e": "1400",
+   "n": "USA | Radio Farda | FS | IRN"
+  },
+  {
    "f": 12120,
    "s": "0000",
    "e": "2400",
    "n": "PTR | NAU US Navy | -TY | NAm"
+  },
+  {
+   "f": 12140,
+   "s": "0530",
+   "e": "0630",
+   "n": "USA | VoA Radio Ashna | PS | AFG"
   },
   {
    "f": 12150,
@@ -5699,14 +5279,14 @@
   },
   {
    "f": 12150,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12160,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5717,8 +5297,8 @@
   },
   {
    "f": 12190,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5729,8 +5309,8 @@
   },
   {
    "f": 12210,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5741,14 +5321,14 @@
   },
   {
    "f": 12230,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12280,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5759,14 +5339,14 @@
   },
   {
    "f": 12345,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12362,
-   "s": "1000",
-   "e": "2300",
+   "s": "2300",
+   "e": "1000",
    "n": "AUS | VMW Wiluna WA | E | AUS"
   },
   {
@@ -5777,14 +5357,20 @@
   },
   {
    "f": 12365,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
+   "f": 12382,
+   "s": "0230",
+   "e": "0655",
+   "n": "CHN | XSG Shanghai Radio Fax | M | FE"
+  },
+  {
    "f": 12410,
-   "s": "2150",
-   "e": "0030",
+   "s": "0340",
+   "e": "0610",
    "n": "ALS | NOJ Fax Kodiak | WNA"
   },
   {
@@ -5795,8 +5381,8 @@
   },
   {
    "f": 12430,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5807,8 +5393,8 @@
   },
   {
    "f": 12500,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5896,15 +5482,9 @@
    "n": "CHN | XSQ Guangzhou Radio x30 | M | FE"
   },
   {
-   "f": 12750,
-   "s": "1720",
-   "e": "2251",
-   "n": "USA | NMF Fax Boston MA | ENA"
-  },
-  {
    "f": 12775,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5915,8 +5495,8 @@
   },
   {
    "f": 12795,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5927,8 +5507,8 @@
   },
   {
    "f": 12820,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5939,14 +5519,14 @@
   },
   {
    "f": 12835,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12843,
-   "s": "0900",
-   "e": "2400",
+   "s": "0000",
+   "e": "0900",
    "n": "KOR | HLO Seoul Radio | -CW | FE"
   },
   {
@@ -5957,14 +5537,14 @@
   },
   {
    "f": 12865,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12870,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -5975,44 +5555,44 @@
   },
   {
    "f": 12880,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12916,
-   "s": "0900",
-   "e": "2400",
+   "s": "0000",
+   "e": "0900",
    "n": "KOR | HLF Seoul Radio | -CW | FE"
   },
   {
    "f": 12920,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 12923,
-   "s": "0900",
-   "e": "2400",
+   "s": "0000",
+   "e": "0900",
    "n": "KOR | HLW Seoul Radio | -CW | FE"
   },
   {
    "f": 12935,
-   "s": "0900",
-   "e": "2400",
+   "s": "0000",
+   "e": "0900",
    "n": "KOR | HLG Seoul Radio | -CW | FE"
   },
   {
    "f": 12950,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 13019,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6029,8 +5609,8 @@
   },
   {
    "f": 13070,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6101,8 +5681,8 @@
   },
   {
    "f": 13160,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6401,8 +5981,8 @@
   },
   {
    "f": 13470,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6413,8 +5993,8 @@
   },
   {
    "f": 13495,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6473,14 +6053,14 @@
   },
   {
    "f": 13530,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 13550,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6491,9 +6071,15 @@
   },
   {
    "f": 13570,
-   "s": "1400",
-   "e": "2400",
-   "n": "USA | Radio Marti | S | CUB"
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | M | Sib"
+  },
+  {
+   "f": 13570,
+   "s": "0000",
+   "e": "1200",
+   "n": "KOR | HLL Seoul Meteo Fax | FE"
   },
   {
    "f": 13585,
@@ -6509,9 +6095,21 @@
   },
   {
    "f": 13590,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 13610,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 13630,
+   "s": "0030",
+   "e": "1130",
+   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 13630,
@@ -6521,15 +6119,9 @@
   },
   {
    "f": 13630,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 13640,
-   "s": "1900",
-   "e": "0300",
-   "n": "ALG | Ifrikya FM | A | CAf"
   },
   {
    "f": 13640,
@@ -6539,9 +6131,27 @@
   },
   {
    "f": 13640,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 13650,
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | E | SEA"
+  },
+  {
+   "f": 13655,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | CA | FE"
+  },
+  {
+   "f": 13670,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China National Radio 6 | HK | TWN"
   },
   {
    "f": 13670,
@@ -6551,9 +6161,21 @@
   },
   {
    "f": 13670,
-   "s": "2200",
-   "e": "2300",
+   "s": "0300",
+   "e": "0800",
+   "n": "CHN | Xinjiang RTV | UI | CHN"
+  },
+  {
+   "f": 13670,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 13680,
+   "s": "0000",
+   "e": "1000",
+   "n": "CHN | China National Radio | M | CHN"
   },
   {
    "f": 13680,
@@ -6563,9 +6185,27 @@
   },
   {
    "f": 13680,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 13700,
+   "s": "0200",
+   "e": "0600",
+   "n": "CHN | China National Radio 13 | UI | CHN"
+  },
+  {
+   "f": 13700,
+   "s": "2355",
+   "e": "0600",
+   "n": "CHN | China National Radio 13 | UI | CHN"
+  },
+  {
+   "f": 13700,
+   "s": "0430",
+   "e": "0730",
+   "n": "USA | Voice of America | M | FE"
   },
   {
    "f": 13730,
@@ -6575,15 +6215,15 @@
   },
   {
    "f": 13730,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 13740,
-   "s": "2200",
-   "e": "2300",
-   "n": "F | Radio France DIGITAL | F | EAf"
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int.DIGITAL | M | Oc"
   },
   {
    "f": 13755,
@@ -6593,14 +6233,20 @@
   },
   {
    "f": 13760,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | S | Eu"
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | S | LAm"
+  },
+  {
+   "f": 13770,
+   "s": "0100",
+   "e": "1100",
+   "n": "CHN | CNR 7 Greater Bay Area | CA | CHN"
   },
   {
    "f": 13775,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6611,14 +6257,20 @@
   },
   {
    "f": 13790,
+   "s": "0000",
+   "e": "1000",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 13790,
    "s": "2130",
    "e": "1600",
    "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
   },
   {
    "f": 13790,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6629,9 +6281,21 @@
   },
   {
    "f": 13805,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 13810,
+   "s": "0400",
+   "e": "1100",
+   "n": "CHN | CNR1 DIGITAL | M | FE"
+  },
+  {
+   "f": 13825,
+   "s": "0100",
+   "e": "0900",
+   "n": "CHN | CNR1 DIGITAL | M | FE"
   },
   {
    "f": 13840,
@@ -6641,27 +6305,9 @@
   },
   {
    "f": 13840,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 13845,
-   "s": "1200",
-   "e": "2400",
-   "n": "USA | WWCR 3 Nashville, TN | E | NAm"
-  },
-  {
-   "f": 13845,
-   "s": "1300",
-   "e": "0100",
-   "n": "USA | WWCR 3 Nashville, TN | E | NAm"
-  },
-  {
-   "f": 13855,
-   "s": "1900",
-   "e": "0400",
-   "n": "ALG | Ifrikya FM | A | WAf"
   },
   {
    "f": 13865,
@@ -6683,15 +6329,9 @@
   },
   {
    "f": 13870,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 13882,
-   "s": "2035",
-   "e": "2300",
-   "n": "D | DWD Pinneberg Met Fax | Eu"
   },
   {
    "f": 13890,
@@ -6701,15 +6341,9 @@
   },
   {
    "f": 13890,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 13920,
-   "s": "2215",
-   "e": "2400",
-   "n": "AUS | VMC Charleville Met Fax | Oc"
   },
   {
    "f": 13920,
@@ -6719,8 +6353,8 @@
   },
   {
    "f": 13920,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6731,8 +6365,20 @@
   },
   {
    "f": 13960,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 13980,
+   "s": "2300",
+   "e": "1500",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 13980,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6748,6 +6394,18 @@
    "n": "CHN | BAF Beijing Meteo Fax | FE"
   },
   {
+   "f": 14370,
+   "s": "2300",
+   "e": "1500",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | CHN"
+  },
+  {
+   "f": 14370,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
    "f": 14430,
    "s": "2100",
    "e": "1700",
@@ -6755,8 +6413,8 @@
   },
   {
    "f": 14430,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6773,14 +6431,14 @@
   },
   {
    "f": 14560,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 14580,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6791,8 +6449,8 @@
   },
   {
    "f": 14635,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6803,26 +6461,26 @@
   },
   {
    "f": 14690,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 14725,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 14774,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 14800,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6833,8 +6491,8 @@
   },
   {
    "f": 14820,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6845,8 +6503,20 @@
   },
   {
    "f": 14870,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 14900,
+   "s": "0100",
+   "e": "1600",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | CHN"
+  },
+  {
+   "f": 14900,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6857,8 +6527,8 @@
   },
   {
    "f": 14920,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6869,8 +6539,8 @@
   },
   {
    "f": 14940,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6881,8 +6551,8 @@
   },
   {
    "f": 14980,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -6890,6 +6560,12 @@
    "s": "0000",
    "e": "2400",
    "n": "RUS | RWM Moscow | -TS | RUS"
+  },
+  {
+   "f": 15000,
+   "s": "0100",
+   "e": "0900",
+   "n": "CHN | BPM Xian | -TS | CHN"
   },
   {
    "f": 15000,
@@ -6922,22 +6598,46 @@
    "n": "ISL | Reykjavik HFDL (ID3) | -HF | NAO"
   },
   {
-   "f": 15034,
-   "s": "1100",
-   "e": "0200",
-   "n": "CAN | Trenton Volmet | E | NAm"
-  },
-  {
    "f": 15105,
    "s": "0000",
    "e": "2400",
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
+   "f": 15105,
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | E | SEA"
+  },
+  {
+   "f": 15110,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | M | SAs"
+  },
+  {
    "f": 15110,
    "s": "0000",
    "e": "2400",
    "n": "HOL | SunDance Radio | NL | Eu"
+  },
+  {
+   "f": 15120,
+   "s": "0550",
+   "e": "0650",
+   "n": "IRN | IRIB Voice of I.R.Iran | HA | WAf"
+  },
+  {
+   "f": 15130,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | M | FE"
+  },
+  {
+   "f": 15140,
+   "s": "0500",
+   "e": "0600",
+   "n": "CUB | Radio Habana Cuba | E | NAm"
   },
   {
    "f": 15145,
@@ -6947,9 +6647,9 @@
   },
   {
    "f": 15160,
-   "s": "1500",
-   "e": "2300",
-   "n": "USA | Radio Marti | S | CUB"
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | CA | FE"
   },
   {
    "f": 15180,
@@ -6958,16 +6658,52 @@
    "n": "CHN | China National Radio | M | CHN"
   },
   {
+   "f": 15180,
+   "s": "0500",
+   "e": "0600",
+   "n": "KRE | Voice of Korea | S | LAm"
+  },
+  {
+   "f": 15185,
+   "s": "0430",
+   "e": "0600",
+   "n": "IND | AIR Akashvani Ext.Sce | PS | AFG"
+  },
+  {
    "f": 15190,
    "s": "0000",
    "e": "2400",
    "n": "B | Rádio Inconfidência | P | B"
   },
   {
-   "f": 15245,
-   "s": "2200",
-   "e": "2300",
-   "n": "KRE | Voice of Korea | S | Eu"
+   "f": 15210,
+   "s": "2300",
+   "e": "0800",
+   "n": "USA | Voice of America | K | FE"
+  },
+  {
+   "f": 15230,
+   "s": "0550",
+   "e": "0820",
+   "n": "IRN | IRIB Voice of I.R.Iran | DR | CAs"
+  },
+  {
+   "f": 15250,
+   "s": "0550",
+   "e": "0820",
+   "n": "IRN | IRIB Voice of I.R.Iran | DR | CAs"
+  },
+  {
+   "f": 15270,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 15270,
+   "s": "0200",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
    "f": 15280,
@@ -6977,9 +6713,39 @@
   },
   {
    "f": 15280,
-   "s": "2200",
-   "e": "2300",
+   "s": "0530",
+   "e": "0630",
+   "n": "IND | AIR Akashvani Ext.Sce | A | ME"
+  },
+  {
+   "f": 15280,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 15290,
+   "s": "0000",
+   "e": "1200",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 15295,
+   "s": "0000",
+   "e": "1200",
+   "n": "MLA | RTM Nasional FM | ML | MLA"
+  },
+  {
+   "f": 15295,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 15320,
+   "s": "0550",
+   "e": "0650",
+   "n": "IRN | IRIB Voice of I.R.Iran | HA | WAf"
   },
   {
    "f": 15340,
@@ -6989,9 +6755,21 @@
   },
   {
    "f": 15340,
-   "s": "2130",
-   "e": "2400",
-   "n": "TWN | Sound of Hope-RFA | M | FE"
+   "s": "0550",
+   "e": "0650",
+   "n": "IRN | IRIB Voice of I.R.Iran | HA | WAf"
+  },
+  {
+   "f": 15340,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 15350,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | SAs"
   },
   {
    "f": 15360,
@@ -7001,27 +6779,129 @@
   },
   {
    "f": 15360,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
+   "f": 15370,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 15380,
+   "s": "0030",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 15380,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
    "f": 15390,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | E | Af"
+   "s": "0200",
+   "e": "0600",
+   "n": "CHN | China National Radio 13 | UI | CHN"
+  },
+  {
+   "f": 15390,
+   "s": "2355",
+   "e": "0600",
+   "n": "CHN | China National Radio 13 | UI | CHN"
+  },
+  {
+   "f": 15410,
+   "s": "2300",
+   "e": "1400",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 15410,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 15445,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | R | EEu"
+  },
+  {
+   "f": 15455,
+   "s": "0400",
+   "e": "0600",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 15455,
+   "s": "0400",
+   "e": "0600",
+   "n": "USA | Voice of America | TB | FE"
+  },
+  {
+   "f": 15465,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | SAs"
+  },
+  {
+   "f": 15480,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 15480,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
   },
   {
    "f": 15500,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | E | NAm"
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
   },
   {
-   "f": 15520,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | E | ME"
+   "f": 15510,
+   "s": "0430",
+   "e": "0730",
+   "n": "USA | Voice of America | M | FE"
+  },
+  {
+   "f": 15540,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 15550,
+   "s": "0100",
+   "e": "1100",
+   "n": "CHN | CNR 7 Greater Bay Area | CA | CHN"
+  },
+  {
+   "f": 15570,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 11 | TB | CHN"
+  },
+  {
+   "f": 15580,
+   "s": "2300",
+   "e": "1700",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 15580,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 15610,
@@ -7031,15 +6911,33 @@
   },
   {
    "f": 15610,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 15615,
-   "s": "2215",
-   "e": "2400",
+   "s": "0400",
+   "e": "0945",
    "n": "AUS | VMW Wiluna Met Fax | Oc"
+  },
+  {
+   "f": 15640,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int.DIGITAL | M | Oc"
+  },
+  {
+   "f": 15665,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | R | EEu"
+  },
+  {
+   "f": 15710,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China National Radio 6 | HK | TWN"
   },
   {
    "f": 15720,
@@ -7049,8 +6947,14 @@
   },
   {
    "f": 15730,
-   "s": "2200",
-   "e": "2300",
+   "s": "0400",
+   "e": "1900",
+   "n": "CLA | Iran International TV | FS | IRN"
+  },
+  {
+   "f": 15730,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7061,8 +6965,8 @@
   },
   {
    "f": 15740,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7085,15 +6989,9 @@
   },
   {
    "f": 15760,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
-  },
-  {
-   "f": 15770,
-   "s": "2230",
-   "e": "2300",
-   "n": "CZE | Radio Prague | E | ENA"
   },
   {
    "f": 15770,
@@ -7109,8 +7007,8 @@
   },
   {
    "f": 15775,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7120,15 +7018,27 @@
    "n": "D | funklust DIGITAL | D | CEu"
   },
   {
+   "f": 15800,
+   "s": "0000",
+   "e": "1600",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 15800,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
    "f": 15820,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 15840,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7139,8 +7049,20 @@
   },
   {
    "f": 15870,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 15890,
+   "s": "2300",
+   "e": "1700",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 15890,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7151,14 +7073,20 @@
   },
   {
    "f": 15920,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 15940,
-   "s": "2200",
-   "e": "2300",
+   "s": "2300",
+   "e": "1700",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 15940,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7175,8 +7103,8 @@
   },
   {
    "f": 15970,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7193,8 +7121,8 @@
   },
   {
    "f": 16100,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7204,12 +7132,6 @@
    "n": "PTR | NAU US Navy | -TY | NAm"
   },
   {
-   "f": 16135,
-   "s": "1719",
-   "e": "0400",
-   "n": "HWA | KVM70 Fax Honolulu | Oc"
-  },
-  {
    "f": 16160,
    "s": "2130",
    "e": "1500",
@@ -7217,8 +7139,8 @@
   },
   {
    "f": 16160,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7229,8 +7151,8 @@
   },
   {
    "f": 16249,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7247,8 +7169,8 @@
   },
   {
    "f": 16300,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7306,21 +7228,33 @@
    "n": "CAN | VFF Iqaluit Radio | E | NAm"
   },
   {
+   "f": 16528,
+   "s": "2300",
+   "e": "1000",
+   "n": "AUS | VMW Wiluna WA | E | AUS"
+  },
+  {
    "f": 16546,
    "s": "2100",
    "e": "0800",
    "n": "AUS | VMC Charleville QL | E | AUS"
   },
   {
+   "f": 16559,
+   "s": "0230",
+   "e": "0655",
+   "n": "CHN | XSG Shanghai Radio Fax | M | FE"
+  },
+  {
    "f": 16600,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 16680,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7337,8 +7271,8 @@
   },
   {
    "f": 16790,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7384,6 +7318,12 @@
    "n": "CHN | XSG Shanghai Radio | -TY | FE"
   },
   {
+   "f": 16910,
+   "s": "0000",
+   "e": "0900",
+   "n": "KOR | HLJ Seoul Radio | -CW | FE"
+  },
+  {
    "f": 16980,
    "s": "2100",
    "e": "1600",
@@ -7391,9 +7331,15 @@
   },
   {
    "f": 16980,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 16990,
+   "s": "0000",
+   "e": "0900",
+   "n": "KOR | HLO Seoul Radio | -CW | FE"
   },
   {
    "f": 17000,
@@ -7403,21 +7349,21 @@
   },
   {
    "f": 17000,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 17130,
+   "s": "0000",
+   "e": "0900",
+   "n": "KOR | HLW Seoul Radio | -CW | FE"
   },
   {
    "f": 17132,
    "s": "0000",
    "e": "2400",
    "n": "CHN | XSV Tianjin Radio | -TY | FE"
-  },
-  {
-   "f": 17146,
-   "s": "2200",
-   "e": "2355",
-   "n": "CHL | CBV Valparaiso Met Fax | SAm"
   },
   {
    "f": 17150,
@@ -7427,8 +7373,14 @@
   },
   {
    "f": 17150,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 17170,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7493,8 +7445,8 @@
   },
   {
    "f": 17400,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7505,15 +7457,45 @@
   },
   {
    "f": 17440,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
+   "f": 17485,
+   "s": "0500",
+   "e": "0700",
+   "n": "CHN | China Radio Int. | A | ME"
+  },
+  {
    "f": 17490,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 17510,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | NAf"
+  },
+  {
+   "f": 17520,
+   "s": "0050",
+   "e": "0605",
+   "n": "THA | HSW64 Bangkok Meteo Fax | SEA"
+  },
+  {
+   "f": 17520,
+   "s": "0500",
+   "e": "0600",
+   "n": "USA | Voice of America | K | FE"
+  },
+  {
+   "f": 17530,
+   "s": "0500",
+   "e": "0600",
+   "n": "TUR | Voice of Turkey | ML | SEA"
   },
   {
    "f": 17540,
@@ -7522,16 +7504,76 @@
    "n": "HOL | SunDance Radio | NL | Eu"
   },
   {
-   "f": 17600,
-   "s": "0700",
-   "e": "0200",
-   "n": "ALG | Ifrikya FM | A | CAf"
+   "f": 17540,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | SAs"
+  },
+  {
+   "f": 17550,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17550,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17565,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17580,
+   "s": "0200",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17580,
+   "s": "2330",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17590,
+   "s": "0430",
+   "e": "0730",
+   "n": "USA | Voice of America | M | FE"
+  },
+  {
+   "f": 17595,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17605,
+   "s": "0100",
+   "e": "0700",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 17625,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | CNR 2 China Business R. | M | CHN"
+  },
+  {
+   "f": 17640,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int.DIGITAL | M | Oc"
   },
   {
    "f": 17650,
-   "s": "2230",
-   "e": "2300",
-   "n": "AUS | Reach Beyond Australia | J | J"
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
   },
   {
    "f": 17665,
@@ -7546,34 +7588,136 @@
    "n": "NZL | RNZ Pacific | E | Oc"
   },
   {
-   "f": 17715,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | S | SAm"
+   "f": 17680,
+   "s": "0200",
+   "e": "1000",
+   "n": "CHN | China National Radio 13 | UI | CHN"
   },
   {
-   "f": 17715,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | E | SAm"
+   "f": 17690,
+   "s": "0500",
+   "e": "0600",
+   "n": "G | BBC | E | EAf"
   },
   {
-   "f": 17755,
-   "s": "2200",
-   "e": "2300",
-   "n": "E | Radio Exterior España | S | Af"
+   "f": 17700,
+   "s": "0000",
+   "e": "0900",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
   },
   {
-   "f": 17790,
-   "s": "2230",
-   "e": "2300",
-   "n": "CZE | Radio Prague | E | LAm"
+   "f": 17700,
+   "s": "0100",
+   "e": "0900",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 17730,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | CAs"
+  },
+  {
+   "f": 17740,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | VN | SEA"
+  },
+  {
+   "f": 17760,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 17770,
+   "s": "0100",
+   "e": "0900",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 17780,
+   "s": "2300",
+   "e": "1400",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 17780,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 17785,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 8 | MO | CHN"
+  },
+  {
+   "f": 17800,
+   "s": "2300",
+   "e": "0600",
+   "n": "CHN | China National Radio 8 | MO | CHN"
+  },
+  {
+   "f": 17820,
+   "s": "2355",
+   "e": "1200",
+   "n": "CHN | China National Radio 8 | KZ | CHN"
+  },
+  {
+   "f": 17830,
+   "s": "0100",
+   "e": "0800",
+   "n": "CHN | CNR1 DIGITAL | M | CHN"
+  },
+  {
+   "f": 17840,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | M | Sib"
+  },
+  {
+   "f": 17855,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int. | E | CAs"
+  },
+  {
+   "f": 17880,
+   "s": "0300",
+   "e": "0600",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 17880,
+   "s": "0300",
+   "e": "0600",
+   "n": "USA | Voice of America | TB | FE"
   },
   {
    "f": 17885,
    "s": "0000",
    "e": "2400",
    "n": "HOL | SunDance Radio | NL | Eu"
+  },
+  {
+   "f": 17890,
+   "s": "0000",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17890,
+   "s": "0100",
+   "e": "0600",
+   "n": "CHN | China National Radio 1 | M | CHN"
+  },
+  {
+   "f": 17900,
+   "s": "0400",
+   "e": "1500",
+   "n": "CLA | Iran International TV | FS | IRN"
   },
   {
    "f": 17901,
@@ -7751,9 +7895,33 @@
   },
   {
    "f": 18060,
-   "s": "2215",
-   "e": "2400",
+   "s": "0400",
+   "e": "0945",
    "n": "AUS | VMW Wiluna Met Fax | Oc"
+  },
+  {
+   "f": 18180,
+   "s": "2300",
+   "e": "1200",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 18180,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 18200,
+   "s": "2300",
+   "e": "1300",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 18200,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
   },
   {
    "f": 18235,
@@ -7775,8 +7943,8 @@
   },
   {
    "f": 18950,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7793,8 +7961,8 @@
   },
   {
    "f": 18970,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7876,12 +8044,6 @@
    "n": "RUS | Channel Marker M | -CW | FE"
   },
   {
-   "f": 20469,
-   "s": "2215",
-   "e": "2400",
-   "n": "AUS | VMC Charleville Met Fax | Oc"
-  },
-  {
    "f": 21490,
    "s": "0000",
    "e": "2400",
@@ -7889,8 +8051,20 @@
   },
   {
    "f": 21490,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 21530,
+   "s": "2300",
+   "e": "1300",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 21530,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7901,15 +8075,33 @@
   },
   {
    "f": 21550,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 21555,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | China Radio Int.DIGITAL | M | Oc"
+  },
+  {
+   "f": 21565,
+   "s": "0500",
+   "e": "0600",
+   "n": "USA | Voice of America | E | FE"
   },
   {
    "f": 21590,
    "s": "2200",
    "e": "1200",
    "n": "CHN | CNR1 DIGITAL | M | FE"
+  },
+  {
+   "f": 21600,
+   "s": "0300",
+   "e": "0900",
+   "n": "USA | Radio Farda | FS | IRN"
   },
   {
    "f": 21610,
@@ -7931,8 +8123,8 @@
   },
   {
    "f": 21630,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -7943,8 +8135,50 @@
   },
   {
    "f": 21645,
-   "s": "2200",
-   "e": "2300",
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 21720,
+   "s": "0430",
+   "e": "0730",
+   "n": "USA | Voice of America | M | FE"
+  },
+  {
+   "f": 21760,
+   "s": "0500",
+   "e": "0600",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 21760,
+   "s": "0500",
+   "e": "0600",
+   "n": "USA | Voice of America | TB | FE"
+  },
+  {
+   "f": 21780,
+   "s": "2300",
+   "e": "1400",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 21780,
+   "s": "0200",
+   "e": "1200",
+   "n": "TWN | Sound of Hope | M | FE"
+  },
+  {
+   "f": 21820,
+   "s": "2300",
+   "e": "1400",
+   "n": "CHN | CNR1 Jammer/Firedrake | M | FE"
+  },
+  {
+   "f": 21820,
+   "s": "0200",
+   "e": "1200",
    "n": "TWN | Sound of Hope | M | FE"
   },
   {
@@ -8072,6 +8306,12 @@
    "s": "0000",
    "e": "2400",
    "n": "CHN | XSV Tianjin Radio | -TY | FE"
+  },
+  {
+   "f": 22611,
+   "s": "0000",
+   "e": "0900",
+   "n": "KOR | HLF Seoul Radio | -CW | FE"
   },
   {
    "f": 22688,
