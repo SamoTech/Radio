@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:47:27+00:00",
+ "updated": "2026-12-25T13:33:15+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -247,6 +247,14 @@
    "lon": 6.04549
   },
   {
+   "name": "Receptor SDR Louveira - Louveira, SP - Brasil",
+   "url": "http://sdrlouvetel.com.br/",
+   "loc": "",
+   "https": false,
+   "lat": -23.2273,
+   "lon": -46.9545
+  },
+  {
    "name": "NA5B WebSDR in Washington DC area USA. VLF-MF-HF: MW-SW-CB Bands, 160-80-40-30-25-20-15-10m",
    "url": "http://na5b.com:8901/",
    "loc": "",
@@ -263,7 +271,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -415,6 +423,14 @@
    "lon": -70.4545
   },
   {
+   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
+   "url": "http://websdr.ns0.it:8902/",
+   "loc": "",
+   "https": false,
+   "lat": 40.8561,
+   "lon": 14.4622
+  },
+  {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
    "url": "http://itajai.sdr.net.br:8083/",
    "loc": "",
@@ -469,6 +485,14 @@
    "https": false,
    "lat": 37.9811,
    "lon": 23.7122
+  },
+  {
+   "name": "Websdr by SV1NQZ in Aegaleo-Athens GREECE with RTL receiver.",
+   "url": "http://siros1.ddns.net:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 37.9927,
+   "lon": 23.6778
   },
   {
    "name": "Websdr by SV1TKU  in Nikaia-Athens GREECE with RTL-RSP1 receiver.",
@@ -1233,6 +1257,14 @@
    "lon": 9.448133
   },
   {
+   "name": "[EA8EE-34RC088]",
+   "url": "http://ea8ee.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 27.76307141772238,
+   "lon": -15.60191184930471
+  },
+  {
    "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
    "url": "http://14482babelsberg.dnshome.de/",
    "loc": "",
@@ -1385,6 +1417,14 @@
    "lon": 4.35322752973248
   },
   {
+   "name": "IZ1MLT",
+   "url": "http://iz1mlt.ddns.net:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 44.554357173021536,
+   "lon": 8.938644946335298
+  },
+  {
    "name": "DB0SMU",
    "url": "http://dh9fg.dynv6.net:5000/",
    "loc": "",
@@ -1409,14 +1449,6 @@
    "lon": 11.337835135229621
   },
   {
-   "name": "SK3GK Kungsberget",
-   "url": "http://webrx.sk3gk.se:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 60.75091784750988,
-   "lon": 16.490742078387893
-  },
-  {
    "name": "SR4DON JASTRZĘBIA GÓRA / POLAND LW-MW-SW-VHF-UHF",
    "url": "https://3.websdr.jestok.com/",
    "loc": "",
@@ -1439,14 +1471,6 @@
    "https": false,
    "lat": 49.016763,
    "lon": 10.748903
-  },
-  {
-   "name": "LW6DSM",
-   "url": "http://lw6dsm.sytes.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -34.5903385739189,
-   "lon": -58.393383528043934
   },
   {
    "name": "M8YRT OWRX No.1",
@@ -1529,28 +1553,12 @@
    "lon": -4.097792144136084
   },
   {
-   "name": "Raveheart",
-   "url": "http://raveheart.goip.de:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 51.8321456273679,
-   "lon": 8.14521542309524
-  },
-  {
    "name": "13RF029",
    "url": "http://hnswerkstatt.dyndns.org:8074/",
    "loc": "",
    "https": false,
    "lat": 51.8915655,
    "lon": 12.7626626
-  },
-  {
-   "name": "HB9HRL",
-   "url": "https://sdrwifi.gaialabs.ch/",
-   "loc": "",
-   "https": true,
-   "lat": 47.0390700080659,
-   "lon": 6.97286126193236
   },
   {
    "name": "DO3DO",
@@ -2039,6 +2047,14 @@
    "https": false,
    "lat": -34.1644967531552,
    "lon": -70.9623617747133
+  },
+  {
+   "name": "🔴 📡 SDR Madrid, España ✨ LaRadioCB 🌠",
+   "url": "http://laradiocb.mypsx.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 40.3475646023863,
+   "lon": -3.70078215349397
   },
   {
    "name": "FARAON - Bielsko-Biała - PMR, 70cm, 2m, DAB+",
@@ -2705,6 +2721,14 @@
    "lon": 21.74211604483649
   },
   {
+   "name": "2E0DGP WEBSDR",
+   "url": "http://sdr.ladar.club:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 53.65548338507698,
+   "lon": -2.631403032915911
+  },
+  {
    "name": "M0LHI",
    "url": "https://radio.nkpa.co.uk/",
    "loc": "",
@@ -2783,6 +2807,14 @@
    "https": false,
    "lat": 39.29396087004079,
    "lon": -8.745791633826308
+  },
+  {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://sdrsevilla.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
   },
   {
    "name": "IK2GWH",
@@ -2937,6 +2969,14 @@
    "lon": -47.103712381925774
   },
   {
+   "name": "M0KVH",
+   "url": "http://m0kvh.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.92374,
+   "lon": -1.195084
+  },
+  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -2983,14 +3023,6 @@
    "https": true,
    "lat": 46.4045683445357,
    "lon": 14.1352609151616
-  },
-  {
-   "name": "YO3ANG",
-   "url": "http://yo3angm.go.ro/",
-   "loc": "",
-   "https": false,
-   "lat": 44.32214795090413,
-   "lon": 26.187750794534754
   },
   {
    "name": "14ALT266",
@@ -3057,6 +3089,14 @@
    "lon": 7.24
   },
   {
+   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
+   "url": "http://ea1ios.serveftp.com/",
+   "loc": "",
+   "https": false,
+   "lat": 43.53716641562759,
+   "lon": -5.648042322826474
+  },
+  {
    "name": "RCC01 HF/VHF/UHF Danville, CA",
    "url": "https://sdr01.ionic1k.net/",
    "loc": "",
@@ -3071,14 +3111,6 @@
    "https": false,
    "lat": 47.1287,
    "lon": 4.3416
-  },
-  {
-   "name": "VU3KNB",
-   "url": "https://vu3knb.co.in/",
-   "loc": "",
-   "https": true,
-   "lat": 10.136490599237018,
-   "lon": 76.45735956235386
   },
   {
    "name": "DG7LAN",
@@ -3191,14 +3223,6 @@
    "https": false,
    "lat": 44.03699,
    "lon": 12.60447
-  },
-  {
-   "name": "Receiver",
-   "url": "https://sdr.surrealservers.net/",
-   "loc": "",
-   "https": true,
-   "lat": 37.39837482690734,
-   "lon": -79.18129126969339
   },
   {
    "name": "S59EKL",
@@ -3601,12 +3625,28 @@
    "lon": 21.7415991658915
   },
   {
+   "name": "Thunder SDR2, Pi5, RTL-SDR V4L, Active loop K-180WLA",
+   "url": "http://thunder76.keenetic.pro:8075/",
+   "loc": "",
+   "https": false,
+   "lat": 46.14733188744403,
+   "lon": 8.780547154258626
+  },
+  {
    "name": "Henrys SDR",
    "url": "https://sdr.henry.lan64.de/",
    "loc": "",
    "https": true,
    "lat": 50.9450462296244,
    "lon": 13.6703080233291
+  },
+  {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://hispalis-sdr.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
   },
   {
    "name": "BHRAMI OpenWebRX NEO",
@@ -3697,6 +3737,14 @@
    "lon": 7.081885499209634
   },
   {
+   "name": "SV1EFA",
+   "url": "https://sdr.sv1efa-radio.com/",
+   "loc": "",
+   "https": true,
+   "lat": 37.92913244322806,
+   "lon": 23.63744676277247
+  },
+  {
    "name": "VK5HW-OWx",
    "url": "http://vk5hw.duckdns.org:8073/",
    "loc": "",
@@ -3735,6 +3783,14 @@
    "https": true,
    "lat": 52.29476382827833,
    "lon": 6.771075822686683
+  },
+  {
+   "name": "LZ1ADJ https://t.me/lz1adj",
+   "url": "http://sdr-sofia.lz1adj.com:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 42.67,
+   "lon": 23.3
   },
   {
    "name": "KD5OH",
@@ -3959,38 +4015,6 @@
    "https": true,
    "lat": 20.674091803359257,
    "lon": 105.33144721367748
-  },
-  {
-   "name": "IU2MCH HF-VHF-UHF-Air Band",
-   "url": "https://iu2mch.duckdns.org/",
-   "loc": "",
-   "https": true,
-   "lat": 45.464805,
-   "lon": 9.094794
-  },
-  {
-   "name": "DL6ED",
-   "url": "http://xx2i3jbw03njzqwf.myfritz.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 51.331470229403386,
-   "lon": 7.020614855712171
-  },
-  {
-   "name": "XV9HM",
-   "url": "https://rxhn.hmpepca.com/",
-   "loc": "",
-   "https": true,
-   "lat": 20.98733315167289,
-   "lon": 105.82773411156478
-  },
-  {
-   "name": "CB0BED WebSDR - LK Mittelsachsen / Brand-Erbisdorf",
-   "url": "https://cb0bed.selfhost.co/",
-   "loc": "",
-   "https": true,
-   "lat": 50.85174,
-   "lon": 13.301789
   }
  ]
 }
