@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:33:15+00:00",
+ "updated": "2026-12-25T22:45:58+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -391,7 +391,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -527,7 +527,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -597,6 +597,14 @@
    "https": false,
    "lat": 59.1061,
    "lon": 26.2955
+  },
+  {
+   "name": "BATC & AMSAT-UK QO-100 (Es'Hail-2) Geostationary Satellite WebSDR",
+   "url": "http://eshail.batc.org.uk:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 50.0644,
+   "lon": -5.20451
   },
   {
    "name": "LU2DSA WebSDR",
@@ -1097,14 +1105,6 @@
    "lon": -71.47233583568745
   },
   {
-   "name": "SDR Valencia - EA5TB",
-   "url": "http://sdrvalencia.com/",
-   "loc": "",
-   "https": false,
-   "lat": 39.4316934287378,
-   "lon": -0.822307715370314
-  },
-  {
    "name": "OpenWebRX de Poitiers 86 (Smarves) HF (160,80,45,40,30,31,20,16,15,12,11,10 & 6m)",
    "url": "http://noradio86.ddns.net:8073/",
    "loc": "",
@@ -1265,14 +1265,6 @@
    "lon": -15.60191184930471
   },
   {
-   "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
-   "url": "http://14482babelsberg.dnshome.de/",
-   "loc": "",
-   "https": false,
-   "lat": 52.3891166184068,
-   "lon": 13.093711234217
-  },
-  {
    "name": "22dx.ru",
    "url": "http://sdr.22dx.ru:8073/",
    "loc": "",
@@ -1367,14 +1359,6 @@
    "https": false,
    "lat": 41.41136,
    "lon": 1.9995
-  },
-  {
-   "name": "LOMNICE",
-   "url": "https://websdr.ok1pkr.radio/",
-   "loc": "",
-   "https": true,
-   "lat": 50.529087458840955,
-   "lon": 15.36743230648684
   },
   {
    "name": "[ON4JES-12] IPR - RADIOCLUB IEPER - WATOU VHF/UHF",
@@ -1473,6 +1457,14 @@
    "lon": 10.748903
   },
   {
+   "name": "LW6DSM",
+   "url": "http://lw6dsm.sytes.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -34.5903385739189,
+   "lon": -58.393383528043934
+  },
+  {
    "name": "M8YRT OWRX No.1",
    "url": "http://wr15.duckdns.org:8072/",
    "loc": "",
@@ -1553,12 +1545,28 @@
    "lon": -4.097792144136084
   },
   {
+   "name": "Raveheart",
+   "url": "http://raveheart.goip.de:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.8321456273679,
+   "lon": 8.14521542309524
+  },
+  {
    "name": "13RF029",
    "url": "http://hnswerkstatt.dyndns.org:8074/",
    "loc": "",
    "https": false,
    "lat": 51.8915655,
    "lon": 12.7626626
+  },
+  {
+   "name": "HB9HRL",
+   "url": "https://sdrwifi.gaialabs.ch/",
+   "loc": "",
+   "https": true,
+   "lat": 47.0390700080659,
+   "lon": 6.97286126193236
   },
   {
    "name": "DO3DO",
@@ -2521,14 +2529,6 @@
    "lon": 20.42326563848707
   },
   {
-   "name": "sdr.sp9arl.pl",
-   "url": "https://sdr.pajadam.me/",
-   "loc": "",
-   "https": true,
-   "lat": 50.430249446103076,
-   "lon": 18.837746464376014
-  },
-  {
    "name": "CE3WAQ desde Santiago de Chile",
    "url": "http://44.31.61.216:8073/",
    "loc": "",
@@ -3025,6 +3025,14 @@
    "lon": 14.1352609151616
   },
   {
+   "name": "YO3ANG",
+   "url": "http://yo3angm.go.ro/",
+   "loc": "",
+   "https": false,
+   "lat": 44.32214795090413,
+   "lon": 26.187750794534754
+  },
+  {
    "name": "14ALT266",
    "url": "https://14alt266.freeboxos.fr/openwebrx/",
    "loc": "",
@@ -3111,6 +3119,14 @@
    "https": false,
    "lat": 47.1287,
    "lon": 4.3416
+  },
+  {
+   "name": "VU3KNB",
+   "url": "https://vu3knb.co.in/",
+   "loc": "",
+   "https": true,
+   "lat": 10.136490599237018,
+   "lon": 76.45735956235386
   },
   {
    "name": "DG7LAN",
@@ -3223,6 +3239,14 @@
    "https": false,
    "lat": 44.03699,
    "lon": 12.60447
+  },
+  {
+   "name": "Receiver",
+   "url": "https://sdr.surrealservers.net/",
+   "loc": "",
+   "https": true,
+   "lat": 37.39837482690734,
+   "lon": -79.18129126969339
   },
   {
    "name": "S59EKL",
@@ -3561,14 +3585,6 @@
    "lon": 8.56719509335492
   },
   {
-   "name": "PU8WPC - SDR WEB Caripí - Barcarena - Brazil",
-   "url": "http://sdrweb.ddns.net/",
-   "loc": "",
-   "https": false,
-   "lat": -1.4918794326608364,
-   "lon": -48.706095872921935
-  },
-  {
    "name": "VU2CPL",
    "url": "http://vu2cpl.ddns.net:8873/",
    "loc": "",
@@ -3639,14 +3655,6 @@
    "https": true,
    "lat": 50.9450462296244,
    "lon": 13.6703080233291
-  },
-  {
-   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
-   "url": "http://hispalis-sdr.hopto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 37.38336155470133,
-   "lon": -6.05557026752054
   },
   {
    "name": "BHRAMI OpenWebRX NEO",
@@ -3761,6 +3769,14 @@
    "lon": 28.2094885462166
   },
   {
+   "name": "LU9ERV  San Nicolas Bs.As. Argentina",
+   "url": "http://200.3.222.105:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -33.33864750337512,
+   "lon": -60.199265956549475
+  },
+  {
    "name": "SV5DDT",
    "url": "http://sv5ddt.ddns.net:8073/",
    "loc": "",
@@ -3847,14 +3863,6 @@
    "https": false,
    "lat": 38.1437235963955,
    "lon": -7.45127503708746
-  },
-  {
-   "name": "<p style=\"color: black;\">DF4IAJ - Pforzheim SDR",
-   "url": "http://lighttux.spdns.eu:6166/",
-   "loc": "",
-   "https": false,
-   "lat": 48.8830498386239,
-   "lon": 8.73786169677969
   },
   {
    "name": "Nortex RX",
