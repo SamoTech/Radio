@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:45:58+00:00",
+ "updated": "2026-12-26T05:41:10+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -271,7 +271,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -391,7 +391,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -421,14 +421,6 @@
    "https": false,
    "lat": 43.7727,
    "lon": -70.4545
-  },
-  {
-   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
-   "url": "http://websdr.ns0.it:8902/",
-   "loc": "",
-   "https": false,
-   "lat": 40.8561,
-   "lon": 14.4622
   },
   {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
@@ -527,7 +519,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -1097,14 +1089,6 @@
    "lon": 20.85605144988941
   },
   {
-   "name": "RepublicaOA6.com| 40m WebSDR",
-   "url": "https://sdr.republicaoa6.com/",
-   "loc": "",
-   "https": true,
-   "lat": -16.480299579431826,
-   "lon": -71.47233583568745
-  },
-  {
    "name": "OpenWebRX de Poitiers 86 (Smarves) HF (160,80,45,40,30,31,20,16,15,12,11,10 & 6m)",
    "url": "http://noradio86.ddns.net:8073/",
    "loc": "",
@@ -1265,6 +1249,14 @@
    "lon": -15.60191184930471
   },
   {
+   "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
+   "url": "http://14482babelsberg.dnshome.de/",
+   "loc": "",
+   "https": false,
+   "lat": 52.3891166184068,
+   "lon": 13.093711234217
+  },
+  {
    "name": "22dx.ru",
    "url": "http://sdr.22dx.ru:8073/",
    "loc": "",
@@ -1359,6 +1351,14 @@
    "https": false,
    "lat": 41.41136,
    "lon": 1.9995
+  },
+  {
+   "name": "LOMNICE",
+   "url": "https://websdr.ok1pkr.radio/",
+   "loc": "",
+   "https": true,
+   "lat": 50.529087458840955,
+   "lon": 15.36743230648684
   },
   {
    "name": "[ON4JES-12] IPR - RADIOCLUB IEPER - WATOU VHF/UHF",
@@ -1457,14 +1457,6 @@
    "lon": 10.748903
   },
   {
-   "name": "LW6DSM",
-   "url": "http://lw6dsm.sytes.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -34.5903385739189,
-   "lon": -58.393383528043934
-  },
-  {
    "name": "M8YRT OWRX No.1",
    "url": "http://wr15.duckdns.org:8072/",
    "loc": "",
@@ -1479,6 +1471,14 @@
    "https": false,
    "lat": 52.154338,
    "lon": 11.570362
+  },
+  {
+   "name": "F1JWV",
+   "url": "http://francedmr.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 44.037336928522826,
+   "lon": -0.33319091796873757
   },
   {
    "name": "SP4DJ",
@@ -2257,14 +2257,6 @@
    "lon": 86.0721115393834
   },
   {
-   "name": "VU2TUM",
-   "url": "https://websdr.vu2tum.com/",
-   "loc": "",
-   "https": true,
-   "lat": 28.389687,
-   "lon": 76.952126
-  },
-  {
    "name": "<font color=white>WebSDR Ulft </font> FM 3 meter en FM 3.5 meter",
    "url": "https://ulft.vosrx.nl/",
    "loc": "",
@@ -2359,14 +2351,6 @@
    "https": false,
    "lat": 41.5448,
    "lon": 1.653
-  },
-  {
-   "name": "Uruguay Link Op: cx4ae",
-   "url": "http://179.27.116.246:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -33.47157263046173,
-   "lon": -55.145093860988034
   },
   {
    "name": "EA1FAQ",
@@ -2503,22 +2487,6 @@
    "https": false,
    "lat": 37.02603304273152,
    "lon": 22.117131734678534
-  },
-  {
-   "name": "Pro FM Broadcast SDR",
-   "url": "http://profmopenwebrx.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.03705257984005,
-   "lon": 4.641775367668539
-  },
-  {
-   "name": "SDRv4, Radiora Multiscan, (MARKI) All Band",
-   "url": "http://gtrproject.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.3265506809089,
-   "lon": 21.1078517988069
   },
   {
    "name": "SDR Košutnjak",
@@ -2719,14 +2687,6 @@
    "https": false,
    "lat": 38.22941639662544,
    "lon": 21.74211604483649
-  },
-  {
-   "name": "2E0DGP WEBSDR",
-   "url": "http://sdr.ladar.club:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.65548338507698,
-   "lon": -2.631403032915911
   },
   {
    "name": "M0LHI",
@@ -2969,14 +2929,6 @@
    "lon": -47.103712381925774
   },
   {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
-  },
-  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -3095,14 +3047,6 @@
    "https": false,
    "lat": 46.9,
    "lon": 7.24
-  },
-  {
-   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
-   "url": "http://ea1ios.serveftp.com/",
-   "loc": "",
-   "https": false,
-   "lat": 43.53716641562759,
-   "lon": -5.648042322826474
   },
   {
    "name": "RCC01 HF/VHF/UHF Danville, CA",
@@ -3279,14 +3223,6 @@
    "https": true,
    "lat": 48.57915,
    "lon": 13.46749
-  },
-  {
-   "name": "SDR Pescara 1 Khz - 1700 Mhz Antenna AOR SA-7000",
-   "url": "http://rnestoe.myddns.me:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 42.4768714735401,
-   "lon": 14.1814866065979
   },
   {
    "name": "OK1KUR",
@@ -3585,6 +3521,14 @@
    "lon": 8.56719509335492
   },
   {
+   "name": "PU8WPC - SDR WEB Caripí - Barcarena - Brazil",
+   "url": "http://sdrweb.ddns.net/",
+   "loc": "",
+   "https": false,
+   "lat": -1.4918794326608364,
+   "lon": -48.706095872921935
+  },
+  {
    "name": "VU2CPL",
    "url": "http://vu2cpl.ddns.net:8873/",
    "loc": "",
@@ -3641,20 +3585,20 @@
    "lon": 21.7415991658915
   },
   {
-   "name": "Thunder SDR2, Pi5, RTL-SDR V4L, Active loop K-180WLA",
-   "url": "http://thunder76.keenetic.pro:8075/",
-   "loc": "",
-   "https": false,
-   "lat": 46.14733188744403,
-   "lon": 8.780547154258626
-  },
-  {
    "name": "Henrys SDR",
    "url": "https://sdr.henry.lan64.de/",
    "loc": "",
    "https": true,
    "lat": 50.9450462296244,
    "lon": 13.6703080233291
+  },
+  {
+   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
+   "url": "http://hispalis-sdr.hopto.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 37.38336155470133,
+   "lon": -6.05557026752054
   },
   {
    "name": "BHRAMI OpenWebRX NEO",
@@ -3743,14 +3687,6 @@
    "https": true,
    "lat": 51.484251496254416,
    "lon": 7.081885499209634
-  },
-  {
-   "name": "SV1EFA",
-   "url": "https://sdr.sv1efa-radio.com/",
-   "loc": "",
-   "https": true,
-   "lat": 37.92913244322806,
-   "lon": 23.63744676277247
   },
   {
    "name": "VK5HW-OWx",
@@ -3863,6 +3799,14 @@
    "https": false,
    "lat": 38.1437235963955,
    "lon": -7.45127503708746
+  },
+  {
+   "name": "<p style=\"color: black;\">DF4IAJ - Pforzheim SDR",
+   "url": "http://lighttux.spdns.eu:6166/",
+   "loc": "",
+   "https": false,
+   "lat": 48.8830498386239,
+   "lon": 8.73786169677969
   },
   {
    "name": "Nortex RX",
@@ -4023,6 +3967,54 @@
    "https": true,
    "lat": 20.674091803359257,
    "lon": 105.33144721367748
+  },
+  {
+   "name": "IU2MCH HF-VHF-UHF-Air Band",
+   "url": "https://iu2mch.duckdns.org/",
+   "loc": "",
+   "https": true,
+   "lat": 45.464805,
+   "lon": 9.094794
+  },
+  {
+   "name": "DL6ED",
+   "url": "http://xx2i3jbw03njzqwf.myfritz.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.331470229403386,
+   "lon": 7.020614855712171
+  },
+  {
+   "name": "XV9HM",
+   "url": "https://rxhn.hmpepca.com/",
+   "loc": "",
+   "https": true,
+   "lat": 20.98733315167289,
+   "lon": 105.82773411156478
+  },
+  {
+   "name": "CB0BED WebSDR - LK Mittelsachsen / Brand-Erbisdorf",
+   "url": "https://cb0bed.selfhost.co/",
+   "loc": "",
+   "https": true,
+   "lat": 50.85174,
+   "lon": 13.301789
+  },
+  {
+   "name": "GM3YXM",
+   "url": "http://gm3yxm.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 55.08933713061536,
+   "lon": -4.081073760986316
+  },
+  {
+   "name": "SQ7FGT",
+   "url": "https://sq7fgt.tail3907b4.ts.net:10000/",
+   "loc": "",
+   "https": true,
+   "lat": 50.87658635325879,
+   "lon": 20.413622196287168
   }
  ]
 }
