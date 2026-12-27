@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27T05:31:17+00:00",
+ "updated": "2026-12-27T13:01:20+00:00",
  "source": "SatNOGS network (https://network.satnogs.org/)",
- "count": 310,
+ "count": 311,
  "stations": [
   {
    "id": 3944,
@@ -31,16 +31,6 @@
    "lng": -2.646,
    "alt": 75,
    "url": "https://network.satnogs.org/stations/3056/",
-   "https": false
-  },
-  {
-   "id": 5055,
-   "name": "329CZ144",
-   "loc": "JN99bu · VHF / UHF",
-   "lat": 49.842978,
-   "lng": 18.16456,
-   "alt": 230,
-   "url": "https://network.satnogs.org/stations/5055/",
    "https": false
   },
   {
@@ -391,16 +381,6 @@
    "lng": 19.809,
    "alt": 85,
    "url": "https://network.satnogs.org/stations/1729/",
-   "https": false
-  },
-  {
-   "id": 673,
-   "name": "CT7AFR",
-   "loc": "IN51oq · VHF / UHF",
-   "lat": 41.70158,
-   "lng": -8.82569,
-   "alt": 46,
-   "url": "https://network.satnogs.org/stations/673/",
    "https": false
   },
   {
@@ -964,6 +944,16 @@
    "https": false
   },
   {
+   "id": 3433,
+   "name": "HA5MI",
+   "loc": "JN97lm · UHF",
+   "lat": 47.508395,
+   "lng": 18.989147,
+   "alt": 280,
+   "url": "https://network.satnogs.org/stations/3433/",
+   "https": false
+  },
+  {
    "id": 3282,
    "name": "ha7dcd and decent.org",
    "loc": "JN97sm · UHF",
@@ -1031,6 +1021,16 @@
    "lng": 6.636,
    "alt": 625,
    "url": "https://network.satnogs.org/stations/1868/",
+   "https": false
+  },
+  {
+   "id": 3412,
+   "name": "HB9MFL-S-Band",
+   "loc": "JN37tf · S",
+   "lat": 47.212456,
+   "lng": 7.621808,
+   "alt": 5,
+   "url": "https://network.satnogs.org/stations/3412/",
    "https": false
   },
   {
@@ -1854,13 +1854,13 @@
    "https": false
   },
   {
-   "id": 3170,
-   "name": "OE6ISP_High_Gain_Zynq-7010",
+   "id": 2694,
+   "name": "OE6ISP_High_Gain_LimeSDR",
    "loc": "JN77pa · UHF",
    "lat": 47.02,
    "lng": 15.263,
    "alt": 410,
-   "url": "https://network.satnogs.org/stations/3170/",
+   "url": "https://network.satnogs.org/stations/2694/",
    "https": false
   },
   {
@@ -2301,6 +2301,16 @@
    "lng": 17.788,
    "alt": 55,
    "url": "https://network.satnogs.org/stations/949/",
+   "https": false
+  },
+  {
+   "id": 2830,
+   "name": "SM0TGU - L and S-Band",
+   "loc": "JO89wk · L / S",
+   "lat": 59.453,
+   "lng": 17.89,
+   "alt": 32,
+   "url": "https://network.satnogs.org/stations/2830/",
    "https": false
   },
   {
