@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:01:20+00:00",
+ "updated": "2026-12-27T22:07:25+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -271,7 +271,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -391,7 +391,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -527,7 +527,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR  EM12ho W2DB",
+   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -943,14 +943,6 @@
    "https": false,
    "lat": 48.1200380875952,
    "lon": 11.5311849117279
-  },
-  {
-   "name": "OpenWebRX Saltonet on Salto do Lontra",
-   "url": "http://sdr.saltonet.inf.br:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -25.849266,
-   "lon": -53.331645
   },
   {
    "name": "DK0OD - WebSDR",
@@ -1409,6 +1401,14 @@
    "lon": 4.35322752973248
   },
   {
+   "name": "IZ1MLT",
+   "url": "http://iz1mlt.ddns.net:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 44.554357173021536,
+   "lon": 8.938644946335298
+  },
+  {
    "name": "DB0SMU",
    "url": "http://dh9fg.dynv6.net:5000/",
    "loc": "",
@@ -1457,12 +1457,12 @@
    "lon": 10.748903
   },
   {
-   "name": "M8YRT OWRX No.1",
-   "url": "http://wr15.duckdns.org:8072/",
+   "name": "LW6DSM",
+   "url": "http://lw6dsm.sytes.net:8073/",
    "loc": "",
    "https": false,
-   "lat": 52.30364085012328,
-   "lon": -2.5920612545963295
+   "lat": -34.5903385739189,
+   "lon": -58.393383528043934
   },
   {
    "name": "DL1RMT",
@@ -1593,6 +1593,14 @@
    "lon": -16.396304
   },
   {
+   "name": "EA3KZ  sdr.astroradio.com",
+   "url": "http://sdr.astroradio.com/",
+   "loc": "",
+   "https": false,
+   "lat": 41.5768851244714,
+   "lon": 2.01652286801746
+  },
+  {
    "name": "GRUPPO RADIOAMATORI ARGENTA",
    "url": "http://vpn14585.unicoip.org:22528/",
    "loc": "",
@@ -1711,6 +1719,14 @@
    "https": false,
    "lat": 41.8009,
    "lon": -111.8252
+  },
+  {
+   "name": "EA3KZ  sdr.astroradio.com",
+   "url": "https://sdr.astroradio.com/",
+   "loc": "",
+   "https": true,
+   "lat": 41.5768851244714,
+   "lon": 2.01652286801746
   },
   {
    "name": "OpenWEBRx Burgas",
@@ -2505,14 +2521,6 @@
    "lon": 22.117131734678534
   },
   {
-   "name": "SDRv4, Radiora Multiscan, (MARKI) All Band",
-   "url": "http://gtrproject.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.3265506809089,
-   "lon": 21.1078517988069
-  },
-  {
    "name": "SDR Košutnjak",
    "url": "http://sdrkosutnjak.321.rs:8073/",
    "loc": "",
@@ -2721,14 +2729,6 @@
    "lon": -0.9268577317469995
   },
   {
-   "name": "M8YRT OWRX No.2",
-   "url": "http://wr15.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 52.30386179445656,
-   "lon": -2.5920519635755968
-  },
-  {
    "name": "GoUrbex [SP5RAF]",
    "url": "http://sdr1.gourbex.pl:8080/",
    "loc": "",
@@ -2897,14 +2897,6 @@
    "lon": 4.4777325
   },
   {
-   "name": "RADARC websdr Node Zero",
-   "url": "https://sdr.radarc.org/",
-   "loc": "",
-   "https": true,
-   "lat": 51.44318833497072,
-   "lon": -0.7659959793090821
-  },
-  {
    "name": "Loft is for you... 电鸣",
    "url": "https://unevenly-settled-lungfish.cloudpub.ru/",
    "loc": "",
@@ -2999,6 +2991,14 @@
    "https": true,
    "lat": 46.4045683445357,
    "lon": 14.1352609151616
+  },
+  {
+   "name": "YO3ANG",
+   "url": "http://yo3angm.go.ro/",
+   "loc": "",
+   "https": false,
+   "lat": 44.32214795090413,
+   "lon": 26.187750794534754
   },
   {
    "name": "14ALT266",
@@ -3209,6 +3209,14 @@
    "lon": 12.60447
   },
   {
+   "name": "Receiver",
+   "url": "https://sdr.surrealservers.net/",
+   "loc": "",
+   "https": true,
+   "lat": 37.39837482690734,
+   "lon": -79.18129126969339
+  },
+  {
    "name": "S59EKL",
    "url": "https://sdr.s59ekl.si/",
    "loc": "",
@@ -3271,14 +3279,6 @@
    "https": false,
    "lat": 37.8260434864678,
    "lon": -122.00551673038895
-  },
-  {
-   "name": "ITParadies",
-   "url": "http://itparadies.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 47.7306,
-   "lon": 8.7748
   },
   {
    "name": "OK2IT",
@@ -3449,6 +3449,14 @@
    "lon": 106.7999462087614
   },
   {
+   "name": "Vietanh's Full Band SDR",
+   "url": "https://sdr.maytinhvietanh.id.vn/",
+   "loc": "",
+   "https": true,
+   "lat": 20.959719766727403,
+   "lon": 105.84418201729143
+  },
+  {
    "name": "Indonesia | VHF | UHF | Airband | FM Broadcast",
    "url": "https://openwebrx.dpdns.org/",
    "loc": "",
@@ -3489,6 +3497,22 @@
    "lon": 132.34933686085543
   },
   {
+   "name": "[R2BQA]",
+   "url": "http://pi.singularity.ru:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 55.928893901286,
+   "lon": 37.834891250634
+  },
+  {
+   "name": "[R2BQA]",
+   "url": "http://77.91.196.82:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 55.928893901286,
+   "lon": 37.834891250634
+  },
+  {
    "name": "I140201MB",
    "url": "https://receiver.i140201mb.net/",
    "loc": "",
@@ -3511,6 +3535,14 @@
    "https": false,
    "lat": 53.187559397007334,
    "lon": 8.56719509335492
+  },
+  {
+   "name": "PU8WPC - SDR WEB Caripí - Barcarena - Brazil",
+   "url": "http://sdrweb.ddns.net/",
+   "loc": "",
+   "https": false,
+   "lat": -1.4918794326608364,
+   "lon": -48.706095872921935
   },
   {
    "name": "VU2CPL",
@@ -3641,14 +3673,6 @@
    "lon": 15.52
   },
   {
-   "name": "IA5ITY",
-   "url": "http://ia5itywebsdr.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 42.748471127688326,
-   "lon": 10.12352887691887
-  },
-  {
    "name": "OK1ODC",
    "url": "http://77.95.41.82:8073/",
    "loc": "",
@@ -3703,6 +3727,14 @@
    "https": false,
    "lat": 36.4363017776622,
    "lon": 28.2094885462166
+  },
+  {
+   "name": "LU9ERV  San Nicolas Bs.As. Argentina",
+   "url": "http://200.3.222.105:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -33.33864750337512,
+   "lon": -60.199265956549475
   },
   {
    "name": "SV5DDT",
@@ -3991,38 +4023,6 @@
    "https": true,
    "lat": 50.85174,
    "lon": 13.301789
-  },
-  {
-   "name": "GM3YXM",
-   "url": "http://gm3yxm.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 55.08933713061536,
-   "lon": -4.081073760986316
-  },
-  {
-   "name": "SQ7FGT",
-   "url": "https://sq7fgt.tail3907b4.ts.net:10000/",
-   "loc": "",
-   "https": true,
-   "lat": 50.87658635325879,
-   "lon": 20.413622196287168
-  },
-  {
-   "name": "Stefano Romagnoli Jones",
-   "url": "http://romagnolis.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 42.98756156241069,
-   "lon": 11.873099237372005
-  },
-  {
-   "name": "DA1XX",
-   "url": "https://openwebrx.db0ue.de/",
-   "loc": "",
-   "https": true,
-   "lat": 52.97402269213026,
-   "lon": 10.53806030033118
   }
  ]
 }
