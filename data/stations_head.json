@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:59:36+00:00",
+ "updated": "2026-12-26T08:38:35+00:00",
  "source": "Radio-Browser + IPRD + verified-streams + Icecast YP + community playlists + own scraper + Dailymotion (multi-source)",
  "count": 2500,
  "stations": [
@@ -49,8 +49,8 @@
    "broadcaster": "Radio France / France Médias Monde",
    "fallbacks": [
     "https://stream.radiofrance.fr/franceinfo/franceinfo_hifi.m3u8",
-    "https://stream.radiofrance.fr/franceinfo/franceinfo_hifi.m3u8?id=radiofrance",
-    "https://icecast.radiofrance.fr/franceinfo-lofi.aac"
+    "https://icecast.radiofrance.fr/franceinfo-lofi.aac",
+    "https://stream.radiofrance.fr/franceinfo/franceinfo_hifi.m3u8?id=radiofrance"
    ]
   },
   {
@@ -5864,7 +5864,7 @@
   {
    "name": "Italo Disco",
    "url": "https://streaming.brol.tech/rtfmlounge",
-   "cc": "FR",
+   "cc": "",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -9705,6 +9705,15 @@
    "bitrate": 0
   },
   {
+   "name": "El Escenario De Los Clásicos radio",
+   "url": "https://streaming.radiosenlinea.com.ar/8774/stream",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
    "name": "kbm 10s radio",
    "url": "https://s37.myradiostream.com:11662/stream.nsv",
    "cc": "",
@@ -11307,6 +11316,15 @@
    "bitrate": 0
   },
   {
+   "name": "Tamil Panpalai Africa",
+   "url": "https://tamilpanpalai.radioca.st/afr",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
    "name": "Rádio Cultura dos Palmares",
    "url": "https://03.painelstreaming.com.br:27080/",
    "cc": "",
@@ -12182,7 +12200,7 @@
   {
    "name": "HitsRadio 977 - 50s, 60s Hits",
    "url": "https://17573.live.streamtheworld.com/977_OLDIES_SC",
-   "cc": "",
+   "cc": "US",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -13109,7 +13127,7 @@
   {
    "name": "CKON Radio",
    "url": "https://15313.live.streamtheworld.com/CKONFM_SC",
-   "cc": "CA",
+   "cc": "",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -13397,7 +13415,7 @@
   {
    "name": "iHeartRadio 50s y 60s Hits",
    "url": "https://26433.live.streamtheworld.com/977_OLDIES_SC",
-   "cc": "US",
+   "cc": "",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14369,7 +14387,7 @@
   {
    "name": "Radio Emotion",
    "url": "https://radioemotion.ice.infomaniak.ch/radioemotion-128.mp3",
-   "cc": "FR",
+   "cc": "",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -14907,6 +14925,15 @@
    "bitrate": 0
   },
   {
+   "name": "RCA La Radio",
+   "url": "https://rcanantes.ice.infomaniak.ch/rcanantes-192.mp3",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
    "name": "REGENBOGEN 2 – Beatles",
    "url": "https://audiotainment-sw.streamabc.net/atsw-70errock-mp3-128-6349953?sABC=6n2nn211%230%233p0orrnr459p6s187200nn291ss2438o%23bayvarenqvbobk&aw_0_1st.playerid=onlineradiobox&amsparams=playerid:onlineradiobox;skey:1781178897",
    "cc": "",
@@ -14963,6 +14990,15 @@
   {
    "name": "Oldie Welle - Ingolstadt",
    "url": "https://funkhaus-ingolstadt.stream24.net/oldie-welle-ingolstadt.aac",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "ScanSat",
+   "url": "https://stream.scansat.no/scansat_hq",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -15827,7 +15863,7 @@
   {
    "name": "Joya 93.7 FM",
    "url": "https://18853.live.streamtheworld.com/XEJP_FMAAC_SC",
-   "cc": "",
+   "cc": "MX",
    "language": "",
    "tags": "community",
    "codec": "",
@@ -18518,6 +18554,15 @@
   {
    "name": "Radio Erasmus Rotterdam radio",
    "url": "https://free.rcast.net/64788",
+   "cc": "",
+   "language": "",
+   "tags": "community",
+   "codec": "",
+   "bitrate": 0
+  },
+  {
+   "name": "Radio Stereo HYMM radio",
+   "url": "https://cloudstream2036.conectarhosting.com/8038/stream",
    "cc": "",
    "language": "",
    "tags": "community",
@@ -22640,51 +22685,6 @@
   {
    "name": "radio-everswinkel",
    "url": "https://radio-everswinkel.stream.laut.fm/radio-everswinkel?ref=radiode&t302=2026-06-12_21-18-59&uuid=eac173d7-65ad-4c54-9f4d-9e62c39c45c7",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "radio-powervoice",
-   "url": "https://radio-powervoice.stream.laut.fm/radio-powervoice?ref=radiode&t302=2026-06-12_21-18-59&uuid=cfcd35c0-d1a2-4883-8699-a8beff811931",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "radio-voelklingen",
-   "url": "https://radio-voelklingen.stream.laut.fm/radio-voelklingen?ref=radiode&t302=2026-06-12_21-18-59&uuid=91f82532-79b1-4a82-9a0a-2d9073021246",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radio Worpswede",
-   "url": "https://radio-worpswede.stream.laut.fm/radio-worpswede?ref=radiode&t302=2026-06-12_21-18-59&uuid=93b51800-903f-4672-ab0d-9e2bcbc5ea69",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Radio Hamlar",
-   "url": "https://radiohamlar.stream.laut.fm/radiohamlar?ref=radiode&t302=2026-06-12_21-18-59&uuid=f574b400-9b4a-4686-9526-bf122b2fa24a",
-   "cc": "",
-   "language": "",
-   "tags": "community",
-   "codec": "",
-   "bitrate": 0
-  },
-  {
-   "name": "Remember Radio",
-   "url": "https://remember-radio.stream.laut.fm/remember-radio?ref=radiode&t302=2026-06-12_21-19-00&uuid=2403b78b-53d0-4628-9562-e862a1a01b45",
    "cc": "",
    "language": "",
    "tags": "community",
