@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28T06:03:50+00:00",
+ "updated": "2026-12-28T16:22:11+00:00",
  "source": "SatNOGS network (https://network.satnogs.org/)",
- "count": 310,
+ "count": 313,
  "stations": [
   {
    "id": 3944,
@@ -41,6 +41,16 @@
    "lng": 18.16456,
    "alt": 230,
    "url": "https://network.satnogs.org/stations/5055/",
+   "https": false
+  },
+  {
+   "id": 5068,
+   "name": "329CZ144",
+   "loc": "JN99bu · VHF / UHF",
+   "lat": 49.842978,
+   "lng": 18.16456,
+   "alt": 230,
+   "url": "https://network.satnogs.org/stations/5068/",
    "https": false
   },
   {
@@ -394,16 +404,6 @@
    "https": false
   },
   {
-   "id": 673,
-   "name": "CT7AFR",
-   "loc": "IN51oq · VHF / UHF",
-   "lat": 41.70158,
-   "lng": -8.82569,
-   "alt": 46,
-   "url": "https://network.satnogs.org/stations/673/",
-   "https": false
-  },
-  {
    "id": 5238,
    "name": "DB0RBX",
    "loc": "JN69ba · UHF",
@@ -691,16 +691,6 @@
    "lng": -16.728621,
    "alt": 915,
    "url": "https://network.satnogs.org/stations/2459/",
-   "https": false
-  },
-  {
-   "id": 4600,
-   "name": "EA4RKU",
-   "loc": "IN80hm · VHF",
-   "lat": 40.513,
-   "lng": -3.35,
-   "alt": 628,
-   "url": "https://network.satnogs.org/stations/4600/",
    "https": false
   },
   {
@@ -1044,6 +1034,16 @@
    "https": false
   },
   {
+   "id": 3412,
+   "name": "HB9MFL-S-Band",
+   "loc": "JN37tf · S",
+   "lat": 47.212456,
+   "lng": 7.621808,
+   "alt": 5,
+   "url": "https://network.satnogs.org/stations/3412/",
+   "https": false
+  },
+  {
    "id": 2925,
    "name": "hb9mfl_2m-Band",
    "loc": "JN37tf · VHF",
@@ -1101,16 +1101,6 @@
    "lng": 105.310811,
    "alt": 120,
    "url": "https://network.satnogs.org/stations/4814/",
-   "https": false
-  },
-  {
-   "id": 2861,
-   "name": "IU0JIW",
-   "loc": "JN61hl · UHF / VHF",
-   "lat": 41.498897,
-   "lng": 12.629148,
-   "alt": 65,
-   "url": "https://network.satnogs.org/stations/2861/",
    "https": false
   },
   {
@@ -1334,16 +1324,6 @@
    "https": false
   },
   {
-   "id": 2575,
-   "name": "KC3QNJ",
-   "loc": "FM18sh · VHF / UHF",
-   "lat": 38.308,
-   "lng": -76.474,
-   "alt": 14,
-   "url": "https://network.satnogs.org/stations/2575/",
-   "https": false
-  },
-  {
    "id": 1442,
    "name": "KC4LE 70cm Eggbeater",
    "loc": "EM63nh · UHF",
@@ -1474,16 +1454,6 @@
    "https": false
   },
   {
-   "id": 5286,
-   "name": "LSA",
-   "loc": "KM17cu · UHF",
-   "lat": 37.861224,
-   "lng": 22.21453,
-   "alt": 755,
-   "url": "https://network.satnogs.org/stations/5286/",
-   "https": false
-  },
-  {
    "id": 3021,
    "name": "LSTN Station at Gates County Public Library",
    "loc": "FM16oj · UHF",
@@ -1501,6 +1471,16 @@
    "lng": -58.47602,
    "alt": 50,
    "url": "https://network.satnogs.org/stations/5042/",
+   "https": false
+  },
+  {
+   "id": 2198,
+   "name": "LU6APA - GAP Station I",
+   "loc": "GF05tj · VHF",
+   "lat": -34.60722,
+   "lng": -58.3909,
+   "alt": 45,
+   "url": "https://network.satnogs.org/stations/2198/",
    "https": false
   },
   {
@@ -1814,16 +1794,6 @@
    "https": false
   },
   {
-   "id": 3258,
-   "name": "NuSpace SN1",
-   "loc": "OJ11vh · UHF",
-   "lat": 1.299,
-   "lng": 103.771,
-   "alt": 49,
-   "url": "https://network.satnogs.org/stations/3258/",
-   "https": false
-  },
-  {
    "id": 3259,
    "name": "NuSpace SN2",
    "loc": "OJ11vh · UHF",
@@ -1841,6 +1811,26 @@
    "lng": 103.771,
    "alt": 49,
    "url": "https://network.satnogs.org/stations/4125/",
+   "https": false
+  },
+  {
+   "id": 4210,
+   "name": "NUUGS1",
+   "loc": "MN41oi · VHF / UHF",
+   "lat": 41.351655,
+   "lng": 69.204479,
+   "alt": 15,
+   "url": "https://network.satnogs.org/stations/4210/",
+   "https": false
+  },
+  {
+   "id": 4206,
+   "name": "NUUGS2",
+   "loc": "MN41oi · VHF / UHF",
+   "lat": 41.351683,
+   "lng": 69.204427,
+   "alt": 15,
+   "url": "https://network.satnogs.org/stations/4206/",
    "https": false
   },
   {
@@ -2094,13 +2084,13 @@
    "https": false
   },
   {
-   "id": 4965,
-   "name": "PISTATION-VHF_2",
-   "loc": "CN99cf · VHF",
+   "id": 4825,
+   "name": "PISTATION-VHF",
+   "loc": "CN99cf · VHF / UHF / L",
    "lat": 49.23156330169167,
    "lng": -121.75928951127115,
    "alt": 20,
-   "url": "https://network.satnogs.org/stations/4965/",
+   "url": "https://network.satnogs.org/stations/4825/",
    "https": false
   },
   {
@@ -2394,6 +2384,16 @@
    "https": false
   },
   {
+   "id": 5404,
+   "name": "SP0JPL - Turnstile",
+   "loc": "KN19ax · UHF",
+   "lat": 49.97,
+   "lng": 22.03,
+   "alt": 250,
+   "url": "https://network.satnogs.org/stations/5404/",
+   "https": false
+  },
+  {
    "id": 5332,
    "name": "SP2OFR",
    "loc": "JO93jj · VHF / UHF",
@@ -2451,6 +2451,16 @@
    "lng": 121.18752,
    "alt": 150,
    "url": "https://network.satnogs.org/stations/3655/",
+   "https": false
+  },
+  {
+   "id": 3794,
+   "name": "SPUTNIX-VHF/UHF-Murmansk",
+   "loc": "KP68mw · VHF / UHF",
+   "lat": 68.955,
+   "lng": 33.062,
+   "alt": 203,
+   "url": "https://network.satnogs.org/stations/3794/",
    "https": false
   },
   {
@@ -2661,6 +2671,16 @@
    "lng": -114.25582,
    "alt": 1228,
    "url": "https://network.satnogs.org/stations/5290/",
+   "https": false
+  },
+  {
+   "id": 1156,
+   "name": "VA2WBT - Montréal, Canada",
+   "loc": "FN35em · UHF",
+   "lat": 45.536682,
+   "lng": -73.619774,
+   "alt": 70,
+   "url": "https://network.satnogs.org/stations/1156/",
    "https": false
   },
   {
@@ -2951,6 +2971,16 @@
    "lng": -154.892,
    "alt": 15,
    "url": "https://network.satnogs.org/stations/3027/",
+   "https": false
+  },
+  {
+   "id": 5210,
+   "name": "WHS-SN-VHF",
+   "loc": "JO31lj · VHF",
+   "lat": 51.3939,
+   "lng": 6.978,
+   "alt": 122,
+   "url": "https://network.satnogs.org/stations/5210/",
    "https": false
   },
   {
