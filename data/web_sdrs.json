@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:22:11+00:00",
+ "updated": "2026-12-29T01:46:41+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -215,6 +215,14 @@
    "lon": 22.4743
   },
   {
+   "name": "SV4BFB's WebSDR in Trigona, Mouzaki Karditsas Central HELLAS",
+   "url": "http://sv4bfb.ddns.net/",
+   "loc": "",
+   "https": false,
+   "lat": 39.3984,
+   "lon": 21.6337
+  },
+  {
    "name": "Websdr Receiver Operated by SV2HNH",
    "url": "http://sv2hnh.no-ip.org:8901/",
    "loc": "",
@@ -271,7 +279,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -391,7 +399,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -421,14 +429,6 @@
    "https": false,
    "lat": 43.7727,
    "lon": -70.4545
-  },
-  {
-   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
-   "url": "http://websdr.ns0.it:8902/",
-   "loc": "",
-   "https": false,
-   "lat": 40.8561,
-   "lon": 14.4622
   },
   {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
@@ -519,7 +519,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -897,6 +897,22 @@
    "lon": 7.62
   },
   {
+   "name": "VK4DL/SDR1",
+   "url": "https://sdr.vk4dl.com/",
+   "loc": "VK4DL",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
+  },
+  {
+   "name": "VK4DL/SDR2",
+   "url": "https://sdr2.vk4dl.com/",
+   "loc": "VK4DL",
+   "https": true,
+   "lat": -20.378674717558038,
+   "lon": 148.60907337265698
+  },
+  {
    "name": "Tango Sierra Charlie - HIGH WAVES to survey - Milan Italy",
    "url": "http://tsc-radio.ddns.net/",
    "loc": "TSC Tango Sierra Charlie",
@@ -1241,6 +1257,14 @@
    "lon": 9.448133
   },
   {
+   "name": "[EA8EE-34RC088]",
+   "url": "http://ea8ee.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 27.76307141772238,
+   "lon": -15.60191184930471
+  },
+  {
    "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
    "url": "http://14482babelsberg.dnshome.de/",
    "loc": "",
@@ -1575,14 +1599,6 @@
    "https": false,
    "lat": 51.8915655,
    "lon": 12.7626626
-  },
-  {
-   "name": "HB9HRL",
-   "url": "https://sdrwifi.gaialabs.ch/",
-   "loc": "",
-   "https": true,
-   "lat": 47.0390700080659,
-   "lon": 6.97286126193236
   },
   {
    "name": "DO3DO",
@@ -2025,14 +2041,6 @@
    "lon": 11.1822242663052
   },
   {
-   "name": "VK4DL/SDR2",
-   "url": "https://sdr2.vk4dl.com/",
-   "loc": "",
-   "https": true,
-   "lat": -20.378674717558038,
-   "lon": 148.60907337265698
-  },
-  {
    "name": "PI1UTR WebSDR",
    "url": "http://websdr.pi1utr.hamnet.nl:8073/",
    "loc": "",
@@ -2417,14 +2425,6 @@
    "lon": -4.703346760422051
   },
   {
-   "name": "14MD30 - CB + PMR + HAM + AIR",
-   "url": "http://86.227.213.137:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 43.8014,
-   "lon": 4.4612
-  },
-  {
    "name": "SP9IPZ Jaworzno",
    "url": "https://sdr.sp9ipz.pl/",
    "loc": "",
@@ -2551,6 +2551,14 @@
    "https": false,
    "lat": 37.02603304273152,
    "lon": 22.117131734678534
+  },
+  {
+   "name": "SDRv4, Radiora Multiscan, (MARKI) All Band",
+   "url": "http://gtrproject.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 52.3265506809089,
+   "lon": 21.1078517988069
   },
   {
    "name": "SDR Košutnjak",
@@ -2793,14 +2801,6 @@
    "lon": 8.636786
   },
   {
-   "name": "KD0BQS",
-   "url": "https://rx.kd0bqs.com/",
-   "loc": "",
-   "https": true,
-   "lat": 38.424657102434004,
-   "lon": -90.42908669772822
-  },
-  {
    "name": "RundFunk Richard's OpenWebRX - HF/UHF/VHF/QO-100",
    "url": "http://sdrmaarssen.nl:8073/",
    "loc": "",
@@ -2985,14 +2985,6 @@
    "lon": -0.57982
   },
   {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
-  },
-  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -3049,6 +3041,14 @@
    "lon": 5.81356271883628
   },
   {
+   "name": "SDR São José do Rio Preto, SP, Brasil - PU2XZL -HF-CB-10m-VHF-2m",
+   "url": "http://sdrsjriopreto.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -20.7556479129044,
+   "lon": -49.3301090052156
+  },
+  {
    "name": "SQ7IQO",
    "url": "http://bmbm-home.com:8073/",
    "loc": "",
@@ -3087,14 +3087,6 @@
    "https": false,
    "lat": 46.9,
    "lon": 7.24
-  },
-  {
-   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
-   "url": "http://ea1ios.serveftp.com/",
-   "loc": "",
-   "https": false,
-   "lat": 43.53716641562759,
-   "lon": -5.648042322826474
   },
   {
    "name": "RCC01 HF/VHF/UHF Danville, CA",
@@ -3175,14 +3167,6 @@
    "https": true,
    "lat": 53.82714,
    "lon": 9.94113
-  },
-  {
-   "name": "RX 0-30 MHZ - IZ6KCQ - ACTIVE LOOP ANTENNA - MULTI USER -",
-   "url": "http://iz6kcq.duckdns.org:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 42.44498623811424,
-   "lon": 14.169014854021711
   },
   {
    "name": "CB0ARO",
@@ -3279,6 +3263,14 @@
    "https": false,
    "lat": 42.4768714735401,
    "lon": 14.1814866065979
+  },
+  {
+   "name": "OK1KUR",
+   "url": "https://sdr.radioklub.fel.cvut.cz/",
+   "loc": "",
+   "https": true,
+   "lat": 50.10292,
+   "lon": 14.39332
   },
   {
    "name": "WebSDR Merkelbeek",
@@ -3617,6 +3609,14 @@
    "lon": 17.196396
   },
   {
+   "name": "SDR C4FM-MALLORCA",
+   "url": "http://eb6acd.ddns.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 39.600289,
+   "lon": 2.613902
+  },
+  {
    "name": "SV3DVO  Center City Patras",
    "url": "https://sv3dvo.ddns.net/",
    "loc": "",
@@ -3727,14 +3727,6 @@
    "https": true,
    "lat": 51.484251496254416,
    "lon": 7.081885499209634
-  },
-  {
-   "name": "SV1EFA",
-   "url": "https://sdr.sv1efa-radio.com/",
-   "loc": "",
-   "https": true,
-   "lat": 37.92913244322806,
-   "lon": 23.63744676277247
   },
   {
    "name": "VK5HW-OWx",
@@ -3881,28 +3873,12 @@
    "lon": -111.81120631529461
   },
   {
-   "name": "*** UNDER MANTENANCE ***  IZ7QEB WebReceiver 0 - 30 MHz  ---  www.iz7qeb.it  *** UNDER MANTENANCE ***",
-   "url": "https://sdr.iz7qeb.keenetic.link/",
-   "loc": "",
-   "https": true,
-   "lat": 40.54685729807277,
-   "lon": 17.97090309310987
-  },
-  {
    "name": "Liga de Amadores Brasileiros de Rádio Emissão - LABRE-PE",
    "url": "https://sdr.labre-pe.org.br/",
    "loc": "",
    "https": true,
    "lat": -8.13672526935597,
    "lon": -34.9138554837633
-  },
-  {
-   "name": "Imperial, CA SDR",
-   "url": "http://imperialsdr.duckdns.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 32.86889580980265,
-   "lon": -115.56912925800458
   },
   {
    "name": "<span style=\"color: #ffffff; font-weight: bold; font-family: Arial, sans-serif;\">   PADDY </span>",
@@ -4015,6 +3991,30 @@
    "https": true,
    "lat": 20.674091803359257,
    "lon": 105.33144721367748
+  },
+  {
+   "name": "IU2MCH HF-VHF-UHF-Air Band",
+   "url": "https://iu2mch.duckdns.org/",
+   "loc": "",
+   "https": true,
+   "lat": 45.464805,
+   "lon": 9.094794
+  },
+  {
+   "name": "DL6ED",
+   "url": "http://xx2i3jbw03njzqwf.myfritz.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 51.331470229403386,
+   "lon": 7.020614855712171
+  },
+  {
+   "name": "XV9HM",
+   "url": "https://rxhn.hmpepca.com/",
+   "loc": "",
+   "https": true,
+   "lat": 20.98733315167289,
+   "lon": 105.82773411156478
   }
  ]
 }
