@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script defer src="js/analytics.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){if(location.hostname==='samotech.github.io'){if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}var p=location.pathname.replace(/^\/Radio\/?/,'/');location.replace('https://ossama-hashim.cv/tools/radio'+(p==='/'?'/':p)+location.search+location.hash);}})();</script>
+<script>(function(){if(location.hostname==='samotech.github.io'){if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope&&/\/radio(\/|$)/i.test(r.scope))r.unregister();});});}var p=location.pathname.replace(/^\/Radio\/?/,'/');location.replace('https://ossama-hashim.cv/tools/radio'+(p==='/'?'/':p)+location.search+location.hash);}})();</script>
 <meta name="theme-color" content="#062e36">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://samotech.github.io/Radio/">
