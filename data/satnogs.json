@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T06:02:07+00:00",
+ "updated": "2026-12-30T14:05:50+00:00",
  "source": "SatNOGS network (https://network.satnogs.org/)",
- "count": 313,
+ "count": 306,
  "stations": [
   {
    "id": 3944,
@@ -31,16 +31,6 @@
    "lng": -2.646,
    "alt": 75,
    "url": "https://network.satnogs.org/stations/3056/",
-   "https": false
-  },
-  {
-   "id": 5055,
-   "name": "329CZ144",
-   "loc": "JN99bu · VHF / UHF",
-   "lat": 49.842978,
-   "lng": 18.16456,
-   "alt": 230,
-   "url": "https://network.satnogs.org/stations/5055/",
    "https": false
   },
   {
@@ -184,6 +174,16 @@
    "https": false
   },
   {
+   "id": 6,
+   "name": "Apomahon",
+   "loc": "KM18ub · UHF",
+   "lat": 38.048,
+   "lng": 23.739,
+   "alt": 104,
+   "url": "https://network.satnogs.org/stations/6/",
+   "https": false
+  },
+  {
    "id": 1492,
    "name": "Archenhold",
    "loc": "JO62rl · VHF",
@@ -281,16 +281,6 @@
    "lng": 151.143912,
    "alt": 210,
    "url": "https://network.satnogs.org/stations/4961/",
-   "https": false
-  },
-  {
-   "id": 4856,
-   "name": "biGS",
-   "loc": "PM95rn · VHF / UHF",
-   "lat": 35.57,
-   "lng": 139.433,
-   "alt": 100,
-   "url": "https://network.satnogs.org/stations/4856/",
    "https": false
   },
   {
@@ -1024,6 +1014,16 @@
    "https": false
   },
   {
+   "id": 3412,
+   "name": "HB9MFL-S-Band",
+   "loc": "JN37tf · S",
+   "lat": 47.212456,
+   "lng": 7.621808,
+   "alt": 5,
+   "url": "https://network.satnogs.org/stations/3412/",
+   "https": false
+  },
+  {
    "id": 2925,
    "name": "hb9mfl_2m-Band",
    "loc": "JN37tf · VHF",
@@ -1121,46 +1121,6 @@
    "lng": 130.929218,
    "alt": 30,
    "url": "https://network.satnogs.org/stations/2370/",
-   "https": false
-  },
-  {
-   "id": 5049,
-   "name": "JF6FYI Nishikazu_KitaKyushu_3-ele Yagi (UHF)",
-   "loc": "PM53kv · UHF",
-   "lat": 33.895,
-   "lng": 130.84,
-   "alt": 10,
-   "url": "https://network.satnogs.org/stations/5049/",
-   "https": false
-  },
-  {
-   "id": 5242,
-   "name": "JF6FYI Nishikazu_KitaKyushu_Helical (L_S)",
-   "loc": "PM53kv · L / S",
-   "lat": 33.895,
-   "lng": 130.84,
-   "alt": 10,
-   "url": "https://network.satnogs.org/stations/5242/",
-   "https": false
-  },
-  {
-   "id": 4394,
-   "name": "JF6FYI Nishikazu_KitaKyushu_QFH (UHF)",
-   "loc": "PM53kv · UHF",
-   "lat": 33.895,
-   "lng": 130.84,
-   "alt": 10,
-   "url": "https://network.satnogs.org/stations/4394/",
-   "https": false
-  },
-  {
-   "id": 4434,
-   "name": "JF6FYI Nishikazu_KitaKyushu_QFH (VHF)",
-   "loc": "PM53kv · VHF",
-   "lat": 33.895,
-   "lng": 130.84,
-   "alt": 10,
-   "url": "https://network.satnogs.org/stations/4434/",
    "https": false
   },
   {
@@ -2037,8 +1997,8 @@
    "id": 5061,
    "name": "Peters-GS1",
    "loc": "PM37ki · UHF",
-   "lat": 37.370276,
-   "lng": 126.872024,
+   "lat": 37.37,
+   "lng": 126.872,
    "alt": 52,
    "url": "https://network.satnogs.org/stations/5061/",
    "https": false
@@ -2564,6 +2524,16 @@
    "https": false
   },
   {
+   "id": 3161,
+   "name": "TA2NMU #3 (Turnstile)",
+   "loc": "KN91pa · UHF",
+   "lat": 41.0053,
+   "lng": 39.2978,
+   "alt": 490,
+   "url": "https://network.satnogs.org/stations/3161/",
+   "https": false
+  },
+  {
    "id": 1616,
    "name": "TA2NMU (QFH-South)",
    "loc": "KM69kw · UHF",
@@ -2784,36 +2754,6 @@
    "https": false
   },
   {
-   "id": 3244,
-   "name": "VK4JBE-TESTING",
-   "loc": "QG62mm · UHF",
-   "lat": -27.492,
-   "lng": 153.069,
-   "alt": 29,
-   "url": "https://network.satnogs.org/stations/3244/",
-   "https": false
-  },
-  {
-   "id": 1936,
-   "name": "VK4JBE-UHF",
-   "loc": "QG62mm · UHF",
-   "lat": -27.492,
-   "lng": 153.069,
-   "alt": 29,
-   "url": "https://network.satnogs.org/stations/1936/",
-   "https": false
-  },
-  {
-   "id": 1946,
-   "name": "VK4JBE-VHF",
-   "loc": "QG62mm · VHF",
-   "lat": -27.492,
-   "lng": 153.069,
-   "alt": 29,
-   "url": "https://network.satnogs.org/stations/1946/",
-   "https": false
-  },
-  {
    "id": 1330,
    "name": "VK5ALG VHF",
    "loc": "PF95hd · VHF",
@@ -2871,26 +2811,6 @@
    "lng": 77.5417,
    "alt": 900,
    "url": "https://network.satnogs.org/stations/2987/",
-   "https": false
-  },
-  {
-   "id": 5417,
-   "name": "VU2TIO-BBB",
-   "loc": "MK97bo · VHF / UHF",
-   "lat": 17.599,
-   "lng": 78.127,
-   "alt": 550,
-   "url": "https://network.satnogs.org/stations/5417/",
-   "https": false
-  },
-  {
-   "id": 4254,
-   "name": "VU3IPU - Varun",
-   "loc": "MK82sx · VHF / UHF",
-   "lat": 12.991308,
-   "lng": 77.576969,
-   "alt": 919,
-   "url": "https://network.satnogs.org/stations/4254/",
    "https": false
   },
   {
@@ -3051,6 +2971,16 @@
    "lng": -111.177,
    "alt": 1359,
    "url": "https://network.satnogs.org/stations/4615/",
+   "https": false
+  },
+  {
+   "id": 5345,
+   "name": "YetiBadger.com - SAT1",
+   "loc": "DM79ni · VHF / UHF",
+   "lat": 39.37,
+   "lng": -104.86,
+   "alt": 1900,
+   "url": "https://network.satnogs.org/stations/5345/",
    "https": false
   },
   {
