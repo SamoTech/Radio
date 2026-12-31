@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:20:40+00:00",
+ "updated": "2026-12-31T23:27:30+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -431,14 +431,6 @@
    "lon": -0.371181
   },
   {
-   "name": "WEB SDR station by SV8FXN in NAXOS island GREECE",
-   "url": "http://sv8fxn-naxos.ddns.net:8901/",
-   "loc": "",
-   "https": false,
-   "lat": 37.0639,
-   "lon": 25.4708
-  },
-  {
    "name": "WEBSDR @ N8MDP in Cleveland, Ohio USA",
    "url": "http://n8mdp.ddns.net:8904/",
    "loc": "",
@@ -589,6 +581,14 @@
    "https": false,
    "lat": -34.5189,
    "lon": -58.7045
+  },
+  {
+   "name": "Experimental WEB-SDR Server by SV2YJ in Alexandria GREECE. Pocket RxTx supported.",
+   "url": "http://hamradio.sv2yj.live:8901/",
+   "loc": "",
+   "https": false,
+   "lat": 40.6061,
+   "lon": 22.4622
   },
   {
    "name": "Northern Utah WebSDR - Salt Lake metro area VHF/UHF",
@@ -895,6 +895,14 @@
    "https": false,
    "lat": -25.849266,
    "lon": -53.331645
+  },
+  {
+   "name": "DK0OD - WebSDR",
+   "url": "http://websdr.dk0od.de:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 48.424016,
+   "lon": 11.268346
   },
   {
    "name": "WebSDR Halle an der Saale (Germany) DM2NT",
@@ -1209,6 +1217,14 @@
    "lon": 9.448133
   },
   {
+   "name": "Potsdam Babelsberg in Brandenburg🌹 0-30MHz",
+   "url": "http://14482babelsberg.dnshome.de/",
+   "loc": "",
+   "https": false,
+   "lat": 52.3891166184068,
+   "lon": 13.093711234217
+  },
+  {
    "name": "22dx.ru",
    "url": "http://sdr.22dx.ru:8073/",
    "loc": "",
@@ -1409,6 +1425,22 @@
    "lon": 10.748903
   },
   {
+   "name": "LW6DSM",
+   "url": "http://lw6dsm.sytes.net:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -34.5903385739189,
+   "lon": -58.393383528043934
+  },
+  {
+   "name": "M8YRT OWRX No.1",
+   "url": "http://wr15.duckdns.org:8072/",
+   "loc": "",
+   "https": false,
+   "lat": 52.30364085012328,
+   "lon": -2.5920612545963295
+  },
+  {
    "name": "DL1RMT",
    "url": "http://home.gettoweb.de:8073/",
    "loc": "",
@@ -1503,6 +1535,14 @@
    "https": false,
    "lat": 51.8915655,
    "lon": 12.7626626
+  },
+  {
+   "name": "HB9HRL",
+   "url": "https://sdrwifi.gaialabs.ch/",
+   "loc": "",
+   "https": true,
+   "lat": 47.0390700080659,
+   "lon": 6.97286126193236
   },
   {
    "name": "DO3DO",
@@ -1945,14 +1985,6 @@
    "lon": -122.43365147910762
   },
   {
-   "name": "SDRplay (Antenna: Long Wire and 1:9 Balun)",
-   "url": "http://sdrtoyb.ddns.net:8074/",
-   "loc": "",
-   "https": false,
-   "lat": 60.5680861,
-   "lon": 9.1027427
-  },
-  {
    "name": "ni5f-2",
    "url": "http://72.170.239.252:8082/",
    "loc": "",
@@ -2337,6 +2369,14 @@
    "lon": 5.47165437380621
   },
   {
+   "name": "LU1XA Radio Club Rio Gallegos",
+   "url": "http://138.118.215.154:8073/",
+   "loc": "",
+   "https": false,
+   "lat": -51.68000987480535,
+   "lon": -69.21657773703642
+  },
+  {
    "name": "S50SL",
    "url": "https://sdr.sluga.eu/",
    "loc": "",
@@ -2487,6 +2527,14 @@
    "https": false,
    "lat": 51.1370897321692,
    "lon": 16.7917336492992
+  },
+  {
+   "name": "SR4DON OLSZTYN/POLAND 70cm/2m/4m/6m/8m/10-15m",
+   "url": "https://1.websdr.jestok.com/",
+   "loc": "",
+   "https": true,
+   "lat": 53.7395098759501,
+   "lon": 20.5079901026012
   },
   {
    "name": "Серпуховский WEB SDR",
@@ -2817,14 +2865,6 @@
    "lon": -0.57982
   },
   {
-   "name": "M0KVH",
-   "url": "http://m0kvh.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.92374,
-   "lon": -1.195084
-  },
-  {
    "name": "HB9AK Hoernli JN47LI",
    "url": "http://sdr.swiss-artg.ch:8088/",
    "loc": "",
@@ -2977,14 +3017,6 @@
    "lon": 23.1092246546
   },
   {
-   "name": "SDR Chapecó",
-   "url": "http://sdrchapeco.ddns.net:8181/",
-   "loc": "",
-   "https": false,
-   "lat": -27.128846453978,
-   "lon": -52.9668291916279
-  },
-  {
    "name": "Toca do Sapo 🇧🇷",
    "url": "https://websdr.frogden.org/",
    "loc": "",
@@ -3111,14 +3143,6 @@
    "https": true,
    "lat": 48.57915,
    "lon": 13.46749
-  },
-  {
-   "name": "SDR Pescara 1 Khz - 1700 Mhz Antenna AOR SA-7000",
-   "url": "http://rnestoe.myddns.me:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 42.4768714735401,
-   "lon": 14.1814866065979
   },
   {
    "name": "OK1KUR",
@@ -3473,6 +3497,14 @@
    "lon": 21.7415991658915
   },
   {
+   "name": "Thunder SDR2, Pi5, RTL-SDR V4L, Active loop K-180WLA",
+   "url": "http://thunder76.keenetic.pro:8075/",
+   "loc": "",
+   "https": false,
+   "lat": 46.14733188744403,
+   "lon": 8.780547154258626
+  },
+  {
    "name": "Henrys SDR",
    "url": "https://sdr.henry.lan64.de/",
    "loc": "",
@@ -3583,14 +3615,6 @@
    "https": true,
    "lat": 49.7734575233212,
    "lon": 4.73673122588266
-  },
-  {
-   "name": "LU9ERV  San Nicolas Bs.As. Argentina",
-   "url": "http://200.3.222.105:8073/",
-   "loc": "",
-   "https": false,
-   "lat": -33.33864750337512,
-   "lon": -60.199265956549475
   },
   {
    "name": "SV5DDT",
@@ -3849,6 +3873,14 @@
    "lon": -76.23
   },
   {
+   "name": "F4NMH",
+   "url": "https://websdr.f4nmh.fr/",
+   "loc": "",
+   "https": true,
+   "lat": 43.6,
+   "lon": 7.1
+  },
+  {
    "name": "IU2MCH HF-VHF-UHF-Air Band",
    "url": "https://iu2mch.duckdns.org/",
    "loc": "",
@@ -3921,14 +3953,6 @@
    "lon": 10.2537521748898
   },
   {
-   "name": "SV1EFA",
-   "url": "https://vaio-sdr.sv1efa-radio.com/",
-   "loc": "",
-   "https": true,
-   "lat": 37.92894557474057,
-   "lon": 23.638817662480143
-  },
-  {
    "name": "SDRKrsk",
    "url": "https://sdrkrsk.ru:8073/",
    "loc": "",
@@ -3967,30 +3991,6 @@
    "https": false,
    "lat": 38.942025587567514,
    "lon": 1.2763328326028445
-  },
-  {
-   "name": "M7HET L.O.G",
-   "url": "http://m7het.com/",
-   "loc": "",
-   "https": false,
-   "lat": 51.66379,
-   "lon": -1.17336
-  },
-  {
-   "name": "HK5F | Cali - Colombia | FJ13rk",
-   "url": "https://openwebrx.franciscolam.com/",
-   "loc": "",
-   "https": true,
-   "lat": 3.4230408265189785,
-   "lon": -76.55124226293809
-  },
-  {
-   "name": "SRDL WEB SDR",
-   "url": "http://srdlwebsdr.ddns.net:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 50.61544467118773,
-   "lon": 3.2332927134824097
   }
  ]
 }
