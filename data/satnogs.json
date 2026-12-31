@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T14:05:50+00:00",
+ "updated": "2026-12-31T06:03:20+00:00",
  "source": "SatNOGS network (https://network.satnogs.org/)",
- "count": 306,
+ "count": 312,
  "stations": [
   {
    "id": 3944,
@@ -174,16 +174,6 @@
    "https": false
   },
   {
-   "id": 6,
-   "name": "Apomahon",
-   "loc": "KM18ub · UHF",
-   "lat": 38.048,
-   "lng": 23.739,
-   "alt": 104,
-   "url": "https://network.satnogs.org/stations/6/",
-   "https": false
-  },
-  {
    "id": 1492,
    "name": "Archenhold",
    "loc": "JO62rl · VHF",
@@ -281,6 +271,16 @@
    "lng": 151.143912,
    "alt": 210,
    "url": "https://network.satnogs.org/stations/4961/",
+   "https": false
+  },
+  {
+   "id": 4856,
+   "name": "biGS",
+   "loc": "PM95rn · VHF / UHF",
+   "lat": 35.57,
+   "lng": 139.433,
+   "alt": 100,
+   "url": "https://network.satnogs.org/stations/4856/",
    "https": false
   },
   {
@@ -784,16 +784,6 @@
    "https": false
   },
   {
-   "id": 2202,
-   "name": "EU1AEM",
-   "loc": "KO33mv · VHF",
-   "lat": 53.902,
-   "lng": 27.047,
-   "alt": 280,
-   "url": "https://network.satnogs.org/stations/2202/",
-   "https": false
-  },
-  {
    "id": 1167,
    "name": "F1SXJ",
    "loc": "JN16xc · VHF / UHF",
@@ -1084,6 +1074,16 @@
    "https": false
   },
   {
+   "id": 2861,
+   "name": "IU0JIW",
+   "loc": "JN61hl · UHF / VHF",
+   "lat": 41.498897,
+   "lng": 12.629148,
+   "alt": 65,
+   "url": "https://network.satnogs.org/stations/2861/",
+   "https": false
+  },
+  {
    "id": 939,
    "name": "IU3IOK",
    "loc": "JN65co · VHF",
@@ -1121,6 +1121,16 @@
    "lng": 130.929218,
    "alt": 30,
    "url": "https://network.satnogs.org/stations/2370/",
+   "https": false
+  },
+  {
+   "id": 5292,
+   "name": "JF6FYI Nishikazu_Kumamoto_ATA(VHF)",
+   "loc": "PM52js · VHF",
+   "lat": 32.781,
+   "lng": 130.766,
+   "alt": 10,
+   "url": "https://network.satnogs.org/stations/5292/",
    "https": false
   },
   {
@@ -1301,16 +1311,6 @@
    "lng": -88.6476,
    "alt": 68,
    "url": "https://network.satnogs.org/stations/3857/",
-   "https": false
-  },
-  {
-   "id": 5259,
-   "name": "KJ5SKR Las Cruces",
-   "loc": "DM62pj · UHF",
-   "lat": 32.38,
-   "lng": -106.75,
-   "alt": 1300,
-   "url": "https://network.satnogs.org/stations/5259/",
    "https": false
   },
   {
@@ -1714,16 +1714,6 @@
    "https": false
   },
   {
-   "id": 5120,
-   "name": "NEWGENCYBERGRS",
-   "loc": "EL49xv · VHF / UHF / L",
-   "lat": 29.9146493,
-   "lng": -90.0539604,
-   "alt": 1,
-   "url": "https://network.satnogs.org/stations/5120/",
-   "https": false
-  },
-  {
    "id": 4755,
    "name": "NKUA EVRIPOS - UHF",
    "loc": "KM18tn · UHF",
@@ -2036,7 +2026,7 @@
   {
    "id": 4743,
    "name": "PISTATION-UHF",
-   "loc": "CN99cf · VHF / UHF",
+   "loc": "CN99cf · UHF",
    "lat": 49.23156330169167,
    "lng": -121.75928951127115,
    "alt": 20,
@@ -2604,6 +2594,16 @@
    "https": false
   },
   {
+   "id": 3166,
+   "name": "UVSD-SatNOGS",
+   "loc": "CN88il · UHF / VHF",
+   "lat": 48.4612,
+   "lng": -123.31053,
+   "alt": 75,
+   "url": "https://network.satnogs.org/stations/3166/",
+   "https": false
+  },
+  {
    "id": 2968,
    "name": "UX5UL",
    "loc": "KO50ei · UHF",
@@ -2631,6 +2631,26 @@
    "lng": -73.619774,
    "alt": 70,
    "url": "https://network.satnogs.org/stations/1156/",
+   "https": false
+  },
+  {
+   "id": 4497,
+   "name": "VA3HEV",
+   "loc": "FN14tg · UHF",
+   "lat": 44.255731,
+   "lng": -76.38565,
+   "alt": 110,
+   "url": "https://network.satnogs.org/stations/4497/",
+   "https": false
+  },
+  {
+   "id": 4690,
+   "name": "VA3HEV",
+   "loc": "FN14tg · S",
+   "lat": 44.255672,
+   "lng": -76.38549,
+   "alt": 110,
+   "url": "https://network.satnogs.org/stations/4690/",
    "https": false
   },
   {
@@ -2754,6 +2774,36 @@
    "https": false
   },
   {
+   "id": 3244,
+   "name": "VK4JBE-TESTING",
+   "loc": "QG62mm · UHF",
+   "lat": -27.492,
+   "lng": 153.069,
+   "alt": 29,
+   "url": "https://network.satnogs.org/stations/3244/",
+   "https": false
+  },
+  {
+   "id": 1936,
+   "name": "VK4JBE-UHF",
+   "loc": "QG62mm · UHF",
+   "lat": -27.492,
+   "lng": 153.069,
+   "alt": 29,
+   "url": "https://network.satnogs.org/stations/1936/",
+   "https": false
+  },
+  {
+   "id": 1946,
+   "name": "VK4JBE-VHF",
+   "loc": "QG62mm · VHF",
+   "lat": -27.492,
+   "lng": 153.069,
+   "alt": 29,
+   "url": "https://network.satnogs.org/stations/1946/",
+   "https": false
+  },
+  {
    "id": 1330,
    "name": "VK5ALG VHF",
    "loc": "PF95hd · VHF",
@@ -2811,6 +2861,16 @@
    "lng": 77.5417,
    "alt": 900,
    "url": "https://network.satnogs.org/stations/2987/",
+   "https": false
+  },
+  {
+   "id": 4254,
+   "name": "VU3IPU - Varun",
+   "loc": "MK82sx · VHF / UHF",
+   "lat": 12.991308,
+   "lng": 77.576969,
+   "alt": 919,
+   "url": "https://network.satnogs.org/stations/4254/",
    "https": false
   },
   {
@@ -2964,6 +3024,16 @@
    "https": false
   },
   {
+   "id": 5436,
+   "name": "YD2UUY GS",
+   "loc": "OI52fe · VHF / UHF",
+   "lat": -7.81217,
+   "lng": 110.43686,
+   "alt": 110,
+   "url": "https://network.satnogs.org/stations/5436/",
+   "https": false
+  },
+  {
    "id": 4615,
    "name": "yellowstone_yagi",
    "loc": "DN45js · UHF",
@@ -2971,16 +3041,6 @@
    "lng": -111.177,
    "alt": 1359,
    "url": "https://network.satnogs.org/stations/4615/",
-   "https": false
-  },
-  {
-   "id": 5345,
-   "name": "YetiBadger.com - SAT1",
-   "loc": "DM79ni · VHF / UHF",
-   "lat": 39.37,
-   "lng": -104.86,
-   "alt": 1900,
-   "url": "https://network.satnogs.org/stations/5345/",
    "https": false
   },
   {
