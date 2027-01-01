@@ -60,7 +60,7 @@ test('analytics loads once, keeps ads denied, and stops custom events after with
   assert.equal(commands.length, 5);
   controls[1].click();
   window.radioAtlasTrack('station_play');
-  assert.equal(window['ga-disable-G-1NG4ZXNVGD'], true);
+  assert.equal(window['ga-disable-G-Q0JDCHJVJL'], true);
   assert.equal(window.dataLayer.length, 6);
 });
 
