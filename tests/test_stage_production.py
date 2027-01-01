@@ -206,6 +206,12 @@ class ProductionStagingTests(unittest.TestCase):
                          (self.root / "data/stations.json").read_bytes())
         self.assertEqual(original, snapshot(self.root))
         MODULE.production_inventory(output)
+        rules = (output / "_redirects").read_text()
+        self.assertIn("/about.html /about 200", rules)
+        self.assertIn("/about /about.html 301", rules)
+        self.assertNotIn("/index.html /index", rules)
+        self.assertNotIn("*", rules)
+        self.assertNotIn("_redirects", MODULE.production_inventory(output))
 
     def test_current_repository_inventory_resolves(self):
         names = MODULE.production_inventory(ROOT)

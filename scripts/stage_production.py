@@ -235,7 +235,7 @@ def stage(root: Path, output: Path, *, hub: bool = False) -> dict:
         raise ValueError('Staging output must be outside the source tree')
     names = production_inventory(root)
     if hub:
-        if len(names) + 1 > PAGES_MAX_FILES:  # build-info.json is added after staging
+        if len(names) + 2 > PAGES_MAX_FILES:  # reserve build-info.json and _redirects
             raise ValueError('Cloudflare Pages Free file limit exceeded')
         for name in names:
             if (root / name).stat().st_size > PAGES_MAX_ASSET_BYTES:
@@ -264,7 +264,27 @@ def stage(root: Path, output: Path, *, hub: bool = False) -> dict:
     os.utime(output, (0, 0))
     if hub:
         production_inventory(output)
-    return {'files': len(names), 'bytes': total, 'output': str(output), 'inventory': names}
+        # Pages automatically redirects foo.html to foo. Keep each existing
+        # exact public HTML URL as the canonical 200 route, and permanently
+        # redirect the alternate extensionless path back to it. A status-200
+        # proxy applies only its first rule and never chains through another rule.
+        # No wildcard redirects and no Pages Functions / extra Worker execution.
+        rules = []
+        for name in names:
+            if not name.endswith('.html') or name.split('/')[-1] == 'index.html':
+                continue
+            clean = name[:-5]
+            if clean in names or clean + '/index.html' in names:
+                raise ValueError('Conflicting HTML routes: ' + name)
+            rules.extend((f'/{name} /{clean} 200', f'/{clean} /{name} 301'))
+        if len(rules) > 2000 or any(len(rule) > 1000 for rule in rules):
+            raise ValueError('Cloudflare Pages static redirect limit exceeded')
+        config = output / '_redirects'
+        config.write_text('# Generated from exact public Radio HTML inventory\n' + '\n'.join(rules) + '\n', encoding='utf-8')
+        config.chmod(0o644)
+        os.utime(config, (0, 0))
+        total += config.stat().st_size
+    return {'files': len(names) + int(hub), 'bytes': total, 'output': str(output), 'inventory': names}
 
 
 def main(argv=None):
