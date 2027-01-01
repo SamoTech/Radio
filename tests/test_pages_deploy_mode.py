@@ -1,4 +1,4 @@
-"""Regression gates for production push deploy vs scheduled catalog refresh."""
+"""Regression gates for scheduled catalog refresh and Cloudflare Git deployment."""
 import pathlib
 import unittest
 
@@ -21,19 +21,29 @@ class PagesDeployModeTests(unittest.TestCase):
         self.assertIn("options: [all, stations, sdr]", self.source)
         self.assertIn('echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"', self.source)
 
-    def test_code_push_deploys_without_crawler(self):
-        self.assertIn("branches: [main]", self.source)
-        self.assertIn('echo "mode=none" >> "$GITHUB_OUTPUT"', self.source)
-        self.assertEqual(self.source.count("if: steps.mode.outputs.mode != 'none'"), 3)
-        self.assertIn('run: node --check js/app.js', self.source)
+    def test_code_push_does_not_launch_legacy_deployment_or_crawler(self):
+        self.assertNotIn("\n  push:", self.source)
+        self.assertIn("run: node --check js/app.js", self.source)
+        self.assertNotIn("pages: write", self.source)
+        self.assertNotIn("scripts/pages_deploy.py", self.source)
+        self.assertNotIn("actions/upload-pages-artifact", self.source)
+        # Existing regular CI still gates pull requests and push changes.
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertIn("pull_request:", ci)
+        self.assertIn("push:", ci)
 
-    def test_deployment_and_exact_sha_verification_are_still_required(self):
-        self.assertIn("python3 scripts/pages_deploy.py", self.source)
-        self.assertIn("PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}", self.source)
-        self.assertIn("--source-sha \"$PAGES_SOURCE_SHA\"", self.source)
-        self.assertIn("needs: deploy", self.source)
+    def test_exact_merged_sha_and_cloudflare_verification_are_required(self):
+        self.assertIn('select(.merged == true) | .sha', self.source)
+        self.assertIn('needs.merge-generated.outputs.source_sha', self.source)
+        self.assertIn("scripts/stage_production.py --hub", self.source)
         self.assertIn("scripts/deployment_provenance.py stamp", self.source)
-        self.assertIn("scripts/deployment_provenance.py verify", self.source)
+        self.assertIn("scripts/deployment_provenance.py verify --cloudflare", self.source)
+
+    def test_candidate_audit_never_probes_unpublished_candidate_as_live(self):
+        audit = (ROOT / ".github/workflows/sitemap-audit.yml").read_text()
+        self.assertIn("scripts/stage_production.py --hub", audit)
+        self.assertIn("if: github.event_name == 'workflow_dispatch'", audit)
+        self.assertIn("--live", audit)
 
 
 if __name__ == "__main__":

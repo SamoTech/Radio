@@ -1,4 +1,4 @@
-name: Update data and deploy Radio Atlas
+name: Update Radio Atlas data and verify Cloudflare Pages
 
 on:
   schedule:
@@ -6,8 +6,6 @@ on:
     - cron: "17 2 * * *"
     # SDR directory, space weather and shortwave schedule: every 6 hours.
     - cron: "11 */6 * * *"
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -56,25 +54,21 @@ jobs:
           elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
           else
-            # A code/docs push publishes the existing catalog immediately.
-            # Scheduled daily station refresh and 6-hour SDR refresh remain intact.
-            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "Unexpected refresh event" >&2
+            exit 2
           fi
       # Optional last tier of the fetch strategy engine: a real Chrome TLS
       # fingerprint for hosts that fingerprint the handshake. The crawler
       # degrades gracefully when this install fails (the tier is skipped).
       - name: Install the scraper's optional curl_cffi TLS tier
-        if: steps.mode.outputs.mode != 'none'
         run: pip install "curl_cffi>=0.7"
         continue-on-error: true
       - name: Validate frontend syntax
         run: node --check js/app.js
       - name: Run selected data refresh
-        if: steps.mode.outputs.mode != 'none'
         run: python scripts/update_data.py "${{ steps.mode.outputs.mode }}"
       - name: Commit data snapshot
         id: generated
-        if: steps.mode.outputs.mode != 'none'
         run: |
           git config user.name "radio-atlas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -104,6 +98,22 @@ jobs:
               mode=$(git ls-tree "$head" -- "$file" | cut -d' ' -f1)
               [[ -z "$mode" || "$mode" == 100644 ]] || exit 7
             done < "$RUNNER_TEMP/generated-paths"
+            # Fail closed before pushing any generated candidate: old canonical
+            # URLs must remain, and the actual Hub artifact must fit Pages limits.
+            git show "$parent:sitemap.xml" > "$RUNNER_TEMP/radio-previous-sitemap.xml"
+            python3 - <<'PYCODE'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from sitemap_audit import sitemap_locs
+          previous = set(sitemap_locs((Path(os.environ["RUNNER_TEMP"]) / "radio-previous-sitemap.xml").read_text()))
+          candidate = set(sitemap_locs(Path("sitemap.xml").read_text()))
+          missing = sorted(previous - candidate)
+          if missing:
+              raise SystemExit("Generated candidate removed indexed URLs: " + ", ".join(missing))
+          PYCODE
+            python3 scripts/stage_production.py --hub --output "$RUNNER_TEMP/radio-validated-candidate"
+            python3 scripts/sitemap_audit.py --root "$RUNNER_TEMP/radio-validated-candidate"
             git push origin "$head:refs/heads/$branch"
             echo "head=$head" >> "$GITHUB_OUTPUT"
             echo "parent=$parent" >> "$GITHUB_OUTPUT"
@@ -158,8 +168,11 @@ jobs:
       pull-requests: read
       checks: read
       statuses: read
+    outputs:
+      source_sha: ${{ steps.merge.outputs.source_sha }}
     steps:
       - name: Require the validated snapshot and unchanged parent
+        id: merge
         env:
           GH_TOKEN: ${{ github.token }}
           base: main
@@ -187,94 +200,41 @@ jobs:
               .sha==$h and .total_count==(.statuses|length) and
               (.total_count==0 or (.state=="success" and all(.statuses[]; .state=="success")))
             ' >/dev/null || continue
-            gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=merge --jq .merged | grep -qx true
+            result=$(gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=merge)
+            merged_sha=$(jq -er 'select(.merged == true) | .sha' <<<"$result")
+            [[ "$merged_sha" =~ ^[0-9a-f]{40}$ ]] || exit 11
+            echo "source_sha=$merged_sha" >> "$GITHUB_OUTPUT"
             exit 0
           done
           echo "Checks incomplete. Leaving PR #$pr for review."
           exit 9
 
-  deploy:
-    timeout-minutes: 20
+  verify:
+    # Cloudflare Pages Git integration publishes main independently; no GitHub Pages deployment.
     needs: [update, merge-generated]
-    if: >-
-      always() && !cancelled() && needs.update.result == 'success' &&
-      (needs.update.outputs.head == '' || needs.merge-generated.result == 'success')
+    if: ${{ needs.merge-generated.result == 'success' && needs.merge-generated.outputs.source_sha != '' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      actions: read
-      pages: write
-      id-token: write
-    env:
-      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-    outputs:
-      source_sha: ${{ steps.source.outputs.sha }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: main
+          ref: ${{ needs.merge-generated.outputs.source_sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          package-manager-cache: false
-          node-version: "22"
-      # The published site keeps its last good release when a test fails. The live
-      # bridge test needs a third-party network and stays in Validate only.
-      - name: Test the exact source before publishing it
+      - name: Stage the exact merged main artifact as Cloudflare Pages does
         run: |
-          python -m unittest discover -s tests -p 'test_*.py'
-          node --test $(ls tests/*.test.cjs | grep -v kiwi-bridge-live)
-      - name: Stage validated public runtime assets
-        run: python3 scripts/stage_production.py --output "$RUNNER_TEMP/radio-atlas-public"
-      - name: Stamp actual checked-out source and asset digests
-        id: source
-        run: |
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python3 scripts/stage_production.py --hub --output "$RUNNER_TEMP/radio-atlas-public"
+          python3 scripts/sitemap_audit.py --root "$RUNNER_TEMP/radio-atlas-public"
           python3 scripts/deployment_provenance.py stamp --root "$RUNNER_TEMP/radio-atlas-public" --commit "$(git rev-parse HEAD)"
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - id: upload
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          name: ${{ env.PAGES_ARTIFACT_NAME }}
-          include-hidden-files: true
-          path: ${{ runner.temp }}/radio-atlas-public
-      - name: Deploy exact uploaded artifact through Pages API
-        id: deployment
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
-          PAGES_SOURCE_SHA: ${{ steps.source.outputs.sha }}
-        run: |
-          python3 scripts/pages_deploy.py \
-            --artifact-id "$PAGES_ARTIFACT_ID" \
-            --artifact-name "$PAGES_ARTIFACT_NAME" \
-            --source-sha "$PAGES_SOURCE_SHA" \
-            --descriptor "$RUNNER_TEMP/radio-atlas-public/build-info.json" \
-            --state-file "$RUNNER_TEMP/pages-deployment-${{ github.run_id }}.json"
-
-  verify:
-    if: always() && !cancelled() && needs.deploy.result == 'success'
-    needs: deploy
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ needs.deploy.outputs.source_sha }}
-      - name: Verify actual public Pages commit and asset hashes
+      - name: Verify actual Cloudflare deployment and mounted Hub catalog and sitemap
         run: |
           set -o pipefail
-          python3 scripts/deployment_provenance.py verify --commit "${{ needs.deploy.outputs.source_sha }}" --attempts 20 --delay 6 2>&1 | tee production-verification.log
-      - name: Upload deployed release verification evidence
+          python3 scripts/deployment_provenance.py verify --cloudflare --root "$RUNNER_TEMP/radio-atlas-public" --commit "$(git rev-parse HEAD)" --attempts 20 --delay 12 --deadline 540 2>&1 | tee production-verification.log
+      - name: Upload Cloudflare release verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

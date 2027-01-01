@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:27:30+00:00",
+ "updated": "2027-01-01T06:37:36+00:00",
  "source": "receiverbook.de + morria/multi-sdr fallback",
  "sources": {
   "websdr": "receiverbook.de",
@@ -255,7 +255,7 @@
    "lon": -77.1212
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.me:8901/",
    "loc": "",
    "https": false,
@@ -375,7 +375,7 @@
    "lon": 39.5455
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://108.196.236.231:8901/",
    "loc": "",
    "https": false,
@@ -405,14 +405,6 @@
    "https": false,
    "lat": 43.7727,
    "lon": -70.4545
-  },
-  {
-   "name": "Vesuvio WebSDR Station, QTH Napoli - Italy",
-   "url": "http://websdr.ns0.it:8902/",
-   "loc": "",
-   "https": false,
-   "lat": 40.8561,
-   "lon": 14.4622
   },
   {
    "name": "VHF / MW Receiver - Itajai - SC - Brazil",
@@ -495,7 +487,7 @@
    "lon": 8.71215
   },
   {
-   "name": "RTLSDR Dell Optiplex 960 EM12ho W2DB",
+   "name": "RTLSDR  EM12ho W2DB",
    "url": "http://2360.ddns.net:8901/",
    "loc": "",
    "https": false,
@@ -935,14 +927,6 @@
    "https": true,
    "lat": 46.45,
    "lon": -71.03333
-  },
-  {
-   "name": "SQ9NKX",
-   "url": "http://websdr.mateusz.pro/",
-   "loc": "",
-   "https": false,
-   "lat": 50.477450397341514,
-   "lon": 19.39835697464894
   },
   {
    "name": "S52MP",
@@ -1777,14 +1761,6 @@
    "lon": 13.5257533209869
   },
   {
-   "name": "SDR001-France-Dept31-CB-Ham-PMR&DMR",
-   "url": "http://sdr001.zapto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 43.1057703628723,
-   "lon": 0.719141014741638
-  },
-  {
    "name": "YU7OR   YT7ZT",
    "url": "http://webrx.ddns.net/",
    "loc": "",
@@ -1863,14 +1839,6 @@
    "https": false,
    "lat": 44.494008,
    "lon": 26.08125
-  },
-  {
-   "name": "HB9EUE",
-   "url": "http://websdr.hb9eue.radio:8901/",
-   "loc": "",
-   "https": false,
-   "lat": 47.44275518003912,
-   "lon": 8.32907152225073
   },
   {
    "name": "OpenWebRX+ | RTL-SDR Fake V4 | Moscow | ZAO | https://t.me/sdrzao",
@@ -2289,14 +2257,6 @@
    "lon": 12.553842125686007
   },
   {
-   "name": "CA4EWV | Vichoste's SDR | Curicó, Chile",
-   "url": "https://sdr.vichoste.cl/",
-   "loc": "",
-   "https": true,
-   "lat": -34.96744434142986,
-   "lon": -71.22345821675691
-  },
-  {
    "name": "DO1TOB WebSDR 2m/70cm",
    "url": "https://websdr.do1tob.de/",
    "loc": "",
@@ -2649,14 +2609,6 @@
    "lon": 21.74211604483649
   },
   {
-   "name": "2E0DGP WEBSDR",
-   "url": "http://sdr.ladar.club:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 53.65548338507698,
-   "lon": -2.631403032915911
-  },
-  {
    "name": "M0LHI",
    "url": "https://radio.nkpa.co.uk/",
    "loc": "",
@@ -2719,14 +2671,6 @@
    "https": false,
    "lat": 39.2940086572407,
    "lon": -8.74601459503173
-  },
-  {
-   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
-   "url": "http://sdrsevilla.hopto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 37.38336155470133,
-   "lon": -6.05557026752054
   },
   {
    "name": "IK2GWH",
@@ -2969,14 +2913,6 @@
    "lon": 7.24
   },
   {
-   "name": "EA1IOS (10-11-15-20-40m-VHF-UHF) OPERATIVO 9:00am-1:00am",
-   "url": "http://ea1ios.serveftp.com/",
-   "loc": "",
-   "https": false,
-   "lat": 43.53716641562759,
-   "lon": -5.648042322826474
-  },
-  {
    "name": "RCC01 HF/VHF/UHF Danville, CA",
    "url": "https://sdr01.ionic1k.net/",
    "loc": "",
@@ -3015,6 +2951,14 @@
    "https": false,
    "lat": 55.876590928633,
    "lon": 23.1092246546
+  },
+  {
+   "name": "SDR Chapecó",
+   "url": "http://sdrchapeco.ddns.net:8181/",
+   "loc": "",
+   "https": false,
+   "lat": -27.128846453978,
+   "lon": -52.9668291916279
   },
   {
    "name": "Toca do Sapo 🇧🇷",
@@ -3105,14 +3049,6 @@
    "lon": 12.60447
   },
   {
-   "name": "Receiver",
-   "url": "https://sdr.surrealservers.net/",
-   "loc": "",
-   "https": true,
-   "lat": 37.39837482690734,
-   "lon": -79.18129126969339
-  },
-  {
    "name": "S59EKL",
    "url": "https://sdr.s59ekl.si/",
    "loc": "",
@@ -3145,12 +3081,12 @@
    "lon": 13.46749
   },
   {
-   "name": "OK1KUR",
-   "url": "https://sdr.radioklub.fel.cvut.cz/",
+   "name": "SDR Pescara 1 Khz - 1700 Mhz Antenna AOR SA-7000",
+   "url": "http://rnestoe.myddns.me:8073/",
    "loc": "",
-   "https": true,
-   "lat": 50.10292,
-   "lon": 14.39332
+   "https": false,
+   "lat": 42.4768714735401,
+   "lon": 14.1814866065979
   },
   {
    "name": "WebSDR Merkelbeek",
@@ -3167,6 +3103,14 @@
    "https": false,
    "lat": 37.8260434864678,
    "lon": -122.00551673038895
+  },
+  {
+   "name": "ITParadies",
+   "url": "http://itparadies.duckdns.org:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 47.7306,
+   "lon": 8.7748
   },
   {
    "name": "OK2IT",
@@ -3511,14 +3455,6 @@
    "https": true,
    "lat": 50.944973,
    "lon": 13.670393
-  },
-  {
-   "name": "hispalis-sdr VHF-UHF-HF 11m CB 40m",
-   "url": "http://hispalis-sdr.hopto.org:8073/",
-   "loc": "",
-   "https": false,
-   "lat": 37.38336155470133,
-   "lon": -6.05557026752054
   },
   {
    "name": "BHRAMI OpenWebRX NEO",
@@ -3991,6 +3927,62 @@
    "https": false,
    "lat": 38.942025587567514,
    "lon": 1.2763328326028445
+  },
+  {
+   "name": "M7HET L.O.G",
+   "url": "http://m7het.com/",
+   "loc": "",
+   "https": false,
+   "lat": 51.66379,
+   "lon": -1.17336
+  },
+  {
+   "name": "HK5F | Cali - Colombia | FJ13rk",
+   "url": "https://openwebrx.franciscolam.com/",
+   "loc": "",
+   "https": true,
+   "lat": 3.4230408265189785,
+   "lon": -76.55124226293809
+  },
+  {
+   "name": "IK6IOQ - RADIO FM e DAB Zona Pescara - ik6ioq@gmail.com",
+   "url": "http://2.239.110.141/",
+   "loc": "",
+   "https": false,
+   "lat": 42.43388474134617,
+   "lon": 14.239575749210264
+  },
+  {
+   "name": "🟢Server:1 Germany NRW Kreis Recklinghausen🟢",
+   "url": "https://dnx-radio.proxvn.io.vn/8011/",
+   "loc": "",
+   "https": true,
+   "lat": 51.6508837803019,
+   "lon": 6.96945406834765
+  },
+  {
+   "name": "VU2FWW",
+   "url": "https://vu2fww-calicut.tailbf44f3.ts.net/",
+   "loc": "",
+   "https": true,
+   "lat": 11.28638502516328,
+   "lon": 75.84276330689978
+  },
+  {
+   "name": "F1JWV / FR40JM",
+   "url": "http://francedmr.ddns.net:8074/",
+   "loc": "",
+   "https": false,
+   "lat": 43.8931,
+   "lon": -0.5009
+  },
+  {
+   "name": "16BDX043 (pascal)",
+   "url": "http://87.65.188.118:8073/",
+   "loc": "",
+   "https": false,
+   "lat": 50.280753504071484,
+   "lon": 5.921694842140206
   }
  ]
 }

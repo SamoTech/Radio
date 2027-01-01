@@ -274,6 +274,33 @@ class SeoDirectoryGenerationTests(unittest.TestCase):
             else:
                 self.assertIn(page.name, canonical)
 
+    def test_existing_indexable_page_can_be_retained_as_dated_archive(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = root / "countries/dj.html"
+            page.parent.mkdir()
+            canonical = MODULE.SITE_URL + "countries/dj.html"
+            page.write_text(
+                '<html><head><title>راديو جيبوتي مباشر</title>'
+                f'<link rel="canonical" href="{canonical}">'
+                '<meta name="description" content="live">'
+                '<script type="application/ld+json">{"@type":"ItemList"}</script></head>'
+                '<header class="hero"><h1>Radio</h1></header><main><ol class="stations">'
+                '<li>Previous station</li></ol><p class="upd">2026-12-25</p></main></html>',
+                encoding="utf-8")
+            MODULE.write_sitemap(root, [MODULE.SITE_URL, canonical])
+            previous = MODULE._previous_seo_pages(root)
+            page.unlink()
+            MODULE.write_sitemap(root, [MODULE.SITE_URL])
+            MODULE._retain_missing_seo_pages(root, previous)
+            archived = page.read_text()
+            self.assertIn('data-radio-archive="true"', archived)
+            self.assertIn("2026-12-25", archived)
+            self.assertIn("Previous station", archived)
+            self.assertNotIn('application/ld+json', archived)
+            self.assertIn(canonical, MODULE._sitemap_locs(root))
+
     def test_sitemap_rebuild_prunes_stale_and_keeps_unique(self):
         stale = MODULE.SITE_URL
         (self.root / "sitemap.xml").write_text(

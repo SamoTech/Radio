@@ -20,6 +20,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://samotech.github.io/Radio/'
+HUB_BASE = 'https://ossama-hashim.cv/tools/radio/'
+PAGES_MAX_ASSET_BYTES = 25 * 1024 * 1024
+PAGES_MAX_FILES = 20_000
 REQUIRED_FILES = (
     'index.html', 'offline.html', 'about.html', 'contact.html', 'terms.html',
     'privacy.html', 'dmca.html', 'sw.js', 'manifest.webmanifest', 'robots.txt',
@@ -67,15 +70,15 @@ def public_file(root: Path, name: str) -> Path:
     return current
 
 
-def require_reference(name: str, reference: str, inventory: set[str]) -> None:
+def require_reference(name: str, reference: str, inventory: set[str], base: str = BASE) -> None:
     """Resolve a document URL; only this site's URLs are local dependencies."""
     if not reference or reference.startswith('#'):
         return
     decoded = unquote(reference)
     if '\\' in decoded or '\x00' in decoded:
         raise ValueError('Unsafe runtime reference in ' + name)
-    target = urlsplit(urljoin(BASE + name, decoded))
-    site = urlsplit(BASE)
+    target = urlsplit(urljoin(base + name, decoded))
+    site = urlsplit(base)
     if target.scheme not in ('http', 'https') or target.netloc != site.netloc:
         return
     if not target.path.startswith(site.path):
@@ -103,6 +106,13 @@ def _json(root: Path, name: str):
 
 
 def validate_references(root: Path, inventory: set[str]) -> None:
+    sitemap = ET.fromstring((root / 'sitemap.xml').read_bytes())
+    destinations = [node.text for node in sitemap.iter() if node.tag.rsplit('}', 1)[-1] == 'loc']
+    if not destinations:
+        raise ValueError('Sitemap has no destinations')
+    base = HUB_BASE if isinstance(destinations[0], str) and destinations[0].startswith(HUB_BASE) else BASE
+    def require(name, reference, _inventory):
+        require_reference(name, reference, _inventory, base)
     sw = (root / 'sw.js').read_text(encoding='utf-8')
     shell = re.search(r'\bvar SHELL\s*=\s*(\[.*?\]);', sw, re.S)
     if not shell:
@@ -111,46 +121,46 @@ def validate_references(root: Path, inventory: set[str]) -> None:
     if not isinstance(references, list) or not all(isinstance(x, str) for x in references):
         raise ValueError('Invalid Service Worker precache list')
     for reference in references:
-        require_reference('sw.js', reference, inventory)
+        require('sw.js', reference, inventory)
     for name in sorted(inventory):
         if name.endswith('.html'):
             parser = _HTMLReferences()
             parser.feed((root / name).read_text(encoding='utf-8'))
             for reference in parser.references:
-                require_reference(name, reference, inventory)
+                require(name, reference, inventory)
         elif name.endswith('.css'):
             text = (root / name).read_text(encoding='utf-8')
             for reference in re.findall(r'url\(\s*[\'"]?([^\)\'"\s]+)', text):
-                require_reference(name, reference, inventory)
+                require(name, reference, inventory)
         elif name.endswith(('.js', '.mjs')):
             text = (root / name).read_text(encoding='utf-8')
             # Fixed fetch paths are document-relative; ES import paths are module-relative.
             for module in re.findall(r"loadModule\(\s*['\"]([a-z-]+)['\"]\s*\)", text):
-                require_reference('index.html', 'js/modules/' + module + '.mjs', inventory)
+                require('index.html', 'js/modules/' + module + '.mjs', inventory)
             for reference in re.findall(r'[\'"]((?:data|js|icons|css)/[\w./-]+\.(?:json|mjs|js|css|png|svg))[\'"]', text):
-                require_reference('index.html', reference, inventory)
+                require('index.html', reference, inventory)
             for reference in re.findall(r'(?:from\s*|import\s*\()\s*[\'"](\.[^\'"]+\.mjs)[\'"]', text):
-                require_reference(name, reference, inventory)
+                require(name, reference, inventory)
     manifest = _json(root, 'manifest.webmanifest')
     for icon in manifest['icons']:
-        require_reference('manifest.webmanifest', icon['src'], inventory)
+        require('manifest.webmanifest', icon['src'], inventory)
     for key in ('start_url', 'scope'):
-        require_reference('manifest.webmanifest', manifest[key], inventory)
+        require('manifest.webmanifest', manifest[key], inventory)
     sitemap = ET.fromstring((root / 'sitemap.xml').read_bytes())
     destinations = [node.text for node in sitemap.iter() if node.tag.rsplit('}', 1)[-1] == 'loc']
     if not destinations:
         raise ValueError('Sitemap has no destinations')
     for destination in destinations:
-        if not isinstance(destination, str) or not destination.startswith(BASE):
+        if not isinstance(destination, str) or not destination.startswith(base):
             raise ValueError('Unexpected sitemap origin')
-        require_reference('sitemap.xml', destination, inventory)
+        require('sitemap.xml', destination, inventory)
     robots = (root / 'robots.txt').read_text(encoding='utf-8')
-    if 'Sitemap: ' + BASE + 'sitemap.xml' not in robots:
+    if 'Sitemap: ' + base + 'sitemap.xml' not in robots:
         raise ValueError('robots.txt must identify the public sitemap')
     catalog_manifest = _json(root, 'data/stations.manifest.json')
     if catalog_manifest.get('full') != 'data/stations.json':
         raise ValueError('Unexpected full catalog path')
-    require_reference('index.html', catalog_manifest['full'], inventory)
+    require('index.html', catalog_manifest['full'], inventory)
     version, keep = catalog_manifest.get('version'), catalog_manifest.get('keep')
     if type(version) is not int or version < 1 or type(keep) is not int or not 1 <= keep <= 100:
         raise ValueError('Invalid catalog version/retention')
@@ -213,7 +223,7 @@ def prepare_listener_catalog(root: Path) -> None:
         build_listener_catalog(Path(root) / 'data')
 
 
-def stage(root: Path, output: Path) -> dict:
+def stage(root: Path, output: Path, *, hub: bool = False) -> dict:
     root = Path(root).resolve()
     output = Path(output).absolute()
     # Refuse symlink destinations and source-tree mutation, including through parents.
@@ -224,6 +234,12 @@ def stage(root: Path, output: Path) -> dict:
     if output == root or root in output.parents or output in root.parents:
         raise ValueError('Staging output must be outside the source tree')
     names = production_inventory(root)
+    if hub:
+        if len(names) + 1 > PAGES_MAX_FILES:  # build-info.json is added after staging
+            raise ValueError('Cloudflare Pages Free file limit exceeded')
+        for name in names:
+            if (root / name).stat().st_size > PAGES_MAX_ASSET_BYTES:
+                raise ValueError('Cloudflare Pages per-file limit exceeded: ' + name)
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError('Staging output must be absent or empty: ' + str(output))
     output.mkdir(parents=True, exist_ok=True)
@@ -232,7 +248,12 @@ def stage(root: Path, output: Path) -> dict:
         source = public_file(root, name)
         destination = output / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, destination, follow_symlinks=False)
+        if hub and (name.endswith('.html') or name in ('sitemap.xml', 'robots.txt', 'llms.txt')):
+            # Only this exact old Radio mount, in public text assets. Never touch
+            # generated data, stream URLs, JavaScript, or unrelated GitHub sites.
+            destination.write_bytes(source.read_bytes().replace(BASE.encode(), HUB_BASE.encode()))
+        else:
+            shutil.copyfile(source, destination, follow_symlinks=False)
         destination.chmod(0o644)
         os.utime(destination, (0, 0))
         total += destination.stat().st_size
@@ -241,6 +262,8 @@ def stage(root: Path, output: Path) -> dict:
         os.utime(directory, (0, 0))
     output.chmod(0o755)
     os.utime(output, (0, 0))
+    if hub:
+        production_inventory(output)
     return {'files': len(names), 'bytes': total, 'output': str(output), 'inventory': names}
 
 
@@ -248,10 +271,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--hub', action='store_true', help='Stage canonical Hub URLs (also enabled in Cloudflare Pages builds)')
     args = parser.parse_args(argv)
     try:
         prepare_listener_catalog(args.root)
-        print(json.dumps(stage(args.root, args.output), indent=2))
+        print(json.dumps(stage(args.root, args.output, hub=args.hub or os.environ.get('CF_PAGES') == '1' or bool(os.environ.get('CF_PAGES_COMMIT_SHA'))), indent=2))
         return 0
     except (OSError, ValueError, KeyError, SyntaxError, ET.ParseError) as exc:
         print('Production staging error: ' + str(exc), file=sys.stderr)

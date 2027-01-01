@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 SITE = "https://samotech.github.io/Radio/"
+HUB_SITE = "https://ossama-hashim.cv/tools/radio/"
 HOST_ROOT_ROBOTS = "https://samotech.github.io/robots.txt"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 MAX_BODY = 2 * 1024 * 1024
@@ -81,13 +82,13 @@ def sitemap_locs(source):
     return locs
 
 
-def source_page(root, loc):
+def source_page(root, loc, site=SITE):
     parsed = urlsplit(loc)
-    if not loc.startswith(SITE) or parsed.scheme != "https" or parsed.netloc != "samotech.github.io":
-        raise ValueError("URL outside /Radio/ property: " + loc)
+    if not loc.startswith(site) or parsed.scheme != "https" or parsed.netloc != urlsplit(site).netloc:
+        raise ValueError("URL outside Radio property: " + loc)
     if parsed.query or parsed.fragment:
         raise ValueError("sitemap URL has query or fragment: " + loc)
-    relative = parsed.path[len("/Radio/"):]
+    relative = parsed.path[len(urlsplit(site).path):]
     if not relative or relative.endswith("/"):
         relative += "index.html"
     if ".." in Path(relative).parts:
@@ -99,9 +100,10 @@ def audit_source(root):
     root = Path(root)
     issues = []
     locs = sitemap_locs((root / "sitemap.xml").read_text(encoding="utf-8-sig"))
+    site = HUB_SITE if locs[0].startswith(HUB_SITE) else SITE
     for loc in locs:
         try:
-            path = source_page(root, loc)
+            path = source_page(root, loc, site)
             if not path.is_file():
                 issues.append({"url": loc, "reason": "HTML file not present in repository"})
                 continue
@@ -118,10 +120,10 @@ def audit_source(root):
     robots = root / "robots.txt"
     if robots.exists():
         body = robots.read_text(encoding="utf-8")
-        if "Sitemap: " + SITE + "sitemap.xml" not in body:
+        if "Sitemap: " + site + "sitemap.xml" not in body:
             issues.append({"reason": "local robots.txt has no correct project sitemap directive"})
     return {"urls": len(locs), "issues": issues,
-            "note": "Repository /Radio/robots.txt is NOT the host-root /robots.txt controlling Googlebot."}
+            "note": "The project robots.txt is not the host-root robots.txt controlling Googlebot."}
 
 
 def _fetch_once(url, timeout):
@@ -157,26 +159,28 @@ def fetch(url, timeout):
 
 
 def audit_live(locs, timeout):
+    site = HUB_SITE if locs[0].startswith(HUB_SITE) else SITE
+    host_robots = "https://" + urlsplit(site).netloc + "/robots.txt"
     report = {"sitemap": {}, "host_root_robots": {}, "pages_checked": 0,
               "recoveries": [], "issues": [], "google_search_console": "NOT VERIFIED"}
-    sitemap = fetch(SITE + "sitemap.xml", timeout)
+    sitemap = fetch(site + "sitemap.xml", timeout)
     report["sitemap"] = {k: v for k, v in sitemap.items() if k != "body"}
     if sitemap["status"] != 200 or "xml" not in sitemap["content_type"].lower():
-        report["issues"].append({"url": SITE + "sitemap.xml", "reason": "sitemap HTTP/content type"})
+        report["issues"].append({"url": site + "sitemap.xml", "reason": "sitemap HTTP/content type"})
     else:
         try:
             published = sitemap_locs(sitemap["body"])
             if set(published) != set(locs):
-                report["issues"].append({"url": SITE + "sitemap.xml",
+                report["issues"].append({"url": site + "sitemap.xml",
                                          "reason": "published sitemap differs from repository",
                                          "published_count": len(published), "source_count": len(locs)})
         except (ET.ParseError, ValueError) as exc:
-            report["issues"].append({"url": SITE + "sitemap.xml", "reason": "invalid published sitemap: " + str(exc)})
-    robots = fetch(HOST_ROOT_ROBOTS, timeout)
+            report["issues"].append({"url": site + "sitemap.xml", "reason": "invalid published sitemap: " + str(exc)})
+    robots = fetch(host_robots, timeout)
     report["host_root_robots"] = {k: v for k, v in robots.items() if k != "body"}
     report["host_root_robots"]["text"] = robots["body"][:4096]
-    if robots["status"] == 200 and "Disallow: /Radio/" in robots["body"]:
-        report["issues"].append({"url": HOST_ROOT_ROBOTS, "reason": "host root robots.txt disallows /Radio/"})
+    if robots["status"] == 200 and ("Disallow: " + urlsplit(site).path) in robots["body"]:
+        report["issues"].append({"url": host_robots, "reason": "host root robots.txt disallows Radio"})
     with ThreadPoolExecutor(max_workers=6) as executor:
         responses = list(executor.map(lambda loc: fetch(loc, timeout), locs))
     for loc, response in zip(locs, responses):
@@ -209,14 +213,14 @@ def audit_live(locs, timeout):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--live", action="store_true", help="probe public GitHub Pages, not Search Console")
+    parser.add_argument("--live", action="store_true", help="probe the source sitemap’s public site, not Search Console")
     parser.add_argument("--timeout", type=int, default=12)
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args(argv)
     try:
         local = audit_source(args.root)
         report = {"checked_at": datetime.now(timezone.utc).isoformat(),
-                  "property_scope": SITE, "source": local, "google_search_console": "NOT VERIFIED"}
+                  "property_scope": HUB_SITE if sitemap_locs((args.root / "sitemap.xml").read_text())[0].startswith(HUB_SITE) else SITE, "source": local, "google_search_console": "NOT VERIFIED"}
         if args.live:
             locs = sitemap_locs((args.root / "sitemap.xml").read_text(encoding="utf-8-sig"))
             report["live"] = audit_live(locs, args.timeout)
