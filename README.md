@@ -363,3 +363,8 @@ Pages uploads and deploys use the same unique name per workflow run/attempt. A b
 النشر يرفع مجلدًا نظيفًا من قائمة عامة معلنة، ويستبعد ملفات التطوير والاختبارات وproxy والتوثيق. نفس القائمة تنتج وصف إصدار ثابت schema2 وبصمات وأحجام كل الملفات العامة، مع تحقق streaming للكتالوج الكبير وأربع قراءات متزامنة كحد أقصى. [السياسة والقياس والتراجع](docs/PRODUCTION_ARTIFACT.md). لا تغيير واجهة أو سياسة محطات أو SW v103؛ القبول النهائي يتطلب تحقق الإنتاج على SHA الجديد.
 
 
+
+
+## Hub integration
+
+[Integration](HUB-INTEGRATION.md) · [Deployment](DEPLOYMENT.md) · [Recovery](RECOVERY.md)
