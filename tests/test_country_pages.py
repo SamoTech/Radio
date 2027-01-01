@@ -35,6 +35,7 @@ class CountryPagesTests(unittest.TestCase):
             MODULE.generate_country_pages(snapshot_path, root)
             page = (root / "countries" / "eg.html").read_text(encoding="utf-8")
             self.assertIn("راديو مصر", page)
+            self.assertIn("120 محطة في الكتالوج", page)
             self.assertIn("Radio 0", page)
             self.assertIn("#play=", page)
             self.assertIn('<script defer src="../js/analytics.js"></script>', page)
@@ -42,7 +43,7 @@ class CountryPagesTests(unittest.TestCase):
             self.assertIn('property="og:image" content="' + MODULE.SITE_URL + 'icons/icon-512.png"', page)
             # Twitter card mirrors the Open Graph set on generated pages.
             self.assertIn('<meta name="twitter:card" content="summary_large_image">', page)
-            self.assertIn('<meta name="twitter:title" content="راديو مصر مباشر — 120 محطة إذاعة | راديو أطلس">', page)
+            self.assertIn('<meta name="twitter:title" content="راديو مصر مباشر | إذاعات FM والقرآن الكريم - راديو أطلس">', page)
             self.assertIn('<meta name="twitter:image" content="' + MODULE.SITE_URL + 'icons/icon-512.png">', page)
             self.assertIn('<meta name="twitter:image:alt" content="شعار راديو أطلس">', page)
             # Crawlable cross-links between the country/genre/language hubs.

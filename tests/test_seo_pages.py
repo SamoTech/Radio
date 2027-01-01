@@ -45,6 +45,46 @@ def ld_payloads(page):
     return out
 
 
+class FocusListeningPagesTests(unittest.TestCase):
+    def test_only_reviewed_exact_identity_can_get_play_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "stations.json"
+            specs = MODULE.FOCUS_STATIONS
+            quran, radio, nogoum = specs
+            data.write_text(json.dumps(snapshot([
+                station(quran["name"], quran["stream"]),
+                station(radio["name"], "https://wrong-source.example/live"),
+                station(nogoum["name"], nogoum["stream"], cc="US"),
+            ])), encoding="utf-8")
+            MODULE.generate_focus_station_pages(data, root)
+            text = (root / "stations/quran-cairo.html").read_text()
+            self.assertIn("#play=", text)
+            self.assertIn(quran["official"], text)
+            self.assertIn("التشغيل الفعلي غير مؤكد", text)
+            for name in ("radio-9090", "nogoum-fm"):
+                missing = (root / ("stations/" + name + ".html")).read_text()
+                self.assertNotIn("#play=", missing)
+                self.assertIn("لم نجد الرابط المعتمد", missing)
+            self.assertEqual(len(MODULE._focus_sitemap_paths(root)), 3)
+            self.assertEqual(ld_payloads(text)[0]["@type"], "WebPage")
+            self.assertIn("دليل مستقل", text)
+
+    def test_pinned_station_pages_dont_claim_403_as_audio_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "stations.json"
+            d = MODULE.FOCUS_STATIONS[2]
+            data.write_text(json.dumps(snapshot([station(d["name"], d["stream"])])), encoding="utf-8")
+            (root / "stream_checks.json").write_text(json.dumps({
+                "updated":"2027-01-01T00:00:00Z", "results":{d["stream"]:{"alive":True,"code":403}}
+            }), encoding="utf-8")
+            MODULE.generate_focus_station_pages(data, root)
+            text = (root / "stations/nogoum-fm.html").read_text()
+            self.assertIn("رفض المصدر الفحص الآلي", text)
+            self.assertNotIn("استجاب المصدر لفحص آلي", text)
+
+
 class LanguageAliasNormalizationTests(unittest.TestCase):
     def test_synonyms_fold_to_one_canonical_slug(self):
         cases = {
