@@ -41,11 +41,12 @@ async function shot(page,name) {
 }
 
 (async () => {
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const browser=await chromium.launch({headless:true,executablePath:process.env.RADIO_QA_CHROMIUM||undefined,args:['--no-sandbox']});
   const context=await browser.newContext({viewport:{width:390,height:844},locale:'ar-EG',
     serviceWorkers:'allow',acceptDownloads:false});
   // These checks cover the advanced SDR view; easy mode is the listener default.
     await context.addInitScript(()=>{try{localStorage.setItem('ra-sdr-mode','pro');}catch{}});
+    await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(BASE).origin?r.continue():r.abort());
     const page=await context.newPage();
   page.on('pageerror',e=>results.errors.push('PAGE: '+e.message));
   await page.route('**/googletagmanager.com/**',r=>r.abort());
@@ -58,8 +59,15 @@ async function shot(page,name) {
     await page.locator('#grid-fm .station-card').first().waitFor({timeout:30000});
     check('First visit never downloads the full catalog',await page.evaluate(()=>
       !performance.getEntriesByType('resource').some(r=>r.name.endsWith('/data/stations.json'))));
-    check('Home opens with the country official stations',
-      await page.locator('#grid-fm .station-group').first().textContent().then(x=>x.includes('الرسمية')));
+    await page.waitForFunction(()=>window.RA_MODULES&&RA_MODULES.health&&document.querySelector('#grid-fm .station-group'));
+    check('Home groups stations by evidence rather than official classification',
+      await page.locator('#grid-fm .station-group').first().textContent().then(x=>/دليل حديث|تحتاج تجربة/.test(x)));
+    check('Evidence ranks are ascending',
+      await page.evaluate(()=>{
+        const rows=state.fm, byUrl=new Map(rows.map(s=>[s.url,s]));
+        const visible=[...document.querySelectorAll('#grid-fm .station-card')].map(el=>byUrl.get(el.dataset.stationUrl)).filter(Boolean);
+        return visible.length>0 && visible.every((s,i)=>!i||egAliveRank(visible[i-1])<=egAliveRank(s));
+      }));
     await shot(page,'01-mobile-home-ar');
     check('Arabic RTL',await page.locator('html').getAttribute('dir')==='rtl');
     const headerOverlap=await page.evaluate(()=>{
@@ -135,6 +143,13 @@ async function shot(page,name) {
     await page.waitForFunction(()=>!document.querySelector('#audio').paused
       &&document.querySelector('#audio').readyState>=2,{timeout:20000});
     check('Real HTMLAudioElement plays fixture',await page.locator('#audio').evaluate(a=>!a.paused));
+    await page.waitForFunction(url=>state.sessionPlaybackProof[url]&&document.querySelector('#audio').currentTime>=3,TEST_URL,{timeout:15000});
+    check('Media progress confirms only the fixture in this session',
+      await testCard.locator('.session-proof').textContent().then(x=>x.includes('يعمل ومؤكد في جلستك')));
+    await page.locator('#qfm').fill('');
+    await page.waitForFunction(url=>document.querySelector('#grid-fm .station-card')?.dataset.stationUrl===url,TEST_URL,{timeout:15000});
+    check('Confirmed station moves to the top of the unfiltered list',
+      await page.locator('#grid-fm .station-card').first().getAttribute('data-station-url')===TEST_URL);
     const beforeAudio=await page.evaluate(()=>({
       currentName:state.currentName,stationName:state.playbackStation&&state.playbackStation.name,
       currentTime:document.querySelector('#audio').currentTime,
