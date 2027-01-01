@@ -293,7 +293,7 @@ var STR = {
     random_aria: 'تشغيل محطة عشوائية من نتائج البحث الحالية',
     theme_aria: 'الوضع الداكن/الفاتح',
     fav_aria: 'أضف/أزل من المفضلة',
-    doc_title: 'راديو أطلس — بث مباشر وأجهزة استقبال',
+    doc_title: 'راديو مباشر FM | إذاعات مصر والعالم - راديو أطلس',
     random_station: 'محطة عشوائية',
     report_aria: 'بلّغ عن محطة مش شغالة',
     history_title: 'سجل الاستماع',
@@ -409,7 +409,7 @@ var STR = {
     random_aria: 'Play a random station from the current results',
     theme_aria: 'Toggle dark/light theme',
     fav_aria: 'Add/remove station from favorites',
-    doc_title: 'Radio Atlas — live radio & receivers',
+    doc_title: 'Radio Atlas | Live radio, Egypt stations & SDR',
     random_station: 'Random station',
     report_aria: 'Report a broken station',
     history_title: 'Recently played',
@@ -2405,6 +2405,12 @@ function initUI() {
   setInterval(function () { if (state.activeTab === 'map') renderMap(); }, 60000);
 }
 
+// Guide links open a specific tab without selecting or connecting a receiver.
+function openInitialGuideTab(hash) {
+  var target = {'#sdr':'sdr','#map':'map','#egypt':'eg','#arabic':'ar','#religious':'rel'};
+  if (Object.prototype.hasOwnProperty.call(target, hash)) switchTab(target[hash]);
+}
+
 function init() {
   state.favs = loadFavs();
   state.history = loadHistory();
@@ -2420,6 +2426,10 @@ function init() {
     setLang(savedLang === 'en' ? 'en' : 'ar');
   } catch (e) { setLang('ar'); }
   bootCatalog();
+  openInitialGuideTab((window.location && window.location.hash) || "");
+  window.addEventListener("hashchange", function () {
+    openInitialGuideTab((window.location && window.location.hash) || "");
+  });
   // SDR-12 perf: صندوق الزائر والموقع غير حرجان للاقلاع — نفس نمط محمّل الكتالوج.
   if (window.requestIdleCallback) {
     window.requestIdleCallback(function () { initVisitorBox(); initVisitorGeo(); });

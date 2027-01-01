@@ -769,3 +769,15 @@ test('player resume and direct play share the same safe source builder', () => {
   assert.match(player, /state\.playbackIndex < state\.playbackSources\.length/);
   assert.match(player, /generation !== state\.playbackGeneration/);
 });
+
+test('guide hashes open only known UI tabs and never consume station share links', () => {
+  const original = sandbox.switchTab;
+  const calls = [];
+  sandbox.switchTab = x => calls.push(x);
+  try {
+    for (const hash of ['#sdr', '#map', '#egypt', '#arabic', '#religious', '#play=https%3A%2F%2Fexample.test', '#__proto__', '#unknown']) {
+      sandbox.openInitialGuideTab(hash);
+    }
+    assert.deepEqual(calls, ['sdr','map','eg','ar','rel']);
+  } finally { sandbox.switchTab = original; }
+});

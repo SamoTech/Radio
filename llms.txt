@@ -1,6 +1,6 @@
 # Radio Atlas (راديو أطلس)
 
-> Radio Atlas is an Arabic/English web app (PWA) for searching and listening live to more than 50,000 Arabic and worldwide radio stations, with a directory of online SDR receivers (KiwiSDR, WebSDR, OpenWebRX) and a shortwave broadcast schedule. Stations can be browsed by country, language, and genre, with instant in-browser playback and no account required.
+> Radio Atlas is an Arabic/English web app (PWA) for searching thousands of cataloged Arabic and worldwide radio stations and listening to available live streams, with a directory of online SDR receivers (KiwiSDR, WebSDR, OpenWebRX) and a shortwave broadcast schedule. Stations can be browsed by country, language, and genre, with in-browser playback when a source is available and no account required.
 
 Radio Atlas does not host any broadcast. It indexes and plays publicly announced sources from their owners, such as Radio-Browser, KiwiSDR, receiverbook.de, NOAA SWPC, EIBI, and wspr.live. The station catalog is refreshed daily and SDR receiver data every 6 hours. The interface is Arabic (RTL) by default with a full English option.
 
@@ -27,3 +27,10 @@ Radio Atlas does not host any broadcast. It indexes and plays publicly announced
 
 - [Sitemap](https://samotech.github.io/Radio/sitemap.xml): every indexable page, including all country, genre, and language landing pages.
 - [Source code](https://github.com/SamoTech/Radio): the open-source repository behind the site.
+
+## Focused listening and SDR guides
+- [Quran Radio Cairo](https://samotech.github.io/Radio/stations/quran-cairo.html): independent listening guide and official source.
+- [Radio 9090](https://samotech.github.io/Radio/stations/radio-9090.html): listening guide and broadcaster program source.
+- [Nogoum FM 100.6](https://samotech.github.io/Radio/stations/nogoum-fm.html): listening guide and official stream page.
+- [WebSDR and shortwave radio (Arabic)](https://samotech.github.io/Radio/guides/websdr-ar.html): practical reception guidance.
+- [WebSDR online (English)](https://samotech.github.io/Radio/guides/websdr-online.html): a beginner's guide to public receivers and shortwave.

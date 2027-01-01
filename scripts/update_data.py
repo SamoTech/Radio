@@ -430,10 +430,10 @@ def _cp_crumbs_html(trail):
 
 
 def _cp_head(title, description, canonical, lang="ar", alternates=None,
-             graph=None, asset_prefix="../"):
+             graph=None, asset_prefix="../", page_type="CollectionPage"):
     collection = {
         "@context": "https://schema.org",
-        "@type": "CollectionPage",
+        "@type": page_type,
         "name": title,
         "description": description,
         "url": canonical,
@@ -653,6 +653,100 @@ def _prune_stale_pages(pages_dir, keep):
     return removed
 
 
+# Small, reviewed, high-intent listening guides (not mass-generated doorway pages).
+FOCUS_STATIONS = (
+    {
+        "slug": "quran-cairo", "name": "إذاعة القرآن الكريم من القاهرة",
+        "stream": "https://stream.radiojar.com/8s5u5tpdtwzuv",
+        "official": "https://misrquran.gov.eg/",
+        "title": "إذاعة القرآن الكريم من القاهرة بث مباشر | راديو أطلس",
+        "description": "دليل الاستماع إلى إذاعة القرآن الكريم من القاهرة عبر الإنترنت، مع رابط التشغيل في راديو أطلس والموقع الرسمي، وطريقة التعامل مع انقطاع البث.",
+        "intro": "إذاعة القرآن الكريم من القاهرة إذاعة مصرية متخصصة في تلاوة القرآن الكريم والبرامج الدينية. عند البحث عن تلاوات مباشرة من مصر، تأكد من اختيار إذاعة القاهرة وليس محطة تلاوات أخرى تحمل اسمًا مشابهًا.",
+        "details": "للاستماع من خارج مصر استخدم البث عبر الإنترنت. إذا كنت تستمع من جهاز FM في مصر، فالتردد والتغطية يختلفان حسب المدينة؛ راجع الجهة الرسمية. يعرض راديو أطلس أيضًا أجهزة استقبال الموجات المتوسطة والعالمية، لكنها طريقة استقبال مختلفة عن البث عبر الإنترنت.",
+        "more": "../genres/quran.html", "more_label": "تصفح إذاعات القرآن الكريم الأخرى",
+    },
+    {
+        "slug": "radio-9090", "name": "راديو 9090 — Radio 9090 FM",
+        "stream": "https://9090streaming.mobtada.com/9090FMEGYPT",
+        "official": "https://www.9090.fm/",
+        "title": "راديو 9090 مباشر أون لاين | راديو أطلس",
+        "description": "دليل الاستماع لراديو 9090 من مصر عبر المتصفح، مع رابط مشغل راديو أطلس والموقع الرسمي لمواعيد البرامج والأخبار.",
+        "intro": "راديو 9090 إذاعة مصرية تقدم برامج حوارية وأخبارًا وبرامج ترفيهية. استخدم هذا الدليل للوصول للمحطة بالاسم بدل التنقل داخل عشرات المحطات.",
+        "details": "جدول البرامج ومواعيد المذيعين من اختصاص المحطة؛ اعتمد على موقع الراديو 9090 الرسمي لمعرفة ما يُذاع اليوم. راديو أطلس لا يعيد نشر تسجيلات البرامج ولا يضمن استمرار كل رابط بث.",
+        "more": "../genres/news.html", "more_label": "تصفح إذاعات الأخبار",
+    },
+    {
+        "slug": "nogoum-fm", "name": "نجوم إف إم — Nogoum FM 100.6",
+        "stream": "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3",
+        "official": "https://www.nogoumfm.net/live-radio-stream",
+        "title": "نجوم إف إم 100.6 بث مباشر | راديو أطلس",
+        "description": "استمع إلى نجوم إف إم عبر المتصفح، واعرف تردد 100.6 FM المعلن ونطاق التغطية، مع رابط الاستماع الرسمي للراديو.",
+        "intro": "نجوم إف إم محطة مصرية تقدم برامج إذاعية ومحتوى موسيقيًا وترفيهيًا. يذكر الموقع الرسمي للمحطة تردد 100.6 FM للقاهرة الكبرى ومناطق التغطية.",
+        "details": "داخل نطاق تغطية FM يمكنك ضبط جهاز راديو مناسب على 100.6. أما الاستماع عبر الهاتف أو الكمبيوتر من مكان آخر فيحتاج اتصالًا بالإنترنت وبثًا متاحًا من المصدر. إن تعذر تشغيل الرابط داخل راديو أطلس اختر صفحة البث الرسمية.",
+        "more": "../countries/eg.html", "more_label": "كل إذاعات مصر",
+    },
+)
+FOCUS_GUIDES = ("guides/websdr-ar.html", "guides/websdr-online.html")
+
+
+def _focus_sitemap_paths(root):
+    paths = list(FOCUS_GUIDES) + ["stations/" + d["slug"] + ".html" for d in FOCUS_STATIONS]
+    return [p for p in paths if (Path(root) / p).is_file()]
+
+
+def _focus_station_links(root, *, quran_only=False):
+    entries = [d for d in FOCUS_STATIONS if not quran_only or d["slug"] == "quran-cairo"]
+    links = ['<li><a href="../stations/' + d["slug"] + '.html">' + _cp_escape(d["name"]) + '</a></li>'
+             for d in entries if (Path(root) / "stations" / (d["slug"] + ".html")).is_file()]
+    if not links:
+        return ""
+    return '<section><h2>أدلة الاستماع للمحطات</h2><ul class="countries">' + "".join(links) + '</ul></section>'
+
+
+def generate_focus_station_pages(snapshot_path, out_root=None):
+    """Only the reviewed exact station identities may receive a direct-play link."""
+    root = Path(out_root) if out_root else REPO_ROOT
+    catalog = json.loads(Path(snapshot_path).read_text(encoding="utf-8"))
+    if not isinstance(catalog.get("stations"), list) or not catalog["stations"]:
+        raise ValueError("missing station snapshot")
+    records = {(s.get("cc"), s.get("name"), station_url_key(s.get("url"))): s for s in catalog["stations"]}
+    checks, check_date = _load_stream_checks(snapshot_path)
+    out = root / "stations"
+    out.mkdir(parents=True, exist_ok=True)
+    for d in FOCUS_STATIONS:
+        canonical = SITE_URL + "stations/" + d["slug"] + ".html"
+        trail = [("راديو أطلس", SITE_URL), ("إذاعات مصر", SITE_URL + "countries/eg.html"), (d["name"], canonical)]
+        key = station_url_key(d["stream"])
+        record = records.get(("EG", d["name"], key))
+        play = ""
+        note = "لم نجد الرابط المعتمد في الكتالوج الحالي؛ استخدم الموقع الرسمي للاستماع."
+        if record:
+            play = ('<a class="btn" href="' + SITE_URL + '#play=' + urllib.parse.quote(record["url"], safe="")
+                    + '&amp;n=' + urllib.parse.quote(d["name"], safe="") + '">جرّب الاستماع داخل راديو أطلس</a> ')
+            verdict = checks.get(key) or {}
+            if verdict.get("alive") is True and verdict.get("code") == 200 and check_date:
+                note = "استجاب المصدر لفحص آلي بتاريخ " + check_date[:10] + "؛ ليس ذلك ضمانًا لسماع الصوت الآن."
+            elif verdict.get("code") == 403:
+                note = "رفض المصدر الفحص الآلي؛ التشغيل الفعلي غير مؤكد. استخدم الرابط الرسمي عند التعذر."
+            else:
+                note = "رابط موجود في الكتالوج؛ التشغيل الفعلي غير مؤكد. استخدم الرابط الرسمي عند التعذر."
+        page = (_cp_head(d["title"], d["description"], canonical, graph=[_cp_breadcrumbs(trail)], page_type="WebPage")
+                + _cp_crumbs_html(trail)
+                + '<header class="hero"><h1>' + _cp_escape(d["name"]) + '</h1>'
+                + '<p class="tag">' + _cp_escape(d["intro"]) + '</p><p class="cta">' + play
+                + '<a class="btn ghost" href="' + _cp_escape(d["official"]) + '">الموقع الرسمي ↗</a></p>'
+                + '<p class="tag" role="status">' + _cp_escape(note) + '</p></header>'
+                + '<main><h2>طريقة الاستماع</h2><ol><li>افتح مشغل راديو أطلس أو الرابط الرسمي.</li>'
+                + '<li>اضغط تشغيل إن طلب المتصفح تفاعلًا، وارفع مستوى الصوت.</li>'
+                + '<li>إذا انقطع البث، جرّب المصدر الرسمي بدل الانتظار.</li></ol>'
+                + '<h2>معلومات مفيدة</h2><p>' + _cp_escape(d["details"]) + '</p>'
+                + '<h2>هل يحتاج الإنترنت؟</h2><p>نعم، تشغيل البث عبر المتصفح يحتاج الإنترنت. استقبال FM المباشر يحتاج جهازًا يدعم الراديو وتغطية محلية.</p>'
+                + '<p>راديو أطلس دليل مستقل وليس الموقع الرسمي للمحطة، ولا يستضيف البث أو يضمن توافره.</p>'
+                + '<p><a href="' + d["more"] + '">' + d["more_label"] + '</a> · <a href="../contact.html">أبلغ عن مشكلة</a></p></main>'
+                + _cp_hub_nav() + '<footer>دليل استماع من راديو أطلس • مصدر المعلومات: <a href="' + _cp_escape(d["official"]) + '">المحطة الرسمية</a></footer></body></html>\n')
+        (out / (d["slug"] + ".html")).write_text(page, encoding="utf-8")
+
+
 def generate_country_pages(snapshot_path, out_root=None):
     """Generate static country landing pages, sitemap.xml and robots.txt."""
     snapshot = json.loads(Path(snapshot_path).read_text(encoding="utf-8"))
@@ -688,6 +782,7 @@ def generate_country_pages(snapshot_path, out_root=None):
         SITE_URL + "privacy.html",
         SITE_URL + "dmca.html",
     ]
+    sitemap_urls.extend(SITE_URL + path for path in _focus_sitemap_paths(root))
     for cc, group in ranked:
         count = len(group)
         name_ar = COUNTRY_NAMES_AR[cc]
@@ -700,6 +795,12 @@ def generate_country_pages(snapshot_path, out_root=None):
             + " محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي"
             " — تصفح أشهر إذاعات " + name_ar + " على راديو أطلس."
         )
+        if cc == "EG":
+            title = "راديو مصر مباشر | إذاعات FM والقرآن الكريم - راديو أطلس"
+            description = "استمع إلى إذاعات مصر عبر الإنترنت: راديو القرآن الكريم، 9090، نجوم إف إم وغيرها. تصفح المحطات وتعرف على حالة آخر فحص آلي."
+        elif cc == "SA":
+            title = "راديو السعودية مباشر | إذاعات المملكة - راديو أطلس"
+            description = "تصفح إذاعات السعودية من كتالوج راديو أطلس واستمع عبر الإنترنت، مع روابط المحطات وحالة آخر فحص آلي."
         # Official stations lead each country page; the sort keeps catalog order.
         shown = sorted(group, key=lambda s: not is_official(s))[:COUNTRY_PAGE_STATIONS]
         items = "\n".join(_cp_station_li(s, checks.get(station_url_key(s.get("url")))) for s in shown)
@@ -761,6 +862,7 @@ def generate_country_pages(snapshot_path, out_root=None):
             + '<a class="btn ghost" href="./">كل الدول</a></p></header>'
             + '<main><ol class="stations">\n' + items + "\n</ol>" + more
             + legend + related_html
+            + (_focus_station_links(root) if cc == "EG" else "")
             + '<p class="upd">آخر تحديث للكتالوج: ' + _cp_escape(updated) + "</p></main>"
             + _cp_hub_nav()
             + '<footer>صفحة متولدة آليًا من كتالوج <a href="' + SITE_URL
@@ -932,6 +1034,7 @@ LANGUAGE_TITLES_AR = {
     "swedish": "السويدية", "croatian": "الكرواتية", "serbian": "الصربية",
     "hungarian": "الهنغارية", "polish": "البولندية", "bulgarian": "البلغارية",
     "czech": "التشيكية", "vietnamese": "الفيتنامية", "ukrainian": "الأوكرانية",
+    "nepali": "النيبالية", "norwegian": "النرويجية",
 }
 
 LANGUAGE_JUNK = frozenset({
@@ -1157,6 +1260,12 @@ def generate_genre_language_pages(snapshot_path, out_root=None, *, previous_urls
                 + " محطة في الكتالوج مع روابط تشغيل داخل التطبيق وحالة بث من آخر فحص آلي"
                 " — أشهر محطات " + label + " على راديو أطلس."
             )
+            if folder == "genres" and key == "quran":
+                title = "إذاعات القرآن الكريم بث مباشر | راديو أطلس"
+                description = "استمع إلى إذاعات القرآن الكريم من مصر والعالم عبر الإنترنت. تصفح المحطات وروابط الاستماع وحالة آخر فحص آلي."
+            elif folder == "languages" and key == "arabic":
+                title = "راديو عربي مباشر | إذاعات باللغة العربية - راديو أطلس"
+                description = "تصفح محطات الراديو الناطقة بالعربية من مصر والسعودية وبقية العالم. استمع عبر الإنترنت وابحث حسب الدولة والفئة."
             shown = group[:per_page]
             items = "\n".join(
                 _cp_station_li(s, checks.get(station_url_key(s.get("url"))))
@@ -1214,6 +1323,7 @@ def generate_genre_language_pages(snapshot_path, out_root=None, *, previous_urls
                 + '</a></p></header>'
                 + '<main><ol class="stations">\n' + items + "\n</ol>" + more
                 + legend
+                + (_focus_station_links(root, quran_only=True) if folder == "genres" and key == "quran" else "")
                 + (('<ul class="rel">' + "".join(neighbors) + "</ul>") if neighbors else "")
                 + '<p class="upd">آخر تحديث للكتالوج: ' + _cp_escape(updated)
                 + "</p></main>"
@@ -3684,6 +3794,7 @@ def main():
     if mode in {"all", "stations"}:
         previous_seo = _previous_seo_pages(REPO_ROOT)
         try:
+            generate_focus_station_pages(DATA_DIR / "stations.json")
             generate_country_pages(DATA_DIR / "stations.json")
         except Exception as e:  # noqa: BLE001
             raise RuntimeError("country page generation failed; refusing generated publication") from e
