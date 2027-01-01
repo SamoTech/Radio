@@ -459,6 +459,7 @@ def _cp_head(title, description, canonical, lang="ar", alternates=None,
     return (
         '<!DOCTYPE html>\n<html lang="' + lang + '" dir="' + direction + '">\n<head>\n'
         '<meta charset="UTF-8">\n'
+        '<script>(function(){if(location.hostname===\'samotech.github.io\'){var p=location.pathname.replace(/^\\/Radio\\/?/,\'/\');location.replace(\'https://ossama-hashim.cv/tools/radio\'+(p===\'/\'?\'/\':p)+location.search+location.hash);}})();</script>\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="theme-color" content="#062e36">\n'
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
