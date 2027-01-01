@@ -13,11 +13,12 @@ function renderMobileHomePreview(home){
     if(!s||!safeHttpsUrl(s.url)||seen[s.url])return;
     seen[s.url]=true;candidates.push(s);
   }
+  /* Session proof first, then recent evidence; keep history/featured as fallback. */
+  Object.keys(state.sessionPlaybackProof||{}).forEach(function(url){add(stationByUrl(url));});
   if(state.history&&state.history.length)add(stationByUrl(state.history[0].url));
-  /* The visitor's own country first, and only stations that answered a probe. */
-  homeList().filter(function(s){var c=state.streamChecks&&state.streamChecks[s.url];return c&&c.alive;}).slice(0,2).forEach(add);
-  featuredList().slice(0,6).forEach(add);
-  if(candidates.length<3)homeList().slice(0,6).forEach(add);
+  fmAliveSort(homeList()).slice(0,6).forEach(add);
+  fmAliveSort(featuredList()).slice(0,6).forEach(add);
+  candidates=fmAliveSort(candidates);
   wrap.hidden=!candidates.length;
   row.innerHTML=candidates.slice(0,3).map(cardFm).join('');
 }
@@ -29,7 +30,7 @@ function renderHomeFavorites(home) {
   var stations=urls.map(function(url){return stationByUrl(url)||state.favs[url];}).filter(function(s){return !!s&&!!safeHttpUrl(s.url);});
   wrap.hidden=!home||!stations.length;
   if(wrap.hidden){row.innerHTML='';return;}
-  row.innerHTML=stations.map(cardFm).join('');
+  row.innerHTML=fmAliveSort(stations).map(cardFm).join('');
 }
 
 function syncPrimaryNav(){

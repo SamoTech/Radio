@@ -82,14 +82,18 @@ class CatalogShapeTests(unittest.TestCase):
             {"name": "NPO Radio 1", "url": "https://n1.test/", "cc": "NL"},
             {"name": "Maspero", "url": "https://www.dailymotion.com/video/x1", "cc": "EG", "tags": "رسمي"},
             {"name": "Hidden", "url": "https://il.test/", "cc": "IL"}]
-        checks = {"https://p.test/": {"alive": True}, "https://n2.test/": {"alive": False},
-                  "https://www.dailymotion.com/video/x1": {"alive": True}}
-        quality = {"https://n1.test/": {"status": "VERIFIED"},
-                   "https://p.test/": {"status": "TEMPORARILY_UNAVAILABLE", "consecutive_failures": 5}}
+        stamp = "2027-01-01T09:00:00+00:00"
+        checks = {"https://p.test/": {"alive": True, "code":200}, "https://n2.test/": {"alive": False, "code":404},
+                  "https://www.dailymotion.com/video/x1": {"alive": True, "code":200}}
+        quality = {"https://n1.test/": {"status": "VERIFIED", "browser_compatible":True,
+                                       "http_status":200,"evidence":"mpeg_frame","final_url":"https://n1.test/",
+                                       "last_checked":stamp,"last_successful_verification":stamp},
+                   "https://p.test/": {"status": "TEMPORARILY_UNAVAILABLE", "consecutive_failures": 5,
+                                       "last_checked":"2026-12-10T09:00:00+00:00"}}
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder)
-            (data / "stations.json").write_text(json.dumps({"updated": "T", "stations": stations}))
-            (data / "stream_checks.json").write_text(json.dumps({"results": checks}))
+            (data / "stations.json").write_text(json.dumps({"updated": stamp, "stations": stations}))
+            (data / "stream_checks.json").write_text(json.dumps({"updated":stamp,"results": checks}))
             (data / "stream_quality.json").write_text(json.dumps({"results": quality}))
             (data / "by_country").mkdir()
             (data / "by_country/zz.json").write_text("{}")
@@ -99,12 +103,26 @@ class CatalogShapeTests(unittest.TestCase):
             self.assertEqual(first, {p.name: p.read_bytes() for p in data.rglob("*.json")})
             rows = json.loads((data / "by_country/nl.json").read_text())["stations"]
             self.assertEqual([(r["name"], r["st"]) for r in rows],
-                             [("NPO Radio 1", "a"), ("NPO Radio 2", "d"), ("Private", "m")])
+                             [("NPO Radio 1", "a"), ("Private", "r"), ("NPO Radio 2", "d")])
             self.assertEqual(json.loads((data / "by_country/eg.json").read_text())["stations"][0]["st"], "x")
             self.assertFalse((data / "by_country/zz.json").exists())
             self.assertFalse((data / "by_country/il.json").exists())
             index = json.loads((data / "countries_index.json").read_text())
             self.assertEqual(index["countries"], [{"cc": "EG", "n": 1, "o": 1}, {"cc": "NL", "n": 3, "o": 2}])
+
+    def test_http_403_is_not_confirmed_and_old_audio_cannot_override_new_failure(self):
+        from health_evidence import derive_evidence
+        old = "2026-12-15T00:00:00+00:00"
+        recent = "2027-01-01T00:00:00+00:00"
+        checks = {"updated":recent,"results":{"https://a.test/live":{"alive":True,"code":403},
+                  "https://b.test/live":{"alive":False,"code":404}}}
+        quality = {"results":{"https://b.test/live":{"status":"VERIFIED","browser_compatible":True,
+                 "http_status":200,"evidence":"mpeg_frame","final_url":"https://b.test/live",
+                 "last_checked":old,"last_successful_verification":old}}}
+        records=derive_evidence(checks,quality)
+        self.assertEqual(records["https://a.test/live"]["st"],"m")
+        self.assertEqual(records["https://b.test/live"]["st"],"d")
+        self.assertEqual(records["https://b.test/live"]["st_audio_at"],old)
 
     def test_real_snapshot_first_paint_is_small_and_covers_the_world(self):
         snapshot = json.loads((ROOT / "data/stations.json").read_text(encoding="utf-8"))

@@ -16,6 +16,7 @@ function app(overrides) {
   scope.window = scope;
   vm.createContext(scope);
   vm.runInContext(fs.readFileSync('js/app.js', 'utf8'), scope);
+  vm.runInContext('(function(){'+fs.readFileSync('js/modules/health.mjs','utf8').replace('export function boot()', 'function boot()')+';boot();})();', scope);
   for (const name of ['renderFM', 'renderFav', 'renderEG', 'renderAR', 'renderRel', 'buildFMFacets', 'renderCatalogState',
     'renderHomeCountrySelect', 'initTrending', 'initResume', 'handleShareHash', 'preloadPlayer', 'loadStreamChecks']) scope[name] = () => {};
   return scope;
@@ -113,15 +114,16 @@ test('each filter loads only what it needs, and data saver skips the full catalo
   assert.deepEqual(run({ chip: 'fav' }), []);
 });
 
-test('a country view groups official stations before the rest', () => {
+test('a country view groups stations with recent evidence before official failures', () => {
   const scope = app();
   const rows = scope.catalogStations([{ name: 'Private', url: 'https://p.test/', cc: 'SA' }, { name: 'State', url: 'https://s.test/', cc: 'SA', official: true }]);
-  scope.state.streamChecks = { 'https://p.test/': { alive: true }, 'https://s.test/': { alive: false } };
+  const stamp=new Date().toISOString();
+  scope.state.streamChecks = { 'https://p.test/': { alive: true,checkedAt:stamp }, 'https://s.test/': { alive: false,checkedAt:stamp } };
   const sorted = scope.fmAliveSort(rows);
-  assert.deepEqual(Array.from(sorted, s => s.name), ['State', 'Private']);
+  assert.deepEqual(Array.from(sorted, s => s.name), ['Private', 'State']);
   const html = scope.groupedCards(sorted, sorted, true);
-  assert.ok(html.indexOf('الإذاعات الرسمية') < html.indexOf('State'));
-  assert.ok(html.indexOf('State') < html.indexOf('باقي الإذاعات'));
+  assert.ok(html.indexOf('محطات لها دليل حديث') < html.indexOf('Private'));
+  assert.ok(html.indexOf('Private') < html.indexOf('State'));
 });
 
 /* ---- player ---- */

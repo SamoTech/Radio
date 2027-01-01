@@ -169,6 +169,13 @@ class StreamEvidenceTests(unittest.TestCase):
         self.assertEqual(second["status"], "TEMPORARILY_UNAVAILABLE")
         self.assertEqual(third["status"], "BROKEN")
 
+    def test_icy_bad_status_line_isolated_as_unverified_failure(self):
+        from http.client import BadStatusLine
+        result = self.probe(BadStatusLine("ICY 200 OK"))
+        self.assertEqual(result["status"], "TEMPORARILY_UNAVAILABLE")
+        self.assertEqual(result["evidence"], "BadStatusLine")
+        self.assertFalse(result.get("last_successful_verification"))
+
     def test_access_denied_does_not_prove_broken(self):
         error = urllib.error.HTTPError(self.URL, 403, "Forbidden", {}, None)
         result = self.probe(error)

@@ -509,7 +509,7 @@ def _cp_hub_nav():
 # own liveness probes). An HTTPS URL is NOT proof of playability, and a
 # probe answer is a snapshot, never a guarantee: every page states this.
 _CHECK_LABELS = {
-    "alive": ("✓", "شغالة في آخر فحص آلي"),
+    "alive": ("•", "استجاب الرابط في آخر فحص آلي؛ الصوت غير مؤكد"),
     "maybe": ("؟", "قد تعمل — الفحص لم يؤكدها"),
     "dead": ("✗", "فشلت في آخر فحص — قد تعود"),
     "unknown": ("·", "غير مفحوصة"),
@@ -517,15 +517,20 @@ _CHECK_LABELS = {
 
 
 def _cp_avail_kind(check):
-    if not isinstance(check, dict):
+    if not isinstance(check, dict) or not check:
         return "unknown"
-    if check.get("alive") is True:
+    code = check.get("code")
+    if check.get("alive") is True and type(code) is int and 200 <= code < 300:
         return "alive"
-    if check.get("maybe_alive"):
-        return "maybe"
-    if check.get("alive") is False:
+    if code in (404, 410) and check.get("alive") is False:
         return "dead"
-    return "unknown"
+    return "maybe"
+
+
+def _cp_station_rank(station, checks):
+    kind = _cp_avail_kind(checks.get(station_url_key(station.get("url"))))
+    return ({"alive": 0, "unknown": 1, "maybe": 2, "dead": 3}[kind],
+            0 if is_official(station) else 1)
 
 
 def _load_stream_checks(snapshot_path):
@@ -585,7 +590,7 @@ def _cp_station_li(station, check=None):
 
 _CP_LEGEND = (
     '<p class="legend">حالة البث من آخر فحص آلي: '
-    '<span class="avail avail-alive">✓</span> شغالة · '
+    '<span class="avail avail-alive">•</span> استجاب الرابط (ليس دليل تشغيل الصوت) · '
     '<span class="avail avail-maybe">؟</span> قد تعمل · '
     '<span class="avail avail-dead">✗</span> فشلت · '
     '<span class="avail avail-unknown">·</span> غير مفحوصة — '
@@ -801,8 +806,8 @@ def generate_country_pages(snapshot_path, out_root=None):
         elif cc == "SA":
             title = "راديو السعودية مباشر | إذاعات المملكة - راديو أطلس"
             description = "تصفح إذاعات السعودية من كتالوج راديو أطلس واستمع عبر الإنترنت، مع روابط المحطات وحالة آخر فحص آلي."
-        # Official stations lead each country page; the sort keeps catalog order.
-        shown = sorted(group, key=lambda s: not is_official(s))[:COUNTRY_PAGE_STATIONS]
+        # Prioritize observed link response (not proof of audio); official within each tier.
+        shown = sorted(group, key=lambda s: _cp_station_rank(s, checks))[:COUNTRY_PAGE_STATIONS]
         items = "\n".join(_cp_station_li(s, checks.get(station_url_key(s.get("url")))) for s in shown)
         more = ""
         if count > len(shown):
@@ -1266,7 +1271,7 @@ def generate_genre_language_pages(snapshot_path, out_root=None, *, previous_urls
             elif folder == "languages" and key == "arabic":
                 title = "راديو عربي مباشر | إذاعات باللغة العربية - راديو أطلس"
                 description = "تصفح محطات الراديو الناطقة بالعربية من مصر والسعودية وبقية العالم. استمع عبر الإنترنت وابحث حسب الدولة والفئة."
-            shown = group[:per_page]
+            shown = sorted(group, key=lambda s: _cp_station_rank(s, checks))[:per_page]
             items = "\n".join(
                 _cp_station_li(s, checks.get(station_url_key(s.get("url"))))
                 for s in shown

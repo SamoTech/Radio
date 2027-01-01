@@ -9,21 +9,21 @@
 var STR_REGIONS = {
   ar: {
     fav_hint: 'جميع المحطات المفضلة لديك في مكان واحد. يمكنك إدارة المفضلة من أي محطة عبر زر القلب.',
-    eg_hint: 'كل إذاعات مصر من الكتالوج في مكان واحد — الاستماع مباشر من الموقع، والمحطات الرسمية والمنتقاة في الأول.',
+    eg_hint: 'كل إذاعات مصر من الكتالوج في مكان واحد — الاستماع مباشر من الموقع، والمحطات ذات دليل التشغيل في الأول.',
     eg_source: 'إذاعات مصر الرسمية ↗',
-    ar_hint: 'كل الإذاعات العربية من الكتالوج مجمعة حسب الدولة — الاستماع مباشر من الموقع، والمحطات الرسمية في الأول.',
+    ar_hint: 'كل الإذاعات العربية من الكتالوج مجمعة حسب الدولة — الاستماع مباشر من الموقع، والمحطات ذات الدليل في الأول.',
     ar_count: '{n} إذاعة عربية · {c} دولة',
     ar_open: 'كل إذاعات {c} ({m})',
-    rel_hint: 'كل المحطات الدينية من الكتالوج في مكان واحد — قرآن وبرامج دينية، والمحطات الرسمية في الأول.'
+    rel_hint: 'كل المحطات الدينية من الكتالوج في مكان واحد — قرآن وبرامج دينية، والمحطات ذات الدليل في الأول.'
   },
   en: {
     fav_hint: 'All your favorite stations in one place. Manage favorites from any station using the heart button.',
-    eg_hint: 'Every Egyptian station from the catalog in one place — plays in-app, official and curated stations first.',
+    eg_hint: 'Every Egyptian station from the catalog in one place — plays in-app, recent playback evidence first.',
     eg_source: 'Official Egyptian radio ↗',
-    ar_hint: 'All Arabic radio from the catalog grouped by country — plays in-app, official stations first.',
+    ar_hint: 'All Arabic radio from the catalog grouped by country — plays in-app, recent evidence first.',
     ar_count: '{n} Arabic stations · {c} countries',
     ar_open: 'All stations from {c} ({m})',
-    rel_hint: 'All religious stations from the catalog in one place — Quran and religious programming, official stations first.'
+    rel_hint: 'All religious stations from the catalog in one place — Quran and religious programming, recent evidence first.'
   }
 };
 
@@ -50,7 +50,7 @@ function renderFav() {
     grid.innerHTML = '<div class="empty">' + esc(t('no_match_fm')) + '</div>';
     return;
   }
-  var html = favStations.map(cardFm).join('');
+  var html = fmAliveSort(favStations).map(cardFm).join('');
   grid.innerHTML = html;
 }
 function renderEG() {
@@ -64,13 +64,7 @@ function renderEG() {
     return;
   }
   if (count) count.textContent = t('stations').replace('{n}', fmtNum(list.length));
-  list.sort(function (a, b) {
-    var oa = a.official ? 0 : 1, ob = b.official ? 0 : 1;
-    if (oa !== ob) return oa - ob;
-    var ra = egAliveRank(a), rb = egAliveRank(b);
-    if (ra !== rb) return ra - rb;
-    return String(a.name).localeCompare(String(b.name), 'ar');
-  });
+  list = fmAliveSort(list);
   grid.innerHTML = groupedCards(list, list, true);
 }
 
@@ -127,13 +121,7 @@ function renderAR() {
   var html = '';
   for (var g = 0; g < order.length; g++) {
     var gcc = order[g];
-    groups[gcc].sort(function (a, b) {
-      var oa = a.official ? 0 : 1, ob = b.official ? 0 : 1;
-      if (oa !== ob) return oa - ob;
-      var ra = egAliveRank(a), rb = egAliveRank(b);
-      if (ra !== rb) return ra - rb;
-      return String(a.name).localeCompare(String(b.name));
-    });
+    groups[gcc] = fmAliveSort(groups[gcc]);
     var shown = groups[gcc].slice(0, AR_PER_COUNTRY);
     html += '<h2 class="ma-group">' + flagOf(gcc) + ' ' + esc(regionName(gcc, arabCountryName(gcc))) + ' · ' + fmtNum(groups[gcc].length) + '</h2>';
     html += shown.map(cardFm).join('');
@@ -165,13 +153,7 @@ function renderRel() {
     return;
   }
   if (count) count.textContent = t('stations').replace('{n}', fmtNum(list.length));
-  list.sort(function (a, b) {
-    var oa = a.official ? 0 : 1, ob = b.official ? 0 : 1;
-    if (oa !== ob) return oa - ob;
-    var ra = egAliveRank(a), rb = egAliveRank(b);
-    if (ra !== rb) return ra - rb;
-    return String(a.name).localeCompare(String(b.name), state.lang);
-  });
+  list = fmAliveSort(list);
   grid.innerHTML = list.slice(0, relLimit).map(cardFm).join('')
     + (list.length > relLimit ? '<div class="more-wrap"><button class="btn ghost" type="button" data-rel-more>' + esc(t('more_btn').replace('{n}', fmtNum(list.length - relLimit))) + '</button></div>' : '');
 }
