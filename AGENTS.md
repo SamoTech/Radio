@@ -110,3 +110,8 @@
 ## ✏️ 7) تغيير هذه الوثيقة
 
 أي تعديل على القواعد يتطلب PR بعنوان يبدأ بـ docs(agents): مع سبب واضح — والتطبيق إلزامي على كل الجلسات التالية فور الدمج.
+
+
+## Hub governance
+
+Read [HUB-INTEGRATION.md](HUB-INTEGRATION.md) and its pinned Master Standard. For Hub integration, owner approval is required before merge or deployment; no Actions credits or paid services. Preserve existing local quality gates and escalate conflicts.
