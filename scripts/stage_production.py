@@ -19,6 +19,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 BASE = 'https://samotech.github.io/Radio/'
 HUB_BASE = 'https://ossama-hashim.cv/tools/radio/'
 PAGES_MAX_ASSET_BYTES = 25 * 1024 * 1024
@@ -32,7 +34,7 @@ REQUIRED_FILES = (
     'js/modules/regions.mjs', 'js/modules/sdr.mjs', 'js/modules/sdr-easy.mjs', 'js/modules/sdr-adapters.mjs',
     'js/modules/openwebrx-native.mjs', 'js/modules/owrx-adpcm.mjs',
     'js/modules/sdr-waterfall.mjs', 'js/modules/kiwi-waterfall.mjs',
-    'js/modules/tools.mjs', 'icons/icon.svg', 'icons/icon-192.png',
+    'js/modules/tools.mjs', 'js/modules/health.mjs', 'icons/icon.svg', 'icons/icon-192.png',
     'icons/icon-512.png', 'icons/icon-maskable-192.png',
     'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
     'data/stations.json', 'data/stations.manifest.json', 'data/stations_head.json',
@@ -225,6 +227,26 @@ def prepare_listener_catalog(root: Path) -> None:
         build_listener_catalog(Path(root) / 'data')
 
 
+def _refresh_static_health_markup(text, checks):
+    """Update only known legacy per-station status spans using exact play URLs."""
+    from update_data import _cp_avail_kind, _CHECK_LABELS, station_url_key
+    def convert(match):
+        url = station_url_key(unquote(match.group(3)))
+        if url not in checks:
+            return match.group(0)
+        kind = _cp_avail_kind(checks[url])
+        mark, label = _CHECK_LABELS[kind]
+        return ('<span class="avail avail-' + kind + '" title="' + label + '">' + mark
+                + '</span>' + match.group(2) + match.group(3))
+    pattern = r'<span class="avail avail-[a-z]+" title="[^"]*">([^<]*)</span>( ?<a class="go" href="[^"]*#play=)([^"&]+)'
+    if 'data-radio-archive="true"' not in text:
+        text = re.sub(pattern, convert, text)
+    # No old positive wording survives even on cached/archived lists.
+    return text.replace('شغالة في آخر فحص آلي', 'استجاب الرابط في آخر فحص آلي؛ الصوت غير مؤكد').replace(
+        '<span class="avail avail-alive">✓</span> شغالة · ',
+        '<span class="avail avail-alive">•</span> استجاب الرابط (ليس دليل تشغيل الصوت) · ')
+
+
 def stage(root: Path, output: Path, *, hub: bool = False) -> dict:
     root = Path(root).resolve()
     output = Path(output).absolute()
@@ -246,6 +268,8 @@ def stage(root: Path, output: Path, *, hub: bool = False) -> dict:
         raise ValueError('Staging output must be absent or empty: ' + str(output))
     output.mkdir(parents=True, exist_ok=True)
     total = 0
+    from update_data import _load_stream_checks
+    checks, _ = _load_stream_checks(root / "data/stations.json")
     for name in names:
         source = public_file(root, name)
         destination = output / name
@@ -253,7 +277,10 @@ def stage(root: Path, output: Path, *, hub: bool = False) -> dict:
         if hub and (name.endswith('.html') or name in ('sitemap.xml', 'robots.txt', 'llms.txt')):
             # Only this exact old Radio mount, in public text assets. Never touch
             # generated data, stream URLs, JavaScript, or unrelated GitHub sites.
-            destination.write_bytes(source.read_bytes().replace(BASE.encode(), HUB_BASE.encode()))
+            value = source.read_text(encoding="utf-8")
+            if name.endswith(".html") and ('avail-alive' in value or 'avail-maybe' in value):
+                value = _refresh_static_health_markup(value, checks)
+            destination.write_bytes(value.replace(BASE, HUB_BASE).encode("utf-8"))
         else:
             shutil.copyfile(source, destination, follow_symlinks=False)
         destination.chmod(0o644)

@@ -17,6 +17,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync('js/app.js', 'utf8'), sandbox, { filename: 'js/app.js' });
+vm.runInContext('(function(){'+fs.readFileSync('js/modules/health.mjs','utf8').replace('export function boot()', 'function boot()')+';boot();})();', sandbox);
 
 function seedStations() {
   sandbox.state.fm = [
@@ -238,11 +239,11 @@ test('alive sort is a no-op when no station in the list has a stream check', () 
 
 test('maybe-alive stations get the amber try-it chip on their card', () => {
   seedStations();
-  sandbox.state.streamChecks = { 'https://example.test/uk': { alive: false, maybe_alive: true, code: 0 } };
+  sandbox.state.streamChecks = { 'https://example.test/uk': { alive: false, maybe_alive: true, code: 0, checkedAt:new Date().toISOString() } };
   const html = sandbox.cardFm({ name: 'Blocked Pro Radio', url: 'https://example.test/uk', cc: 'EG', language: 'arabic', tags: '' });
   assert.ok(html.includes('chip maybe'));
   assert.ok(html.includes('جرّبها') || html.includes('Try it'));
-  sandbox.state.streamChecks = { 'https://example.test/egypt': { alive: false, code: 404 } };
+  sandbox.state.streamChecks = { 'https://example.test/egypt': { alive: false, code: 404, checkedAt:new Date().toISOString() } };
   const deadCard = sandbox.cardFm({ name: 'Gone Radio', url: 'https://example.test/egypt', cc: 'EG', language: 'arabic', tags: '' });
   assert.ok(!deadCard.includes('chip maybe'));
   sandbox.state.streamChecks = null;
@@ -676,6 +677,7 @@ test('mobile Home quick listening shows only unique playable catalog/history ent
     stationByUrl:url=>stations.find(s=>s.url===url),
     featuredList:()=>[stations[1],stations[0],stations[3]],
     homeList:()=>[stations[2]],
+    fmAliveSort:rows=>rows,
     cardFm:s=>'<article>'+s.name+'</article>'
   });
   vm.runInContext(source.replace('export function boot()', 'function boot()'),scope);
@@ -780,4 +782,35 @@ test('guide hashes open only known UI tabs and never consume station share links
     }
     assert.deepEqual(calls, ['sdr','map','eg','ar','rel']);
   } finally { sandbox.switchTab = original; }
+});
+
+test('HTTP blocked and stale data never gain a confirmed badge; session confirmation outranks response', () => {
+  const now=Date.parse('2027-01-01T10:00:00Z');
+  const blocked=sandbox.probeHealth({alive:true,code:403},'2027-01-01T09:00:00Z');
+  assert.equal(blocked.alive,false);
+  assert.equal(sandbox.stationHealthPresentation(blocked,now).key,'chip_maybe');
+  const old={alive:true,audio:true,checkedAt:'2026-12-15T12:00:00Z'};
+  assert.equal(sandbox.stationHealthPresentation(old,now).key,'chip_old');
+  const fresh={alive:true,audio:true,checkedAt:'2027-01-01T09:00:00Z'};
+  assert.equal(sandbox.stationHealthPresentation(fresh,now).key,'chip_audio');
+  seedStations();
+  sandbox.state.streamChecks={'https://example.test/egypt':{alive:true,checkedAt:new Date().toISOString()}};
+  sandbox.state.sessionPlaybackProof=Object.create(null);
+  sandbox.markStationPlaybackProof('https://example.test/uk',false,3,0);
+  assert.deepEqual(Array.from(sandbox.fmAliveSort(sandbox.state.fm),s=>s.cc),['GB','EG','CA']);
+  sandbox.clearStationPlaybackProof('https://example.test/uk');
+  assert.equal(sandbox.state.sessionPlaybackProof['https://example.test/uk'],undefined);
+});
+
+test('session confirmation requires continuous media progress on same generation and source',()=>{
+  const start={generation:1,index:0,url:'https://example.test/radio',now:10000,mediaTime:4,paused:false,seeking:false,readyState:3};
+  const a=sandbox.playbackProgressProof(null,start);
+  assert.equal(a.confirmed,false);
+  const b=sandbox.playbackProgressProof(a,{...start,now:11000,mediaTime:4});
+  assert.equal(b.confirmed,false);
+  const c=sandbox.playbackProgressProof(b,{...start,now:13500,mediaTime:7.2});
+  assert.equal(c.confirmed,true);
+  assert.equal(sandbox.playbackProgressProof(c,{...start,generation:2,now:14000,mediaTime:7.5}).confirmed,false);
+  assert.equal(sandbox.playbackProgressProof(c,{...start,now:14000,mediaTime:200}).confirmed,false);
+  assert.equal(sandbox.playbackProgressProof(c,{...start,now:14000,paused:true}),null);
 });

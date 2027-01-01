@@ -5,6 +5,7 @@ Only recognizable audio bytes are VERIFIED; HLS manifests remain DEGRADED
 until a browser or media segment test is available. No catalog rows are deleted.
 """
 import ipaddress
+from http.client import HTTPException
 import json
 import socket
 import time
@@ -186,7 +187,7 @@ def probe_stream(url, previous=None, official=False, timeout=6, opener=None,
                 res["consecutive_failures"] = 0
             else:
                 res["status"] = "UNVERIFIED"
-    except (ValueError, OSError, urllib.error.URLError, urllib.error.HTTPError) as error:
+    except (ValueError, OSError, HTTPException, urllib.error.URLError, urllib.error.HTTPError) as error:
         code = int(getattr(error, "code", 0) or 0)
         res["http_status"] = code or res["http_status"]
         res["consecutive_failures"] += 1

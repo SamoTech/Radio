@@ -18,6 +18,7 @@ import re
 import unicodedata
 import urllib.parse
 from pathlib import Path
+from health_evidence import derive_evidence, timestamp
 
 REGISTRY_PATH = Path(__file__).resolve().parent / "public_broadcasters.json"
 CURATED_PATH = Path(__file__).with_name("arabic_stations.json")
@@ -208,51 +209,32 @@ def playable(station):
 
 
 def load_status(data_dir):
-    """One letter per probed address, from the two published health reports.
-
-    ``a`` audio bytes seen, ``r`` server answered, ``m`` blocked for our probe,
-    ``d`` failed, ``x`` a video page that opens outside the app. An answer from
-    a server is reported as ``r`` and never as audio.
-    """
-    def results(name):
+    """Dated exact-URL probe observations, not proof of live audio playback."""
+    def report(name):
         try:
-            found = json.loads((Path(data_dir) / name).read_text(encoding="utf-8")).get("results")
-            return found if isinstance(found, dict) else {}
-        except (OSError, ValueError, AttributeError):
+            value = json.loads((Path(data_dir) / name).read_text(encoding="utf-8"))
+            return value if isinstance(value, dict) and isinstance(value.get("results"), dict) else {}
+        except (OSError, ValueError):
             return {}
-    status = {}
-    for url, row in results("stream_checks.json").items():
-        if isinstance(row, dict):
-            status[url] = "r" if row.get("alive") else "m" if row.get("maybe_alive") else "d"
-    for url, row in results("stream_quality.json").items():
-        if not isinstance(row, dict):
-            continue
-        if row.get("status") == "VERIFIED":
-            status[url] = "a"
-        elif row.get("status") in ("TEMPORARILY_UNAVAILABLE", "BROKEN"):
-            # One failed probe from a CI address is weak evidence; keep "try it"
-            # when the other report got an answer or this is the first failure.
-            repeated = int(row.get("consecutive_failures") or 0) >= 2
-            status[url] = "d" if repeated and status.get(url, "d") == "d" else "m"
-        elif row.get("evidence") == "hls_manifest":
-            status.setdefault(url, "r")
-    return status
+    return derive_evidence(report("stream_checks.json"), report("stream_quality.json"))
 
 
-def _rank(station):
-    """Official first; inside each group what plays here comes first."""
-    health = {"a": 0, "r": 0, None: 1, "m": 1, "x": 2, "d": 3}
-    return (0 if is_official(station) else 1, 0 if playable(station) else 1,
-            health.get(station.get("st"), 1))
+def _rank(station, reference=None):
+    """Rank recent observable evidence before official branding; deterministic by snapshot time."""
+    st = station.get("st")
+    observed, ref = timestamp(station.get("st_at")), timestamp(reference)
+    recent = bool(observed and ref and 0 <= (ref - observed).total_seconds() <= 48 * 3600)
+    health = {"a": 1 if recent else 3, "r": 2 if recent else 3, None: 4, "m": 5, "x": 5, "d": 6}
+    return (health.get(st, 4), 0 if is_official(station) else 1, 0 if playable(station) else 1)
 
 
-def country_rows(stations):
+def country_rows(stations, reference=None):
     grouped = {}
     for station in stations:
         cc = str(station.get("cc") or "").upper()
         if re.fullmatch(r"[A-Z]{2}", cc) and cc != "IL":
             grouped.setdefault(cc, []).append(station)
-    return {cc: sorted(rows, key=_rank) for cc, rows in grouped.items()}
+    return {cc: sorted(rows, key=lambda row: _rank(row, reference)) for cc, rows in grouped.items()}
 
 
 def is_religious(station):
@@ -296,7 +278,7 @@ def write_catalog_shards(stations, data_dir, updated):
     """Write by_country/XX.json, religion.json, the index and the first paint."""
     folder = Path(data_dir) / SHARD_DIR
     folder.mkdir(parents=True, exist_ok=True)
-    grouped = country_rows(stations)
+    grouped = country_rows(stations, updated)
     names = set()
     index = []
     for cc in sorted(grouped):
@@ -337,7 +319,7 @@ def build_listener_catalog(data_dir):
         if "dailymotion.com" in row["url"]:
             row["st"] = "x"
         elif row["url"] in status:
-            row["st"] = status[row["url"]]
+            row.update(status[row["url"]])
     return write_catalog_shards(stations, data_dir, snapshot.get("updated") or "")
 
 

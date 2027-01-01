@@ -213,6 +213,16 @@ class ProductionStagingTests(unittest.TestCase):
         self.assertNotIn("*", rules)
         self.assertNotIn("_redirects", MODULE.production_inventory(output))
 
+    def test_static_badge_reclassifies_blocked_403_not_as_working(self):
+        from urllib.parse import quote
+        url = "https://example.test/radio"
+        page = ('<span class="avail avail-alive" title="شغالة في آخر فحص آلي">✓</span> '
+                '<a class="go" href="https://samotech.github.io/Radio/#play=' + quote(url, safe="") + '">استمع</a>')
+        out = MODULE._refresh_static_health_markup(page, {url:{"alive":True,"code":403}})
+        self.assertIn("avail-maybe",out)
+        self.assertNotIn("avail-alive",out)
+        self.assertNotIn("شغالة في آخر فحص آلي",out)
+
     def test_current_repository_inventory_resolves(self):
         names = MODULE.production_inventory(ROOT)
         self.assertIn('js/modules/owrx-adpcm.mjs', names)

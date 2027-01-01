@@ -414,7 +414,9 @@ function setPlayerStatus(kind) {
   var site=$('player-dead-site'),page=kind==='dead'&&state.playbackStation&&state.playbackStation.website;
   if(site){site.hidden=!page;if(page)site.href=page;}
   state.isAudioPlaying=kind==='live';
+  if(kind==='dead'&&state.playbackStation&&typeof clearStationPlaybackProof==='function')clearStationPlaybackProof(state.playbackStation.url);
   syncActiveStationCards();
+  if(typeof refreshStationProofCards==='function')refreshStationProofCards();
 }
 
 function renderPlayerMeta() {
@@ -945,7 +947,9 @@ export function boot() {
 
 
   var measuredGeneration = -1;
+  var sessionProgress = null;
   $('audio').addEventListener('playing', function () {
+    sessionProgress=null;
     clearSourceWatchdog();
     clearStallRecovery();
     liveSince = Date.now();
@@ -958,6 +962,7 @@ export function boot() {
     if (!visRaf && !controls.hidden && !$('player-vis').hidden) visRaf = requestAnimationFrame(visFrame);
   });
   $('audio').addEventListener('pause', function () {
+    sessionProgress=null;
     // The event of our own pause between sources arrives after the next attempt
     // has started. Treating it as the listener's used to cancel the 9s watchdog,
     // which left a dead station on "connecting" for good.
@@ -972,12 +977,30 @@ export function boot() {
     setMediaPlaybackState('paused');
     visStop();
   });
-  $('audio').addEventListener('waiting', function () { if (!reconnectTimer) setPlayerStatus('connecting'); watchStall(); });
+  $('audio').addEventListener('waiting', function () { sessionProgress=null; if (!reconnectTimer) setPlayerStatus('connecting'); watchStall(); });
   // "stalled" also fires while buffered audio is still playing, so it only arms
   // the silence check and never replaces the live status by itself.
   $('audio').addEventListener('stalled', watchStall);
   $('audio').addEventListener('ended', function () { reconnectLive('live stream ended'); });
+  $('audio').addEventListener('seeking', function () { sessionProgress=null; });
   $('audio').addEventListener('timeupdate', function () {
+    if (typeof playbackProgressProof==='function'&&typeof markStationPlaybackProof==='function') {
+      var station=state.playbackStation;
+      sessionProgress=playbackProgressProof(sessionProgress,{
+        generation:state.playbackGeneration,index:state.playbackIndex,url:station&&station.url,
+        mediaTime:this.currentTime,now:Date.now(),paused:this.paused||!state.isAudioPlaying,
+        seeking:this.seeking,readyState:this.readyState
+      });
+      if(sessionProgress&&sessionProgress.confirmed&&markStationPlaybackProof(sessionProgress.url,
+          state.playbackSources[state.playbackIndex]!==sessionProgress.url,sessionProgress.generation,sessionProgress.index)){
+        if(typeof renderFM==='function')renderFM();
+        if(typeof renderEG==='function')renderEG();
+        if(typeof renderAR==='function')renderAR();
+        if(typeof renderRel==='function')renderRel();
+        if(typeof renderFav==='function')renderFav();
+        if(typeof refreshStationProofCards==='function')refreshStationProofCards();
+      }
+    }
     if (liveSince && reconnectTries && Date.now() - liveSince > 30000) reconnectTries = 0;
   });
   window.addEventListener('online', function () {
