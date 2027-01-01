@@ -27,6 +27,8 @@ from stage_production import prepare_listener_catalog, production_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://samotech.github.io/Radio/"
+CLOUDFLARE_BASE = "https://radio-atlas-622.pages.dev/"
+HUB_BASE = "https://ossama-hashim.cv/tools/radio/"
 STAMP = "build-info.json"
 SCHEMA_VERSION = 2
 CHUNK_SIZE = 64 * 1024
@@ -97,14 +99,14 @@ def release_metadata(root: Path, commit: str) -> dict:
     }
 
 
-def _request(relative, token, deadline):
+def _request(relative, token, deadline, *, base=None):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TimeoutError("verification deadline exceeded")
     # A new nonce per HTTP request prevents a stale descriptor/asset from being
     # accepted by caches that key on the earlier source-only verification token.
     request = Request(
-        BASE + quote(relative, safe="/") + "?provenance=" + token + "-" + uuid.uuid4().hex,
+        (base or BASE) + quote(relative, safe="/") + "?provenance=" + token + "-" + uuid.uuid4().hex,
         headers={"Cache-Control": "no-cache, no-store", "Pragma": "no-cache",
                  "Accept-Encoding": "identity", "User-Agent": "RadioAtlas-Release-QA/2.0"},
     )
@@ -127,10 +129,10 @@ def _check_response(response, relative, limit, *, exact=False):
             raise ValueError(relative + " response size differs from checkout")
 
 
-def http_get(relative: str, token: str, *, deadline=None) -> bytes:
+def http_get(relative: str, token: str, *, deadline=None, base=None) -> bytes:
     """Only small release descriptors are buffered; runtime assets stream below."""
     deadline = deadline if deadline is not None else time.monotonic() + 30
-    with _request(relative, token, deadline) as response:
+    with _request(relative, token, deadline, base=base) as response:
         _check_response(response, relative, MAX_DESCRIPTOR_BYTES)
         body = bytearray()
         while True:
@@ -145,9 +147,9 @@ def http_get(relative: str, token: str, *, deadline=None) -> bytes:
                 raise ValueError(relative + " response too large")
 
 
-def http_digest(relative: str, token: str, expected_size: int, *, deadline=None):
+def http_digest(relative: str, token: str, expected_size: int, *, deadline=None, base=None):
     deadline = deadline if deadline is not None else time.monotonic() + 30
-    with _request(relative, token, deadline) as response:
+    with _request(relative, token, deadline, base=base) as response:
         _check_response(response, relative, expected_size, exact=True)
         return digest_stream(response, expected_size, deadline=deadline)
 
@@ -218,7 +220,29 @@ def verify_once(root: Path, commit: str, *, expected=None, deadline=None) -> dic
     }
 
 
+def verify_hub(expected, commit, deadline):
+    """The edge may rewrite HTML; compare exact unmodified catalog bytes, and
+    separately assert canonical HTML and the exact URL set visible on the Hub."""
+    from sitemap_audit import read_metadata, sitemap_locs
+    actual = json.loads(http_get(STAMP, commit, deadline=deadline, base=HUB_BASE),
+                        object_pairs_hook=_unique_object)
+    if actual != expected:
+        raise ValueError("Hub descriptor differs from Cloudflare candidate")
+    for name in ("data/stations.manifest.json", "data/stations_head.json",
+                 "data/kiwisdr.json", "data/space_weather.json"):
+        digest, size = http_digest(name, commit, expected["asset_size_bytes"][name],
+                                   deadline=deadline, base=HUB_BASE)
+        if digest != expected["asset_sha256"][name] or size != expected["asset_size_bytes"][name]:
+            raise ValueError("Hub asset differs: " + name)
+    for path in ("", "about.html", "countries/eg.html", "privacy.html"):
+        meta = read_metadata(http_get(path, commit, deadline=deadline, base=HUB_BASE).decode("utf-8"))
+        if meta.canonical != HUB_BASE + path or "noindex" in meta.robots.lower():
+            raise ValueError("Hub canonical/indexability mismatch: " + path)
+    return {"site": HUB_BASE, "catalog_samples_verified": 4, "canonical_pages_verified": 4}
+
+
 def main(argv=None):
+    global BASE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("stamp", "verify"))
     parser.add_argument("--commit", required=True)
@@ -227,7 +251,10 @@ def main(argv=None):
     parser.add_argument("--delay", type=float, default=6)
     parser.add_argument("--deadline", type=float, default=480,
                         help="Total verification budget in seconds (default 480)")
+    parser.add_argument("--cloudflare", action="store_true",
+                        help="verify the Cloudflare Pages origin and mounted Hub (legacy manual verification remains default)")
     args = parser.parse_args(argv)
+    original_base = BASE
     try:
         if not 1 <= args.attempts <= 20 or not 0 <= args.delay <= 60 or not 0 < args.deadline <= 540:
             raise ValueError("require attempts 1..20, delay 0..60, deadline >0..540")
@@ -239,10 +266,20 @@ def main(argv=None):
                 encoding="utf-8")
             print(json.dumps({"source_commit": args.commit, "assets": len(expected["asset_sha256"])}))
             return 0
+        if args.cloudflare:
+            BASE = CLOUDFLARE_BASE
         deadline = time.monotonic() + args.deadline
         for attempt in range(1, args.attempts + 1):
             try:
                 data = verify_once(args.root, args.commit, expected=expected, deadline=deadline)
+                if args.cloudflare:
+                    data["hub"] = verify_hub(expected, args.commit, deadline)
+                    from sitemap_audit import sitemap_locs
+                    local_locs = sitemap_locs((args.root / "sitemap.xml").read_text(encoding="utf-8"))
+                    hub_locs = sitemap_locs(http_get("sitemap.xml", args.commit, deadline=deadline, base=HUB_BASE).decode("utf-8"))
+                    if set(local_locs) != set(hub_locs):
+                        raise ValueError("Hub sitemap differs from candidate")
+                    data["hub"]["sitemap_url_count"] = len(hub_locs)
                 print(json.dumps(data, indent=2))
                 return 0
             except (HTTPError, URLError, HTTPException, OSError, ValueError) as exc:
@@ -259,6 +296,8 @@ def main(argv=None):
     except (OSError, ValueError, SyntaxError, KeyError) as exc:
         print("Release provenance error: " + str(exc), file=sys.stderr)
         return 2
+    finally:
+        BASE = original_base
 
 
 if __name__ == "__main__":

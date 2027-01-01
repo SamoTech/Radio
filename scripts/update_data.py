@@ -1023,7 +1023,59 @@ def _eligible_keys(groups, minimum, maximum):
     return ranked, {key for key, _ in ranked}
 
 
-def generate_genre_language_pages(snapshot_path, out_root=None):
+def _previous_seo_pages(root):
+    """Remember genuine indexed generated pages before rebuilding the catalog."""
+    pages = {}
+    for url in _sitemap_locs(root):
+        if not url.startswith(SITE_URL):
+            continue
+        relative = url[len(SITE_URL):]
+        if not re.fullmatch(r"(?:countries|genres|languages)/[a-z0-9-]+\.html", relative):
+            continue
+        path = Path(root) / relative
+        if path.is_file():
+            page = path.read_text(encoding="utf-8")
+            if f'<link rel="canonical" href="{url}">' in page and '<ol class="stations">' in page:
+                pages[url] = page
+    return pages
+
+
+def _retain_missing_seo_pages(root, previous):
+    """Restore missing genuine historical directories without implying live availability."""
+    urls = _sitemap_locs(root)
+    known = set(urls)
+    for url, old in previous.items():
+        if url in known:
+            continue
+        relative = url[len(SITE_URL):]
+        path = Path(root) / relative
+        # A previously indexed alias must not be restored over a new, deliberate alias.
+        if path.exists():
+            raise ValueError("previous indexed URL changed semantics: " + relative)
+        # Keep the real station list and its original date, but explicitly label
+        # it historical, including the search snippet. The stream may be unavailable.
+        if 'data-radio-archive="true"' not in old:
+            old = re.sub(r'(<title>)(.*?)(</title>)',
+                         lambda m: m[1] + "أرشيف — " + m[2].replace("مباشر", "سابق") + m[3],
+                         old, count=1, flags=re.S)
+            old = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                         lambda m: m[1] + "دليل تاريخي لمحطات الراديو من آخر كتالوج سابق؛ توافر البث حاليًا غير مؤكد." + m[2],
+                         old, count=1)
+            old = old.replace('<header class="hero"><h1>', '<header class="hero"><p data-radio-archive="true" role="note">أرشيف من آخر كتالوج سابق؛ لم تعد هذه الفئة متاحة في القائمة الحالية. روابط البث والتعداد وحالة الفحص أدناه تاريخية وليست تأكيدًا لتوافر البث الآن.</p><h1>أرشيف — ', 1)
+            # The historical list is not the current collection: strip the old
+            # dynamic structured-data block and stale social title/description.
+            old = re.sub(r'<script type="application/ld\+json">.*?</script>', '', old, flags=re.S)
+            old = re.sub(r'(<meta (?:property="og:(?:title|description)"|name="twitter:(?:title|description)") content=")[^"]*(")',
+                         lambda m: m[1] + "أرشيف محطات راديو أطلس — التوافر الحالي غير مؤكد" + m[2], old)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(old, encoding="utf-8")
+        urls.append(url)
+        known.add(url)
+        print("Preserved historical canonical page: " + relative)
+    write_sitemap(root, urls)
+
+
+def generate_genre_language_pages(snapshot_path, out_root=None, *, previous_urls=()):
     """Generate static genre/language landing pages into genres/ and
     languages/ and REBUILD their sitemap section (P2-2, G-09). Stale slugs
     are pruned from disk and from the sitemap every run; legacy alias URLs
@@ -1041,6 +1093,20 @@ def generate_genre_language_pages(snapshot_path, out_root=None):
     by_genre, by_lang = _genre_language_groups(stations)
     genres, genre_pages = _eligible_keys(by_genre, GENRE_PAGE_MIN, GENRE_PAGE_MAX)
     langs, lang_pages = _eligible_keys(by_lang, LANGUAGE_PAGE_MIN, LANGUAGE_PAGE_MAX)
+
+    # Keep previously indexed language/genre directories if genuine stations
+    # still exist, even when a popularity ranking moves below the top-N.
+    for folder, grouped, ranked, keys in (
+        ("genres", by_genre, genres, genre_pages), ("languages", by_lang, langs, lang_pages)
+    ):
+        prefix = SITE_URL + folder + "/"
+        for url in sorted(previous_urls):
+            if not url.startswith(prefix) or not url.endswith(".html"):
+                continue
+            key = url[len(prefix):-5]
+            if key not in keys and grouped.get(key):
+                ranked.append((key, grouped[key]))
+                keys.add(key)
 
     # Legacy alias slugs that still gather enough stations to have had a
     # page of their own once: generate a noindex redirect stub pointing at
@@ -3616,16 +3682,18 @@ def main():
                 write_stream_checks(curated[:CHECK_FALLBACK_MAX], now_iso)
 
     if mode in {"all", "stations"}:
+        previous_seo = _previous_seo_pages(REPO_ROOT)
         try:
             generate_country_pages(DATA_DIR / "stations.json")
         except Exception as e:  # noqa: BLE001
-            print(f"country pages FAILED: {e} — keeping last generated pages", file=sys.stderr)
+            raise RuntimeError("country page generation failed; refusing generated publication") from e
 
     if mode in {"all", "stations"}:
         try:
-            generate_genre_language_pages(DATA_DIR / "stations.json")
+            generate_genre_language_pages(DATA_DIR / "stations.json", previous_urls=previous_seo)
+            _retain_missing_seo_pages(REPO_ROOT, previous_seo)
         except Exception as e:  # noqa: BLE001
-            print(f"genre/language pages FAILED: {e} — keeping last generated pages", file=sys.stderr)
+            raise RuntimeError("genre/language pages or URL retention failed; refusing generated publication") from e
 
     if mode in {"all", "stations"} and en_pilot_enabled():
         try:

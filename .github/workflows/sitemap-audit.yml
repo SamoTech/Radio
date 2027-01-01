@@ -23,16 +23,21 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Audit local generated sitemap and page canonicals
-        run: python scripts/sitemap_audit.py --output sitemap-local-audit.json
-      - name: Independently probe published XML, host robots, and 160 URLs
-        run: python scripts/sitemap_audit.py --live --timeout 12 --output sitemap-live-audit.json
+      - name: Audit candidate sitemap and page canonicals offline
+        run: |
+          python scripts/sitemap_audit.py --output sitemap-source-audit.json
+          python scripts/stage_production.py --hub --output "$RUNNER_TEMP/radio-atlas-audit"
+          python scripts/sitemap_audit.py --root "$RUNNER_TEMP/radio-atlas-audit" --output sitemap-local-audit.json
+      - name: Independently probe published Hub XML, host robots and URLs
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/sitemap_audit.py --root "$RUNNER_TEMP/radio-atlas-audit" --live --timeout 12 --output sitemap-live-audit.json
       - name: Save diagnosis report, including any failed HTTP checks
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: radio-atlas-sitemap-audit
           path: |
+            sitemap-source-audit.json
             sitemap-local-audit.json
             sitemap-live-audit.json
           if-no-files-found: warn

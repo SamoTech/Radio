@@ -90,6 +90,13 @@ class DeploymentProvenanceTests(unittest.TestCase):
         self.assertEqual(self.stamp, MODULE.release_metadata(self.root, SHA))
         self.assertNotIn(MODULE.STAMP, self.stamp["asset_sha256"])
 
+    def test_hub_verification_rejects_stale_descriptor(self):
+        with patch.object(MODULE, "http_get", return_value=b'{"source_commit":"old"}'), \
+             patch.object(MODULE, "http_digest") as digest:
+            with self.assertRaisesRegex(ValueError, "Hub descriptor"):
+                MODULE.verify_hub(self.stamp, SHA, time.monotonic() + 10)
+            digest.assert_not_called()
+
     def test_rejects_invalid_commit_or_missing_sw_version(self):
         with self.assertRaises(ValueError):
             MODULE.release_metadata(self.root, "not-a-sha")

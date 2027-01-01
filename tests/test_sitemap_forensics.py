@@ -37,6 +37,14 @@ class SitemapForensicsTests(unittest.TestCase):
                 Path(tmp) / "countries" / "index.html"
             )
 
+    def test_hub_source_scope_is_exact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self.assertEqual(AUDIT.source_page(base, AUDIT.HUB_SITE + "countries/", AUDIT.HUB_SITE),
+                             base / "countries" / "index.html")
+            with self.assertRaises(ValueError):
+                AUDIT.source_page(base, "https://ossama-hashim.cv/tools/radio-other/", AUDIT.HUB_SITE)
+
     def test_metadata_extracts_canonical_robots_and_title(self):
         parsed = AUDIT.read_metadata(
             '<html><head><title>Radio Atlas</title>'

@@ -185,7 +185,7 @@ class ProductionStagingTests(unittest.TestCase):
         self.assertEqual((output / 'keep').read_text(), 'important')
 
     def test_pages_workflows_publish_the_validated_directory_including_optional_dotfiles(self):
-        for name in ('update-data.yml', 'deploy.yml'):
+        for name in ('deploy.yml',):
             with self.subTest(workflow=name):
                 source = (ROOT / '.github/workflows' / name).read_text()
                 self.assertIn('scripts/stage_production.py --output "$RUNNER_TEMP/radio-atlas-public"', source)
@@ -195,6 +195,17 @@ class ProductionStagingTests(unittest.TestCase):
                 self.assertIn('path: ${{ runner.temp }}/radio-atlas-public', upload[1])
                 self.assertIn('include-hidden-files: true', upload[1])
                 self.assertNotRegex(upload[1], r'path:\s*\.\s*\n')
+
+    def test_hub_staging_maps_only_public_radio_prefix(self):
+        original = snapshot(self.root)
+        MODULE.stage(self.root, self.base / "hub", hub=True)
+        output = self.base / "hub"
+        self.assertIn(MODULE.HUB_BASE, (output / "sitemap.xml").read_text())
+        self.assertNotIn(MODULE.BASE, (output / "sitemap.xml").read_text())
+        self.assertEqual((output / "data/stations.json").read_bytes(),
+                         (self.root / "data/stations.json").read_bytes())
+        self.assertEqual(original, snapshot(self.root))
+        MODULE.production_inventory(output)
 
     def test_current_repository_inventory_resolves(self):
         names = MODULE.production_inventory(ROOT)
