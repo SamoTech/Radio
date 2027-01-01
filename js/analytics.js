@@ -8,7 +8,11 @@
   const legacyKey = 'radio-atlas-analytics-v1';
   let allowed = false;
   let loaded = false;
-  try { allowed = localStorage.getItem(key) === 'yes' || localStorage.getItem(legacyKey) === 'yes'; } catch {}
+  try {
+    const sharedChoice = localStorage.getItem(key);
+    // An explicit Hub refusal must override any older Radio-only approval.
+    allowed = sharedChoice === 'yes' || (sharedChoice === null && localStorage.getItem(legacyKey) === 'yes');
+  } catch {}
 
   function gtag() {
     window.dataLayer = window.dataLayer || [];
@@ -24,15 +28,21 @@
       window.__ohConsentDefault = 1;
       gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
       gtag('set', 'ads_data_redaction', true);
-      gtag('set', 'url_passthrough', true);
+      // Do not propagate measurement identifiers through navigational query strings.
+      gtag('set', 'url_passthrough', false);
       if (allowed) gtag('consent', 'update', { analytics_storage: 'granted' });
     }
     gtag('js', new Date());
     gtag('config', id, {
+      // Match the shared Hub cookie namespace without expanding host scope.
+      cookie_prefix: 'oh',
+      cookie_domain: 'none',
+      cookie_path: '/',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: location.origin + location.pathname,
-      page_referrer: document.referrer.split(/[?#]/, 1)[0]
+      page_referrer: document.referrer.split(/[?#]/, 1)[0],
+      send_page_view: true
     });
     const script = document.createElement('script');
     script.async = true;
