@@ -1,12 +1,14 @@
-/* Optional audience measurement. Load the Google tag only after opt-in. */
+/* GA Consent Mode (advanced): tag loads immediately with analytics_storage
+   denied (cookieless aggregate pings); granting consent enables cookies.
+   Measures into the shared Hub property. */
 (function () {
   'use strict';
   const id = 'G-Q0JDCHJVJL';
-  const key = 'radio-atlas-analytics-v1';
-  const disabled = 'ga-disable-' + id;
+  const key = 'oh.hub.analytics.v1';
+  const legacyKey = 'radio-atlas-analytics-v1';
   let allowed = false;
   let loaded = false;
-  try { allowed = localStorage.getItem(key) === 'yes'; } catch {}
+  try { allowed = localStorage.getItem(key) === 'yes' || localStorage.getItem(legacyKey) === 'yes'; } catch {}
 
   function gtag() {
     window.dataLayer = window.dataLayer || [];
@@ -14,19 +16,17 @@
   }
 
   function start() {
-    window[disabled] = false;
-    if (loaded) {
-      gtag('consent', 'update', { analytics_storage: 'granted' });
-      return;
-    }
+    if (loaded) return;
     loaded = true;
-    gtag('consent', 'default', {
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
-    });
-    gtag('consent', 'update', { analytics_storage: 'granted' });
+    window.dataLayer = window.dataLayer || [];
+    if (!window.gtag) window.gtag = gtag;
+    if (!window.__ohConsentDefault) {
+      window.__ohConsentDefault = 1;
+      gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+      if (allowed) gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
     gtag('js', new Date());
     gtag('config', id, {
       allow_google_signals: false,
@@ -46,7 +46,7 @@
     'country_filter', 'language_filter', 'genre_filter'
   ]);
   window.radioAtlasTrack = function (name) {
-    if (allowed && events.has(name)) gtag('event', name);
+    if (events.has(name)) gtag('event', name);
   };
 
   const filters = {
@@ -81,24 +81,20 @@
     accept.textContent = english ? 'Allow analytics' : 'السماح بالإحصاءات';
     decline.textContent = english ? 'Decline analytics' : 'رفض الإحصاءات';
     status.textContent = english
-      ? (allowed ? 'Optional analytics are on.' : 'Optional analytics are off.')
-      : (allowed ? 'إحصاءات الزيارات الاختيارية مفعّلة.' : 'إحصاءات الزيارات الاختيارية متوقفة.');
+      ? (allowed ? 'Analytics cookies are on.' : 'Analytics cookies are off; only anonymous aggregate visits are counted without cookies.')
+      : (allowed ? 'ملفات ارتباط الإحصاءات مفعّلة.' : 'ملفات ارتباط الإحصاءات متوقفة؛ بتتحسب زيارات مجمعة مجهولة من غير ملفات ارتباط.');
   }
 
   function apply(choice) {
-    if (allowed !== choice) {
-      allowed = choice;
-      if (allowed) start();
-      else {
-        gtag('consent', 'update', { analytics_storage: 'denied' });
-        window[disabled] = true;
-      }
-    }
+    allowed = choice;
+    start();
+    gtag('consent', 'update', { analytics_storage: allowed ? 'granted' : 'denied' });
     render();
   }
 
   function choose(choice) {
-    try { localStorage.setItem(key, choice ? 'yes' : 'no'); } catch {}
+    try { localStorage.setItem(key, choice ? 'yes' : 'no'); localStorage.setItem(legacyKey, choice ? 'yes' : 'no'); } catch {}
+    dispatchEvent(new CustomEvent('oh-consent'));
     apply(choice);
   }
 
@@ -112,5 +108,5 @@
     attributeFilter: ['lang']
   });
   render();
-  if (allowed) start();
+  start();
 })();
