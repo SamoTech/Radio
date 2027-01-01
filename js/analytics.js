@@ -1,7 +1,7 @@
 /* Optional audience measurement. Load the Google tag only after opt-in. */
 (function () {
   'use strict';
-  const id = 'G-1NG4ZXNVGD';
+  const id = 'G-Q0JDCHJVJL';
   const key = 'radio-atlas-analytics-v1';
   const disabled = 'ga-disable-' + id;
   let allowed = false;
