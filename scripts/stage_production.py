@@ -48,6 +48,7 @@ REQUIRED_FILES = (
 # Built by catalog_shape.py before staging. Optional here, yet required in practice:
 # js/app.js names them, and validate_references() rejects a missing reference.
 OPTIONAL_FILES = ('guides/websdr-ar.html', 'guides/websdr-online.html',
+                  'guides/hf-propagation-space-weather.html', 'guides/shortwave-arabic-schedule.html',
                   'stations/quran-cairo.html', 'stations/radio-9090.html', 'stations/nogoum-fm.html',
                   'data/countries_index.json', 'data/stations_start.json', 'ads.txt', 'app-ads.txt', 'CNAME', '.nojekyll', '404.html')
 COUNTRY_SHARDS = 'data/by_country'
