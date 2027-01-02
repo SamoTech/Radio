@@ -252,7 +252,7 @@ const MAX_SESSIONS = 32;
 const SESSION_MS = 30 * 60 * 1000;
 const MAX_CLIENT_BYTES = 4096;
 const MAX_UPSTREAM_BYTES = 65536;
-const WF_LEASE_PROBE_MS = 15 * 1000;
+const WF_LEASE_PROBE_MS = 120 * 1000;
 // Same-isolate link from an SND lease token to its waterfall socket close
 // callback. Cross-isolate pairs cannot see each other, so the waterfall
 // route also probes the lease every WF_LEASE_PROBE_MS and closes when the
@@ -425,7 +425,7 @@ async function permittedCatalog() {
 
 async function loadCatalog() {
   if (directoryCache && Date.now() < directoryDeadline) return directoryCache;
-  const res = await fetch(DIRECTORY, {redirect:'manual', signal:AbortSignal.timeout(CONNECT_TIMEOUT_MS), headers:{Accept:'application/json'}, cf:{cacheTtl:120}});
+  const res = await fetch(DIRECTORY, {redirect:'manual', signal:AbortSignal.timeout(CONNECT_TIMEOUT_MS), headers:{Accept:'application/json'}, cf:{cacheTtl:1800}});
   if (!res.ok || res.status !== 200) throw new Error('SDR directory unavailable');
   const length = Number(res.headers.get('Content-Length'));
   if (length && length > 4500000) throw new Error('SDR directory too large');
@@ -447,7 +447,7 @@ async function loadCatalog() {
     if (url) allow.add(url);
   }
   directoryCache = allow;
-  directoryDeadline = Date.now() + 120000;
+  directoryDeadline = Date.now() + 1800000;
   return allow;
 }
 

@@ -208,9 +208,9 @@ test('KiwiSDR applies current controls after authentication, before any audio tu
       const index=socket.sent.indexOf(command);
       assert.ok(index>0&&index<tune,command+' must precede tuning');
     }
-    assert.equal(socket.sent.at(-2),'SET keepalive');
-    assert.equal(socket.sent.at(-1),'SET wf_lease',
-      'relayed sessions request the waterfall lease once, after keepalive');
+    assert.equal(socket.sent.at(-1),'SET keepalive',
+      'waterfall lease is opt-in and must not be auto-requested on auth');
+    assert.equal(socket.sent.includes('SET wf_lease'),false);
   }finally{h.session.closeKiwiAudio();}
 });
 
@@ -227,7 +227,7 @@ test('KiwiSDR reconnect replaces transport and audio context while retaining con
     assert.equal(oldSocket.readyState,3);
     assert.equal(h.contexts.length,1,'reconnect reuses the one shared AudioContext');
     assert.equal(oldAudio.state,'running','shared context resumes instead of closing');
-    assert.equal(h.timers.size,3,'only replacement handshake, keepalive and watchdog timers remain');
+    assert.equal(h.timers.size,4,'only replacement handshake, keepalive, watchdog and idle timers remain');
     assert.equal(e['kiwi-audio'].volume,0.37);
     const replacement=h.sockets[1];h.authenticate(replacement);
     assert.ok(replacement.sent.some(x=>/^SET mod=usb .*freq=14205\.500$/.test(x)));
@@ -440,7 +440,7 @@ test('KiwiSDR retries unexpected loss with jittered 8s/65s backoff, only after P
     h.session.openKiwiAudio('http://receiver.example/','Retry fixture');h.authenticate();
     const first=h.sockets[0];first.onmessage({data:h.frame()});first.onclose({code:1006});
     assert.equal(h.session.kiwiRetryCount,1);assert.equal(h.timers.size,1);
-    assert.equal(h.contexts[0].state,'suspended');
+    assert.equal(h.contexts[0].state,'running','retry must not suspend shared AudioContext');
     const retry1=[...h.timers.values()][0];assert.ok(retry1.delay>=6000&&retry1.delay<=10000,'jittered 8s backoff, got '+retry1.delay);retry1.fn();
     h.authenticate();h.sockets[1].onmessage({data:h.frame()});h.sockets[1].onclose({code:1006});
     assert.equal(h.session.kiwiRetryCount,2);assert.equal(h.timers.size,1);
@@ -450,7 +450,7 @@ test('KiwiSDR retries unexpected loss with jittered 8s/65s backoff, only after P
     assert.equal(h.elements['kiwi-status'].textContent,'kiwi_transport');
     assert.equal(h.session.kiwiLastFailureCode,'transport');
     assert.equal(h.contexts.length,1,'retries reuse the same shared context');
-    assert.ok(h.contexts.every(x=>x.state==='suspended'),'shared context suspends instead of closing');
+    assert.ok(h.contexts.every(x=>x.state==='running'),'shared context stays running until explicit close');
   }finally{h.session.closeKiwiAudio();}
 });
 
@@ -591,3 +591,64 @@ test('a receiver dropped while still connecting is opened and then closed, never
     assert.equal(drain(), 0);
   } finally { ctx.setTimeout = timer; }
 });
+
+test('MSG ip_limit= sets ip_limit status and exposes 1-tap direct receiver URL', () => {
+  const h = nativeSession();
+  h.elements['kiwi-direct-open'] = { href: '', hidden: true };
+  h.session.state.receivers.push({
+    type: 'kiwi', name: 'Cyprus', url: 'http://sdr.cyhams.org/',
+    online: true, extApi: 1, users: 0, maxUsers: 4
+  });
+  h.elements['kiwi-freq'].value = '864';
+  h.elements['kiwi-mode'].value = 'am';
+  try {
+    h.session.openKiwiAudio('http://sdr.cyhams.org/', 'Cyprus');
+    const sock = h.sockets[0];
+    sock.onopen();
+    h.msg('MSG ip_limit=1', sock);
+    assert.equal(h.session.kiwiLastFailureCode, 'ip_limit');
+    assert.equal(h.elements['kiwi-status'].textContent, 'kiwi_ip_limit');
+    assert.equal(h.elements['kiwi-direct-open'].hidden, false);
+    assert.ok(h.elements['kiwi-direct-open'].href.startsWith('http://sdr.cyhams.org/?f=864'));
+  } finally { h.session.closeKiwiAudio(); }
+});
+
+test('kiwiIsCyprusReceiver recognizes Cyprus and Eastern Med MW fallback hosts', () => {
+  const h = nativeSession();
+  for (const host of ['cyp.twrmon.net', 'sdr.cyhams.org', 'sv8rv.dyndns.org', '22784.proxy.kiwisdr.com', '22715.proxy.kiwisdr.com']) {
+    h.session.kiwiCurrentReceiver = { url: 'http://' + host + ':8073/' };
+    assert.equal(h.session.kiwiIsCyprusReceiver(), true, host);
+  }
+  h.session.kiwiCurrentReceiver = { url: 'http://random.example:8073/' };
+  assert.equal(h.session.kiwiIsCyprusReceiver(), false);
+});
+
+test('kiwiLoadSettings restores audible default volume (0.8) when saved volume is 0', () => {
+  const h = nativeSession();
+  h.elements['kiwi-audio'].volume = 0;
+  h.elements['kiwi-audio'].muted = true;
+  h.session.kiwiLoadSettings({
+    url: 'http://receiver.example/', frequency: 864, mode: 'am',
+    bandwidth: 'normal', step: '9', agc: true, gain: 50, squelch: 0, volume: 0
+  });
+  assert.equal(h.elements['kiwi-audio'].volume, 0.8);
+  assert.equal(h.elements['kiwi-audio'].muted, false);
+});
+
+test('kiwi_live is gated on running AudioContext and shows tap-to-enable when suspended', () => {
+  const h = nativeSession();
+  h.elements['kiwi-enable-audio'] = { hidden: true };
+  try {
+    h.session.openKiwiAudio('http://receiver.example/', 'Receiver');
+    h.authenticate();
+    h.contexts[0].state = 'suspended';
+    h.sockets[0].onmessage({ data: h.frame() });
+    assert.equal(h.elements['kiwi-status'].textContent, 'kiwi_tap_audio');
+    assert.equal(h.elements['kiwi-enable-audio'].hidden, false);
+    h.contexts[0].state = 'running';
+    h.session.kiwiSyncAudioState();
+    assert.equal(h.elements['kiwi-status'].textContent, 'kiwi_live');
+    assert.equal(h.elements['kiwi-enable-audio'].hidden, true);
+  } finally { h.session.closeKiwiAudio(); }
+});
+

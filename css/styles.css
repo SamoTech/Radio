@@ -404,7 +404,7 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
 .kiwi-easy-buttons .btn{min-height:52px}
 #kiwi-easy-better{grid-column:1/-1}
 #kiwi-easy-from{color:var(--muted);text-align:center;overflow-wrap:anywhere}
-.kiwi-simple>:is(.kiwi-explainer,.kiwi-receiver-nav,.kiwi-controls,.kiwi-presets,.kiwi-eibi,.kiwi-prop,.kiwi-recent,.kiwi-memories,.kiwi-advanced,.kiwi-scan,.kiwi-connection-row,.kiwi-footer,#kiwi-waterfall-status),.kiwi-simple #kiwi-fullscreen{display:none}
+.kiwi-simple>:is(.kiwi-explainer,.kiwi-receiver-nav,.kiwi-controls,.kiwi-presets,.kiwi-eibi,.kiwi-prop,.kiwi-recent,.kiwi-memories,.kiwi-advanced,.kiwi-scan,.kiwi-connection-row,.kiwi-footer,#kiwi-waterfall-toggle,#kiwi-waterfall-status),.kiwi-simple #kiwi-fullscreen{display:none}
 #kiwi-cyprus-presets[hidden]{display:none}
 
 /* ---- footer and text pages ---- */

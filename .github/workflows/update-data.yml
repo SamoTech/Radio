@@ -4,7 +4,7 @@ on:
   schedule:
     # Official and internet radio station catalog: once daily.
     - cron: "17 2 * * *"
-    # SDR directory, space weather and shortwave schedule: every 6 hours.
+    # SDR directory, space weather and shortwave schedule: once daily.
     - cron: "11 3 * * *"
   workflow_dispatch:
     inputs:

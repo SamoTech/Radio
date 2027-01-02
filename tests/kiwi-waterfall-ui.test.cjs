@@ -209,15 +209,16 @@ test('kiwiWfIsRelayed: only relay-mediated SND URLs count as relayed', () => {
   assert.equal(s.kiwiWfIsRelayed(undefined), false);
 });
 
-test('SET wf_lease is requested exactly once when a relayed SND session becomes ready', () => {
+test('SET wf_lease is opt-in: never auto-sent on auth, requested once when user toggles Show Waterfall', () => {
   const h = wfSession('http://receiver.example/');
   const sock = driveReady(h, 'http://receiver.example/', 'Receiver');
   assert.ok(sock.url.indexOf('wss://radio-atlas-kiwi-bridge.ossam-hashim.workers.dev/kiwi/ws?receiver=') === 0,
     'http receiver must go through the relay: ' + sock.url);
-  const leases = sock.sent.filter(x => x === 'SET wf_lease');
-  assert.equal(leases.length, 1, 'SET wf_lease must be sent once: ' + JSON.stringify(sock.sent));
+  assert.equal(sock.sent.filter(x => x === 'SET wf_lease').length, 0, 'SET wf_lease must NOT be auto-sent on auth');
   assert.ok(sock.sent.includes('SET compression=0'), 'audio setup must still run first');
   assert.ok(sock.sent.includes('SET keepalive'), 'keepalive must still run');
+  h.session.kiwiToggleWaterfall();
+  assert.equal(sock.sent.filter(x => x === 'SET wf_lease').length, 1, 'SET wf_lease must be sent once after user opts in');
 });
 
 test('SET wf_lease is never sent for a direct (https) receiver', () => {
@@ -228,9 +229,10 @@ test('SET wf_lease is never sent for a direct (https) receiver', () => {
   assert.ok(sock.sent.includes('SET compression=0'), 'audio setup must still run');
 });
 
-test('MSG wf_lease=<uuid> starts one waterfall session on the relay bridge', () => {
+test('MSG wf_lease=<uuid> starts one waterfall session on the relay bridge after opt-in', () => {
   const h = wfSession('http://receiver.example/');
   const sock = driveReady(h, 'http://receiver.example/', 'Receiver');
+  h.session.kiwiToggleWaterfall();
   sock.onmessage({ data: 'MSG wf_lease=' + TOKEN });
   assert.equal(h.wfInstances.length, 1, 'one waterfall session must start');
   const wf = h.wfInstances[0];
@@ -256,6 +258,7 @@ test('malformed lease tokens are ignored, no session starts', () => {
 test('first WF row paints, unhides the canvas and reports live; rows inside 95 ms are skipped', async () => {
   const h = wfSession('http://receiver.example/');
   const sock = driveReady(h, 'http://receiver.example/', 'Receiver');
+  h.session.kiwiToggleWaterfall();
   sock.onmessage({ data: 'MSG wf_lease=' + TOKEN });
   const wf = h.wfInstances[0];
   const bins = new Float32Array(1024).fill(-100);
@@ -270,12 +273,14 @@ test('first WF row paints, unhides the canvas and reports live; rows inside 95 m
   assert.equal(h.paints(), 2, 'row after 95 ms must paint');
 });
 
-test('WF failure shows the unavailable note and leaves audio running', () => {
+test('WF failure shows the unavailable note, closes WF cleanly, and leaves audio running', () => {
   const h = wfSession('http://receiver.example/');
   const sock = driveReady(h, 'http://receiver.example/', 'Receiver');
+  h.session.kiwiToggleWaterfall();
   sock.onmessage({ data: 'MSG wf_lease=' + TOKEN });
   const wf = h.wfInstances[0];
   wf.options.onError('connection_failed', 'Waterfall WebSocket failed');
+  assert.equal(wf.closed, true, 'failed waterfall must close cleanly');
   assert.equal(h.elements['kiwi-waterfall-status'].textContent, EXPECTED_TEXT.ar.kiwi_wf_unavailable);
   assert.equal(sock.readyState, 1, 'audio socket must stay open after a waterfall failure');
   assert.equal(h.elements['kiwi-modal'].hidden, false, 'Kiwi modal must stay open');
@@ -293,6 +298,7 @@ test('direct receiver: lease token shows the direct note, no session starts', ()
 test('closing Kiwi audio closes the waterfall, clears the canvas and hides it', () => {
   const h = wfSession('http://receiver.example/');
   const sock = driveReady(h, 'http://receiver.example/', 'Receiver');
+  h.session.kiwiToggleWaterfall();
   sock.onmessage({ data: 'MSG wf_lease=' + TOKEN });
   const wf = h.wfInstances[0];
   wf.options.onRow(new Float32Array(1024).fill(-100), { seq: 0, start: 0, zoom: 0, wfCal: -3 });
@@ -316,7 +322,7 @@ test('original KiwiSDR firmware keeps its audio: no waterfall lease is requested
   assert.equal(h.elements['kiwi-waterfall-status'].textContent, EXPECTED_TEXT.ar.kiwi_wf_unavailable);
 });
 
-test('a failed waterfall socket is parked, because closing it ends the audio', async () => {
+test('a failed waterfall socket closes cleanly instead of parking a dead keepalive socket', async () => {
   const { KiwiWaterfallSession } = await import('../js/modules/kiwi-waterfall.mjs');
   const sockets = [];
   class Socket { constructor() { this.readyState = 0; this.sent = []; this.closes = 0; sockets.push(this); } send(x) { this.sent.push(x); } close() { this.closes++; this.readyState = 3; } }
@@ -328,10 +334,10 @@ test('a failed waterfall socket is parked, because closing it ends the audio', a
   socket.readyState = 1; socket.onopen();
   session.fail('timeout', 'No waterfall row');
   assert.deepEqual(errors, ['timeout']);
-  assert.equal(socket.closes, 0);
+  assert.equal(socket.closes, 1, 'failed waterfall must close immediately');
   socket.sent.length = 0;
   await new Promise(resolve => setTimeout(resolve, 40));
-  assert.ok(socket.sent.length && socket.sent.every(x => x === 'SET keepalive'));
+  assert.equal(socket.sent.length, 0, 'closed waterfall must not keep sending keepalives');
   session.close();
-  assert.equal(socket.closes, 1, 'closing the player closes it');
+  assert.equal(socket.closes, 1);
 });

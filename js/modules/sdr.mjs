@@ -175,10 +175,16 @@ var STR_SDR = {
     kiwi_signal: 'مستوى الإشارة من الجهاز',
     kiwi_signal_wait: 'في انتظار الإشارة',
     kiwi_waterfall: 'شلال طيفي حي من إطارات جهاز Kiwi',
+    kiwi_wf_show: 'إظهار الشلال الطيفي',
+    kiwi_wf_hide: 'إخفاء الشلال الطيفي',
     kiwi_wf_waiting: 'جارٍ فتح الشلال الطيفي…',
     kiwi_wf_live: 'شلال طيفي حي — إطارات فعلية من الجهاز',
     kiwi_wf_unavailable: 'الشلال الطيفي غير متاح بعد — الصوت يعمل بشكل طبيعي',
     kiwi_wf_direct: 'الشلال الطيفي يحتاج اتصالًا عبر الوسيط؛ هذا الجهاز متصل مباشرةً — الصوت يعمل بشكل طبيعي',
+    kiwi_tap_audio: 'اضغط لتشغيل الصوت',
+    kiwi_ip_limit: 'هذا الجهاز يمنع الاتصال عبر الوسيط المشترك (حد IP) — افتح المستقبل مباشرة في متصفحك للاستماع',
+    kiwi_open_direct: 'افتح المستقبل مباشرة ↗',
+    kiwi_idle_closed: 'تم إيقاف الاتصال تلقائيًا بعد 10 دقائق من عدم النشاط لتوفير الموارد — اضغط إعادة الاتصال للمتابعة',
     kiwi_advanced: 'تحكم متقدم في الاستقبال',
     kiwi_retrying: 'انقطع الصوت — إعادة محاولة {n}/2 بعد {seconds} ثانية…',
     kiwi_auth: 'تم فتح الاتصال — جارٍ التحقق من الجهاز…',
@@ -406,10 +412,16 @@ var STR_SDR = {
     kiwi_signal: 'Receiver signal level',
     kiwi_signal_wait: 'Waiting for signal',
     kiwi_waterfall: 'Live waterfall from actual Kiwi receiver frames',
+    kiwi_wf_show: 'Show waterfall',
+    kiwi_wf_hide: 'Hide waterfall',
     kiwi_wf_waiting: 'Opening the waterfall…',
     kiwi_wf_live: 'Live waterfall — actual frames from the receiver',
     kiwi_wf_unavailable: 'Waterfall not available yet — audio keeps working',
     kiwi_wf_direct: 'The waterfall needs a relay connection; this receiver connects directly — audio keeps working',
+    kiwi_tap_audio: 'Tap to enable audio',
+    kiwi_ip_limit: 'This receiver blocks shared proxy IPs (IP limit) — open the receiver directly in your browser to listen',
+    kiwi_open_direct: 'Open receiver directly ↗',
+    kiwi_idle_closed: 'Disconnected after 10 minutes of background inactivity — tap Reconnect to resume',
     kiwi_advanced: 'Advanced receiver controls',
     kiwi_retrying: 'Audio interrupted — safe retry {n}/2 in {seconds} seconds…',
     kiwi_auth: 'Connected — verifying the receiver…',
@@ -1163,18 +1175,19 @@ function renderDirectReceivers() {
     var result = directSessionResults.get(r.key);
     return !onlyVerified || result && result.status === 'verified';
   });
-  var kiwi = rows.filter(function (r) { return r.type === 'kiwi'; }).sort(function (a,b) {
+  var owrx = rows.filter(function (r) { return r.type === 'owrx'; });
+  var kiwiHttps = rows.filter(function (r) { return r.type === 'kiwi' && /^https:/i.test(r.url); });
+  var kiwiHttp = rows.filter(function (r) { return r.type === 'kiwi' && !/^https:/i.test(r.url); }).sort(function (a,b) {
     return Number(/cyprus/i.test(b.name + ' ' + b.loc)) - Number(/cyprus/i.test(a.name + ' ' + a.loc));
   });
-  var owrx = rows.filter(function (r) { return r.type === 'owrx'; });
-  var mixed = [];
-  for (var i = 0; i < Math.max(kiwi.length,owrx.length); i++) {
-    if (kiwi[i]) mixed.push(kiwi[i]);
-    if (owrx[i]) mixed.push(owrx[i]);
-  }
+  var mixed = owrx.concat(kiwiHttps, kiwiHttp);
   mixed.sort(function (a,b) {
     var ar = directSessionResults.get(a.key), br = directSessionResults.get(b.key);
-    return Number(!!br && br.status === 'verified') - Number(!!ar && ar.status === 'verified') || Number(directAudioChecks.has(b.key)) - Number(directAudioChecks.has(a.key));
+    var aZeroQuota = a.type === 'owrx' || /^https:/i.test(a.url);
+    var bZeroQuota = b.type === 'owrx' || /^https:/i.test(b.url);
+    return Number(!!br && br.status === 'verified') - Number(!!ar && ar.status === 'verified') ||
+      Number(bZeroQuota) - Number(aZeroQuota) ||
+      Number(directAudioChecks.has(b.key)) - Number(directAudioChecks.has(a.key));
   });
   grid.innerHTML = mixed.slice(0,directLimit).map(function (r) {
     var result = directSessionResults.get(r.key);
@@ -1310,8 +1323,21 @@ function owrxDrawSpectrum(values) {
     $('owrx-waterfall-wrap').hidden = false;
   }
 }
+function owrxSyncGain() {
+  if (!owrxGain || !owrxGain.gain) return;
+  var audio = $('owrx-audio');
+  var vol = audio && Number.isFinite(audio.volume) ? audio.volume : 0.8;
+  owrxGain.gain.value = audio && audio.muted ? 0 : Math.max(0, Math.min(1, vol));
+}
+function owrxSyncAudioState() {
+  var btn = $('owrx-enable-audio');
+  var running = !!(owrxAudioCtx && owrxAudioCtx.state === 'running');
+  if (btn) btn.hidden = !owrxAudioCtx || running;
+  if (running && owrxStats.nonZeroSamples > 0) owrxSetStatus('owrx_live');
+  else if (!running && owrxAudioCtx && owrxStats.nonZeroSamples > 0) owrxSetStatus('kiwi_tap_audio');
+}
 function owrxFlushAudio() {
-  owrxSources.forEach(function (source) { try { source.stop();source.disconnect(); } catch (e) {} });
+  owrxSources.forEach(function (source) { try { source.onended = null;source.stop();source.disconnect(); } catch (e) {} });
   owrxSources.clear();owrxNextTime = 0;
 }
 function owrxFeedAudio(samples,sampleRate) {
@@ -1322,22 +1348,26 @@ function owrxFeedAudio(samples,sampleRate) {
   var source = owrxAudioCtx.createBufferSource();source.buffer = buffer;source.connect(owrxGain);
   if (owrxNextTime < owrxAudioCtx.currentTime || owrxNextTime > owrxAudioCtx.currentTime + 1) owrxNextTime = owrxAudioCtx.currentTime + 0.06;
   owrxSources.add(source);source.start(owrxNextTime);owrxNextTime += samples.length / sampleRate;
-  source.onended = function () { owrxSources.delete(source);source.disconnect(); };
+  source.onended = function () { owrxSources.delete(source);source.onended = null;try { source.disconnect(); } catch (e) {} };
 }
-function owrxStopSession() {
+function owrxStopSession(options) {
+  var keepAudio = !!(options && options.keepAudio);
   owrxSession++;owrxFailActive = null;owrxFlushAudio();owrxResetSpectrum();
   if (owrxDeadline) { clearTimeout(owrxDeadline);owrxDeadline = null; }
   if (owrxWatchdog) { clearInterval(owrxWatchdog);owrxWatchdog = null; }
   if (owrxClient) { try { owrxClient.close(); } catch (e) {} owrxClient = null; }
+  if ($('owrx-enable-audio')) $('owrx-enable-audio').hidden = true;
   var audio = $('owrx-audio');
   if (audio) { try { audio.pause();audio.srcObject = null; } catch (e) {} }
+  if (owrxGain && typeof owrxGain.disconnect === 'function') { try { owrxGain.disconnect(); } catch (e) {} }
   if (owrxAudioCtx && owrxAudioCtx !== sdrAudioCtx) { try { owrxAudioCtx.close().catch(function () {}); } catch (e) {} }
-  if (owrxAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
+  if (!keepAudio && owrxAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
   owrxAudioCtx = null;owrxGain = null;owrxNextTime = 0;owrxSetControls(false);
 }
-function closeOpenWebRx() {
+function closeOpenWebRx(options) {
+  var keepAudio = !!(options && options.keepAudio);
   stopFmSleepTimer();
-  owrxStopSession();
+  owrxStopSession({ keepAudio: keepAudio });
   if ($('owrx-modal')) $('owrx-modal').hidden = true;
   if (owrxPreviousFocus && owrxPreviousFocus.isConnected && typeof owrxPreviousFocus.focus === 'function') owrxPreviousFocus.focus();
   owrxPreviousFocus = null;
@@ -1351,7 +1381,7 @@ function openOpenWebRx(url,name) {
     profileId:$('owrx-profile').value
   } : null;
   if ($('owrx-modal').hidden) owrxPreviousFocus = document.activeElement;
-  closeSDR();closeKiwiAudio();owrxStopSession();
+  closeSDR();closeKiwiAudio({ keepAudio: true });owrxStopSession({ keepAudio: true });
   owrxPendingTune = previousTune;
   if (!owrxPendingTune && owrxResumeTune) { owrxPendingTune = owrxResumeTune; owrxResumeTune = null; }
   var historical = directAudioChecks.get(row.key);
@@ -1370,7 +1400,7 @@ function openOpenWebRx(url,name) {
   $('owrx-close').focus();
   function fail(code,detail) {
     if (session !== owrxSession || failed) return;
-    failed = true;owrxStopSession();
+    failed = true;owrxStopSession({ keepAudio: true });
     directMarkFailed('owrx',row.url);
     var statusKey = code === 'audio_timeout' || code === 'no_audio' ? 'owrx_no_audio' : 'owrx_failed';
     var detailKey = owrxErrorKey(code);
@@ -1381,10 +1411,13 @@ function openOpenWebRx(url,name) {
   if (!warmed) { fail('audio_unavailable');return; }
   try {
     owrxAudioCtx = warmed;owrxGain = owrxAudioCtx.createGain();
-    var destination = owrxAudioCtx.createMediaStreamDestination();owrxGain.connect(destination);
-    audio.srcObject = destination.stream;
-    owrxAudioCtx.resume().catch(function () { fail('audio_locked'); });
-    audio.play().catch(function () { fail('audio_locked'); });
+    owrxSyncGain();
+    owrxGain.connect(owrxAudioCtx.destination);
+    if (audio) { try { audio.pause();audio.srcObject = null; } catch (e) {} }
+    owrxAudioCtx.onstatechange = function () { if (session === owrxSession && !failed) owrxSyncAudioState(); };
+    var resumed = owrxAudioCtx.resume();
+    if (resumed && typeof resumed.then === 'function') resumed.then(function () { if (session === owrxSession && !failed) owrxSyncAudioState(); }, function () { if (session === owrxSession && !failed) owrxSyncAudioState(); });
+    owrxSyncAudioState();
     owrxClient = new OpenWebRxClient({receiver:row,catalog:receiverRows(),
       onState:function (stateName) {
         if (session !== owrxSession || failed) return;
@@ -1412,7 +1445,7 @@ function openOpenWebRx(url,name) {
         try { owrxFeedAudio(samples,sampleRate); } catch (e) { fail('audio_decode');return; }
         owrxLastAudio = Date.now();owrxStats.frames++;owrxStats.samples += samples.length;owrxStats.sampleRate = sampleRate;
         for (var i = 0; i < samples.length; i++) if (samples[i] !== 0) owrxStats.nonZeroSamples++;
-        if (owrxStats.nonZeroSamples > 0 && owrxAudioCtx && owrxAudioCtx.state === 'running' && !audio.paused) {
+        if (owrxStats.nonZeroSamples > 0 && owrxAudioCtx && owrxAudioCtx.state === 'running') {
           if (owrxDeadline) { clearTimeout(owrxDeadline);owrxDeadline = null; }
           var alreadyVerified = !!owrxStats.verifiedAt;
           owrxStats.verifiedAt = directMarkVerified('owrx',row.url);
@@ -1420,7 +1453,10 @@ function openOpenWebRx(url,name) {
             owrxTuneAwaitingAudio = false;
             if (owrxSaveSession()) renderSdrResumeChip();
           }
+          if ($('owrx-enable-audio')) $('owrx-enable-audio').hidden = true;
           owrxSetStatus('owrx_live');
+        } else if (owrxStats.nonZeroSamples > 0 && owrxAudioCtx && owrxAudioCtx.state !== 'running') {
+          owrxSyncAudioState();
         }
         owrxUpdateSession();
       },
@@ -1628,8 +1664,11 @@ var kiwiLastMeter = 0;
 // The waterfall never touches audio: any WF failure only shows a note.
 var kiwiWfSession = null;
 var kiwiWfLeaseRequested = false;
+var kiwiWfEnabled = false;
 var kiwiWfLastPaintAt = 0;
 var kiwiWfRows = 0;
+var kiwiCurrentSocketUrl = '';
+var kiwiWaterfallSafe = true;
 
 function kiwiSetStatus(text) {
   var el = $('kiwi-status');
@@ -1638,6 +1677,12 @@ function kiwiSetStatus(text) {
 function kiwiWfSetStatus(key) {
   var el = $('kiwi-waterfall-status');
   if (el) el.textContent = t(key);
+}
+function kiwiWfSyncToggle() {
+  var btn = $('kiwi-waterfall-toggle');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(kiwiWfEnabled));
+  btn.textContent = t(kiwiWfEnabled ? 'kiwi_wf_hide' : 'kiwi_wf_show');
 }
 // The waterfall lease only exists for relay-mediated SND sessions
 // (http receivers, 832 of 834 catalog rows). Direct wss://<receiver>/SND
@@ -1649,27 +1694,58 @@ function kiwiWfIsRelayed(socketUrl) {
     return typeof socketUrl === 'string' && socketUrl.indexOf('wss://' + relay.host + '/kiwi/ws?receiver=') === 0;
   } catch (e) { return false; }
 }
-function kiwiWfReset() {
+function kiwiWfReset(keepStatus) {
   if (kiwiWfSession) { try { kiwiWfSession.close(); } catch (e) {} kiwiWfSession = null; }
   kiwiWfLeaseRequested = false;
+  kiwiWfEnabled = false;
   kiwiWfLastPaintAt = 0;
   kiwiWfRows = 0;
   clearWaterfall($('kiwi-waterfall'));
   if ($('kiwi-waterfall-wrap')) $('kiwi-waterfall-wrap').hidden = true;
-  var el = $('kiwi-waterfall-status');
-  if (el) el.textContent = '';
+  if (!keepStatus) {
+    var el = $('kiwi-waterfall-status');
+    if (el) el.textContent = '';
+  }
+  kiwiWfSyncToggle();
+}
+function kiwiToggleWaterfall() {
+  kiwiTouchActivity();
+  if (kiwiWfEnabled || kiwiWfSession) {
+    kiwiWfReset();
+    return false;
+  }
+  kiwiWfEnabled = true;
+  kiwiWfSyncToggle();
+  if (!kiwiReady || !kiwiWs || kiwiWs.readyState !== WebSocket.OPEN) return true;
+  if (!kiwiWaterfallSafe) {
+    kiwiWfReset(true);
+    kiwiWfSetStatus('kiwi_wf_unavailable');
+    return false;
+  }
+  if (!kiwiWfIsRelayed(kiwiCurrentSocketUrl)) {
+    kiwiWfReset(true);
+    kiwiWfSetStatus('kiwi_wf_direct');
+    return false;
+  }
+  if (!kiwiWfLeaseRequested) {
+    kiwiWfLeaseRequested = true;
+    kiwiWfSetStatus('kiwi_wf_waiting');
+    try { kiwiWs.send('SET wf_lease'); } catch (e) { kiwiWfReset(true); kiwiWfSetStatus('kiwi_wf_unavailable'); return false; }
+  }
+  return true;
 }
 // Start the waterfall from the lease token the bridge delivered over SND.
-// Any WF failure only shows a note; audio is never touched by this path.
-// The /kiwi/wf route is deployed since 2026-12-16.
+// Any WF failure closes WF cleanly and only shows a note; audio is never touched.
+// The /kiwi/wf route is deployed since 2026-12-16 and is opt-in to save quota.
 function kiwiStartWaterfall(token, socketUrl) {
   if (kiwiWfSession || !token) return;
   if (!kiwiCurrentReceiver || !kiwiWfIsRelayed(socketUrl)) {
+    kiwiWfReset(true);
     kiwiWfSetStatus('kiwi_wf_direct');
     return;
   }
   var bridgeUrl;
-  try { bridgeUrl = new URL(KIWI_WS_RELAY).origin; } catch (e) { kiwiWfSetStatus('kiwi_wf_unavailable'); return; }
+  try { bridgeUrl = new URL(KIWI_WS_RELAY).origin; } catch (e) { kiwiWfReset(true); kiwiWfSetStatus('kiwi_wf_unavailable'); return; }
   kiwiWfSetStatus('kiwi_wf_waiting');
   var session = kiwiSession;
   kiwiWfSession = new KiwiWaterfallSession({
@@ -1688,10 +1764,11 @@ function kiwiStartWaterfall(token, socketUrl) {
     },
     onState: function (state) {
       if (session !== kiwiSession) return;
-      if (state === 'failed') kiwiWfSetStatus('kiwi_wf_unavailable');
+      if (state === 'failed') { kiwiWfReset(true); kiwiWfSetStatus('kiwi_wf_unavailable'); }
     },
     onError: function () {
       if (session !== kiwiSession) return;
+      kiwiWfReset(true);
       kiwiWfSetStatus('kiwi_wf_unavailable');
     }
   });
@@ -1782,9 +1859,16 @@ function kiwiUpdateControls() {
   kiwiRenderEibiHint();
   kiwiRenderProp();
 }
+var KIWI_EAST_MED_HOSTS = new Set([
+  'cyp.twrmon.net',
+  'sdr.cyhams.org',
+  'sv8rv.dyndns.org',
+  '22784.proxy.kiwisdr.com',
+  '22715.proxy.kiwisdr.com'
+]);
 function kiwiIsCyprusReceiver() {
   if (!kiwiCurrentReceiver) return false;
-  try { return new URL(kiwiCurrentReceiver.url).hostname.toLowerCase() === 'cyp.twrmon.net'; }
+  try { return KIWI_EAST_MED_HOSTS.has(new URL(kiwiCurrentReceiver.url).hostname.toLowerCase()); }
   catch (e) { return false; }
 }
 function kiwiRenderCyprusPresets() {
@@ -2001,7 +2085,11 @@ function kiwiLoadSettings(savedSettings) {
   if ($('kiwi-gain') && Number.isFinite(saved.gain) && saved.gain >= 0 && saved.gain <= 120) $('kiwi-gain').value = String(saved.gain);
   if ($('kiwi-squelch') && Number.isFinite(saved.squelch) && saved.squelch >= 0 && saved.squelch <= 99) $('kiwi-squelch').value = String(saved.squelch);
   var audio = $('kiwi-audio');
-  if (audio && Number.isFinite(saved.volume) && saved.volume >= 0 && saved.volume <= 1) audio.volume = saved.volume;
+  if (audio && Number.isFinite(saved.volume) && saved.volume >= 0 && saved.volume <= 1) {
+    if (saved.volume <= 0) { audio.volume = 0.8; audio.muted = false; }
+    else audio.volume = saved.volume;
+  }
+  kiwiSyncGain();
   kiwiUpdateControls();
 }
 function kiwiSameReceiver(a,b) {
@@ -2111,7 +2199,7 @@ function kiwiMaybeAutoFallback(failedUrl) {
   setTimeout(function () {
     if (session !== kiwiSession || kiwiReady) return;
     kiwiSetStatus(t('kiwi_auto_fallback').replace('{name}',target.name || target.url));
-    openKiwiAudio(target.url,target.name);
+    openKiwiAudio(target.url,target.name,{autoFallback:true});
   },KIWI_AUTO_FALLBACK_DELAY_MS);
   return true;
 }
@@ -2137,6 +2225,7 @@ function kiwiRestoreSession() {
   openKiwiAudio(r.url,r.name);
 }
 function kiwiSendTune() {
+  kiwiTouchActivity();
   var command = kiwiTuneCommand();
   if (!command) { kiwiSetStatus(t('kiwi_invalid')); return; }
   if (kiwiReady) kiwiTuneAwaitingAudio = true;
@@ -2168,6 +2257,54 @@ function stopFmSleepTimer() {
    every receiver. Let it open, then close it properly. */
 var kiwiDraining = 0;
 var KIWI_DRAIN_MAX = 2; // same as the bridge limit per listener
+var kiwiSources = new Set();
+var KIWI_IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+var kiwiLastActivityAt = 0;
+var kiwiIdleTimer = null;
+function kiwiTouchActivity() {
+  kiwiLastActivityAt = Date.now();
+}
+function kiwiSyncGain() {
+  if (!kiwiGain || !kiwiGain.gain) return;
+  var audio = $('kiwi-audio');
+  var vol = audio && Number.isFinite(audio.volume) ? audio.volume : 0.8;
+  kiwiGain.gain.value = audio && audio.muted ? 0 : Math.max(0, Math.min(1, vol));
+}
+function kiwiSyncAudioState() {
+  var btn = $('kiwi-enable-audio');
+  var running = !!(kiwiAudioCtx && kiwiAudioCtx.state === 'running');
+  if (btn) btn.hidden = !kiwiAudioCtx || running;
+  if (kiwiReady && kiwiStats.frames > 0) {
+    kiwiSetStatus(t(running ? 'kiwi_live' : 'kiwi_tap_audio'));
+  }
+}
+function kiwiFlushAudio() {
+  kiwiSources.forEach(function (source) {
+    try { source.onended = null; source.stop(); source.disconnect(); } catch (e) {}
+  });
+  kiwiSources.clear();
+  kiwiNextTime = 0;
+}
+function kiwiCloseForIdle() {
+  kiwiWfReset();
+  kiwiScanReset();
+  kiwiSession++;
+  kiwiReady = false;
+  if (kiwiFailTimer) { clearTimeout(kiwiFailTimer); kiwiFailTimer = null; }
+  if (kiwiKeepAlive) { clearInterval(kiwiKeepAlive); kiwiKeepAlive = null; }
+  if (kiwiWatchdog) { clearInterval(kiwiWatchdog); kiwiWatchdog = null; }
+  if (kiwiIdleTimer) { clearInterval(kiwiIdleTimer); kiwiIdleTimer = null; }
+  if (kiwiRetryTimer) { clearTimeout(kiwiRetryTimer); kiwiRetryTimer = null; }
+  if (kiwiWs) { kiwiDropSocket(kiwiWs); kiwiWs = null; }
+  kiwiFlushAudio();
+  if (kiwiGain && typeof kiwiGain.disconnect === 'function') { try { kiwiGain.disconnect(); } catch (e) {} }
+  if (kiwiAudioCtx && kiwiAudioCtx !== sdrAudioCtx) { try { kiwiAudioCtx.close(); } catch (e) {} }
+  if (kiwiAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
+  kiwiAudioCtx = null;
+  kiwiGain = null;
+  if ($('kiwi-enable-audio')) $('kiwi-enable-audio').hidden = true;
+  kiwiSetStatus(t('kiwi_idle_closed'));
+}
 function kiwiDropSocket(ws) {
   if (ws.readyState !== 0) { try { ws.close(); } catch (e) {} return; }
   var done = false;
@@ -2178,7 +2315,8 @@ function kiwiDropSocket(ws) {
   ws.onerror = ws.onclose = finish;
   setTimeout(finish,30000);
 }
-function closeKiwiAudio() {
+function closeKiwiAudio(options) {
+  var keepAudio = !!(options && options.keepAudio);
   stopFmSleepTimer();
   kiwiWfReset();
   kiwiScanReset();
@@ -2188,12 +2326,17 @@ function closeKiwiAudio() {
   if (kiwiFailTimer) { clearTimeout(kiwiFailTimer); kiwiFailTimer = null; }
   if (kiwiKeepAlive) { clearInterval(kiwiKeepAlive); kiwiKeepAlive = null; }
   if (kiwiWatchdog) { clearInterval(kiwiWatchdog); kiwiWatchdog = null; }
+  if (kiwiIdleTimer) { clearInterval(kiwiIdleTimer); kiwiIdleTimer = null; }
   if (kiwiRetryTimer) { clearTimeout(kiwiRetryTimer); kiwiRetryTimer = null; }
   if (kiwiWs) { kiwiDropSocket(kiwiWs); kiwiWs = null; }
+  kiwiFlushAudio();
   var audio = $('kiwi-audio');
   if (audio) { try { audio.pause(); audio.srcObject = null; } catch (e) {} }
+  if ($('kiwi-enable-audio')) $('kiwi-enable-audio').hidden = true;
+  if ($('kiwi-direct-open')) $('kiwi-direct-open').hidden = true;
+  if (kiwiGain && typeof kiwiGain.disconnect === 'function') { try { kiwiGain.disconnect(); } catch (e) {} }
   if (kiwiAudioCtx && kiwiAudioCtx !== sdrAudioCtx) { try { kiwiAudioCtx.close(); } catch (e) {} }
-  if (kiwiAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
+  if (!keepAudio && kiwiAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
   kiwiAudioCtx = null;
   kiwiGain = null;
   kiwiNextTime = 0;
@@ -2222,6 +2365,12 @@ function kiwiFeedAudio(samples, sampleRate) {
       // Overfull schedule (device clock drift or a long stall): resync.
       kiwiNextTime = now + targetSec;
     }
+    kiwiSources.add(source);
+    source.onended = function () {
+      kiwiSources.delete(source);
+      source.onended = null;
+      try { source.disconnect(); } catch (e) {}
+    };
     source.start(kiwiNextTime);
     kiwiNextTime += buffer.duration;
   } catch (e) { console.warn('KiwiSDR audio:', e); }
@@ -2270,16 +2419,19 @@ function openKiwiAudio(url, name, options) {
   if (!socketUrl) { toast(t('kiwi_failed')); return; }
   var tune = kiwiTuneCommand();
   if (!tune) { kiwiSetStatus(t('kiwi_invalid')); return; }
-  if (typeof closeOpenWebRx === 'function') closeOpenWebRx();
+  if (typeof closeOpenWebRx === 'function') closeOpenWebRx({ keepAudio: true });
   var fm = $('audio');if (fm && typeof fm.pause === 'function') fm.pause();
   if (!options || !options.retry) kiwiRetryCount = 0;
-  closeKiwiAudio();
+  closeKiwiAudio({ keepAudio: true });
   var session = kiwiSession;
   var sampleRate = 12000;
-  var waterfallSafe = true, authenticated = false, haveRate = false, gotSamples = false, failed = false;
+  var authenticated = false, haveRate = false, gotSamples = false, failed = false;
+  kiwiWaterfallSafe = true;
+  kiwiCurrentSocketUrl = socketUrl;
   kiwiCurrentReceiver = {url:url,name:name || url};
   kiwiStats = {frames:0, samples:0, nonZeroSamples:0, sampleRate:0, signalDbm:null, underruns:0};
   kiwiLastFrame = Date.now();
+  kiwiTouchActivity();
   kiwiLastMeter = 0;
   kiwiLastFailureCode = '';
   kiwiLastCloseCode = null;
@@ -2288,7 +2440,8 @@ function openKiwiAudio(url, name, options) {
   kiwiArrivalEmaMs = 0;
   kiwiLastArrivalMs = 0;
   kiwiHideFallback();
-  kiwiAutoFallbackArmed = true;
+  if (options && options.autoFallback) kiwiAutoFallbackArmed = false;
+  else if (!options || !options.retry) kiwiAutoFallbackArmed = true;
   $('kiwi-modal-name').textContent = '' + (name || '');
   $('kiwi-modal').hidden = false;
   kiwiUpdateControls();
@@ -2309,11 +2462,14 @@ function openKiwiAudio(url, name, options) {
     kiwiReady = false;
     if (kiwiKeepAlive) { clearInterval(kiwiKeepAlive); kiwiKeepAlive = null; }
     if (kiwiWatchdog) { clearInterval(kiwiWatchdog); kiwiWatchdog = null; }
+    if (kiwiIdleTimer) { clearInterval(kiwiIdleTimer); kiwiIdleTimer = null; }
     if (kiwiWs) { kiwiDropSocket(kiwiWs); kiwiWs = null; }
+    kiwiFlushAudio();
+    if (kiwiGain && typeof kiwiGain.disconnect === 'function') { try { kiwiGain.disconnect(); } catch (e) {} }
     if (kiwiAudioCtx && kiwiAudioCtx !== sdrAudioCtx) { kiwiAudioCtx.close().catch(function () {}); }
-    if (kiwiAudioCtx === sdrAudioCtx) sdrSuspendSharedAudio();
     kiwiAudioCtx = null;
-    try { audio.pause(); audio.srcObject = null; } catch (e) {}
+    if (audio) { try { audio.pause(); audio.srcObject = null; } catch (e) {} }
+    if ($('kiwi-enable-audio')) $('kiwi-enable-audio').hidden = true;
     kiwiGain = null;
     if (kiwiFailTimer) { clearTimeout(kiwiFailTimer); kiwiFailTimer = null; }
     if (retry) {
@@ -2325,12 +2481,17 @@ function openKiwiAudio(url, name, options) {
       },retryDelay);
     } else {
       kiwiHealthRecord(url, false, kiwiLastFailureCode);
-      var statusKey = kiwiLastFailureCode === 'ended' ? 'kiwi_ended' :
+      var statusKey = kiwiLastFailureCode === 'ip_limit' ? 'kiwi_ip_limit' :
+        kiwiLastFailureCode === 'ended' ? 'kiwi_ended' :
         kiwiLastFailureCode === 'denied' ? 'kiwi_denied' :
         kiwiLastFailureCode === 'timeout' ? 'kiwi_timeout' :
         kiwiLastFailureCode === 'transport' ? 'kiwi_transport' : 'kiwi_failed';
       kiwiSetStatus(t(statusKey));
       toast(t(statusKey));
+      if (kiwiLastFailureCode === 'ip_limit' && $('kiwi-direct-open')) {
+        $('kiwi-direct-open').href = kiwiFullReceiverUrl(url) || url;
+        $('kiwi-direct-open').hidden = false;
+      }
       kiwiShowFallback(url);
       kiwiMaybeAutoFallback(url);
     }
@@ -2349,11 +2510,18 @@ function openKiwiAudio(url, name, options) {
   try {
     kiwiAudioCtx = warmed;
     kiwiGain = kiwiAudioCtx.createGain();
-    var dest = kiwiAudioCtx.createMediaStreamDestination();
-    kiwiGain.connect(dest);
-    audio.srcObject = dest.stream;
-    kiwiAudioCtx.resume().catch(function () { fail(false); });
-    audio.play().catch(function () { fail(false); });
+    kiwiSyncGain();
+    kiwiGain.connect(kiwiAudioCtx.destination);
+    if (audio) { try { audio.pause(); audio.srcObject = null; } catch (e) {} }
+    kiwiAudioCtx.onstatechange = function () { if (session === kiwiSession && !failed) kiwiSyncAudioState(); };
+    var resumed = kiwiAudioCtx.resume();
+    if (resumed && typeof resumed.then === 'function') {
+      resumed.then(
+        function () { if (session === kiwiSession && !failed) kiwiSyncAudioState(); },
+        function () { if (session === kiwiSession && !failed) kiwiSyncAudioState(); }
+      );
+    }
+    kiwiSyncAudioState();
   } catch (e) { fail(false); return; }
   var ws;
   try { ws = new WebSocket(socketUrl); } catch (e) { fail(false); return; }
@@ -2371,14 +2539,15 @@ function openKiwiAudio(url, name, options) {
     if (session !== kiwiSession || failed) return;
     var msg = kiwiControlMessage(ev.data);
     if (msg) {
+      if (/(?:^|\s)ip_limit(?:=|\s|$)/i.test(msg)) { fail(false,'ip_limit'); return; }
       if (/(?:^|\s)(?:badp=[1-9][0-9]*|too_busy(?:=|\s|$)|down=|fault(?:=|\s|$)|no_channels(?:=|\s|$))/i.test(msg)) { fail(false,'denied'); return; }
       var leaseMatch = /^MSG wf_lease=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.exec(msg);
-      if (leaseMatch) kiwiStartWaterfall(leaseMatch[1], socketUrl);
+      if (leaseMatch && kiwiWfEnabled) kiwiStartWaterfall(leaseMatch[1], socketUrl);
       // Original KiwiSDR firmware announces firmware_sel. It never
       // answers our waterfall setup with rows, then ends the audio too after
       // ~50 s. Likely cause, not yet proven: it wants maxdb and mindb in one
       // command, which the bridge does not relay.
-      if (/(?:^|\s)firmware_sel=/.test(msg)) waterfallSafe = false;
+      if (/(?:^|\s)firmware_sel=/.test(msg)) kiwiWaterfallSafe = false;
       if (/(?:^|\s)badp=0(?:\s|$)/.test(msg)) authenticated = true;
       var rate = /(?:^|\s)audio_rate=([0-9.]+)/.exec(msg);
       if (rate && Number(rate[1]) > 1000 && Number(rate[1]) < 96000) {
@@ -2397,8 +2566,8 @@ function openKiwiAudio(url, name, options) {
         kiwiUpdateControls();
         ws.send(latestTune);
         ws.send('SET keepalive');
-        if (!waterfallSafe) kiwiWfSetStatus('kiwi_wf_unavailable');
-        else if (!kiwiWfLeaseRequested && kiwiWfIsRelayed(socketUrl)) {
+        if (!kiwiWaterfallSafe) kiwiWfSetStatus('kiwi_wf_unavailable');
+        else if (kiwiWfEnabled && !kiwiWfLeaseRequested && kiwiWfIsRelayed(socketUrl)) {
           kiwiWfLeaseRequested = true;
           ws.send('SET wf_lease');
         }
@@ -2433,10 +2602,11 @@ function openKiwiAudio(url, name, options) {
       if (kiwiFailTimer) { clearTimeout(kiwiFailTimer); kiwiFailTimer = null; }
       kiwiHealthRecord(url, true, '');
       kiwiHideFallback();
-      kiwiSetStatus(t('kiwi_live'));kiwiSaveSession();
+      kiwiSyncAudioState();
+      kiwiSaveSession();
     } else if (tuneConfirmed) kiwiSaveSession();
     kiwiFeedAudio(samples,sampleRate);
-    if (typeof directMarkVerified === 'function' && kiwiStats.nonZeroSamples > 0 && kiwiAudioCtx && kiwiAudioCtx.state === 'running' && !audio.paused) directMarkVerified('kiwi',url);
+    if (typeof directMarkVerified === 'function' && kiwiStats.nonZeroSamples > 0 && kiwiAudioCtx && kiwiAudioCtx.state === 'running') directMarkVerified('kiwi',url);
   };
   ws.onerror = function () { fail(gotSamples,'transport'); };
   ws.onclose = function (event) {
@@ -2457,6 +2627,14 @@ function openKiwiAudio(url, name, options) {
   kiwiWatchdog = setInterval(function () {
     if (session === kiwiSession && gotSamples && Date.now() - kiwiLastFrame > 20000) fail(true,'audio_timeout');
   },5000);
+  if (kiwiWfIsRelayed(socketUrl)) {
+    kiwiIdleTimer = setInterval(function () {
+      if (session !== kiwiSession || failed || !kiwiWs || kiwiWs.readyState !== WebSocket.OPEN) return;
+      if (typeof document !== 'undefined' && document.hidden && Date.now() - kiwiLastActivityAt >= KIWI_IDLE_TIMEOUT_MS) {
+        kiwiCloseForIdle();
+      }
+    },30000);
+  }
 }
 
 
@@ -2857,17 +3035,27 @@ export function boot() {
   // before the lazy import resolves and the native player opens. Capture
   // phase so it runs before the app-level delegated open handlers.
   document.addEventListener('click',function (event) {
-    var button = event.target && event.target.closest ? event.target.closest('button.kiwi-ws, button.owrx-native') : null;
+    var button = event.target && event.target.closest ? event.target.closest('button.kiwi-ws, button.owrx-native, #kiwi-reconnect, #kiwi-fallback, #kiwi-restore, #kiwi-prev, #kiwi-next, #kiwi-enable-audio, #owrx-reconnect, #owrx-enable-audio, #sdr-resume, #sdr-native') : null;
     if (button) sdrWarmAudioContext();
   },true);
   document.addEventListener('click',function (event) {
     var button = event.target.closest && event.target.closest('button.owrx-native');
     if (button) openOpenWebRx(button.getAttribute('data-url'),button.getAttribute('data-name'));
   });
-  $('owrx-close').addEventListener('click',closeOpenWebRx);
+  $('owrx-close').addEventListener('click',function () { closeOpenWebRx(); });
+  if ($('owrx-enable-audio')) $('owrx-enable-audio').addEventListener('click',function () {
+    var ctx = sdrWarmAudioContext();
+    owrxSyncGain();
+    if (ctx && typeof ctx.resume === 'function') {
+      var p = ctx.resume();
+      if (p && typeof p.then === 'function') p.then(owrxSyncAudioState, owrxSyncAudioState);
+    }
+    owrxSyncAudioState();
+  });
+  if ($('owrx-audio')) $('owrx-audio').addEventListener('volumechange',owrxSyncGain);
   if ($('sdr-resume')) $('sdr-resume').addEventListener('click',sdrResumeOpen);
   $('owrx-disconnect').addEventListener('click',function () { owrxStopSession();owrxSetStatus('owrx_disconnect'); });
-  $('owrx-reconnect').addEventListener('click',function () { if (owrxReceiver) openOpenWebRx(owrxReceiver.url,owrxReceiver.name); });
+  $('owrx-reconnect').addEventListener('click',function () { sdrWarmAudioContext(); if (owrxReceiver) openOpenWebRx(owrxReceiver.url,owrxReceiver.name); });
   $('owrx-freq').addEventListener('change',owrxTune);
   $('owrx-mode').addEventListener('change',owrxTune);
   $('owrx-step').addEventListener('change',function () { $('owrx-freq').step = this.value; });
@@ -2994,16 +3182,30 @@ export function boot() {
   if ($('kiwi-prev')) $('kiwi-prev').addEventListener('click',function () { kiwiNavigateReceiver(-1); });
   if ($('kiwi-next')) $('kiwi-next').addEventListener('click',function () { kiwiNavigateReceiver(1); });
   if ($('kiwi-receiver')) $('kiwi-receiver').addEventListener('change',function () {
+    sdrWarmAudioContext();
     var value = this.value;
     var r = kiwiReceiverChoices().find(function (row) { return row.url === value; });
     if (r) openKiwiAudio(r.url,r.name);
   });
-  if ($('kiwi-audio')) $('kiwi-audio').addEventListener('volumechange',kiwiSaveSession);
+  if ($('kiwi-enable-audio')) $('kiwi-enable-audio').addEventListener('click',function () {
+    var ctx = sdrWarmAudioContext();
+    kiwiSyncGain();
+    if (ctx && typeof ctx.resume === 'function') {
+      var p = ctx.resume();
+      if (p && typeof p.then === 'function') p.then(kiwiSyncAudioState, kiwiSyncAudioState);
+    }
+    kiwiSyncAudioState();
+  });
+  if ($('kiwi-waterfall-toggle')) $('kiwi-waterfall-toggle').addEventListener('click',kiwiToggleWaterfall);
+  if ($('kiwi-audio')) $('kiwi-audio').addEventListener('volumechange',function () { kiwiSyncGain(); kiwiSaveSession(); });
   if ($('kiwi-fullscreen')) $('kiwi-fullscreen').addEventListener('click',function () {
     var modal = $('kiwi-modal');
     var expanded = modal.classList.toggle('kiwi-expanded');
     this.setAttribute('aria-pressed',String(expanded));
     this.textContent = t(expanded ? 'kiwi_leave_fullscreen' : 'kiwi_fullscreen');
+  });
+  document.addEventListener('visibilitychange',function () {
+    if (!document.hidden) kiwiTouchActivity();
   });
 
 

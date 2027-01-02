@@ -310,13 +310,11 @@ export class KiwiWaterfallSession {
     this.emit('onRow', decoded.bins, {seq: decoded.seq, start: decoded.start, zoom: decoded.zoom, wfCal: this.wfCal});
   }
 
-  // Receivers pair this socket with the audio one: closing it ends the audio
-  // about two seconds later (measured 2026-12-16). So an open socket that
-  // fails is parked, alive but ignored, until the player closes.
+  // Close the waterfall socket cleanly on failure instead of parking a dead
+  // keepalive socket that keeps consuming Worker/DO quota.
   fail(code, detail) {
     if (!this.active) return;
-    if (this.socket && this.socket.readyState === 1) this.park();
-    else this.close(false);
+    this.close(false);
     this.setState('failed', code);
     this.emit('onError', code, detail);
   }
