@@ -121,21 +121,20 @@ test('a manual receiver choice during the grace window cancels the pending hop',
   assert.notEqual(h.sockets[h.sockets.length - 1].url.indexOf('charlie.example'), -1);
 });
 
-test('the hop opens a new episode, and the chain stops when no healthy receiver remains', () => {
+test('the auto-fallback hop performs at most one hop per user click', () => {
   const h = autoSession();
   const socket = h.startSession();
-  assert.equal(h.session.kiwiAutoFallbackArmed, true, 'each new episode arms once');
+  assert.equal(h.session.kiwiAutoFallbackArmed, true, 'each manual click arms once');
   socket.onclose({ code: 1008 });
   const autos = Array.from(h.timers.values()).filter(x => x.delay === 2500);
   assert.equal(autos.length, 1);
   autos[0].fn();
-  assert.equal(h.session.kiwiAutoFallbackArmed, true, 'the hop opened a fresh episode (armed again)');
+  assert.equal(h.session.kiwiAutoFallbackArmed, false, 'auto-fallback hop must NOT re-arm (max 1 hop per user click)');
   const bravo = h.sockets[h.sockets.length - 1];
   assert.equal(bravo.url, 'wss://radio-atlas-kiwi-bridge.ossam-hashim.workers.dev/kiwi/ws?receiver=http%3A%2F%2Fbravo.example%2F');
-  h.session.kiwiHealthRecord('http://charlie.example/', false, 'timeout');
   const before = Array.from(h.timers.values()).filter(x => x.delay === 2500).length;
   bravo.onclose({ code: 1008 });
-  assert.equal(Array.from(h.timers.values()).filter(x => x.delay === 2500).length, before, 'no further hop: with every alternative cooling down there is nothing healthy to open');
+  assert.equal(Array.from(h.timers.values()).filter(x => x.delay === 2500).length, before, 'no further hop even while Charlie is healthy');
   h.session.kiwiAutoSetEnabled(false);
   assert.equal(h.storage.get('ra-kiwi-auto'), '0', 'the opt-out is persisted');
   h.session.kiwiAutoSetEnabled(true);

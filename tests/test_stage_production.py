@@ -188,7 +188,7 @@ class ProductionStagingTests(unittest.TestCase):
         for name in ('deploy.yml',):
             with self.subTest(workflow=name):
                 source = (ROOT / '.github/workflows' / name).read_text()
-                self.assertIn('scripts/stage_production.py --output "$RUNNER_TEMP/radio-atlas-public"', source)
+                self.assertIn('scripts/stage_production.py --hub --output "$RUNNER_TEMP/radio-atlas-public"', source)
                 self.assertIn('--descriptor "$RUNNER_TEMP/radio-atlas-public/build-info.json"', source)
                 upload = re.search(r'uses: actions/upload-pages-artifact@[^\n]+\n        with:\n((?:          [^\n]+\n)+)', source)
                 self.assertIsNotNone(upload)

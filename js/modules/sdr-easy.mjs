@@ -47,14 +47,18 @@ var STR_EASY = {
 /* Receiver areas: [latitude, longitude] of where the signal is best heard. */
 var AREA = { levant: [34.9, 33.2], ireland: [53, -8], usa: [39, -100], europe: [49, 9] };
 /* Measured 16 Dec 2026: receivers in Hungary, Sardinia and Qatar play other
-   stations on Cairo's channels, so a named station never opens that far away. */
+   stations on Cairo's channels, so a named station never opens that far away.
+   When Cyprus is offline or ip-limited, a secondary Eastern Med radius (1700 km)
+   allows verified Greek/Aegean receivers (e.g. sv8rv, sv3dvo) while still excluding
+   Hungary (~1860 km). */
 var EGYPT_REACH_KM = 800;
+var EGYPT_FALLBACK_REACH_KM = 1700;
 var EASY_MODE_KEY = 'ra-sdr-mode';
 
 /* Activities hold a list so Previous/Next always means "another station". */
 function easyActivity(id, utcHour) {
   var day = utcHour >= 6 && utcHour < 17;
-  if (id === 'egypt') return { area: AREA.levant, reach: EGYPT_REACH_KM, step: '9', items: [
+  if (id === 'egypt') return { area: AREA.levant, reach: EGYPT_REACH_KM, fallbackReach: EGYPT_FALLBACK_REACH_KM, step: '9', items: [
     { f: 864, m: 'am', ar: 'القرآن الكريم', en: 'Quran Radio' }, { f: 819, m: 'am', ar: 'البرنامج العام', en: 'General Programme' },
     { f: 774, m: 'am', ar: 'الشرق الأوسط', en: 'Middle East Radio' }, { f: 711, m: 'am', ar: 'الشباب والرياضة', en: 'Youth and Sport' }] };
   if (id === 'mw') return { area: AREA.levant, step: '9', items: [567, 603, 639, 702, 756, 846, 900, 963, 1089, 1233, 1377, 1467].map(function (f) {
@@ -127,6 +131,17 @@ function renderSchedule() {
   var last = $('sdr-resume');
   $('easy-resume').hidden = !last || last.hidden;
 }
+function easyPickOwrx(area, skip, reach) {
+  var list = typeof state !== 'undefined' && state.webSdrs && Array.isArray(state.webSdrs.openwebrx) ? state.webSdrs.openwebrx : [];
+  return list.filter(function (r) {
+    if (!r || !r.url || !/^https:/i.test(r.url) || skip.indexOf(r.url) !== -1) return false;
+    var lat = Number(r.lat), lon = Number(r.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+    return !reach || easyKm(area, [lat, lon]) <= reach;
+  }).sort(function (a, b) {
+    return easyKm(area, [Number(a.lat), Number(a.lon)]) - easyKm(area, [Number(b.lat), Number(b.lon)]);
+  })[0] || null;
+}
 function tune(fresh) {
   var item = current.activity.items[current.index];
   if (fresh) current.tried = [];
@@ -137,7 +152,20 @@ function tune(fresh) {
     paint();
     return;
   }
-  var ranked = easyRank(sdr().kiwiChoices(), item.f, current.activity.area, sdr().kiwiProven, current.tried, current.activity.reach);
+  var choices = sdr().kiwiChoices();
+  var ranked = easyRank(choices, item.f, current.activity.area, sdr().kiwiProven, current.tried, current.activity.reach);
+  if (!ranked.length && current.activity.fallbackReach) {
+    ranked = easyRank(choices, item.f, current.activity.area, sdr().kiwiProven, current.tried, current.activity.fallbackReach);
+  }
+  if (!ranked.length && current.activity.fallbackReach && typeof sdr().openOpenWebRx === 'function') {
+    var owrx = easyPickOwrx(current.activity.area, current.tried, current.activity.fallbackReach);
+    if (owrx) {
+      current.tried.push(owrx.url);
+      current.keep = false;
+      sdr().openOpenWebRx(owrx.url, owrx.name);
+      return;
+    }
+  }
   if (!ranked.length) { toast(t(!state.receivers.length ? 'easy_loading' : current.activity.reach ? 'easy_none_near' : 'easy_none')); return; }
   current.tried.push(ranked[0].url);
   current.keep = true;
@@ -186,14 +214,22 @@ function paint() {
   $('kiwi-easy-freq').textContent = freq + ' kHz · ' + String($('kiwi-mode').value).toUpperCase();
   var select = $('kiwi-receiver'), chosen = select.options[select.selectedIndex];
   $('kiwi-easy-from').textContent = t('easy_from').replace('{name}', chosen ? chosen.text.slice(0, 70) : '—');
-  var dbm = info.signalDbm, live = info.frames > 0 && typeof dbm === 'number';
+  var dbm = info.signalDbm, audioRunning = info.contextState === 'running';
+  var live = info.frames > 0 && typeof dbm === 'number' && audioRunning;
   var level = !live ? 0 : dbm > -78 ? 3 : dbm > -98 ? 2 : 1;
   $('kiwi-easy-signal').setAttribute('data-level', String(level));
-  $('kiwi-easy-signal-text').textContent = live ? t(['', 'easy_weak', 'easy_medium', 'easy_strong'][level]) : item && current.activity.reach && info.failureCode ? t('easy_none_near') : $('kiwi-status').textContent || t('easy_wait');
+  $('kiwi-easy-signal-text').textContent = live
+    ? t(['', 'easy_weak', 'easy_medium', 'easy_strong'][level])
+    : (info.frames > 0 && !audioRunning)
+      ? t('kiwi_tap_audio')
+      : info.failureCode === 'ip_limit'
+        ? t('kiwi_ip_limit')
+        : (item && current.activity.reach && info.failureCode ? t('easy_none_near') : $('kiwi-status').textContent || t('easy_wait'));
 }
 
 /* Called from a Maspero card, possibly before the receiver list has loaded. */
 function playEgypt(index) {
+  if (sdr() && typeof sdr().warmAudio === 'function') sdr().warmAudio();
   var tries = 0;
   (function ready() {
     if (state.receivers.length) { start(easyActivity('egypt',new Date().getUTCHours()),index); return; }
@@ -230,15 +266,27 @@ export function boot() {
     sdr().warmAudio();
     start({ area: AREA.europe, step: '5', items: scheduleNow() }, Number(b.getAttribute('data-easy-now')));
   });
-  $('easy-resume').addEventListener('click', function () { current = null; $('sdr-resume').click(); });
-  $('kiwi-easy-prev').addEventListener('click', function () { move(-1); });
-  $('kiwi-easy-next').addEventListener('click', function () { move(1); });
+  $('easy-resume').addEventListener('click', function () { sdr().warmAudio(); current = null; $('sdr-resume').click(); });
+  $('kiwi-easy-prev').addEventListener('click', function () { sdr().warmAudio(); move(-1); });
+  $('kiwi-easy-next').addEventListener('click', function () { sdr().warmAudio(); move(1); });
   $('kiwi-easy-better').addEventListener('click', function () { sdr().warmAudio(); another(); });
   $('kiwi-easy-more').addEventListener('click', function () { setMode($('kiwi-modal').classList.contains('kiwi-simple') ? 'pro' : 'easy'); });
   sdr().preferFallback(function (failedUrl) {
     if (!current || !$('kiwi-modal').classList.contains('kiwi-simple')) return null;
     current.tried.push(failedUrl);
-    var row = easyRank(sdr().kiwiChoices(), Number($('kiwi-freq').value), current.activity.area, sdr().kiwiProven, current.tried, current.activity.reach)[0];
+    var choices = sdr().kiwiChoices(), freq = Number($('kiwi-freq').value);
+    var row = easyRank(choices, freq, current.activity.area, sdr().kiwiProven, current.tried, current.activity.reach)[0];
+    if (!row && current.activity.fallbackReach) {
+      row = easyRank(choices, freq, current.activity.area, sdr().kiwiProven, current.tried, current.activity.fallbackReach)[0];
+    }
+    if (!row && current.activity.fallbackReach && typeof sdr().openOpenWebRx === 'function') {
+      var owrx = easyPickOwrx(current.activity.area, current.tried, current.activity.fallbackReach);
+      if (owrx) {
+        current.tried.push(owrx.url);
+        sdr().openOpenWebRx(owrx.url, owrx.name);
+        return false;
+      }
+    }
     if (!row && current.activity.reach) { toast(t('easy_none_near')); return false; }
     return row || null;
   });

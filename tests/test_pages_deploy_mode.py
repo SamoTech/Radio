@@ -13,7 +13,7 @@ class PagesDeployModeTests(unittest.TestCase):
 
     def test_schedule_still_refreshes_stations_and_sdr(self):
         self.assertIn('cron: "17 2 * * *"', self.source)
-        self.assertIn('cron: "11 */6 * * *"', self.source)
+        self.assertIn('cron: "11 3 * * *"', self.source)
         self.assertIn('echo "mode=stations" >> "$GITHUB_OUTPUT"', self.source)
         self.assertIn('echo "mode=sdr" >> "$GITHUB_OUTPUT"', self.source)
 

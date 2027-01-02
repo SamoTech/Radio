@@ -188,7 +188,7 @@ test('session sends keepalive on schedule and fails when the first row never arr
   assert.ok(h.socket().sent.includes('SET keepalive'), 'keepalive is sent while open');
   assert.equal(h.events.errors[0].code, 'timeout');
   assert.equal(h.session.state, 'failed');
-  assert.equal(h.socket().closeCount, 0, 'closing the waterfall would end the audio');
+  assert.equal(h.socket().closeCount, 1, 'failed waterfall closes cleanly instead of parking');
   h.session.close();
   assert.equal(h.socket().closeCount, 1);
 });

@@ -434,6 +434,7 @@
   <figure id="owrx-spectrum-wrap" hidden><canvas id="owrx-spectrum" width="900" height="180" role="img" data-i18n-aria="owrx_spectrum" aria-label="طيف فعلي مستلم من الجهاز"></canvas><figcaption data-i18n="owrx_spectrum">طيف فعلي مستلم من الجهاز</figcaption></figure>
   <figure id="owrx-waterfall-wrap" hidden><canvas id="owrx-waterfall" width="900" height="140" role="img" data-i18n-aria="owrx_waterfall" aria-label="شلال طيفي حي من إطارات FFT الفعلية"></canvas><figcaption data-i18n="owrx_waterfall">شلال طيفي حي من إطارات FFT الفعلية</figcaption></figure>
   <p id="owrx-status" role="status" aria-live="polite"></p>
+  <button id="owrx-enable-audio" class="btn primary" type="button" data-i18n="kiwi_tap_audio" hidden>اضغط لتشغيل الصوت</button>
   <p class="hint"><span data-i18n="owrx_session">بيانات الجلسة</span>: <output id="owrx-session">—</output></p>
   <audio id="owrx-audio" controls preload="none" data-i18n-aria="owrx_title" aria-label="راديو OpenWebRX مباشر"></audio>
   <div class="receiver-buttons"><button id="owrx-reconnect" class="btn" type="button" data-i18n="kiwi_reconnect">إعادة الاتصال</button><button id="owrx-disconnect" class="btn ghost" type="button" data-i18n="owrx_disconnect">فصل الاتصال</button><a id="owrx-original" class="btn ghost" href="#" target="_blank" rel="noopener noreferrer" data-i18n="owrx_original">واجهة أصلية إضافية ↗</a></div>
@@ -462,6 +463,8 @@
     </div>
     <small id="kiwi-easy-from"></small>
   </div>
+  <button id="kiwi-enable-audio" class="btn primary" type="button" data-i18n="kiwi_tap_audio" hidden>اضغط لتشغيل الصوت</button>
+  <a id="kiwi-direct-open" class="btn primary" target="_blank" rel="noopener" href="#" data-i18n="kiwi_open_direct" hidden>افتح المستقبل مباشرة ↗</a>
   <p class="kiwi-explainer" data-i18n="kiwi_explainer">اضبط التردد والوضع والمرشح مباشرةً. للشلال الطيفي وملحقات الجهاز افتح واجهته الكاملة بالتردد الحالي.</p>
   <div class="kiwi-receiver-nav">
     <label for="kiwi-receiver" data-i18n="kiwi_receiver">جهاز الاستقبال</label>
@@ -546,6 +549,7 @@
     <div class="kiwi-signal-wrap"><label for="kiwi-signal-meter" data-i18n="kiwi_signal">مستوى الإشارة من الجهاز</label><meter id="kiwi-signal-meter" min="-160" max="10" value="-160"></meter><output id="kiwi-signal">—</output></div>
   </div>
   <audio id="kiwi-audio" controls aria-label="KiwiSDR live audio"></audio>
+  <button id="kiwi-waterfall-toggle" class="btn ghost" type="button" aria-pressed="false" data-i18n="kiwi_wf_show">إظهار الشلال الطيفي</button>
   <figure id="kiwi-waterfall-wrap" hidden><canvas id="kiwi-waterfall" width="900" height="140" role="img" data-i18n-aria="kiwi_waterfall" aria-label="شلال طيفي حي من إطارات جهاز Kiwi"></canvas><figcaption data-i18n="kiwi_waterfall">شلال طيفي حي من إطارات جهاز Kiwi</figcaption></figure>
   <p id="kiwi-waterfall-status" class="hint" role="status" aria-live="polite"></p>
   <div class="kiwi-footer"><a id="kiwi-open-ext" class="btn ghost" target="_blank" rel="noopener" href="#" data-i18n="kiwi_full_ui">واجهة الجهاز الكاملة ↗</a><small data-i18n="kiwi_saved_hint">تُحفظ آخر إعدادات ناجحة على جهازك؛ التشغيل يبدأ بضغطك فقط</small></div>
@@ -567,7 +571,7 @@
     <a href="https://network.satnogs.org/" target="_blank" rel="noopener">SatNOGS</a> ·
     <a href="https://www.adsb.lol/" target="_blank" rel="noopener">adsb.lol</a>
   </p>
-  <p class="src-line"><span data-i18n="offline_footer">تُحدَّث الإذاعات يوميًا وبيانات SDR كل ٦ ساعات.</span> SamoTech/Radio</p>
+  <p class="src-line"><span data-i18n="offline_footer">تُحدَّث الإذاعات وبيانات SDR يوميًا.</span> SamoTech/Radio</p>
   <p class="src-line">🌍 تصفح المحطات: <a href="countries/">حسب الدولة · Browse by country</a> · <a href="genres/">حسب الفئة</a> · <a href="languages/">حسب اللغة</a></p>
   <p class="src-line">🇪🇬 استمع إلى <a href="stations/quran-cairo.html">إذاعة القرآن الكريم من القاهرة</a> · <a href="stations/radio-9090.html">راديو 9090</a> · <a href="stations/nogoum-fm.html">نجوم إف إم 100.6</a> · <a href="countries/eg.html">كل إذاعات مصر</a></p>
   <p class="src-line">📻 <a href="guides/websdr-ar.html">دليل WebSDR والموجات القصيرة بالعربي</a> · <a href="guides/websdr-online.html" lang="en">WebSDR &amp; shortwave radio guide</a></p>
