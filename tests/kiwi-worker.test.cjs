@@ -7,7 +7,7 @@ const code = fs.readFileSync('proxy/kiwi-worker.js', 'utf8')
   .replace("export { KiwiQuota } from './kiwi-quota.js';", '')
   .replace('export default {', 'var exported = {');
 const RECEIVER = 'http://public.receiver.org:8073/';
-const DIRECTORY = 'https://samotech.github.io/Radio/data/kiwisdr.json';
+const DIRECTORY = 'https://ossama-hashim.cv/tools/radio/data/kiwisdr.json';
 const catalog = [
   {url: RECEIVER, ext_api: 1, online: true, users: 0, max_users: 4},
   {url: 'http://not-opted-in.org:8073/', ext_api: 0},
@@ -143,6 +143,7 @@ test('requires Radio Atlas Origin and rejects foreign origins before network cal
   assert.equal((await ctx.exported.fetch(request(RECEIVER, '1.2.3.4', 'https://malicious.example'))).status, 403);
   assert.equal(calls.length, 0);
   assert.equal(ctx.permitRequest(request()), 'ok');
+  assert.equal(ctx.permitRequest(request(RECEIVER, '198.51.100.5', 'https://ossama-hashim.cv')), 'ok');
 });
 
 test('rate limit distinguishes valid requests from throttled traffic', () => {

@@ -237,9 +237,10 @@ export class KiwiQuota extends DurableObject {
  * Deploy separately. GitHub Pages cannot accept WebSockets.
  * Limited to receivers that advertise ext_api > 0 and a free slot.
  */
+const HUB_ORIGIN = 'https://ossama-hashim.cv';
 const SITE_ORIGIN = 'https://samotech.github.io';
-const DIRECTORY = SITE_ORIGIN + '/Radio/data/kiwisdr.json';
-const ORIGINS = new Set([SITE_ORIGIN, 'http://localhost:8000', 'http://127.0.0.1:8000']);
+const DIRECTORY = HUB_ORIGIN + '/tools/radio/data/kiwisdr.json';
+const ORIGINS = new Set([HUB_ORIGIN, SITE_ORIGIN, 'http://localhost:8000', 'http://127.0.0.1:8000']);
 const WINDOW_MS = 60 * 1000;
 const RATE_LIMIT = 24;
 const MAX_COUNTERS = 4096;
