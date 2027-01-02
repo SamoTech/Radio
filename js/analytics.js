@@ -19,6 +19,39 @@
     window.dataLayer.push(arguments);
   }
 
+  const ALLOWED_QUERY_PARAMS = new Set([
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+    'gclid', 'fbclid', 'msclkid'
+  ]);
+
+  function sanitizeLocation() {
+    const base = location.origin + location.pathname;
+    if (!location.search) return base;
+    try {
+      const incoming = new URLSearchParams(location.search);
+      const kept = new URLSearchParams();
+      for (const [k, v] of incoming.entries()) {
+        const lower = k.toLowerCase();
+        if (ALLOWED_QUERY_PARAMS.has(lower)) kept.append(lower, v);
+      }
+      const qs = kept.toString();
+      return qs ? base + '?' + qs : base;
+    } catch {
+      return base;
+    }
+  }
+
+  function sanitizeReferrer() {
+    if (!document.referrer) return '';
+    try {
+      const url = new URL(document.referrer);
+      if (url.protocol === 'http:' || url.protocol === 'https:') {
+        return url.origin + '/';
+      }
+    } catch {}
+    return '';
+  }
+
   function start() {
     if (loaded) return;
     loaded = true;
@@ -40,8 +73,8 @@
       cookie_path: '/',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
-      page_referrer: document.referrer.split(/[?#]/, 1)[0],
+      page_location: sanitizeLocation(),
+      page_referrer: sanitizeReferrer(),
       send_page_view: true
     });
     const script = document.createElement('script');

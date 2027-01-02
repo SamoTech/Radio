@@ -9,7 +9,7 @@ const key = 'oh.hub.analytics.v1';
 const legacy = 'radio-atlas-analytics-v1';
 const advertising = ['ad_storage', 'ad_user_data', 'ad_personalization'];
 
-function boot(saved = {}, storageUnavailable = false) {
+function boot(saved = {}, storageUnavailable = false, opts = {}) {
   const controls = [];
   const scripts = [];
   const listeners = {};
@@ -17,7 +17,7 @@ function boot(saved = {}, storageUnavailable = false) {
   const preferences = new Map(Object.entries(saved));
   const window = { addEventListener(type, fn) { listeners[type] = fn; } };
   const document = {
-    referrer: 'https://www.example.test/?secret=hidden#also-hidden',
+    referrer: 'referrer' in opts ? opts.referrer : 'https://www.example.test/?secret=hidden#also-hidden',
     addEventListener() {},
     documentElement: { lang: 'en' },
     createElement(type) {
@@ -29,8 +29,13 @@ function boot(saved = {}, storageUnavailable = false) {
     head: { append(script) { scripts.push(script); } }
   };
   runInNewContext(source, {
-    window, document,
-    location: { origin: 'https://ossama-hashim.cv', pathname: '/tools/radio/', search: '?private=secret', hash: '#hidden' },
+    window, document, URL, URLSearchParams,
+    location: {
+      origin: 'https://ossama-hashim.cv',
+      pathname: '/tools/radio/',
+      search: 'search' in opts ? opts.search : '?private=secret',
+      hash: '#hidden'
+    },
     localStorage: {
       getItem(name) { if (storageUnavailable) throw Error('blocked'); return preferences.get(name) ?? null; },
       setItem(name, value) { if (storageUnavailable) throw Error('blocked'); preferences.set(name, value); }
@@ -146,4 +151,35 @@ test('storage unavailable remains denied, one tag, no obsolete property', () => 
   assert.equal(latestConsent(h), 'denied');
   assertSinglePrivacySafeTag(h);
   assert.doesNotMatch(source, /G-1NG4ZXNVGD/);
+});
+
+test('page_location preserves allowed UTM and click-ID params while stripping unrelated params and hash', () => {
+  const search = '?utm_source=google&private=secret&utm_medium=cpc&token=xyz&utm_campaign=launch&utm_term=radio&utm_content=hero&gclid=g1&fbclid=f2&msclkid=m3&email=user@example.com';
+  const h = boot({}, false, { search });
+  const config = h.commands().find(row => row[0] === 'config')[2];
+  assert.equal(
+    config.page_location,
+    'https://ossama-hashim.cv/tools/radio/?utm_source=google&utm_medium=cpc&utm_campaign=launch&utm_term=radio&utm_content=hero&gclid=g1&fbclid=f2&msclkid=m3'
+  );
+});
+
+test('page_location strips all non-attribution params cleanly without trailing question mark', () => {
+  const h = boot({}, false, { search: '?token=secret&play=https://stream.test/live' });
+  const config = h.commands().find(row => row[0] === 'config')[2];
+  assert.equal(config.page_location, 'https://ossama-hashim.cv/tools/radio/');
+});
+
+test('page_referrer sends origin only for http/https referrers and empty string otherwise', () => {
+  for (const [referrer, expected] of [
+    ['https://www.google.com/search?q=cairo+radio#top', 'https://www.google.com/'],
+    ['http://ref.example.org:8080/deep/path?secret=1', 'http://ref.example.org:8080/'],
+    ['', ''],
+    ['javascript:alert(1)', ''],
+    ['about:blank', ''],
+    ['not-a-valid-url', '']
+  ]) {
+    const h = boot({}, false, { referrer });
+    const config = h.commands().find(row => row[0] === 'config')[2];
+    assert.equal(config.page_referrer, expected, `referrer=${referrer}`);
+  }
 });

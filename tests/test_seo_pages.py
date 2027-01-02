@@ -90,10 +90,14 @@ class LanguageAliasNormalizationTests(unittest.TestCase):
         cases = {
             "Romana": "romanian", "Romania": "romanian",
             "Romanian": "romanian", "românä": "romanian",
-            "Portugues Brasil": "brazilian-portuguese",
+            "Portugues Brasil": "portuguese",
+            "Portugues do Brasil": "portuguese",
+            "Brazilian Portuguese": "portuguese",
+            "brazilian-portuguese": "portuguese",
             "Deutsch": "german", "Nederlands": "dutch",
             "Castellano": "spanish", "Español": "spanish",
-            "Castellano Español": "spanish", "Español Latino": "spanish",
+            "Castellano Español": "spanish", "Castellano. Español": "spanish",
+            "castellano-espanol": "spanish", "Español Latino": "spanish",
             "Farsi": "persian", "Dari": "persian", "فارسی": "persian",
             "Berber": "amazigh", "Tamazight": "amazigh",
             "British English": "english", "American English": "english",
@@ -102,11 +106,15 @@ class LanguageAliasNormalizationTests(unittest.TestCase):
         for raw, slug in cases.items():
             self.assertEqual(MODULE._language_slug(raw), slug, raw)
 
-    def test_meaningful_regional_variant_is_kept(self):
+    def test_brazilian_portuguese_consolidates_into_portuguese(self):
         self.assertEqual(MODULE._language_slug("Portugues"), "portuguese")
-        self.assertNotEqual(
+        self.assertEqual(
             MODULE._language_slug("Portugues Brasil"),
             MODULE._language_slug("Portugues"),
+        )
+        self.assertEqual(
+            MODULE._language_slug("brazilian-portuguese"),
+            "portuguese",
         )
 
     def test_junk_language_names_get_no_page(self):
