@@ -26,6 +26,7 @@ function textResponse(status, body) {
 // Scripted clients can fake those headers, so a per-IP rate limit is the
 // real cap for them. localhost origins are allowed for local development.
 const ALLOWED_ORIGINS = [
+  'https://ossama-hashim.cv',
   'https://samotech.github.io',
   'http://localhost:8000',
   'http://127.0.0.1:8000'
