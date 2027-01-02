@@ -692,7 +692,10 @@ FOCUS_STATIONS = (
         "more": "../countries/eg.html", "more_label": "كل إذاعات مصر",
     },
 )
-FOCUS_GUIDES = ("guides/websdr-ar.html", "guides/websdr-online.html")
+FOCUS_GUIDES = (
+    "guides/websdr-ar.html", "guides/websdr-online.html",
+    "guides/hf-propagation-space-weather.html", "guides/shortwave-arabic-schedule.html",
+)
 
 
 def _focus_sitemap_paths(root):
@@ -984,11 +987,10 @@ GENRE_TITLES_AR = {
 # stripped, whitespace collapsed — non-Latin strings survive folding), values
 # are the canonical page slug. This folds spelling variants and synonym
 # endonyms into ONE canonical page per language so the directory stops
-# spawning overlapping pages (romana/romania/romanian, portugues-brasil vs
-# brazilian-portuguese, castellano vs spanish, british/american-english vs
-# english, deutsch vs german, nederlands vs dutch, farsi vs persian,
-# berber vs amazigh, ...). Meaningful regional variants (Brazilian
-# Portuguese) keep their own page.
+# spawning overlapping pages (romana/romania/romanian, portugues-brasil/
+# brazilian-portuguese vs portuguese, castellano/castellano-espanol vs spanish,
+# british/american-english vs english, deutsch vs german, nederlands vs dutch,
+# farsi vs persian, berber vs amazigh, ...).
 LANGUAGE_SEO_ALIASES = {
     # Non-Latin endonyms (unchanged by folding).
     "中文": "chinese", "中文（繁体）": "chinese", "中文（简体）": "chinese",
@@ -998,11 +1000,11 @@ LANGUAGE_SEO_ALIASES = {
     # Latin-script variants and synonyms (folded keys).
     "romana": "romanian", "romanian": "romanian", "romania": "romanian",
     "romaneste": "romanian", "roumain": "romanian",
-    "portugues brasil": "brazilian-portuguese",
-    "portugues do brasil": "brazilian-portuguese",
-    "brazilian portuguese": "brazilian-portuguese",
-    "portuguese brazil": "brazilian-portuguese",
-    "portugues brazilian": "brazilian-portuguese",
+    "portugues brasil": "portuguese",
+    "portugues do brasil": "portuguese",
+    "brazilian portuguese": "portuguese",
+    "portuguese brazil": "portuguese",
+    "portugues brazilian": "portuguese",
     "deutsch": "german", "deutsche": "german",
     "nederlands": "dutch",
     "castellano": "spanish", "espanol": "spanish", "castilian": "spanish",
@@ -1040,7 +1042,7 @@ LANGUAGE_TITLES_AR = {
     "swedish": "السويدية", "croatian": "الكرواتية", "serbian": "الصربية",
     "hungarian": "الهنغارية", "polish": "البولندية", "bulgarian": "البلغارية",
     "czech": "التشيكية", "vietnamese": "الفيتنامية", "ukrainian": "الأوكرانية",
-    "nepali": "النيبالية", "norwegian": "النرويجية",
+    "nepali": "النيبالية", "norwegian": "النرويجية", "bosnian": "البوسنية",
 }
 
 LANGUAGE_JUNK = frozenset({
@@ -1090,6 +1092,9 @@ def _language_slug(value):
     slug = _seo_slug(folded)
     if not slug or not any(ch.isalpha() for ch in slug):
         return ""
+    normalized = slug.replace("-", " ")
+    if normalized in LANGUAGE_SEO_ALIASES:
+        return LANGUAGE_SEO_ALIASES[normalized]
     return slug
 
 
