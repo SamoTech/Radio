@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول الموجات القصيرة والإذاعات العربية (EiBi وUTC) | راديو أطلس</title><meta name="description" content="دليل عملي لمتابعة جدول الإذاعات العربية على الموجات القصيرة بتوقيت UTC باستخدام بيانات EiBi، اختيار النطاق المناسب نهاراً وليلاً، وضبط أجهزة KiwiSDR وWebSDR."><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://samotech.github.io/Radio/guides/shortwave-arabic-schedule.html">
+<link rel="alternate" hreflang="ar" href="https://samotech.github.io/Radio/guides/shortwave-arabic-schedule.html">
+<link rel="alternate" hreflang="en" href="https://samotech.github.io/Radio/guides/hf-propagation-space-weather.html">
+<link rel="alternate" hreflang="x-default" href="https://samotech.github.io/Radio/guides/shortwave-arabic-schedule.html">
+<meta property="og:title" content="جدول الموجات القصيرة والإذاعات العربية (EiBi وUTC) | راديو أطلس"><meta property="og:description" content="دليل عملي لمتابعة جدول الإذاعات العربية على الموجات القصيرة بتوقيت UTC باستخدام بيانات EiBi، اختيار النطاق المناسب نهاراً وليلاً، وضبط أجهزة KiwiSDR وWebSDR."><meta property="og:type" content="website"><meta property="og:url" content="https://samotech.github.io/Radio/guides/shortwave-arabic-schedule.html">
+<meta property="og:image" content="https://samotech.github.io/Radio/icons/icon-512.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="جدول الموجات القصيرة والإذاعات العربية (EiBi وUTC) | راديو أطلس"><meta name="twitter:description" content="دليل عملي لمتابعة جدول الإذاعات العربية على الموجات القصيرة بتوقيت UTC باستخدام بيانات EiBi، اختيار النطاق المناسب نهاراً وليلاً، وضبط أجهزة KiwiSDR وWebSDR."><meta name="twitter:image" content="https://samotech.github.io/Radio/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg"><link rel="stylesheet" href="../css/styles.css"><script defer src="../js/analytics.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "جدول الموجات القصيرة والإذاعات العربية (EiBi وUTC) | راديو أطلس", "description": "دليل عملي لمتابعة جدول الإذاعات العربية على الموجات القصيرة بتوقيت UTC باستخدام بيانات EiBi، اختيار النطاق المناسب نهاراً وليلاً، وضبط أجهزة KiwiSDR وWebSDR.", "url": "https://samotech.github.io/Radio/guides/shortwave-arabic-schedule.html", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "Radio Atlas", "url": "https://samotech.github.io/Radio/"}}</script>
+<style>body{background:#062e36;color:#e7edf0;font:1rem/1.75 system-ui,sans-serif}.guide{max-width:780px;padding:20px;margin:auto}.guide h1,.guide h2,.guide h3,.guide a{color:#f0cc70}.guide h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.25}.guide .cta{display:flex;gap:12px;flex-wrap:wrap}.guide .cta a{padding:12px 16px;border:1px solid #f0cc70;border-radius:10px;color:#f0cc70;text-decoration:none}.guide a:focus-visible{outline:3px solid #fff}.guide li{margin:8px 0}.guide header,.guide footer{border-block-end:1px solid #49636a;padding-block:10px}.guide p{max-width:70ch}.guide footer{margin-top:24px}</style>
+</head><body><main class="guide">
+<nav aria-label="Radio Atlas"><a href="../">Radio Atlas</a> · <a href="websdr-ar.html">دليل WebSDR العربي</a> · <a href="hf-propagation-space-weather.html" lang="en">HF Propagation Guide (EN)</a></nav>
+<header><h1>جدول الموجات القصيرة والإذاعات العربية (EiBi وUTC)</h1><p>تتغير ترددات البث على الموجات القصيرة (HF) موسمياً بين فصلي الصيف والشتاء (جداول A وB) وبحسب التوقيت العالمي UTC. يشرح هذا الدليل كيفية قراءة جدول EiBi داخل راديو أطلس واختيار أفضل مستقبل SDR للاستماع للإذاعات العربية والشرق أوسطية.</p><p class="cta"><a href="../#sdr">افتح الموجات القصيرة الآن</a><a href="../#map">افتح خريطة المستقبلات</a></p></header>
+
+<h2>كيف تقرأ توقيت UTC والنطاقات الموسمية؟</h2>
+<ul>
+<li><strong>التوقيت العالمي UTC:</strong> جميع جداول الموجات القصيرة (بما فيها EiBi) تُنشر بتوقيت UTC (مثلاً توقيت القاهرة الشتوي UTC+2 وتوقيت الرياض UTC+3). يعرض راديو أطلس الإذاعات المتوقع بثها حالياً تلقائياً في تبويب «موجات قصيرة الآن».</li>
+<li><strong>النطاقات الليلية (3.9 إلى 9.9 MHz):</strong> مثل نطاق 49 متراً (5900–6200 kHz) و41 متراً (7200–7450 kHz) و31 متراً (9400–9900 kHz) — مثالية للاستماع المسائي والليلي في الشرق الأوسط وشمال أفريقيا.</li>
+<li><strong>النطاقات النهارية (11.6 إلى 21.8 MHz):</strong> مثل 25 متراً و19 متراً و16 متراً — مناسبة للبث النهاري البعيد عندما يكون المسار مضاءً بالشمس.</li>
+</ul>
+
+<h2>خطوات استقبال إذاعة عربية عبر KiwiSDR أو WebSDR</h2>
+<ol>
+<li>افتح تبويب <strong>أجهزة الاستقبال SDR</strong> في راديو أطلس واختر «موجات قصيرة الآن» أو «إذاعات الشرق الأوسط» لمعرفة الترددات النشطة حالياً حسب جدول EiBi.</li>
+<li>اختر مستقبل KiwiSDR أو WebSDR قريباً من منطقة الاستهداف (مثلاً أوروبا المتوسطية، قبرص، اليونان، أو الخليج) لرفع احتمالية وضوح الإشارة.</li>
+<li>اضبط النمط على <strong>AM</strong> مع مرشح صوتي مناسب (عادةً 5–6 kHz)، وإذا كان هناك تداخل جانبي جرّب <strong>SAM</strong> أو أحد جانبي الموجة <strong>USB / LSB</strong>.</li>
+<li>تذكّر أن ظهور التردد في جدول EiBi يعني بثاً مجدولاً ولا يضمن قوة الإشارة في كل موقع؛ بدّل المستقبل أو راقب حالة الطقس الفضائي (SFI وK-index).</li>
+</ol>
+
+<h2>أسئلة شائعة</h2>
+<h3>لماذا يتغير تردد نفس الإذاعة في الصيف والشتاء؟</h3>
+<p>تعدل هيئات البث تردداتها مرتين سنوياً (موسم A في أواخر مارس وموسم B في أواخر أكتوبر) للتكيف مع تغير كثافة طبقة الأيونوسفير وطول النهار.</p>
+<h3>هل أستطيع سماع الإذاعات العربية المباشرة عبر الإنترنت بدل الموجات القصيرة؟</h3>
+<p>نعم، يمكنك الاستماع مباشرة للبث الرقمي عبر <a href="../countries/eg.html">دليل إذاعات مصر</a> أو <a href="../stations/quran-cairo.html">إذاعة القرآن الكريم من القاهرة</a> أو استعراض جميع الإذاعات حسب اللغة في <a href="../languages/">دليل اللغات</a>.</p>
+<p>لتفاصيل تقنية أعمق حول طبقة الأيونوسفير ومؤشر K-index، اقرأ <a href="hf-propagation-space-weather.html" lang="en">HF Propagation &amp; Space Weather Guide</a> أو <a href="websdr-ar.html">دليل راديو SDR أون لاين</a>.</p>
+
+<footer><p>مراجع تقنية: <a href="https://www.eibispace.de/">EiBi schedules</a> · <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a> · <a href="https://rx.kiwisdr.com/">KiwiSDR directory</a></p><p><a href="../about.html">Radio Atlas</a> · <a href="../privacy.html">الخصوصية</a></p></footer>
+</main></body></html>

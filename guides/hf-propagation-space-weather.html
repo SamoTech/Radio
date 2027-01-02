@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HF Propagation &amp; Space Weather Guide for Shortwave Radio | Radio Atlas</title><meta name="description" content="Understand HF shortwave propagation, solar flux index (SFI), K-index, grey-line openings, and WSPR spots using NOAA SWPC data and public KiwiSDR/WebSDR receivers."><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://samotech.github.io/Radio/guides/hf-propagation-space-weather.html">
+<link rel="alternate" hreflang="en" href="https://samotech.github.io/Radio/guides/hf-propagation-space-weather.html">
+<link rel="alternate" hreflang="ar" href="https://samotech.github.io/Radio/guides/shortwave-arabic-schedule.html">
+<link rel="alternate" hreflang="x-default" href="https://samotech.github.io/Radio/guides/hf-propagation-space-weather.html">
+<meta property="og:title" content="HF Propagation &amp; Space Weather Guide for Shortwave Radio | Radio Atlas"><meta property="og:description" content="Understand HF shortwave propagation, solar flux index (SFI), K-index, grey-line openings, and WSPR spots using NOAA SWPC data and public KiwiSDR/WebSDR receivers."><meta property="og:type" content="website"><meta property="og:url" content="https://samotech.github.io/Radio/guides/hf-propagation-space-weather.html">
+<meta property="og:image" content="https://samotech.github.io/Radio/icons/icon-512.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="HF Propagation &amp; Space Weather Guide for Shortwave Radio | Radio Atlas"><meta name="twitter:description" content="Understand HF shortwave propagation, solar flux index (SFI), K-index, grey-line openings, and WSPR spots using NOAA SWPC data and public KiwiSDR/WebSDR receivers."><meta name="twitter:image" content="https://samotech.github.io/Radio/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg"><link rel="stylesheet" href="../css/styles.css"><script defer src="../js/analytics.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "HF Propagation & Space Weather Guide for Shortwave Radio | Radio Atlas", "description": "Understand HF shortwave propagation, solar flux index (SFI), K-index, grey-line openings, and WSPR spots using NOAA SWPC data and public KiwiSDR/WebSDR receivers.", "url": "https://samotech.github.io/Radio/guides/hf-propagation-space-weather.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Radio Atlas", "url": "https://samotech.github.io/Radio/"}}</script>
+<style>body{background:#062e36;color:#e7edf0;font:1rem/1.75 system-ui,sans-serif}.guide{max-width:780px;padding:20px;margin:auto}.guide h1,.guide h2,.guide h3,.guide a{color:#f0cc70}.guide h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.25}.guide .cta{display:flex;gap:12px;flex-wrap:wrap}.guide .cta a{padding:12px 16px;border:1px solid #f0cc70;border-radius:10px;color:#f0cc70;text-decoration:none}.guide a:focus-visible{outline:3px solid #fff}.guide li{margin:8px 0}.guide header,.guide footer{border-block-end:1px solid #49636a;padding-block:10px}.guide p{max-width:70ch}.guide footer{margin-top:24px}</style>
+</head><body><main class="guide">
+<nav aria-label="Radio Atlas"><a href="../">Radio Atlas</a> · <a href="websdr-online.html">WebSDR guide</a> · <a href="shortwave-arabic-schedule.html" lang="ar">جدول الموجات القصيرة بالعربي</a></nav>
+<header><h1>HF propagation &amp; space weather for shortwave listeners</h1><p>Shortwave signals (3–30 MHz) travel across continents by refracting off the ionosphere. Reading NOAA SWPC solar indices and live WSPR propagation spots helps you pick the right band and remote SDR receiver at any UTC hour.</p><p class="cta"><a href="../#sdr">Open SDR receivers</a><a href="../#map">Open the receiver map</a></p></header>
+
+<h2>Key space weather numbers explained</h2>
+<ul>
+<li><strong>Solar Flux Index (SFI):</strong> Measures 10.7 cm solar radio flux. Higher SFI values (120+) generally increase ionization in the F2 layer, opening higher shortwave bands such as 15–21 MHz (19 m, 16 m, 13 m) during daylight hours.</li>
+<li><strong>Planetary K-index (Kp):</strong> Measures geomagnetic disturbance on a 0–9 scale. Quiet conditions (Kp 0–2) favor clean long-distance HF reception, while geomagnetic storms (Kp 5+) raise absorption and noise, especially on high-latitude paths.</li>
+<li><strong>Radio blackouts (R-scale) &amp; solar flares:</strong> Strong X-ray flares ionize the D layer on the sunlit side of Earth, temporarily attenuating lower HF frequencies (3–10 MHz) for minutes to hours.</li>
+</ul>
+
+<h2>Day, night, and grey-line bands</h2>
+<ul>
+<li><strong>Daytime (sunlit path):</strong> Higher frequencies (9–21 MHz) refract reliably while lower frequencies experience stronger D-layer absorption.</li>
+<li><strong>Nighttime (dark path):</strong> Lower shortwave bands (3.9–9.9 MHz, including 49 m, 41 m, and 31 m) carry international broadcasts over long distances with lower absorption.</li>
+<li><strong>Grey-line (sunrise/sunset terminator):</strong> Signals following the twilight zone can bridge unusually long north-south or intercontinental paths with reduced attenuation.</li>
+</ul>
+
+<h2>Using NOAA SWPC, WSPR, and EiBi inside Radio Atlas</h2>
+<ol>
+<li>Check the live space-weather snapshot in Radio Atlas (sourced from NOAA SWPC) to see whether geomagnetic conditions are quiet or disturbed.</li>
+<li>Inspect recent WSPR spot activity (from wspr.live) to confirm which HF bands are actually open between regions rather than relying on forecasts alone.</li>
+<li>Cross-reference active broadcasts in the EiBi schedule, then pick a KiwiSDR, WebSDR, or OpenWebRX receiver located closer to the transmitter or along the sunlit/dark path.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<h3>Why can a remote KiwiSDR hear a station my local radio cannot?</h3>
+<p>Ionospheric skip zones, local urban RF noise, and antenna orientation mean a receiver 500–2,000 km away can sit directly in the signal's landing footprint while your home location sits in the skip zone.</p>
+<h3>Does high solar activity always mean better shortwave reception?</h3>
+<p>High SFI improves upper HF bands (13–21 MHz), but accompanying geomagnetic storms (high Kp) can degrade reception across all HF bands until the ionosphere recovers.</p>
+<p>New to online receivers? Read the <a href="websdr-online.html">WebSDR Online &amp; Shortwave Radio guide</a> or check the <a href="shortwave-arabic-schedule.html" lang="ar">Arabic shortwave schedule guide</a>.</p>
+
+<footer><p>Technical references: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a> · <a href="https://wspr.live/">wspr.live</a> · <a href="https://www.eibispace.de/">EiBi schedules</a> · <a href="https://rx.kiwisdr.com/">KiwiSDR directory</a></p><p><a href="../about.html">Radio Atlas</a> · <a href="../privacy.html">Privacy</a></p></footer>
+</main></body></html>
